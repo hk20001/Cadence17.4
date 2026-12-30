@@ -1,0 +1,81 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 80 50
+HEADER "ECAD/MCAD Collaboration Setup"
+
+POPUP <formatList>"标准""STANDARD","增强""ENHANCED".
+
+TILE
+
+#------------------
+TEXT "Reminder time interval:" alarm_hour_label
+TLOC 2 1
+ENDTEXT
+
+FIELD alarm_interval_hours
+FLOC 20 1
+STRFILLIN 10 12
+ENDFIELD
+
+TEXT "分钟" alarm_hour_unit
+TLOC 33 1
+ENDTEXT
+#------------------
+TEXT "File repository location:"
+TLOC 2 4
+ENDTEXT
+
+FIELD location
+FLOC 20 4
+STRFILLIN 54 1024
+ENDFIELD
+
+FIELD browse
+FLOC 76 4
+MENUBUTTON "..." 3 3
+ENDFIELD
+#------------------
+TEXT "导出筛选:"
+TLOC 2 7
+ENDTEXT
+
+FIELD baseFilter
+FLOC 20 7
+MENUBUTTON "筛选选项" 10 3
+ENDFIELD
+#------------------
+TEXT "Enhanced feature setup:" enhanced_setup_label
+TLOC 2 10
+ENDTEXT
+
+FIELD enhance_setup 
+FLOC 20 10
+MENUBUTTON "More Setups" 10 3
+ENDFIELD
+#--------------
+FIELD setup_ok
+FLOC 1 14
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 11 14
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD setup_save
+FLOC 29 14
+MENUBUTTON "应用" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 70 14
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+

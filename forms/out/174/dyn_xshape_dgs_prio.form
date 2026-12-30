@@ -1,0 +1,93 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 65 38
+HEADER "显示优先级"
+
+TILE 
+
+TEXT "可选图案:"
+FLOC 1 1
+ENDFIELD
+
+FIELD avail_list
+FLOC 1 3
+LIST "" 27 25
+OPTIONS longstrings multiselect
+ENDFIELD
+
+TEXT "已添加图案:"
+FLOC 37 1
+ENDFIELD
+
+FIELD added_list
+FLOC 37 3
+LIST "" 28 18
+OPTIONS longstrings multiselect
+ENDFIELD
+
+FIELD add
+FLOC 29 10
+MENUBUTTON "->" 7 3
+ENDFIELD
+
+FIELD delete
+FLOC 29 13
+MENUBUTTON "<-" 7 3
+ENDFIELD
+
+FIELD delete_all
+FLOC 29 16
+MENUBUTTON "<<-" 7 3
+ENDFIELD
+
+FIELD move_up
+FLOC 29 20
+MENUBUTTON "向上" 7 3
+ENDFIELD
+
+FIELD move_down
+FLOC 29 23
+MENUBUTTON "向下" 7 3
+ENDFIELD
+
+FIELD move_home
+FLOC 29 26
+MENUBUTTON "顶部" 7 3
+ENDFIELD
+
+FIELD move_end
+FLOC 29 29
+MENUBUTTON "底部" 7 3
+ENDFIELD
+
+FIELD DONE
+FLOC 1 40
+MENUBUTTON "完成" 10 3
+ENDFIELD
+
+FIELD CANCEL
+FLOC 12 40
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 54 40
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+FLEXMODE edgegravityone
+FLEX treeList 0 0 0 1
+FLEX destlist 0 0 1 1
+#FLEX add_tolist 1 0 0 0
+#FLEX del_list 1 0 0 0
+#FLEX del_all 1 0 0 0
+#FLEX paste_up 1 0 0 0
+#FLEX paste_down 1 0 0 0
+#FLEX paste_home 1 0 0 0
+#FLEX paste_end 1 0 0 0
+
+
+ENDFORM

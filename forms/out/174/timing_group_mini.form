@@ -1,0 +1,186 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/timing_group_mini.form /main/4 10-Oct-13.08:54:34 jds $
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 29 13
+
+HEADER "时序组选项"
+
+POPUP <tmode_pop>"DRC 时序""0","DRC 相位""1","智能时序""2","智能相位""3","关闭""4".
+POPUP <tmode_pop_no_goals>"DRC 时序""0","DRC 相位""1","关闭""4".
+
+TILE TIMING_GROUP_MINI
+
+#TEXT "Fake Start:" tenv_fake_start
+#TLOC 35 37
+#ENDTEXT
+
+#if the following GLOC is at 3 rather than 4 or more the Show button
+# display gets broken
+GROUP "显示控制" tenv_display_control_group
+GLOC 1 0
+GSIZE 26 19
+ENDFIELD
+
+TEXT "样式:" tenv_style_label
+TLOC 2 2
+ENDTEXT
+
+FIELD tenv_style_solid
+FLOC 7 2
+CHECKLIST "实心" "tenv_ds"
+ENDFIELD
+
+FIELD tenv_style_candycane
+FLOC 15 2
+CHECKLIST "条纹" "tenv_ds"
+ENDFIELD
+
+TEXT "颜色:" tenv_colors_label
+TLOC 2 4
+ENDTEXT
+
+FIELD tenv_good_color_chooser
+FLOC 4 6
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "满足时序要求" tenv_good_color_label
+TLOC 7 6
+ENDTEXT
+
+FIELD tenv_short_color_chooser
+FLOC 4 8
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "短于要求值" tenv_short_color_label
+TLOC 7 8
+ENDTEXT
+
+FIELD tenv_short1_color_chooser
+FLOC 7 10
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "略短" tenv_short1_color_label
+TLOC 10 10
+ENDTEXT
+
+FIELD tenv_long_color_chooser
+FLOC 4 12
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "长于要求值" tenv_long_color_label
+TLOC 7 12
+ENDTEXT
+
+FIELD tenv_long1_color_chooser
+FLOC 7 14
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "略长" tenv_long1_color_label
+TLOC 10 14
+ENDTEXT
+
+FIELD tenv_target_pattern_chooser
+FLOC 21 16
+MENUBUTTON "" 2 2
+BITMAP cvf_square.bmp
+ENDFIELD
+
+TEXT "关键信号图案:" tenv_target_pattern_label
+TLOC 2 16
+ENDTEXT
+
+TEXT "时序模式:" tenv_timing_mode_label
+GLOC 1 19
+ENDFIELD
+
+FIELD tenv_timing_vision_mode
+FLOC 12 19
+ENUMSET 12
+POP "tmode_pop"
+ENDFIELD
+
+TEXT "Min length % for Smart Goals:" tenv_proportion_label
+TLOC 1 21
+ENDFIELD
+
+FIELD tenv_proportion
+FLOC 22 21
+INTFILLIN 3 3
+MIN 0
+MAX 100
+ENDFIELD
+
+FIELD tenv_match_group_mode_val
+FLOC 1 23
+CHECKLIST
+ENDFIELD
+
+TEXT "匹配组选择模式" tenv_match_group_mode_label
+TLOC 4 23
+ENDTEXT
+
+FIELD tenv_xnet_mode_val
+FLOC 1 25
+CHECKLIST
+ENDFIELD
+
+TEXT "XNet 选择模式" tenv_xnet_mode_label
+TLOC 4 25
+ENDTEXT
+
+#TEXT "Fake End:" tenv_fake_end
+#TLOC 35 39
+#ENDTEXT
+
+FIELD tenv_update_goals
+FLOC 1 28
+MENUBUTTON "更新目标" 25 3
+ENDFIELD
+
+FIELD tenv_remove_goals
+FLOC 1 31
+MENUBUTTON "删除目标" 25 3
+ENDFIELD
+
+FIELD tenv_disband
+FLOC 1 34
+MENUBUTTON "清除选择" 25 3
+ENDFIELD
+
+FIELD tenv_save_as
+FLOC 1 37
+MENUBUTTON "另存为常规组" 25 3
+ENDFIELD
+
+TEXT "替换为常规组:" tenv_save_as_group_label
+TLOC 2 40
+ENDTEXT
+
+{
+FIELD tenv_group_name
+FLOC 7 37
+STRFILLIN 18 100
+ENDFIELD
+}
+
+FIELD tenv_group_list
+FLOC 2 42
+LIST "" 25 4
+OPTIONS SORT MULTISELECT
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

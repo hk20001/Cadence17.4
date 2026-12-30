@@ -1,0 +1,246 @@
+# PTB 4 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 74 58
+HEADER "拼板"
+POPUP <panel_grid_popup>   "删除项目" "delete_item","删除全部" "delete_all", "更新更改" "update_changes","高亮" "highlight_instance","取消高亮" "dehighlight_instance","取消全部高亮" "dehighlight_all", "保存到文件" "save_to_file","从文件加载" "load_from_file".
+POPUP <design_grid_popup>  "添加行" "add_row","删除行" "delete_row".
+POPUP <mirror_popup> "否" "no","是" "yes".
+POPUP <grid_board_name_popup> "1" "1","2" "2".
+POPUP <board_name_popup> "1" "1","2" "2".
+POPUP <refdes_master_popup> "Refdes - Assembly" "refdes_assembly","Refdes - Silkscreen" "refdes_silkscreen","Refdes - Display" "refdes_display".
+POPUP <refdes_alt_popup> "<无>" "none", "Refdes - Assembly" "refdes_assembly","Refdes - Silkscreen" "refdes_silkscreen","Refdes - Display" "refdes_display".
+POPUP <routing_popup>  "导入" "import","排除" "exclude", "加载光绘" "load_artwork".
+POPUP <netlist_popup> "导入" "import","清除" "clear".
+TILE
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 72 52
+TAB "主"
+
+GROUP "Panel list"
+GLOC 1 1
+GSIZE 71 48
+ENDGROUP
+GRID panel_grid
+FLOC 2 4
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "panel_grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+TEXT ""
+TLOC 2 46
+ENDTEXT
+FIELD save_to_file
+FLOC  22 46
+MENUBUTTON "保存" 12  2
+ENDFIELD
+FIELD load_from_file
+FLOC  37 46
+MENUBUTTON "加载" 12  2
+ENDFIELD
+TEXT ""
+TLOC 2 52
+ENDTEXT
+
+ENDTAB
+
+TAB "设置"
+GROUP "设计"
+GLOC 1 1
+GSIZE 71 14
+ENDGROUP
+GRID design_grid
+FLOC 2 3
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "design_grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+FIELD use_relative_path
+FLOC 2 12
+CHECKLIST "使用相对设计路径" 
+ENDFIELD
+
+GROUP "设计内容"
+GLOC 1 16
+GSIZE 42 13
+ENDGROUP
+TEXT "Layers to include"
+TLOC 3 18
+ENDTEXT
+FIELD include_all_layers
+HELPTIP <body>If enabled all layers are turned on while generating the module.<br>
+HELPTIP This may lead to more data in the panel (e.g. documentation items) 
+HELPTIP than required from the manufacturing perspective.</body>
+FLOC  5 20
+CHECKLIST "全部" 
+ENDFIELD
+FIELD include_artwork_layers
+FLOC 14 20
+CHECKLIST "Artwork based" 
+HELPTIP <body>If checked only layers from artwork definitions will be turned on.<br>
+HELPTIP However additional layers may appear in the panel as in case of symbols 
+HELPTIP all its content will be transferred.</body>
+ENDFIELD
+FIELD specify_layers
+FLOC  27 20
+MENUBUTTON "自定义" 8  2
+HELPTIP <body>Specify addtional layers to be transferred to the panel.<br><br>
+HELPTIP Note: A set of prefdefined system layers is always included while choosing this option. 
+HELPTIP <br><br>Refer to documentation for more details.</body> 
+ENDFIELD
+TEXT "Annotate refdes"
+TLOC 3 22
+ENDTEXT
+TEXT "主"
+TLOC 5 24
+ENDTEXT
+FIELD refdes_master
+FLOC 18 24
+ENUMSET 17
+POP "refdes_master_popup"
+ENDFIELD
+TEXT "次要"
+TLOC 5 26
+ENDTEXT
+FIELD refdes_alt
+FLOC 18 26
+ENUMSET 17
+POP "refdes_alt_popup"
+ENDFIELD
+
+GROUP "设计处理"
+GLOC 44 16
+GSIZE 28 13
+ENDGROUP
+FIELD exclude_routing
+FLOC 46 18
+CHECKLIST "排除布线" 
+HELPTIP <body>If the panel database primarily serves as assembly drawing document<br>
+HELPTIP you can use this option to exclude etch data (clines, vias and shapes).</body>
+ENDFIELD
+FIELD load_artwork
+FLOC 46 20
+CHECKLIST "加载光绘" 
+HELPTIP <body>If enabled artworks will be generated and loaded to<br>
+HELPTIP MANUFACTURING subclass during module generation.</body>
+ENDFIELD
+FIELD clear_nets
+FLOC 46 22
+CHECKLIST "清除网络" 
+HELPTIP <body>Use this option to strip net logic from the design.<br>
+HELPTIP All etch items then belong to Dummy net.</body>
+ENDFIELD
+FIELD preserve_lib_defs
+FLOC 46 25
+CHECKLIST "保留元件库" 
+HELPTIP <body>If <b>enabled</b> application will preserve libraries  (padstacks, shape, flash...)
+HELPTIP as defined in the single layout during module placement.<br><br>If <b>disabled</b>  
+HELPTIP application may refresh libraries as specified by pad and psmpath.</body>
+ENDFIELD
+
+GROUP "同步叠层"
+GLOC 1 30
+GSIZE 25 12
+ENDGROUP
+TEXT "设计"
+TLOC 2 33
+ENDTEXT
+FIELD board_name
+FLOC 10 33
+ENUMSET 15
+POP "board_name_popup"
+ENDFIELD
+FIELD unify_names
+FLOC 2 36
+CHECKLIST "Unify layers" 
+ENDFIELD
+FIELD  sync_stackup
+FLOC 10 36
+MENUBUTTON "同步" 15  2
+ENDFIELD
+
+GROUP "导入"
+GLOC 27 30
+GSIZE 16 12
+ENDGROUP
+FIELD import_techfile
+FLOC  29 33
+MENUBUTTON "工艺文件" 14 2
+ENDFIELD
+FIELD import_wirebond_profiles
+FLOC  29 36
+MENUBUTTON "引线键合配置" 14 2
+ENDFIELD
+
+GROUP "放置"
+GLOC 44 30
+GSIZE 28 12
+ENDGROUP
+FIELD init_modules
+FLOC  46 33 
+MENUBUTTON "创建模块" 17 2
+ENDFIELD
+FIELD place_mode
+FLOC  46 36
+MENUBUTTON "放置" 17 2 
+ENDFIELD
+
+TEXT ""
+TLOC 1 38
+ENDTEXT
+
+ENDTAB
+ENDTABSET
+
+FIELD done
+FLOC 2 56
+MENUBUTTON "确定" 9  2
+ENDFIELD
+FIELD  update_panel
+FLOC 13 56
+MENUBUTTON "Update panel" 15  2
+ENDFIELD
+FIELD status
+FLOC 31 56
+MENUBUTTON "状态" 12  2
+ENDFIELD
+FIELD  cleanup_local_dir
+FLOC 46 56
+MENUBUTTON "清理" 12  2
+ENDFIELD
+FIELD ptb_help
+FLOC 60 56
+MENUBUTTON "帮助" 9  2
+ENDFIELD
+FIELD cancel
+FLOC 60 56
+MENUBUTTON "取消" 9  2
+ENDFIELD
+# FLEXMODE EDGEGRAVITY 
+
+ENDTILE
+ENDFORM

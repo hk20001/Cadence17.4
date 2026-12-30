@@ -1,0 +1,18 @@
+dynshape_msm	Assign to Keepout Group:	指定禁止区组:
+dynshape_msm	Assign to Region:	指定区域:
+mini	Arcs with segments	含线段的圆弧
+mini	Auto assign unused pins:	自动分配未用引脚:
+mini	Full Clean	完全清理
+mini	Inside 45 len:	内侧45度长度:
+mini	Inside arc rad:	内侧弧半径:
+mini	Max 45 len:	最大45度长度:
+mini	Max arc rad:	最大弧半径:
+mini	Miter:	倒角:
+mini	Neck width:	缩颈线宽:
+mini	New Seg Angle:	新线段角度:
+mini	Options...	选项...
+mini	Radius:	半径:
+mini	Route Mode:	布线模式:
+mini	Route type:	布线方式:
+mini	Ts with segments	含线段的T形分支
+mini	Vias with segments	含线段的过孔

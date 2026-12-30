@@ -1,0 +1,144 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "Polar Grid Shape,Void"
+POPUP <angular_mode_popup>     "直线" "straight_line", "Small arc" "small_arc", "Big arc" "big_arc".
+POPUP <radial_mode_popup>    "直线" "straight_line", "Arc smart" "arc_smart", "Arc clockw" "arc_clockwise", "Arc count clockw" "arc_counter_clockwise".
+POPUP <diagonal_mode_popup>  "直线" "straight_line", "径向首个" "radial_first", "角度首个" "angular first".
+POPUP <class_name_popup>  "1" "1", "2" "2".
+POPUP <subclass_name_popup>  "1" "1", "2" "2".
+POPUP <style_popup>  "图形线"  "lines", "点" "dots".
+POPUP <shape_type_popup>  "动态铜皮"  "dynamic", "静态实心铜" "static_filled", "未填充" "static_unfilled".
+TILE
+
+TEXT "常规"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+
+FIELD class_name
+FLOC 6 4
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "class_name_popup"
+ENDFIELD
+FIELD subcolor
+FLOC 3 6
+COLOR 2 1
+ENDFIELD
+FIELD subclass_name
+FLOC 6 6
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "subclass_name_popup"
+ENDFIELD
+
+TEXT "网络"
+FLOC 3 9
+ENDTEXT
+FIELD shape_net
+FLOC  6 9
+STRFILLIN 14 255
+ENDFIELD
+FIELD browse_net
+FLOC 21 9
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+TEXT "类型"
+TLOC 3 12
+ENDTEXT
+FIELD shape_type
+FLOC 6 12
+ENUMSET 13
+POP "shape_type_popup"
+ENDFIELD
+
+TEXT "吸附选项"
+TLOC 1 16
+OPTIONS bold
+ENDTEXT
+
+FIELD snap_coarse_grid
+FLOC 3 18
+CHECKLIST "粗略"
+ENDFIELD
+FIELD toggle_coarse_grid
+FLOC 11 18
+MENUBUTTON "显示" 5 2
+ENDFIELD
+FIELD coarse_style
+FLOC 19 18
+ENUMSET 5
+POP "style_popup"
+ENDFIELD
+
+FIELD snap_fine_grid
+FLOC 3 20
+CHECKLIST "精细"
+ENDFIELD
+FIELD toggle_fine_grid
+FLOC 11 20
+MENUBUTTON "显示" 5 2
+ENDFIELD
+FIELD fine_style
+FLOC 19 20
+ENUMSET 5
+POP "style_popup"
+ENDFIELD
+
+FIELD snap_system_grid
+FLOC 3 22
+CHECKLIST "系统"
+ENDFIELD
+FIELD toggle_system_grid
+FLOC 11 22
+MENUBUTTON "显示" 5 2
+ENDFIELD
+
+TEXT "绘图样式"
+TLOC 1 26
+OPTIONS bold
+ENDTEXT
+
+TEXT "角度"
+FLOC 3 28
+ENDTEXT
+FIELD angular_mode
+FLOC 12 28
+ENUMSET 12
+POP "angular_mode_popup"
+ENDFIELD
+
+TEXT "径向"
+FLOC 3 30
+ENDTEXT
+FIELD radial_mode
+FLOC 12 30
+ENUMSET 12
+POP "radial_mode_popup"
+ENDFIELD
+
+TEXT "对角"
+FLOC 3 32
+ENDTEXT
+FIELD diagonal_mode
+FLOC 12 32
+ENUMSET 12
+POP "diagonal_mode_popup"
+ENDFIELD
+
+TEXT "Pen width"
+FLOC 3 34
+ENDTEXT
+FIELD pen_width
+FLOC  12 34
+REALFILLIN 5 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+
+ENDTILE
+ENDFORM

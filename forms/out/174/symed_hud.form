@@ -1,0 +1,49 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM TOOLWINDOW NOFOCUS
+FIXED
+PORT 25 9
+HEADER "引脚统计"
+
+TILE
+
+TEXT "电源:"
+TLOC 1 1
+ENDTEXT
+TEXT "5"
+TLOC 15 1
+INFO power_count 10 10
+ENDTEXT
+
+TEXT "地:"
+TLOC 1 3
+ENDTEXT
+TEXT "5"
+TLOC 15 3
+INFO ground_count 10 10
+ENDTEXT
+
+TEXT "信号:"
+TLOC 1 5
+ENDTEXT
+TEXT "5"
+TLOC 15 5
+INFO signal_count 10 10
+ENDTEXT
+
+TEXT "未分配:"
+TLOC 1 7
+ENDTEXT
+TEXT "5"
+TLOC 15 7
+INFO unassigned_count 10 10
+ENDTEXT
+
+FLEXMODE EdgeGravity
+FLEX power_count       0 0 0 0
+FLEX ground_count      0 0 0 0
+FLEX signal_count      0 0 0 0
+FLEX unassigned_count  0 0 0 0
+
+ENDTILE
+ENDFORM
+

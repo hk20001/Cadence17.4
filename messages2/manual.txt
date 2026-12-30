@@ -1,0 +1,105 @@
+mini Act via:|当前过孔：
+mini Allow B/B vias|允许盲埋孔
+mini Include Derived Padstacks|包含派生焊盘栈
+mini Replace etch|替换走线
+mini Ripup etch|拆除走线
+mini Slide etch|滑移走线
+mini Slide conductor|滑移导体
+mini Stretch etch|拉伸走线
+mini Symbol etch|符号走线
+mini Symbol pin #:|符号引脚号：
+mini Snap to Grid|吸附到栅格
+mini Snap to connect point|吸附到连接点
+mini Retain net of vias|保留过孔所属网络
+mini Clines|走线
+mini Shapes|铜皮
+mini User Pick|手动选取
+prmedit High Pin Component|高引脚数元件
+prmedit Low Pin Component|低引脚数元件
+prmedit Etch shapes:|导体层铜皮：
+prmedit Replace etch|替换走线
+prmedit Ratsnest geometry:|飞线形状：
+prmedit Rat T (Virtual pin) size:|飞线 T 点（虚拟引脚）大小：
+status Rat T (Virtual pin) size:|飞线 T 点（虚拟引脚）大小：
+status Ratsnest geometry:|飞线形状：
+status Components with changed RF type:|射频类型已更改的元件：
+status Components with changed parameters:|参数已更改的元件：
+sxconstraint Total Etch Length:|走线总长：
+sxconstraint Max Peak Xtalk:|峰值串扰上限：
+sxconstraint Max Xtalk:|最大串扰：
+sxconstraint Xtalk/SSN|串扰/同步开关噪声
+CVDialog Shapes transparency|铜皮透明度
+CVDialog Rats bottom-bottom:|底层到底层的飞线：
+CVDialog Rats top-bottom:|顶层到底层的飞线：
+CVDialog Rats top-top:|顶层到顶层的飞线：
+SPBStatusBar App Mode|应用模式
+SPBStatusBar App Status|应用状态
+SPBStatusBar Application status|应用状态
+SPBStatusBar Compatibility Mode|兼容模式
+SPBStatusBar Application mode is %1. Click to select|当前应用模式为 %1。单击可切换模式
+SPBStatusBar Status of Online DRC mode|在线设计规则检查状态
+SPBStatusBar Toggles XYMode between Absolute and Relative|在绝对坐标与相对坐标之间切换
+SPBStatusBar Active class and subclass. Click to select|当前类别与子类。单击可选择
+SPBStatusBar Number of selected objects|已选对象数
+SPBStatusBar Selected Objects|已选对象
+SPBStatusBar none selected|未选中对象
+padedit Suppress unconnected int. pads; legacy artwork|抑制未连接的内层焊盘（旧版光绘）
+padlist File not padstack|该文件不是焊盘栈文件
+bgaed_props Pad letters with A's.|不足位数的字母用 A 补齐。
+bgaed_props Pad numbers with Zeroes.|不足位数的数字用零补齐。
+swap_component Component 1:|元件 1：
+swap_component Component 2:|元件 2：
+swapcomp_msm Comp1:|元件 1：
+swapcomp_msm Comp2:|元件 2：
+dfa_symgroups Class (Dfa_Dev_Class property) assignment|分配类别（Dfa_Dev_Class 属性）
+emiautopropertyform Slew Rate|转换速率
+plot_preference Pen Assignment|分配绘图笔
+Interactive_Commands %d components, device %s, selected.|已选择 %d 个元件，器件为 %s。
+Interactive_Commands %s rejected, fixed.|无法操作 %s，该对象已固定。
+Interactive_Commands Cannot Add Via. Via Padstack not found.|无法添加过孔。未找到对应的过孔焊盘栈。
+Interactive_Commands Cannot Copy Fanout. Only Symbols with Component Instances are allowed to be copied to.|无法复制扇出。目标符号必须关联元件实例。
+Interactive_Commands Cannot Create Fanout. Component not found for selected item(s).|无法创建扇出。未找到所选对象对应的元件。
+Interactive_Commands Cannot convert fanout: Pin %s.%s is fixed or has fixed connection.|无法转换扇出。引脚 %s.%s 或其连接已固定。
+Interactive_Commands Cannot Place Structures. Symbol not found.|无法放置结构。未找到符号。
+Interactive_Commands Component already placed.|该元件已放置。
+Interactive_Commands Component not placed.|该元件尚未放置。
+Interactive_Commands Diff Pair mate for segment not found.|未找到与该线段配对的差分线段。
+Interactive_Commands Pick DONE or a start point on another pad boundary.|单击“完成”，或在另一焊盘的边界上选择起点。
+Interactive_Commands Pick DONE or a start point on another shape or void boundary.|单击“完成”，或在其他铜皮或挖空区的边界上选择起点。
+Interactive_Commands Pick DONE to accept.|单击“完成”确认。
+Interactive_Commands Pick DONE/NEXT or next pin/via to accept.|单击“完成”或“下一个”，也可选择下一个引脚或过孔来确认。
+Interactive_Commands Pick first point of the next shape.|选择下一块铜皮的起点。
+Interactive_Commands Pick first point of the next void.|选择下一个挖空区的起点。
+Interactive_Commands Pick is at the center of the circle, pick again.|选取点位于圆心，请重新选择。
+Interactive_Commands Pick is same as previous pick, pick again.|与上次选取的位置相同，请重新选择。
+Interactive_Commands Pick new location for the element(s).|选择对象的新位置。
+Interactive_Commands Pick new net for the active shape, DONE enters change.|为当前铜皮选择新网络，单击“完成”应用变更。
+Interactive_Commands Pick origin or use RMB for Snap to.|选择原点，或右键选择“吸附至”。
+Interactive_Commands Pick origin to spin the element(s) around.|选择对象的旋转中心。
+Interactive_Commands Pick reference point for controlling the spin angle.|选择用于确定旋转角度的参考点。
+Interactive_Commands Pick shape or void to edit.|选择要编辑的铜皮或挖空区。
+Interactive_Commands Pick static shapes to be converted to dynamic.|选择要转为动态铜皮的静态铜皮。
+Interactive_Commands Pick the edit starting point on the shape boundary.|在铜皮边界上选择编辑起点。
+Interactive_Commands Pick the edit starting point on the shape or void boundary.|在铜皮或挖空区边界上选择编辑起点。
+Interactive_Commands Pick the edit starting point on the void boundary.|在挖空区边界上选择编辑起点。
+Interactive_Commands Pick the next vertex or the closing point on the shape.|选择铜皮的下一个顶点或闭合点。
+Interactive_Commands Pick the next vertex or the closing point on the void.|选择挖空区的下一个顶点或闭合点。
+Interactive_Commands Pick vertex or segment to edit.|选择要编辑的顶点或线段。
+Interactive_Commands Select DONE to move the active shape to %s.|单击“完成”将当前铜皮移至 %s。
+Interactive_Commands Select a group from the Options form.|在“选项”面板中选择一个组。
+Interactive_Commands Select destination for paste.|选择粘贴位置。
+Interactive_Commands Select element(s) to move.|选择要移动的对象。
+Interactive_Commands Select element(s) to spin.|选择要旋转的对象。
+Interactive_Commands Select the element(s) to copy.|选择要复制的对象。
+Interactive_Commands Select/deselect additional etch as needed, then click Done.|按需选中或取消选中其他走线，然后单击“完成”。
+Interactive_Commands Selected the same symbol, select again.|已选中同一符号，请重新选择。
+Import_Logic Allegro NETLIST IN Log File|Allegro 网表导入日志
+Import_Logic End of Allegro NETLIST IN Log|Allegro 网表导入日志结束
+Import_Logic End of NETLIST IN Syntax/Logic Check|网表导入的语法与逻辑检查结束
+Import_Logic Failed to complete refreshing pad stacks. Errors detected.|检测到错误，未能完成焊盘栈刷新。
+Import_Logic Netin started: netlist file is '%s'.|开始导入网表文件“%s”。
+Import_Logic Netin terminated: unable to open '%s', %s.|网表导入终止。无法打开“%s”，%s。
+Import_Logic Device '%0' package '%1': symbol file not found.|器件“%0”的封装“%1”缺少符号文件。
+Import_Logic The board layout is enabled for the constraint flow, but the schematic is not.|PCB 布局已启用约束流程，原理图尚未启用。
+Import_Logic The schematic design is enabled for the constraint flow, but the layout is not.|原理图已启用约束流程，PCB 布局尚未启用。
+Import_Logic Click 'Sync' to synchronize the layout with the schematic for the constraint flow.|单击“同步”，使 PCB 布局与原理图的约束流程保持一致。

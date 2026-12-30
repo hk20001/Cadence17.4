@@ -1,0 +1,265 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 87 17
+HEADER "输出"
+
+POPUP <range-pop>"局部""l","全局""g","用户""u".
+
+POPUP <special-pop>"裸片电源""1","裸片电源密度""3","Substrate Power Density""4".
+
+POPUP <cfd-pop>"HTC""1","温度""2","速度""3".
+
+POPUP <subclass-pop>"封装""PACKAGE".
+
+POPUP <geometry-pop>"XY""1","XZ""2","YZ""3","等轴测""4".
+
+POPUP <xSection-pop>"XY""1","XZ""2","YZ""3".
+
+
+TILE
+TEXT "子类"
+TLOC 2 4
+TGROUP "Parameters"
+ENDTEXT
+
+TEXT "范围类型"
+TLOC 31 4
+TGROUP "Range"
+ENDTEXT
+
+TEXT "板面"
+TLOC 2 7
+TGROUP "Parameters"
+ENDTEXT
+
+TEXT "Low T"
+TLOC 31 7
+TGROUP "Range"
+ENDTEXT
+
+TEXT "High T"
+TLOC 31 9
+TGROUP "Range"
+ENDTEXT
+
+TEXT "X"
+TLOC 2 10
+TGROUP "Parameters"
+ENDTEXT
+
+TEXT "文字块"
+TLOC 56 10
+TGROUP "Graphics"
+ENDTEXT
+
+TEXT "Y"
+TLOC 2 12
+TGROUP "Parameters"
+ENDTEXT
+
+TEXT "Z"
+TLOC 2 14
+TGROUP "Parameters"
+ENDTEXT
+
+TEXT "轮廓跟随类型"
+TLOC 56 13
+TGROUP "Graphics"
+ENDTEXT
+
+FIELD subclass
+FLOC 11 4
+FGROUP "Parameters"
+ENUMSET 14
+POP "subclass-pop"
+ENDFIELD
+
+FIELD range
+FLOC 42 4
+FGROUP "Range"
+ENUMSET 7
+POP "range-pop"
+ENDFIELD
+
+FIELD useColor
+FLOC 56 4
+FGROUP "Graphics"
+CHECKLIST "颜色数量" "color"
+ENDFIELD
+
+FIELD nColor
+FLOC 78 4
+FGROUP "Graphics"
+INTFILLIN 2 2
+ENDFIELD
+
+FIELD top
+FLOC 10 7
+FGROUP "Parameters"
+CHECKLIST "顶部" "side"
+ENDFIELD
+
+FIELD bottom
+FLOC 18 7
+FGROUP "Parameters"
+CHECKLIST "底部" "side"
+ENDFIELD
+
+FIELD low
+FLOC 39 7
+FGROUP "Range"
+STRFILLIN 10 50
+ENDFIELD
+
+FIELD useIncrement
+FLOC 56 7
+FGROUP "Graphics"
+CHECKLIST "增量" "color"
+ENDFIELD
+
+FIELD increment
+FLOC 70 7
+FGROUP "Graphics"
+STRFILLIN 10 20
+ENDFIELD
+
+FIELD high
+FLOC 39 9
+FGROUP "Range"
+STRFILLIN 10 50
+ENDFIELD
+
+FIELD x
+FLOC 11 10
+FGROUP "Parameters"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD textBlock
+FLOC 76 10
+FGROUP "Graphics"
+STRFILLIN 4 4
+ENDFIELD
+
+FIELD y
+FLOC 11 12
+FGROUP "Parameters"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD z
+FLOC 11 14
+FGROUP "Parameters"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD solid
+FLOC 72 13
+FGROUP "Graphics"
+CHECKLIST "实心" "type"
+ENDFIELD
+
+FIELD line
+FLOC 72 16
+FGROUP "Graphics"
+CHECKLIST "See Thru" "type"
+ENDFIELD
+
+FIELD geometry
+FLOC 2 22
+FGROUP "Thermax Viewer"
+MENUBUTTON "几何形状" 16 3
+POP "geometry-pop"
+ENDFIELD
+
+FIELD xSection
+FLOC 19 22
+FGROUP "Thermax Viewer"
+MENUBUTTON "叠层映射" 16 3
+POP "xSection-pop"
+ENDFIELD
+
+FIELD history
+FLOC 36 22
+FGROUP "Thermax Viewer"
+MENUBUTTON "历史映射" 16 3
+ENDFIELD
+
+FIELD model
+FLOC 53 22
+FGROUP "Thermax Viewer"
+MENUBUTTON "模型映射" 16 3
+ENDFIELD
+
+FIELD layerMap
+FLOC 2 28
+MENUBUTTON "子类映射" 16 3
+ENDFIELD
+
+FIELD dieMap
+FLOC 19 28
+MENUBUTTON "裸片映射" 16 3
+ENDFIELD
+
+FIELD airMap
+FLOC 36 28
+MENUBUTTON "空气映射" 16 3
+ENDFIELD
+
+FIELD special
+FLOC 53 28
+MENUBUTTON "More Maps" 16 3
+POP "special-pop"
+ENDFIELD
+
+FIELD viewCFD
+FLOC 70 28
+MENUBUTTON "View CFD" 16 3
+POP "cfd-pop"
+ENDFIELD
+
+FIELD done
+FLOC 2 31
+MENUBUTTON "关闭" 16 3
+ENDFIELD
+
+FIELD clear
+FLOC 19 31
+MENUBUTTON "清除" 16 3
+ENDFIELD
+
+FIELD report
+FLOC 36 31
+MENUBUTTON "报告" 16 3
+ENDFIELD
+
+
+FIELD Help
+FLOC 70 31
+MENUBUTTON "帮助" 16 3
+ENDFIELD
+
+GROUP "范围"
+GLOC 30 1
+GSIZE 23 17
+ENDGROUP
+
+GROUP "图形"
+GLOC 54 1
+GSIZE 30 17
+ENDGROUP
+
+GROUP "参数"
+GLOC 1 1
+GSIZE 28 17
+ENDGROUP
+
+GROUP "Thermax Viewer"
+GLOC 1 19
+GSIZE 83 6
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

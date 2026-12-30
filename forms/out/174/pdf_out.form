@@ -1,0 +1,453 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 42
+HEADER "PDF导出"
+
+POPUP <ATTRPOP> "添加属性""1".
+POPUP <pageSizeList>" "" ".
+POPUP <unitList>"毫米""Millimeter","英寸""Inch".
+
+MESSAGE nerror 3 "A problem occurred, check the logfile."
+MESSAGE nwarn 2 "PDF file generated with warnings."
+MESSAGE ndone 0 "PDF output completed."
+MESSAGE norec 2 "No film record selected."
+MESSAGE nofile 2 "No output file name entered."
+MESSAGE nopass 2 "No password entered."
+
+MESSAGE ILLEGAL_VALUE 1 "Illegal value"
+MESSAGE VALUE_MUST_BE_GE_ZERO 1 "Value cannot be negative"
+MESSAGE VALUE_MUST_BE_GT_ZERO 1 "Value must be positive"
+
+TILE 
+
+TABSET "tab_selector"
+FLOC 2 1
+TSSIZE 58 54
+
+#-----------------------
+TAB "PDF导出"
+
+ACTIVEFIELD "fileName"
+TEXT "输出文件名:"
+TLOC 2 1
+ENDTEXT
+
+FIELD fileName
+FLOC 14 1
+STRFILLIN 36 256
+ENDFIELD
+
+FIELD browse
+FLOC 52 1
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+GROUP "可用光绘片" "grp_af"
+GLOC 1 3
+GSIZE 55 17
+ENDGROUP
+
+FIELD pdfTree
+FLOC 3 5
+TREEVIEW 51 6
+ENDFIELD
+
+FIELD selectAll
+FLOC 3 17
+MENUBUTTON "全选" 9 2
+ENDFIELD
+
+FIELD clearAll
+FLOC 13 17
+MENUBUTTON "清除全部" 9 2
+ENDFIELD
+
+FIELD artwork
+FLOC 40 17
+MENUBUTTON "Film Creation ..." 9 2
+ENDFIELD
+
+
+GROUP "导出选项" "grp_options"
+GLOC 1 20
+GSIZE 55 28
+ENDGROUP
+
+FIELD pin_related
+FLOC 3 22
+CHECKLIST "Export board/symbol outlines and refdes if pins exported"
+ENDFIELD
+
+FIELD pad_filled
+FLOC 3 24
+CHECKLIST "填充显示焊盘"
+ENDFIELD
+
+FIELD fill_shapes
+FLOC 14 24
+CHECKLIST "已填充铜皮"
+ENDFIELD
+
+
+FIELD hole_filtered
+FLOC 29 24
+CHECKLIST "筛选孔"
+ENDFIELD
+
+FIELD trace_filtered
+FLOC 40 24
+CHECKLIST "筛选走线"
+ENDFIELD
+
+FIELD no_origin
+FLOC 3 26
+CHECKLIST "筛选图纸原点"
+ENDFIELD
+
+FIELD no_header
+FLOC 20 26
+CHECKLIST "Filter header/footer"
+ENDFIELD
+
+FIELD meta_data
+FLOC 3 28
+CHECKLIST "属性选项"
+ENDFIELD
+
+FIELD data_comp
+FLOC 6 30
+CHECKLIST "元件树"
+ENDFIELD
+
+FIELD data_net
+FLOC 18 30
+CHECKLIST "网络树"
+ENDFIELD
+
+FIELD data_testpt
+FLOC 28 30
+CHECKLIST "测试点树"
+ENDFIELD
+
+FIELD data_pin
+FLOC 6 32
+CHECKLIST "引脚"
+ENDFIELD
+
+FIELD data_via
+FLOC 13 32
+CHECKLIST "过孔"
+ENDFIELD
+
+FIELD data_cline
+FLOC 20 32
+CHECKLIST "走线"
+ENDFIELD
+
+FIELD data_shape
+FLOC 28 32
+CHECKLIST "铜皮"
+ENDFIELD
+
+
+FIELD security
+FLOC 3 34
+CHECKLIST "安全"
+ENDFIELD
+
+ACTIVEFIELD "user_pass"
+TEXT "文档打开密码:"
+TLOC 6 36
+ENDTEXT
+
+FIELD user_pass
+FLOC 26 36
+STRFILLIN 20 100
+ENDFIELD
+
+ACTIVEFIELD "owner_pass"
+TEXT "Permissions password:"
+TLOC 6 38
+ENDTEXT
+
+FIELD owner_pass
+FLOC 26 38
+STRFILLIN 20 100
+ENDFIELD
+
+FIELD black_white
+FLOC 3 40
+CHECKLIST "Output PDF in black and white mode"
+ENDFIELD
+
+FIELD doc_separated
+FLOC 3 42
+CHECKLIST "Create separate PDF file for each art film"
+ENDFIELD
+
+FIELD print_only
+FLOC 3 44
+CHECKLIST "Create PDF optimized for print (no meta data but smaller files)"
+ENDFIELD
+
+FIELD alt_comp_view
+FLOC 3 46
+CHECKLIST "Display Component by RefDes without the package name"
+ENDFIELD
+
+FIELD doc_open
+FLOC 2 49
+CHECKLIST "Launch PDF Viewer"
+ENDFIELD
+
+FIELD convert2pdfa
+FLOC 20 49
+CHECKLIST "Convert PDF to PDF/A"
+ENDFIELD
+
+
+ENDTAB
+
+#-----------------------
+#ifndef pdf_non_intelligent
+TAB "属性参数"
+
+FIELD attrTree
+FLOC 2 2
+TREEVIEW 53 24
+POP "ATTRPOP"
+ENDFIELD
+
+GROUP "可选属性" "grp_attr"
+GLOC 1 0
+GSIZE 55 51
+ENDGROUP
+
+ENDTAB
+#endif
+
+
+#-----------------------
+TAB "页面设置"
+
+ACTIVEFIELD "page_setup_unit"
+TEXT "单位:"
+TLOC 2 1
+ENDTEXT
+
+FIELD pageUnitField
+FLOC 6 1
+ENUMSET 15
+POP "unitList"
+ENDFIELD
+
+#####
+
+FIELD pageSizeField
+FLOC 2 7
+ENUMSET 18
+POP "pageSizeList"
+ENDFIELD
+
+ACTIVEFIELD "page_setup_width"
+TEXT "宽度:"
+TLOC 2 10
+ENDTEXT
+
+FIELD page_width
+FLOC 8 10
+STRFILLIN 10 12
+ENDFIELD
+
+ACTIVEFIELD "page_setup_height"
+TEXT "高度:"
+TLOC 2 12
+ENDTEXT
+
+FIELD page_height
+FLOC 8 12
+STRFILLIN 10 12
+ENDFIELD
+
+GROUP "纸张尺寸" "paper_size"
+GLOC 1 4
+GSIZE 26 11
+ENDGROUP
+
+#---------------
+FIELD pdf_portrait
+FLOC 31 7
+CHECKLIST "纵向" "PDF_ORIRNTATION"
+ENDFIELD 
+
+FIELD pdf_landscape
+FLOC 31 9
+CHECKLIST "横向" "PDF_ORIRNTATION"
+ENDFIELD 
+
+FIELD pdf_orirntation_drawing
+THUMBNAIL
+FLOC 31 11
+FSIZE 5 3 
+ENDFIELD
+
+GROUP "方向" "orientation"
+GLOC 30 4
+GSIZE 26 11
+ENDGROUP
+
+#---------------
+ACTIVEFIELD "margin_l"
+TEXT "左侧:"
+TLOC 2 20
+ENDTEXT
+
+FIELD page_margin_l
+FLOC 8 20
+STRFILLIN 10 12
+ENDFIELD
+
+ACTIVEFIELD "margin_r"
+TEXT "右侧:"
+TLOC 23 20
+ENDTEXT
+
+FIELD page_margin_r
+FLOC 29 20
+STRFILLIN 15 12
+ENDFIELD
+
+ACTIVEFIELD "margin_t"
+TEXT "顶部:"
+TLOC 2 22
+ENDTEXT
+
+FIELD page_margin_t
+FLOC 8 22
+STRFILLIN 10 12
+ENDFIELD
+
+ACTIVEFIELD "margin_b"
+TEXT "底部:"
+TLOC 23 22
+ENDTEXT
+
+FIELD page_margin_b
+FLOC 29 22
+STRFILLIN 15 12
+ENDFIELD
+
+GROUP "边距" "margins"
+GLOC 1 17
+GSIZE 55 8
+ENDGROUP
+
+#---------------
+FIELD scale_factor_selected
+FLOC 2 30
+CHECKLIST "比例系数:" "scaling_group"
+ENDFIELD
+
+FIELD scale_factor
+FLOC 14 30
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD scale_fit
+FLOC 2 32
+CHECKLIST "适合页面" "scaling_group"
+ENDFIELD
+
+GROUP "缩放" "scaling"
+GLOC 1 27
+GSIZE 55 7
+ENDGROUP
+
+#---------------
+ACTIVEFIELD "footer_text_w_label"
+TEXT "宽度:"
+TLOC 2 39
+ENDTEXT
+
+FIELD footer_text_w
+FLOC 8 39
+STRFILLIN 10 12
+ENDFIELD
+
+ACTIVEFIELD "footer_text_h_label"
+TEXT "高度:"
+TLOC 2 41
+ENDTEXT
+
+FIELD footer_text_h
+FLOC 8 41
+STRFILLIN 10 12
+ENDFIELD
+
+#---
+ACTIVEFIELD "footer_prefix_label"
+TEXT "前缀:"
+TLOC 23 39
+ENDTEXT
+
+FIELD footer_prefix
+FLOC 29 39
+STRFILLIN 15 128
+ENDFIELD
+
+ACTIVEFIELD "footer_suffix_label"
+TEXT "后缀:"
+TLOC 23 41
+ENDTEXT
+
+FIELD footer_suffix
+FLOC 29 41
+STRFILLIN 15 128
+ENDFIELD
+
+
+GROUP "Global Text Size and Affixes for Header/Footer" "header_footer_text"
+GLOC 1 36
+GSIZE 55 8
+ENDGROUP
+
+ENDTAB
+
+ENDTABSET
+#-----------------------
+
+FIELD export
+FLOC 3 56
+MENUBUTTON "导出" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 15 56
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 27 56
+MENUBUTTON "查看日志" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 40 56
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+FLEXMODE EdgeGravityOne
+FLEX tab_selector 0 0 1 1
+FLEX filename 0 0 1 0
+FLEX grp_af 0 0 1 1
+FLEX pdftree 0 0 1 1
+FLEX grp_attr 0 0 1 1
+FLEX attrtree 0 0 1 1
+FLEX orientation 0 0 0 0
+FLEX margins 0 0 0 0
+FLEX scaling 0 0 0 0
+FLEX header_footer_text 0 0 0 0
+ENDTILE
+
+ENDFORM

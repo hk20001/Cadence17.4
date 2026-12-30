@@ -1,0 +1,111 @@
+# Guideport command mini status form
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 39 6
+HEADER "引导端口"
+
+TILE
+
+GROUP "Guideport Commands"
+GLOC 1 0
+GSIZE 27 29
+ENDGROUP
+
+FIELD gpt_create
+FLOC 2 3
+MENUBUTTON "创建" 8 3
+ENDFIELD
+
+FIELD gpt_replace_all
+FLOC 12 3
+CHECKLIST "Replace All"
+ENDFIELD
+
+FIELD gpt_delete_all
+FLOC 2 5
+MENUBUTTON "删除全部" 8 3
+ENDFIELD
+
+TEXT "选择操作:"
+TLOC 2 20
+ENDTEXT
+
+FIELD gpt_move
+FLOC 12 20
+CHECKLIST "移动" "gpt_action_group"
+ENDFIELD
+
+FIELD gpt_delete
+FLOC 12 22
+CHECKLIST "删除" "gpt_action_group"
+ENDFIELD
+
+FIELD gpt_collapse_or_spread
+FLOC 12 24
+CHECKLIST "Collapse/Spread" "gpt_action_group"
+ENDFIELD
+
+FIELD gpt_auto_select_dp
+FLOC 2 26
+CHECKLIST "Auto-Select Diff Pair Mate"
+ENDFIELD
+
+TEXT "Spacing Criteria:"
+TLOC 2 8
+ENDTEXT
+
+FIELD gpt_spacing_default
+FLOC 2 10
+CHECKLIST "默认网格" "gpt_spacing_group"
+ENDFIELD
+
+FIELD gpt_default_value
+FLOC 15 10
+REALFILLIN 10 5
+MIN 0
+DECIMAL 0
+ENDFIELD
+
+FIELD gpt_spacing_net_lin_lin
+FLOC 2 12
+CHECKLIST "Min Line/Line by Net" "gpt_spacing_group"
+ENDFIELD
+
+FIELD gpt_net_value
+FLOC 15 12
+REALFILLIN 10 5
+MIN 0
+DECIMAL 0
+ENDFIELD
+
+FIELD gpt_spacing_user
+FLOC 2 14
+CHECKLIST "用户定义" "gpt_spacing_group"
+ENDFIELD
+
+FIELD gpt_user_value
+FLOC 15 14
+REALFILLIN 10 5
+MIN 0
+DECIMAL 0
+ENDFIELD
+
+FIELD gpt_spacing_none
+FLOC 2 16
+CHECKLIST "忽略间距规则" "gpt_spacing_group"
+ENDFIELD
+
+TEXT "Suggested Guideports:" gpt_suggest
+TLOC 2 29
+ENDTEXT
+
+TEXT "总引导端口:" gpt_actual
+TLOC 2 31
+ENDTEXT
+
+ENDTILE
+
+ENDFORM
+

@@ -1,0 +1,218 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 67 19
+HEADER "Logic - Pin Type"
+
+POPUP <fpTepPopupOld> """".
+POPUP <fpTepPopupNew> """".
+
+TILE
+
+GROUP "选择区域"
+GLOC 1 0
+GSIZE 66 14
+ENDGROUP
+
+TEXT "选择依据:"
+TLOC 2 2
+TGROUP "Selection Area"
+ENDTEXT
+
+FIELD fpTepNet
+FLOC 15 2
+CHECKLIST "网络" "SelectBy"
+FGROUP "Selection Area"
+ENDFIELD
+
+FIELD fpTepComponent
+FLOC 21 2
+CHECKLIST "元件" "SelectBy"
+FGROUP "Selection Area"
+ENDFIELD
+
+TEXT
+TLOC 2 4
+INFO fpTepRefdesNetText 14
+TGROUP "Selection Area"
+ENDTEXT
+
+FIELD fpTepRefdesNetFilter
+FLOC 15 4
+STRFILLIN 18 255
+FGROUP "Selection Area"
+ENDFIELD
+
+TEXT
+TLOC 2 6
+INFO fpTepDeviceText 14
+TGROUP "Selection Area"
+ENDTEXT
+
+FIELD fpTepDeviceFilter
+FLOC 15 6
+STRFILLIN 18 255
+FGROUP "Selection Area"
+ENDFIELD
+
+TEXT
+TLOC 2 8
+INFO fpTepSortText 5
+TGROUP "Selection Area"
+ENDTEXT
+ 
+FIELD fpTepRefdesSort
+FLOC 15 8
+CHECKLIST "位号" "SortKey"
+FGROUP "Selection Area"
+ENDFIELD
+
+FIELD fpTepDeviceSort
+FLOC 21 8
+CHECKLIST "器件" "SortKey"
+FGROUP "Selection Area"
+ENDFIELD
+
+TEXT
+TLOC 8 11
+INFO fpTepNetsOnly 9
+TGROUP "Selection Area"
+ENDTEXT
+ 
+TEXT
+TLOC 40 2
+INFO fpTepComponentsText 20
+TGROUP "Selection Area"
+ENDTEXT
+ 
+FIELD fpTepComponents
+FLOC 40 4
+LIST "" 26 5
+FGROUP "Selection Area"
+ENDFIELD
+
+TEXT
+TLOC 40 2
+INFO fpTepNetsText 14
+TGROUP "Selection Area"
+ENDTEXT
+
+FIELD fpTepNets
+FLOC 40 4
+LIST "" 26 5
+FGROUP "Selection Area"
+ENDFIELD
+
+GROUP "引脚类型分配"
+GLOC 1 15
+GSIZE 66 20
+ENDGROUP
+
+FIELD fpTepClearExclude
+FLOC 1 18
+MENUBUTTON "清除" 25 2
+FGROUP "Pin Type Assignment"
+ENDFIELD
+
+TEXT "类型筛选:"
+TLOC 2 21
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+FIELD fpTepPFilter
+FLOC 15 21
+STRFILLIN 11 31
+POP "fpTepPopupOld"
+FGROUP "Pin Type Assignment"
+ENDFIELD
+ 
+TEXT "Refdes.Pin"
+TLOC 2 23
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+TEXT "类型"
+TLOC 22 23
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+FIELD fpTepExclude
+FLOC 2 25
+LIST "" 26 5
+FGROUP "Pin Type Assignment"
+ENDFIELD
+
+FIELD fpTepClearInclude
+FLOC 39 18
+MENUBUTTON "清除" 26 2
+FGROUP "Pin Type Assignment"
+ENDFIELD
+
+TEXT "新增引脚类型:"
+TLOC 40 21
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+FIELD fpTepNewPinType
+FLOC 45 21
+STRFILLIN 20 31
+POP "fpTepPopupNew"
+FGROUP "Pin Type Assignment"
+ENDFIELD
+ 
+TEXT "Refdes.Pin"
+TLOC 40 23
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+TEXT "类型"
+TLOC 61 23
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+FIELD fpTepInclude
+FLOC 40 25
+LIST "" 26 5
+FGROUP "Pin Type Assignment"
+ENDFIELD
+ 
+TEXT "移动:"
+TLOC 29 25
+TGROUP "Pin Type Assignment"
+ENDTEXT
+ 
+FIELD fpTepIncludeAll
+FLOC 29 27
+MENUBUTTON "全部 →" 10 2
+FGROUP "Pin Type Assignment"
+ENDFIELD
+
+FIELD fpTepExcludeAll
+FLOC 29 29
+MENUBUTTON "← 全部" 10 2
+FGROUP "Pin Type Assignment"
+ENDFIELD
+
+FIELD Done
+FLOC 1 36
+MENUBUTTON "完成" 10 2
+ENDFIELD
+ 
+FIELD Apply
+FLOC 12 36
+MENUBUTTON "应用" 10 2
+ENDFIELD
+
+FIELD Cancel
+FLOC 23 36
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 56 36
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

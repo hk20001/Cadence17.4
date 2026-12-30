@@ -1,0 +1,502 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 52 6
+# ifdef VIRTUOSO
+HEADER "RDL Exchange for Virtuoso"
+# endif VIRTUOSO
+
+POPUP <refdes_popup> "" "".
+
+MESSAGE NOTHING_SELECTED 0 "Please make a selection first"
+
+TILE
+
+GROUP "Co-Design Die"
+GLOC 1 1
+GSIZE 49 7
+ENDGROUP
+
+TEXT "位号"
+TLOC 2 3
+ENDTEXT
+
+FIELD refdes_string
+FLOC 2 5
+ENUMSET 20
+POP "refdes_popup"
+ENDFIELD
+
+FIELD refdes_new
+FLOC 30 5
+MENUBUTTON "新建" 10 3
+ENDFIELD
+
+# ifdef SDP
+TABSET "sdp_tabset"
+FLOC 1 9
+TSSIZE 52 28
+
+TAB "RDL Exchange" tab_sdp
+
+GROUP "文件"
+GLOC 1 1
+GSIZE 49 7
+ENDGROUP
+
+TEXT "裸片摘要文件"
+TLOC 2 3
+ENDTEXT
+
+FIELD xda_name
+FLOC 2 5
+STRFILLIN 24 1024
+ENDFIELD
+
+FIELD xda_browse
+FLOC 30 5
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+FIELD add_die
+FLOC 15 10
+MENUBUTTON "Add Co-Design Die..." 13 3
+ENDFIELD
+
+FIELD setup
+FLOC 18 13
+MENUBUTTON "DB设置" 12 3
+ENDFIELD
+
+FIELD import
+FLOC 18 16
+MENUBUTTON "导入" 12 3
+ENDFIELD
+
+FIELD update
+FLOC 18 19
+MENUBUTTON "导出..." 12 3
+ENDFIELD
+
+FIELD close
+FLOC 31 23
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+TEXT "构建:" build
+TLOC 13 26
+ENDTEXT
+
+ENDTAB
+
+ENDTABSET
+# endif SDP
+
+TABSET "tab_selector"
+FLOC 1 9
+# ifdef SDP
+#ifndef vcad_allow_ic_netlist_changes
+# endif SDP
+TSSIZE 52 50
+# ifdef SDP
+#endif
+#ifdef vcad_allow_ic_netlist_changes
+TSSIZE 52 53
+#endif
+# endif SDP
+
+TAB "RDL设置" tab_rdl_setup
+
+GROUP "文件"
+GLOC 1 1
+GSIZE 49 7
+ENDGROUP
+
+TEXT "裸片摘要文件"
+TLOC 2 3
+ENDTEXT
+
+FIELD xda_name
+FLOC 2 5
+STRFILLIN 24 1024
+ENDFIELD
+
+FIELD xda_browse
+FLOC 30 5
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+
+GROUP "操作"
+GLOC 1 8
+GSIZE 49 15
+ENDGROUP
+
+FIELD rdl_delete
+FLOC 2 10
+CHECKLIST "删除现有走线"
+ENDFIELD
+
+FIELD move_text
+FLOC 2 12
+CHECKLIST "Move Refdes Text outside Die"
+ENDFIELD
+
+FIELD cml_override
+FLOC 2 14
+CHECKLIST "覆盖设置默认CML设置"
+ENDFIELD
+
+FIELD cml_gen
+FLOC 4 16
+CHECKLIST "Automatically Generate Cml Options from Die Abstract"
+ENDFIELD
+
+FIELD cml_gen_macro
+FLOC 6 18
+CHECKLIST "Apply Additional Settings from Macro Pin List"
+ENDFIELD
+
+FIELD cml_pins
+FLOC 6 20
+CHECKLIST "Promote Pins as Die Pins"
+ENDFIELD
+
+FIELD files
+FLOC 18 25
+MENUBUTTON "设置..." 12 3
+ENDFIELD
+
+FIELD add_die
+FLOC 16 28
+MENUBUTTON "Add Co-Design Die..." 12 3
+ENDFIELD
+
+FIELD setup
+FLOC 18 31
+MENUBUTTON "DB设置" 12 3
+ENDFIELD
+
+# ifndef SDP
+FIELD cns_reload
+FLOC 16 34
+MENUBUTTON "Reload Constraints" 12 3
+ENDFIELD
+
+FIELD txt_in_override
+FLOC 9 37
+MENUBUTTON "  Bump Pattern Creation from Text In File... " 12 3
+ENDFIELD
+
+FIELD d2d_vias
+FLOC 18 40
+MENUBUTTON "添加RDL过孔" 12 3
+ENDFIELD
+# endif SDP
+
+FIELD close
+FLOC 31 43
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+ENDTAB
+
+# ifndef SDP
+#ifdef vcad_allow_ic_netlist_changes
+TAB "IC网络逻辑" pin_assignement
+POPUP <filter_pop>"*""*".
+
+TEXT "网络"
+TLOC 1 1
+ENDTEXT
+
+FIELD NETFILTER
+FLOC 6 1
+STRFILLIN 21 255
+POP "filter_pop"
+ENDFIELD
+
+FIELD UNUSEDNETS
+FLOC 1 3
+CHECKLIST "仅未分配网络"
+ENDFIELD
+
+FIELD NETLIST
+FLOC 1 5
+LIST "" 31 14
+ENDFIELD
+
+FIELD reset
+FLOC 35 17
+MENUBUTTON "重置选择" 9 3
+ENDFIELD
+
+FIELD CREATE
+FLOC 1 33
+MENUBUTTON "创建" 9 3
+ENDFIELD
+
+FIELD RENAME
+FLOC 12 33
+MENUBUTTON "重命名" 9 3
+ENDFIELD
+
+FIELD REMOVE
+FLOC 23 33
+MENUBUTTON "移除" 9 3
+ENDFIELD
+
+GROUP "" PINASSIGN
+FLOC 1 35
+FSIZE 31 11
+ENDGROUP
+
+TEXT "引脚"
+TLOC 2 37
+ENDTEXT
+
+FIELD PINNAME
+FLOC 6 37
+STRFILLIN 24 100
+ENDFIELD
+
+FIELD ASSIGN
+FLOC 4 39
+CHECKLIST "分配" "assign_type"
+ENDFIELD
+
+FIELD DEASSIGN
+FLOC 4 41
+CHECKLIST "取消分配" "assign_type"
+ENDFIELD
+
+# FIELD RIPUP
+# FLOC 8 43
+# CHECKLIST "Ripup etch"
+# ENDFIELD
+
+FIELD close
+FLOC 35 40
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+ENDTAB
+#endif
+# endif SDP
+
+TAB "RDL导入" tab_rdl_import
+
+GROUP "操作"
+GLOC 1 1
+GSIZE 49 23
+ENDGROUP
+
+FIELD rdl_delete_import
+FLOC 2 3
+CHECKLIST "删除现有走线"
+ENDFIELD
+
+FIELD routes
+FLOC 2 5
+CHECKLIST "导入RDL图案"
+ENDFIELD
+
+
+FIELD connect
+FLOC 4 7
+CHECKLIST "导入封装连接性"
+ENDFIELD
+
+FIELD automap
+FLOC 6 9
+CHECKLIST "Automap Die Abstract Assignements"
+ENDFIELD
+
+FIELD delete_small
+FLOC 4 11
+CHECKLIST "Delete Small Dangling Lines"
+ENDFIELD
+
+FIELD lines
+FLOC 4 13
+CHECKLIST "Convert Lines to Connect Lines"
+ENDFIELD
+
+FIELD attach
+FLOC 4 15
+CHECKLIST "Attach Objects to Co-design Die"
+ENDFIELD
+
+FIELD add_connect
+FLOC 4 17
+CHECKLIST "使用添加走线模式"
+ENDFIELD
+
+FIELD blockages
+FLOC 2 20
+CHECKLIST "导入阻挡区"
+ENDFIELD
+
+
+FIELD import
+FLOC 7 26
+MENUBUTTON "导入" 12 3
+ENDFIELD
+
+FIELD close
+FLOC 31 26
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+ENDTAB
+
+TAB "RDL更新" tab_rdl_update
+GROUP "操作"
+GLOC 1 1
+GSIZE 49 7
+ENDGROUP
+
+
+FIELD viasUpdate
+FLOC 2 3
+CHECKLIST "更新过孔"
+ENDFIELD
+
+FIELD viasAutoMap
+FLOC 2 5
+CHECKLIST "Automatic Mapping for Vias"
+ENDFIELD
+
+FIELD update
+FLOC 7 24
+MENUBUTTON "导出..." 12 3
+ENDFIELD
+
+FIELD close
+FLOC 31 24
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+
+ENDTAB
+
+# ifndef SDP
+TAB "其他" tab_misc
+GROUP "操作"
+GLOC 1 1
+GSIZE 49 13
+ENDGROUP
+
+
+FIELD pkg_coords
+FLOC 13 4
+FGROUP "Mode"
+CHECKLIST "封装坐标缩放模式" "Mode"
+ENDFIELD
+
+FIELD ic_coords
+FLOC 13 6
+FGROUP "Mode"
+CHECKLIST "IC坐标缩放模式" "Mode"
+ENDFIELD
+
+TEXT "Rats to show:"
+TLOC 4 11
+ENDTEXT
+
+FIELD rats_none
+FLOC 14 11
+FGROUP "Rats"
+CHECKLIST "无" "Rats"
+ENDFIELD
+
+FIELD rats_all
+FLOC 21 11
+FGROUP "Rats"
+CHECKLIST "全部" "Rats"
+ENDFIELD
+
+FIELD rats_ic
+FLOC 28 11
+FGROUP "Rats"
+CHECKLIST "IC" "Rats"
+ENDFIELD
+
+FIELD rats_pkg
+FLOC 35 11
+FGROUP "Rats"
+CHECKLIST "封装" "Rats"
+ENDFIELD
+
+GROUP "PVS DRC"
+GLOC 1 14
+GSIZE 49 9
+ENDGROUP
+
+FIELD pvs_copy
+FLOC 11 17
+MENUBUTTON "Copy RDL Layers to Permanent Layers" 12 3
+ENDFIELD
+
+FIELD pvs_delete
+FLOC 14 20
+MENUBUTTON "Delete Copy of RDL Layers" 12 3
+ENDFIELD
+
+#ifdef vcad_debug
+GROUP "调试"
+GLOC 1 23
+GSIZE 49 6
+ENDGROUP
+
+FIELD cml_genm
+FLOC 10 26
+MENUBUTTON "Generate Cml Options from Macro Pin List" 12 3
+ENDFIELD
+#endif
+
+
+FIELD close
+FLOC 31 40
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+
+ENDTAB
+
+TAB "关于" tab_about
+
+TEXT "version 17.2" version
+TLOC 17 10
+ENDTEXT
+
+TEXT "Build: 03/14/2018 10:04" build
+TLOC 13 12
+ENDTEXT
+
+ENDTAB
+# endif SDP
+
+ENDTABSET
+
+# ifndef SDP
+#ifdef vcad_allow_ic_netlist_changes
+FLEX tab_selector         0   0   1   1
+FLEX close                0   0   0   0
+FLEX files                0   0   0   0
+FLEX add_die              0   0   0   0
+FLEX setup                0   0   0   0
+FLEX cns_reload           0   0   0   0
+FLEX txt_in_override      0   0   0   0
+FLEX d2d_vias             0   0   0   0
+FLEX CREATE               0   0   0   0
+FLEX RENAME               0   0   0   0
+FLEX REMOVE               0   0   0   0
+FLEX PINASSIGN            0   0   0   0
+FLEX reset                0   0   0   0
+#endif
+# endif SDP
+
+ENDTILE
+
+ENDFORM

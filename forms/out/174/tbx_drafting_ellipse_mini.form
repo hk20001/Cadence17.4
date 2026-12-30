@@ -1,0 +1,135 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "椭圆"
+POPUP <class_popup> "布线" "ETCH".
+POPUP <subclass_popup> "顶部" "TOP".
+POPUP <rotation_type_popup>   "绝对" "absolute", "增量" "incremental".
+POPUP <rotation_angle_popup>   "0"  "0", "45" "45", "90" "90", "135" "135", "180" "180", "225" "225", "270" "270", "315" "315".
+POPUP <shape_type_popup>   "静态" "static", "动态" "dynamic".
+TILE
+TEXT "常规"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+
+TEXT "目标层"
+TLOC 1 3
+ENDTEXT
+FIELD class
+FLOC 4 5
+ENUMSET 17
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+# option
+FIELD subcolor
+FLOC 1 7
+COLOR 2 1
+ENDFIELD
+FIELD subclass
+FLOC 4 7
+ENUMSET 17
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+TEXT "Major axis (a)"
+TLOC 1 11
+ENDTEXT
+FIELD major_axis_a
+FLOC 14 11
+REALFILLIN 7 15
+MIN 0.0
+ENDFIELD
+TEXT "Minor axis (b)"
+TLOC 1 13
+ENDTEXT
+FIELD minor_axis_b
+FLOC 14 13
+REALFILLIN 7 15
+MIN 0.0
+ENDFIELD
+TEXT "起始角"
+TLOC 1 15
+ENDTEXT
+FIELD start_angle
+FLOC 14 15
+REALFILLIN 7 15
+MIN 0.0
+MAX 360.0
+ENDFIELD
+TEXT "结束角度"
+TLOC 1 17
+ENDTEXT
+FIELD end_angle
+FLOC 14 17
+REALFILLIN 7 15
+MIN 0.0
+MAX 360.0
+ENDFIELD
+TEXT "线段"
+TLOC 1 19
+ENDTEXT
+FIELD seg_cnt
+FLOC 14 19
+LONGFILLIN 7 15
+MIN 16
+MAX 256
+ENDFIELD
+
+TEXT "几何形状"
+TLOC 1 23
+OPTIONS bold
+ENDTEXT
+FIELD draw_filled_shape 
+FLOC 1 25
+CHECKLIST "填充铜皮" "dmode" 
+ENDFIELD
+FIELD shape_type
+FLOC 14 25
+ENUMSET 7
+POP "shape_type_popup"
+ENDFIELD
+FIELD draw_line
+FLOC 1 28
+CHECKLIST "绘图线" "dmode" 
+ENDFIELD
+TEXT "线宽"
+TLOC 3 30
+ENDTEXT
+FIELD line_width 
+FLOC 14 30
+REALFILLIN 7 15
+MIN 0.0
+ENDFIELD
+FIELD convert_line_to_shape
+FLOC 3  32
+CHECKLIST "Convert line to shape"
+ENDFIELD
+
+TEXT "旋转"
+TLOC 1 35
+OPTIONS bold
+ENDTEXT
+
+TEXT "类型"
+TLOC 1 37
+ENDTEXT
+FIELD rotation_type
+FLOC 10 37
+ENUMSET 8
+POP "rotation_type_popup"
+ENDFIELD
+TEXT "角度"
+TLOC 1 39
+ENDTEXT
+FIELD rotation_angle
+FLOC 10 39
+REALFILLIN 8 15
+POP "rotation_angle_popup"
+ENDFIELD
+
+ENDTILE
+ENDFORM

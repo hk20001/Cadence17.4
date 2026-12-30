@@ -1,0 +1,132 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+FLEXMODE StandButtons
+PORT 42 30
+HEADER "元件库浏览器"
+
+POPUP <LIBTYPEP>"裸片""i","材料""m","器件""d","封装""s".
+
+POPUP <showlibpop>"All Libraries""all","工作库""work".
+
+
+TILE
+TEXT "数据类型筛选"
+TLOC 1 2
+ENDTEXT
+
+TEXT "工作库"
+TLOC 1 9
+TGROUP "Library Development"
+ENDTEXT
+
+TEXT "Show Data from "
+TLOC 1 12
+TGROUP "Library Development"
+ENDTEXT
+
+TEXT "搜索图案 "
+TLOC 1 15
+TGROUP "Library Development"
+ENDTEXT
+
+TEXT "操作:"
+TLOC 1 23
+ENDTEXT
+
+TEXT
+TLOC 9 23
+INFO view 30
+ENDTEXT
+
+TEXT "名称"
+TLOC 8 25
+ENDTEXT
+
+TEXT "数量"
+TLOC 27 25
+ENDTEXT
+
+FIELD libType
+FLOC 20 2
+ENUMSET 18
+POP "LIBTYPEP"
+ENDFIELD
+
+FIELD workLib
+FLOC 17 9
+FGROUP "Library Development"
+INFO_ONLY
+STRFILLIN 20 20
+ENDFIELD
+
+FIELD showLib
+FLOC 17 12
+FGROUP "Library Development"
+ENUMSET 20
+POP "showlibpop"
+ENDFIELD
+
+FIELD name
+FLOC 17 15
+FGROUP "Library Development"
+STRFILLIN 20 50
+ENDFIELD
+
+FIELD search
+FLOC 2 18
+FGROUP "Library Development"
+MENUBUTTON "搜索" 17 3
+ENDFIELD
+
+FIELD edit
+FLOC 23 18
+FGROUP "Library Development"
+MENUBUTTON "编辑" 17 3
+ENDFIELD
+
+FIELD libList
+FLOC 1 27
+LIST "" 39 10
+ENDFIELD
+
+FIELD all
+FLOC 2 51
+FGROUP "Current Design"
+MENUBUTTON "显示全部" 17 3
+ENDFIELD
+
+FIELD undefined
+FLOC 23 51
+FGROUP "Current Design"
+MENUBUTTON "显示未定义" 17 3
+ENDFIELD
+
+FIELD done
+FLOC 2 56
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+FIELD report
+FLOC 15 56
+MENUBUTTON "报告" 12 3
+ENDFIELD
+
+FIELD Help
+FLOC 28 56
+MENUBUTTON "帮助" 12 3
+ENDFIELD
+
+GROUP "元件库开发"
+GLOC 1 5
+GSIZE 40 16
+ENDGROUP
+
+GROUP "当前设计"
+GLOC 1 48
+GSIZE 40 6
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,237 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 96 42
+HEADER "Define IPC2581 Specs"
+
+MESSAGE ILLEGAL_DB_VALUE 1 "Illegal value"
+MESSAGE VALUE_MUST_BE_GE_ZERO 1 "Value cannot be negative"
+MESSAGE VALUE_MUST_BE_LE_ZERO 1 "Value cannot be positive"
+
+POPUP <right_mouse> "Dummy"     "Dummy".
+
+POPUP <spec_type> "合规性""Compliance","导体层""Conductor",\
+"介质层""Dielectric","边缘倒角""EdgeChamfer","常规""General","阻抗""Impedance",\
+"工艺""Technology","温度""Temperature","工具""Tool","工艺补铜""Thieving","V_Cut""V_Cut".
+
+POPUP <spec_subtype> "阻抗""1","线宽""2","间距""3","其他""5".
+
+TILE
+
+#----------------------------------
+
+GROUP "Available Specs"
+GLOC 1 1
+GSIZE 32 36
+INFO label_avail_specs_group
+ENDGROUP
+
+FIELD spec_list
+FLOC 2 3
+LIST "" 30 13
+ENDFIELD
+
+TEXT "名称过滤:"
+TLOC 2 30
+INFO namefilterLabel 16
+ENDTEXT
+
+FIELD name_filter
+FLOC 10 30
+STRFILLIN 20 255
+ENDFIELD
+
+FIELD spec_add_def
+FLOC 2 34
+MENUBUTTON "添加" 6 3
+ENDFIELD
+
+FIELD spec_copy_def
+FLOC 8 34
+MENUBUTTON "复制" 6 3
+ENDFIELD
+
+FIELD spec_delete_def
+FLOC 14 34
+MENUBUTTON "删除" 6 3
+ENDFIELD
+
+FIELD spec_purge
+FLOC 20 34
+MENUBUTTON "删除未用" 12 3
+ENDFIELD
+
+#----------------------------------
+
+GROUP "规格定义"
+GLOC 34 1
+GSIZE 60 36
+INFO label_spec_def_group
+ENDGROUP
+
+TEXT "名称:"
+TLOC 36 3
+INFO label_spec_name
+ENDTEXT
+
+FIELD spec_name
+FLOC 42 3
+STRFILLIN 30 31
+ENDFIELD
+
+GROUP "数据元素"
+GLOC 36 5
+GSIZE 56 5
+INFO label_data_element_group
+ENDGROUP
+#---
+FIELD layout_elem
+FLOC 37 7
+CHECKLIST "设计"
+ENDFIELD
+
+FIELD nets_elem
+FLOC 46 7
+CHECKLIST "网络"
+ENDFIELD
+
+FIELD refdes_elem
+FLOC 54 7
+CHECKLIST "元件"
+ENDFIELD
+
+FIELD shapes_elem
+FLOC 63 7
+CHECKLIST "铜皮"
+ENDFIELD
+
+FIELD lines_elem
+FLOC 73 7
+CHECKLIST "图形线"
+ENDFIELD
+
+FIELD clines_elem
+FLOC 82 7
+CHECKLIST "走线"
+ENDFIELD
+#-----------------
+TEXT "规格类型:"
+TLOC 36 12
+INFO label_spec_type
+ENDTEXT
+
+FIELD spec_type
+FLOC 44 12
+ENUMSET 11
+POP "spec_type"
+ENDFIELD
+
+TEXT "Sub Type:"
+TLOC 59 12
+INFO label_spec_sub_type
+ENDTEXT
+
+FIELD spec_subtype
+FLOC 67 12
+ENUMSET 12
+POP "spec_subtype"
+ENDFIELD
+
+FIELD spec_prop_add
+FLOC 83 12
+MENUBUTTON "添加..." 9 3
+ENDFIELD
+#------------
+GRID PropGrid
+FLOC 36 15
+FSIZE 56 18
+OPTIONS HLINES VLINES USERSIZE
+POP "right_mouse"
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+#FIELD apply
+#FLOC 44 34
+#MENUBUTTON "Apply" 9 3
+#ENDFIELD
+
+FIELD in_use
+FLOC 78 34
+CHECKLIST " In Use"
+ENDFIELD
+
+FIELD usage_detail
+FLOC 87 34
+MENUBUTTON "?" 3 3
+ENDFIELD
+
+#----------------------------------
+FIELD close
+FLOC 2 39
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 12 39
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD remove
+FLOC 30 39
+MENUBUTTON "清除" 9 3
+ENDFIELD
+
+FIELD export
+FLOC 40 39
+MENUBUTTON "导出" 9 3
+ENDFIELD
+
+FIELD import
+FLOC 50 39
+MENUBUTTON "导入" 9 3
+ENDFIELD
+
+FIELD report
+FLOC 60 39
+MENUBUTTON "报告" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 80 39
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+#----------------------------------
+
+FLEXMODE EdgeGravityOne
+FLEX label_avail_specs_group 0 0 0 1
+FLEX spec_list 		0 0 0 1
+FLEX namefilterLabel 	0 1 0 0
+FLEX name_filter 	0 1 0 0
+FLEX spec_add_def 	0 1 0 0
+FLEX spec_copy_def 	0 1 0 0
+FLEX spec_delete_def 	0 1 0 0
+FLEX spec_purge 		0 1 0 0
+#----
+FLEX label_spec_def_group 	  	0 0 1 1
+FLEX label_spec_name 			0 0 0 0
+FLEX spec_name 				0 0 0 0
+FLEX label_data_element_group 	0 0 0 0
+FLEX spec_type 				0 0 0 0
+FLEX spec_subtype 			0 0 0 0
+FLEX label_spec_type 			0 0 0 0
+FLEX label_spec_sub_type 		0 0 0 0
+FLEX spec_prop_add 			0 0 0 0
+FLEX PropGrid 				0 0 1 1
+FLEX in_use 				1 1 0 0
+FLEX usage_detail 			1 1 0 0
+
+FLEX help 1 1 0 0
+
+
+ENDTILE
+
+ENDFORM

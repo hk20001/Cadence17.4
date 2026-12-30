@@ -1,0 +1,127 @@
+FILE_TYPEt=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 56 40
+HEADER "Package Overlay for IC"
+
+TILE
+
+POPUP <diePop> "" "".
+POPUP <areaPop> "元件外框" "DIE", "Package Outline" "PACKAGE", "窗口" "WINDOW".
+
+TEXT "Component instance for package overlay generation:"
+TLOC 1 1
+ENDTEXT
+FIELD die_comp
+FLOC 3 3
+ENUMSET 31
+POP "diePop"
+ENDFIELD
+
+TEXT "文件名:"
+TLOC 1 5
+ENDTEXT
+FIELD xml_file
+FLOC 3 7
+STRFILLIN 27 1024
+ENDFIELD
+FIELD xml_browse
+FLOC 31 7
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT "显示区域:"
+TLOC 1 10
+ENDTEXT
+FIELD display_area
+FLOC 11 10
+ENUMSET 23
+POP "areaPop"
+ENDFIELD
+
+TEXT "Offset from edge:"
+TLOC 3 12
+ENDTEXT
+FIELD display_offset
+FLOC 11 12
+STRFILLIN 23 1024
+ENDFIELD
+
+TEXT "布线图层:"
+TLOC 1 15
+ENDTEXT
+GRID layer_grid
+FLOC 3 17
+FSIZE 0 0
+OPTIONS VLINES HLINES USERSIZE
+ENDGRID
+
+FIELD bga_balls
+FLOC 1 28
+CHECKLIST "Package balls"
+ENDFIELD
+
+FIELD package_die_pads
+FLOC 16 28
+CHECKLIST "Flip-chip package pads"
+ENDFIELD
+
+FIELD bond_fingers
+FLOC 1 30
+CHECKLIST "Bond fingers"
+ENDFIELD
+
+FIELD bond_wires
+FLOC 16 30
+CHECKLIST "键合线"
+ENDFIELD
+
+FIELD clines
+FLOC 1 32
+CHECKLIST "布线走线"
+ENDFIELD
+
+FIELD via_pads
+FLOC 16 32
+CHECKLIST "过孔PADS"
+ENDFIELD
+
+FIELD rat_lines
+FLOC 1 34
+CHECKLIST "Ratsnests (flight lines)"
+ENDFIELD
+
+FIELD symbols
+FLOC 1 36
+CHECKLIST "符号轮廓"
+ENDFIELD
+
+FIELD shapes
+FLOC 16 34
+CHECKLIST "铜皮"
+ENDFIELD
+
+FIELD shape_voids
+FLOC 19 36
+CHECKLIST "包含挖空"
+ENDFIELD
+
+FIELD write
+FLOC 1 40
+MENUBUTTON "写入" 9 2
+ENDFIELD
+
+FIELD close
+FLOC 11 40
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 26 40
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

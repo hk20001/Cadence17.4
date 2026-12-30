@@ -1,0 +1,196 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 33 62
+HEADER "BGA编辑器"
+
+TILE
+
+
+
+GROUP "位置信息"
+FLOC 1 0
+FSIZE 32 9
+ENDGROUP
+
+TEXT "位置:"
+TLOC 3 2
+ENDTEXT
+TEXT "焊盘栈:"
+TLOC 3 4
+ENDTEXT
+TEXT "网络:"
+TLOC 3 6
+ENDTEXT
+
+TEXT ""
+TLOC 11 2
+INFO pin_loc_display 20
+ENDTEXT
+TEXT ""
+TLOC 11 4
+INFO pin_pad_display 20
+ENDTEXT
+TEXT ""
+TLOC 11 6
+INFO pin_net_display 20
+ENDTEXT
+
+
+
+GROUP "引脚用途统计"
+FLOC 1 9
+FSIZE 32 7
+ENDGROUP
+
+TEXT "电源:"
+TLOC 3 11
+ENDTEXT
+TEXT "地:"
+TLOC 3 13
+ENDTEXT
+TEXT "信号:"
+TLOC 17 11
+ENDTEXT
+TEXT "未指定:"
+TLOC 17 13
+ENDTEXT
+
+TEXT ""
+TLOC 10 11
+INFO power_display 6
+ENDTEXT
+TEXT ""
+TLOC 10 13
+INFO ground_display 6
+ENDTEXT
+TEXT ""
+TLOC 24 11
+INFO signal_display 6
+ENDTEXT
+TEXT ""
+TLOC 24 13
+INFO unspec_display 6
+ENDTEXT
+
+
+
+GROUP "引脚操作"
+FLOC 1 16
+FSIZE 32 11
+ENDGROUP
+
+FIELD add_pins
+FLOC 2 18
+CHECKLIST "添加" "mode"
+ENDFIELD
+
+FIELD delete_pins
+FLOC 2 20
+CHECKLIST "删除" "mode"
+ENDFIELD
+
+FIELD modify_pins
+FLOC 2 22
+CHECKLIST "修改" "mode"
+ENDFIELD
+
+FIELD copy_pins
+FLOC 18 18
+CHECKLIST "复制" "mode"
+ENDFIELD
+
+FIELD move_pins
+FLOC 18 20
+CHECKLIST "移动" "mode"
+ENDFIELD
+
+FIELD swap_pins
+FLOC 18 22
+CHECKLIST "交换" "mode"
+ENDFIELD
+
+FIELD replace_pins
+FLOC 5 24
+CHECKLIST "替换已有引脚"
+ENDFIELD
+
+# Disabled until we figure out how far back to go.
+#FIELD delete_etch
+#FLOC 5 24
+#CHECKLIST "Delete attached conductor"
+#ENDFIELD
+
+
+
+GROUP "引脚属性"
+FLOC 1 27
+FSIZE 32 28
+ENDGROUP
+
+GROUP "焊盘栈"
+GLOC 2 29
+GSIZE 30 5
+ENDGROUP
+
+FIELD padstack_name
+FLOC 3 31
+STRFILLIN 15 255
+ENDFIELD
+
+FIELD browse_padstack
+FLOC 20 31
+MENUBUTTON "浏览" 10 3
+ENDFIELD
+
+GROUP "引脚用途"
+GLOC 2 34
+GSIZE 30 10
+ENDGROUP
+
+FIELD pin_use
+FLOC 4 36
+FGROUP "Pin Use"
+LIST "" 25 4
+ENDFIELD
+
+GROUP "网络"
+GLOC 2 44
+GSIZE 30 10
+ENDGROUP
+
+FIELD net_name
+FLOC 4 46
+FGROUP "Net"
+LIST "" 25 4
+ENDFIELD
+
+
+FIELD apply
+FLOC 12 56
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 23 56
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+FIELD back
+FLOC 1 59
+MENUBUTTON "<上步" 10 3
+ENDFIELD
+
+FIELD done
+FLOC 12 59
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 23 59
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

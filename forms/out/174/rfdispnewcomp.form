@@ -1,0 +1,51 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 24
+HEADER "RF显示新建元件"
+
+MESSAGE warning 2 "%s"
+
+TILE
+
+TEXT "操作模式:"
+TLOC 1 1
+ENDTEXT
+
+FIELD highlight
+FLOC 3 3
+CHECKLIST "高亮" "hl"
+ENDFIELD
+
+TEXT "高亮颜色:"
+TLOC 5 5
+ENDTEXT
+
+FIELD customcolor
+FLOC 20 5
+COLOR 2 2
+ENDFIELD
+
+FIELD dehighlight
+FLOC 3 8
+CHECKLIST "取消高亮" "hl"
+ENDFIELD
+
+TEXT "选择模式:"
+TLOC 5 10
+ENDTEXT
+
+FIELD all
+FLOC 7 12
+CHECKLIST "All new RF components" "rg"
+ENDFIELD
+
+FIELD userselect
+FLOC 7 14
+CHECKLIST "By user selection" "rg"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

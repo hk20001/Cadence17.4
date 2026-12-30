@@ -1,0 +1,199 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+# FLEXMODE FIXEDSIZE
+PORT 31 13
+HEADER "屏蔽层布线"
+POPUP <lock_mode_popup>   "直线" "line", "圆弧" "arc".
+POPUP <lock_angle_popup>  "关闭"  "0", "45" "45", "90" "90".
+POPUP <corner_mode_popup> "最小"  "min", "固定" "fixed".
+POPUP <shape_style_popup> "动态铜皮"  "Dynamic Shape", "静态铜皮" "Static Shape", "布线禁止区" "Route Keepout".
+POPUP <tandem_gap_popup>  "NA"  "NA".
+POPUP <side_gap_popup>    "NA"  "NA".
+TILE
+
+TEXT "参数"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+TEXT ""
+TLOC 24 1
+ENDTEXT
+FIELD use_default_params
+FLOC 1 3
+CHECKLIST "默认" "shield_mode" 
+ENDFIELD
+FIELD create_tandem_shield
+FLOC 3 5
+CHECKLIST "Tandem shield"
+ENDFIELD
+TEXT "宽度"
+TLOC 5 7
+ENDTEXT
+FIELD tandem_width
+FLOC 14 7
+REALFILLIN 14 20
+MIN 0.0
+ENDFIELD
+TEXT "间隙"
+TLOC 5 9
+ENDTEXT
+FIELD tandem_gap
+FLOC 14 9
+STRFILLIN 12 20
+POP tandem_gap_popup
+ENDFIELD
+FIELD tandem_gap_mini_help
+FLOC 24 9
+MENUBUTTON "?" 2 2
+ENDFIELD
+FIELD create_side_shield
+FLOC 3 11
+CHECKLIST "侧面屏蔽层"
+ENDFIELD
+TEXT "宽度"
+TLOC 5 13
+ENDTEXT
+FIELD side_width
+FLOC 14 13
+REALFILLIN 14 20
+MIN 0.0
+ENDFIELD
+TEXT "间隙"
+TLOC 5 15
+ENDTEXT
+FIELD side_gap
+FLOC 14 15
+STRFILLIN 12 20
+POP side_gap_popup
+ENDFIELD
+FIELD side_gap_mini_help
+FLOC 24 15
+MENUBUTTON "?" 2 2
+ENDFIELD
+TEXT "样式"
+TLOC 3 17
+ENDTEXT
+FIELD shape_style
+FLOC 14 17
+ENUMSET 12
+POP "shape_style_popup"
+ENDFIELD
+TEXT "网络"
+TLOC 3 19
+ENDTEXT
+FIELD shape_net
+FLOC 14 19
+STRFILLIN 14 255
+ENDFIELD
+FIELD browse_net
+FLOC 24 19
+MENUBUTTON "..." 2 2
+ENDFIELD
+FIELD use_advanced_params
+FLOC 1 22
+CHECKLIST "高级" "shield_mode" 
+ENDFIELD
+FIELD specify_advanced_params
+FLOC 14 22
+MENUBUTTON "参数" 8 2
+ENDFIELD
+
+TEXT "Shape voiding"
+TLOC 1 26
+OPTIONS bold
+ENDTEXT
+FIELD void_mini_help
+FLOC 24 26
+MENUBUTTON "?" 2 2 
+ENDFIELD
+FIELD keepout_void_all_pads
+FLOC 3 28
+CHECKLIST "Void all pads in keepout" 
+ENDFIELD
+FIELD static_shape_void_all
+FLOC 3 30
+CHECKLIST "挖空静态铜皮" 
+ENDFIELD
+FIELD rounded_cline_segs_endcaps
+FLOC 3 32
+CHECKLIST "Rounded cline segs endcaps" 
+ENDFIELD
+
+TEXT "模式"
+TLOC 1 36
+OPTIONS bold
+ENDTEXT
+FIELD add_connect
+FLOC 1 38
+CHECKLIST "添加走线" "run_mode" 
+ENDFIELD
+FIELD subcolor
+FLOC 3 40
+COLOR 2 1
+ENDFIELD
+FIELD subclass
+FLOC 14 40
+ENUMSET 12
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+TEXT "方向锁定"
+TLOC 3 42
+ENDTEXT
+FIELD lock_mode
+FLOC 14 42
+ENUMSET 4
+POP "lock_mode_popup"
+ENDFIELD
+FIELD lock_angle
+FLOC 20 42
+ENUMSET 4
+POP "lock_angle_popup"
+ENDFIELD
+TEXT
+FLOC 3 44
+INFO corner_label 7
+ENDTEXT
+FIELD corner_size
+FLOC 14 44
+REALFILLIN 4 20
+MIN 0.0
+ENDFIELD
+FIELD corner_mode
+FLOC 20 44
+ENUMSET 4
+POP "corner_mode_popup"
+ENDFIELD
+TEXT "线宽"
+TLOC 3 46
+ENDTEXT
+FIELD line_width
+FLOC 14 46
+REALFILLIN 4 20
+MIN 0.0
+ENDFIELD
+FIELD select_cline
+FLOC 1 48
+CHECKLIST "选择走线" "run_mode" 
+ENDFIELD
+FIELD update_shield
+FLOC 1 50
+CHECKLIST "更新" "run_mode" 
+ENDFIELD
+FIELD change_update_order
+FLOC 14 50
+MENUBUTTON "顺序" 10 2
+ENDFIELD
+FIELD order_mini_help
+FLOC 24 50
+MENUBUTTON "?" 2 2 
+ENDFIELD
+FIELD delete_shield
+FLOC 1 52
+CHECKLIST "删除" "run_mode" 
+ENDFIELD
+ENDTILE
+ENDFORM
+

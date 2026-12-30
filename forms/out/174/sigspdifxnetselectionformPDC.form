@@ -1,0 +1,213 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2012                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM AUTOGREYTEXT
+    FIXED
+    PORT 170 67
+    HEADER "Net Selection and Simulation Options"
+
+    ACTIVEFIELD AvailNameList
+    DEFAULT Done1
+
+    TILE
+#ifdef _TMP_NO_USE	
+#ifdef APD || SIP
+	FIELD CreateBumpBall
+        FLOC 2 56
+        CHECKLIST "Create Bump/Balls"
+    ENDFIELD
+#endif
+#endif	
+    FIELD Done1
+        FLOC 42 56
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 52 56
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+    FIELD Apply
+        FLOC 62 56
+        MENUBUTTON "应用" 10 3
+    ENDFIELD
+
+    FIELD Preferences
+        FLOC 72 56
+        MENUBUTTON "首选项" 10 3
+    ENDFIELD
+
+    GROUP "Select pwr&&gnd (required), and sense line (optional) nets" "NetsGroup"
+        GLOC 1 0
+        GSIZE 83 5
+    ENDGROUP
+
+    FIELD EntireXnetScope
+        FLOC 2 2
+        CHECKLIST "整个设计" "XnetScope"
+    ENDFIELD
+
+    FIELD SelectXnetScope
+        FLOC 20 2
+        CHECKLIST "全部选中" "XnetScope"
+    ENDFIELD
+
+	FIELD NetsFromWorkspace
+        FLOC 57 2
+        MENUBUTTON "Nets Enabled in Specified File" 24 3
+    ENDFIELD
+
+    GROUP "可选网络" "AvailGroup"
+        GLOC 1 5
+        GSIZE 34 44
+    ENDGROUP
+
+    TEXT "名称过滤:" "AvailNameFilterTitle"
+        TLOC 2 7
+    ENDTEXT
+
+    FIELD AvailNameFilter
+        FLOC 11 7
+        STRFILLIN 21 32
+    ENDFIELD
+
+    FIELD AvailNameList
+        FLOC 2 10
+        LIST "" 32 20
+        OPTIONS multiselect
+    ENDFIELD
+
+    GROUP "已选网络" "SelectGroup"
+        GLOC 50 5
+        GSIZE 34 44
+    ENDGROUP
+    
+    TEXT "名称过滤:" "SelectNameFilterTitle"
+        TLOC 51 7
+    ENDTEXT
+    
+    FIELD SelectNameFilter
+        FLOC 60 7
+        STRFILLIN 21 32
+    ENDFIELD
+    
+    FIELD SelectNameList
+        FLOC 51 10
+        LIST "" 32 20
+        OPTIONS multiselect
+    ENDFIELD
+    
+	FIELD ShowAllNets
+        FLOC 36 7
+        CHECKLIST "Show All Nets"
+    ENDFIELD
+	
+    FIELD SelectAll
+        FLOC 38 13
+        MENUBUTTON "全部 →" 9 3
+    ENDFIELD
+
+    FIELD Select
+        FLOC 38 23
+        MENUBUTTON "  ->  " 9 3
+    ENDFIELD
+    
+    FIELD Unselect
+        FLOC 38 33
+        MENUBUTTON "  <-  " 9 3
+    ENDFIELD
+
+    FIELD UnselectAll
+        FLOC 38 43
+        MENUBUTTON "All <-" 9 3
+    ENDFIELD
+    
+    GROUP "Workspace/PowerTree file" "WorkspaceFileText"
+        GLOC 1 49
+        GSIZE 83 5
+    ENDGROUP
+    
+    FIELD WorkspaceFile
+        FLOC 2 51
+        STRFILLIN 58 150
+    ENDFIELD
+    
+    FIELD Browse
+       FLOC 62 51
+       MENUBUTTON "..." 3 3
+    ENDFIELD
+    
+    FIELD BtnTip
+       FLOC 68 51
+       MENUBUTTON "Workspace Info" 15 3
+    ENDFIELD
+	
+	GROUP "仿真选项选择" "Simulation Text"
+        GLOC 85 1
+        GSIZE 83 35
+    ENDGROUP
+	
+    TEXT "- The first option is generally the fastest and least accurate."
+	    TLOC 88 3
+    ENDTEXT
+	
+	TEXT "- Each successive option is generally slower and more accurate."
+	    TLOC 88 5
+	ENDTEXT
+	
+
+    FIELD simopt1
+        FLOC 86 9
+        CHECKLIST "ideal gnd                                                                                                     Recommended for investigation of DC   " "simuOption"
+    ENDFIELD
+	
+	TEXT "                                                                                                                    current crowding due to via anti-pads"
+	    TLOC 88 11
+	ENDTEXT
+	
+	FIELD simopt2
+        FLOC 86 17
+        CHECKLIST "Non-ideal gnd                                                                                             Recommended for via current investigation" "simuOption"
+    ENDFIELD
+	
+	TEXT "Cut board based on enabled pwr nets"
+	    TLOC 88 19
+	ENDTEXT
+	
+	
+	FIELD simopt3
+        FLOC 86 25
+        CHECKLIST " Non-ideal gnd                                                                                            Recommended for final signoff" "simuOption"
+    ENDFIELD
+	
+	TEXT " 完整板"
+	    TLOC 88 27
+	ENDTEXT
+	
+	TEXT "注释:"
+	    TLOC 86 37
+	ENDTEXT
+	
+	TEXT "For VRM and sink setup, gnd nets must be selected even for ideal gnd simulation options."
+	    TLOC 86 39
+	ENDTEXT
+	
+    ENDTILE
+ENDFORM
+

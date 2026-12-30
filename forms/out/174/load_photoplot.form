@@ -1,0 +1,137 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 55 14
+HEADER "Load Cadence Artwork"
+
+    #ifdef APD || ALLEGRO_MCM || SIP
+POPUP <CLASSNAMES>"导体层""ETCH","SUBSTRATE GEOMETRY""BOARD GEOMETRY","工程图格式""DRAWING FORMAT","制造""MANUFACTURING".
+    #else
+POPUP <CLASSNAMES>"布线""ETCH","板级几何图形""BOARD GEOMETRY","工程图格式""DRAWING FORMAT","制造""MANUFACTURING".
+    #endif
+
+POPUP <SUBCLASSNAMES>"顶部""TOP","底部""BOTTOM".
+POPUP <FORMATTYPE>"Gerber 4x00""1","Gerber 6x00""2","Gerber RS274X""3","Barco DPF""4","MDA""5","自动""0".
+POPUP <ORIGIN>"数据原点""dataOrigin","绝对原点""absOrigin".
+
+ACTIVEFIELD "fileName"
+
+
+TILE
+
+TEXT "文件名:"
+TLOC 1 1
+ENDTEXT
+
+FIELD fileName
+FLOC 10 1
+STRFILLIN 38 1000
+ENDFIELD
+
+FIELD browse
+FLOC 50 1
+MENUBUTTON "..." 3 3
+ENDFIELD
+ 
+TEXT "格式:"
+TLOC 1 4
+ENDTEXT
+
+TEXT
+TLOC 10 4
+INFO formatType 20
+ENDTEXT
+
+FIELD forceFormatType
+FLOC 42 4
+MENUBUTTON "手动" 11 3
+POP "FORMATTYPE"
+ENDFIELD
+
+TEXT "类:"
+TLOC 1 6
+ENDTEXT
+
+FIELD className
+FLOC 10 6
+ENUMSET 21
+OPTIONS prettyprint 
+POP "CLASSNAMES"
+ENDFIELD
+
+TEXT "子类:"
+TLOC 1 8
+ENDTEXT
+
+FIELD subClassName
+FLOC 10 8
+ENUMSET 21
+OPTIONS prettyprint ownerdrawn
+POP "SUBCLASSNAMES"
+ENDFIELD
+
+TEXT "Limited to importing Cadence Allegro Gerber files."
+TLOC 1 11
+ENDTEXT
+
+#ifdef NOTYET
+FIELD autolayer
+FLOC 10 10
+CHECKLIST "Create Drawing Format subclass using film name"
+ENDFIELD
+#endif
+
+GROUP "选项"
+GLOC 1 13
+GSIZE 52 10
+ENDGROUP
+
+TEXT
+TLOC 9 18
+INFO artworkFilePresent 30
+ENDTEXT
+
+FIELD reuseValues
+FLOC 2 18
+CHECKLIST "Re-use last mirror/rotation/location"
+ENDFIELD
+
+FIELD displayTargets
+FLOC 2 16
+CHECKLIST "Display pad targets"
+ENDFIELD
+ 
+TEXT
+TLOC 5 16
+INFO originTxt 8
+ENDTEXT
+
+FIELD origin
+FLOC 15 16
+ENUMSET 16
+POP "ORIGIN"
+ENDFIELD
+
+FIELD offsetAdd
+FLOC 2 20
+CHECKLIST "添加偏移"
+ENDFIELD
+
+FIELD loadFile
+FLOC 13 24
+MENUBUTTON "加载文件" 11 3
+ENDFIELD
+
+FIELD done
+FLOC 1 24
+MENUBUTTON "关闭" 11 3
+ENDFIELD
+
+FIELD help
+FLOC 42 24
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

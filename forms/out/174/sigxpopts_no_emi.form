@@ -1,0 +1,327 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 56 27
+HEADER "分析首选项"
+
+POPUP <StimulusPOP>"placeholder""0".
+POPUP <FTSPOP>"placeholder""0".
+POPUP <EMIRegulationPOP>"placeholder""0".
+POPUP <ResTimePOP>"无" "none"
+POPUP <DriverSelectPOP>"placeholder""0".
+POPUP <BuffDelayPOP>"来自库""From Library".
+POPUP <All_DriversPOP>"placeholder""0".
+POPUP <Custom_SimtypePOP>"placeholder""0".
+POPUP <rcvrSelectPOP>"placeholder""0".
+POPUP <DelayThresholdPOP>"placeholder""0".
+POPUP <yesNoPOP>"placeholder""0".
+POPUP <SelSimPOP>"placeholder""0".
+POPUP <SelSolverPOP>"placeholder""0".
+POPUP <DrvrMeasLocPOP>"placeholder""0".
+#POPUP <RcvrMeasLocPOP>"Model defined""Model defined","Pin""Pin","Die""Die","Both""Both".
+POPUP <RcvrMeasLocPOP>"placeholder""0".
+POPUP <SparamSimMethod>"卷积""Convolution","快速卷积""Fast Convolution"
+POPUP <SparamDCExtrapolationMethod>"幅值相位""MagPhase","实部虚部""RealImag","史密斯圆图""SmithChart","首点""FirstPoint"
+
+ACTIVEFIELD "Done"
+
+TILE
+
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 54 24
+
+TAB "脉冲激励" PulseStimulTab
+
+TEXT "测量周期:"
+TLOC 3 2
+ENDTEXT
+
+FIELD PulseCycleCount
+FLOC 30 2
+STRFILLIN 13 20
+ENDFIELD
+
+TEXT "切换频率:"
+TLOC 3 4
+ENDTEXT
+
+FIELD PulseClockFrequency
+FLOC 30 4
+STRFILLIN 13 20
+ENDFIELD
+
+TEXT "占空比:"
+TLOC 3 6
+ENDTEXT
+
+FIELD PulseDutyCycle
+FLOC 30 6
+STRFILLIN 13 20
+ENDFIELD
+
+TEXT "偏移:"
+TLOC 3 8
+ENDTEXT
+
+FIELD PulseStepOffset
+FLOC 30 8
+STRFILLIN 13 20
+ENDFIELD
+
+ENDTAB
+
+TAB "S 参数" SParamTab
+
+TEXT "瞬态仿真方法"
+TLOC 2 1
+ENDTEXT
+
+FIELD SparamSimMethod
+FLOC 30 1
+STRFILLIN 16 23
+POP "SparamSimMethod"
+ENDFIELD
+
+TEXT "直流外推方法"
+TLOC 2 4
+ENDTEXT
+
+FIELD SparamDCExtrapolationMethod
+FLOC 30 4
+STRFILLIN 16 20
+POP "SparamDCExtrapolationMethod"
+ENDFIELD
+
+TEXT "快速卷积容差:"
+TLOC 2 7
+ENDTEXT
+
+FIELD FastConvTol
+FLOC 30 7
+STRFILLIN 13 20
+ENDFIELD
+
+FIELD EnforceSparamImpulseResponseCausality
+FLOC 2 10
+CHECKLIST "Enforce Impulse Response Causality"
+ENDFIELD
+
+FIELD EnforceSparamPassivity
+FLOC 2 13
+CHECKLIST "Enforce S-Parameters Passivity"
+ENDFIELD
+
+ENDTAB
+
+TAB "仿真参数" SimulParamTab
+
+FIELD FixedDuration
+FLOC 3 1
+CHECKLIST "固定时长:"
+ENDFIELD
+
+FIELD FixedDurationTime
+FLOC 30 1
+STRFILLIN 15 20
+ENDFIELD
+
+TEXT "波形分辨率:"
+TLOC 3 3
+ENDTEXT
+
+FIELD WaveResolutionTime
+FLOC 30 3
+STRFILLIN 12 20
+POP "ResTimePOP"
+ENDFIELD
+
+TEXT "默认截止频率:"
+FLOC 3 5
+ENDTEXT
+
+FIELD CutoffFrequency
+FLOC 30 5
+STRFILLIN 15 20
+ENDFIELD
+
+TEXT "缓冲延迟:"
+FLOC 3 7
+ENDTEXT
+
+FIELD DefaultBufferDelay
+FLOC 30 7
+ENUMSET 14
+POP "BuffDelayPOP"
+ENDFIELD
+
+FIELD SaveSweepCases
+FLOC 3 9
+CHECKLIST "Save Sweep Cases"
+ENDFIELD
+
+FIELD UseSigwave
+FLOC 30 9
+CHECKLIST "Use Sigwave"
+ENDFIELD
+
+FIELD ABIMLEnabled
+FLOC 3 11
+CHECKLIST "算法模型生成"
+ENDFIELD
+
+TEXT 
+TLOC 2 14
+INFO SimulatorOption 9
+ENDTEXT
+
+FIELD SelectedSimulator
+FLOC 12 14
+ENUMSET 8
+POP "SelSimPOP"
+ENDFIELD
+
+FIELD SimulatorAdvancedPrefs
+FLOC 23 14
+MENUBUTTON "仿真器首选项..." 29 3
+ENDFIELD
+
+TEXT 
+TLOC 2 16
+INFO SolverOption 8
+ENDTEXT
+
+FIELD SelectedSolver
+FLOC 12 16
+ENUMSET 8
+POP "SelSolverPOP"
+ENDFIELD
+
+FIELD SolverAdvancedPrefs
+FLOC 23 16
+MENUBUTTON "求解器首选项..." 29 3
+ENDFIELD
+
+ENDTAB
+TAB "仿真模式" SimulModesTab
+
+TEXT "FTS Mode(s):"
+FLOC 3 1
+ENDTEXT
+
+FIELD Fast
+FLOC 30 1
+CHECKLIST "快速"
+ENDFIELD
+
+FIELD Typ
+FLOC 30 3 
+CHECKLIST "典型"
+ENDFIELD
+
+FIELD Slow
+FLOC 30 5
+CHECKLIST "慢速"
+ENDFIELD
+
+FIELD Fast_Slow
+FLOC 30 7
+CHECKLIST "快/慢"
+ENDFIELD
+
+FIELD Slow_Fast
+FLOC 30 9
+CHECKLIST "慢/快"
+ENDFIELD
+
+TEXT "驱动器激励:"
+FLOC 3 11
+ENDTEXT
+
+FIELD All_Drivers
+FLOC 3 13
+STRFILLIN 12 20
+POP "All_DriversPOP"
+ENDFIELD
+
+FIELD FastTypSlowDefs
+FLOC 9 16
+MENUBUTTON "快/典型/慢定义..." 39 3
+ENDFIELD
+
+ENDTAB
+TAB "测量模式" MeasModesTab
+
+TEXT "延迟测量点:"
+FLOC 3 2
+ENDTEXT
+
+FIELD DelayThresholds
+FLOC 30 2
+STRFILLIN 14 20
+POP "DelayThresholdPOP"
+ENDFIELD
+
+TEXT "接收器选择:"
+FLOC 3 4
+ENDTEXT
+
+FIELD rcvrSelect
+FLOC 30 4
+STRFILLIN 14 20
+POP "rcvrSelectPOP"
+ENDFIELD
+
+TEXT "Drvr Measurement Location:"
+FLOC 3 6
+ENDTEXT
+
+FIELD PrefDrvrMeasLoc
+FLOC 30 6
+STRFILLIN 14 20
+POP "DrvrMeasLocPOP"
+ENDFIELD
+
+TEXT "Rcvr Measurement Location:"
+FLOC 3 8
+ENDTEXT
+
+FIELD PrefRcvrMeasLoc
+FLOC 30 8
+STRFILLIN 14 20
+POP "RcvrMeasLocPOP"
+ENDFIELD
+
+FIELD SourceSample
+FLOC 3 11
+CHECKLIST "报告源端采样数据"
+ENDFIELD
+
+FIELD MeasAdvanced
+FLOC 15 16
+MENUBUTTON "高级设置..." 25 3
+ENDFIELD
+
+ENDTAB
+ENDTABSET
+
+
+FIELD OK
+FLOC 2 27
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 17 27
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 46 27
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+
+ENDTILE
+
+ENDFORM

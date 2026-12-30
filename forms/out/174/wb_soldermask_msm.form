@@ -1,0 +1,168 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "Wire Bond Soldermask Creation"
+
+POPUP <class_list>"""".
+POPUP <subclass_list>"""".
+
+TILE
+
+# COMMON FIELDS:
+
+FIELD delete_existing
+FLOC 1 1
+CHECKLIST "删除现有阻焊"
+ENDFIELD
+
+TEXT "类/子类:"
+TLOC 1 3
+ENDTEXT
+
+FIELD class_name
+FLOC 3 5
+ENUMSET 20
+OPTIONS prettyprint
+POP "class_list"
+ENDFIELD
+
+FIELD subclass_name
+FLOC 3 7
+ENUMSET 20
+OPTIONS prettyprint ownerdrawn
+POP "subclass_list"
+ENDFIELD
+
+TEXT "掩膜类型:"
+TLOC 1 10
+ENDTEXT
+
+FIELD finger_mode
+FLOC 10 10
+CHECKLIST "键合指" "mode_group"
+ENDFIELD
+
+FIELD ring_mode
+FLOC 20 10
+CHECKLIST "环" "mode_group"
+ENDFIELD
+
+# FINGER MODE FIELDS:
+
+TEXT "Distance from finger edge:"
+TLOC 1 12
+INFO dist_main_text 20
+ENDTEXT
+
+TEXT "All Sides:"
+TLOC 3 14
+INFO dist_all_text 20
+ENDTEXT
+FIELD dist_from_pad
+FLOC 10 14
+STRFILLIN 12 128
+ENDFIELD
+
+TEXT "外部:"
+TLOC 3 16
+INFO dist_outside_text 20
+ENDTEXT
+FIELD dist_from_outside
+FLOC 10 16
+STRFILLIN 12 128
+ENDFIELD
+
+TEXT "内部:"
+TLOC 3 18
+INFO dist_inside_text 20
+ENDTEXT
+FIELD dist_from_inside
+FLOC 10 18
+STRFILLIN 12 128
+ENDFIELD
+
+TEXT "侧面:"
+TLOC 3 20
+INFO dist_sides_text 20
+ENDTEXT
+FIELD dist_from_sides
+FLOC 10 20
+STRFILLIN 12 128
+ENDFIELD
+
+FIELD use_mask_pad
+FLOC 3 22
+CHECKLIST "Measure from soldermask pad"
+ENDTEXT
+
+TEXT "Minimum Allowed Indent Width:"
+TLOC 1 25
+INFO indent_text 20
+ENDTEXT
+FIELD mask_indent_width
+FLOC 3 27
+STRFILLIN 15 128
+ENDFIELD
+
+TEXT "Minimum Allowed Tier Spacing:"
+TLOC 1 29
+INFO tier_spacing_text 20
+ENDTEXT
+FIELD mask_min_tier_spacing
+FLOC 3 31
+STRFILLIN 15 128
+ENDFIELD
+
+# RING FIELDS:
+
+TEXT "Mask Opening Dimensions:"
+TLOC 1 12
+INFO ring_size_text 20
+ENDTEXT
+
+TEXT "宽度:"
+TLOC 3 14
+INFO width_text 20
+ENDTEXT
+FIELD mask_width
+FLOC 12 14
+STRFILLIN 12 128
+ENDFIELD
+
+TEXT "高度:"
+TLOC 3 16
+INFO height_text 20
+ENDTEXT
+FIELD mask_height
+FLOC 12 16
+STRFILLIN 12 128
+ENDFIELD
+
+FIELD rotate_mask
+FLOC 1 18
+CHECKLIST "Rotate mask to match object rotation"
+ENDFIELD
+
+FIELD rotate_snap
+FLOC 3 20
+CHECKLIST "Snap to nearest 90 degree rotation"
+ENDFIELD
+
+FIELD trim_ring_edge
+FLOC 1 22
+CHECKLIST "Trim mask opening to ring edge"
+ENDFIELD
+
+TEXT "净距:"
+TLOC 3 24
+INFO clearance_text 20
+ENDTEXT
+FIELD ring_clearance
+FLOC 12 24
+STRFILLIN 12 128
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

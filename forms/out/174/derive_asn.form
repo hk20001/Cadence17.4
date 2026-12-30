@@ -1,0 +1,81 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 20
+HEADER "状态栏"
+
+TILE 
+
+TEXT "最大迭代次数:"
+TLOC 1 2
+ENDTEXT
+
+FIELD max_iterations
+FLOC 20 2
+INTFILLIN 5 5
+MIN 1
+MAX 999
+ENDFIELD
+
+FIELD stretch_cline
+FLOC 1 4
+CHECKLIST "Stretch trace end vertex to pin/via"
+ENDFIELD
+
+FIELD allow_touching_shapes
+FLOC 1 6
+CHECKLIST "Assign shapes that touch but do not overlap"
+ENDFIELD
+
+GROUP "状态"
+GLOC 1 10
+GSIZE 32 11
+ENDGROUP
+
+TEXT "DRC已选:"
+TGROUP "status"
+TLOC 3 11
+ENDTEXT
+
+TEXT
+FLOC 25 11
+INFO drc_selected 5
+FGROUP "status"
+ENDTEXT
+
+TEXT "迭代:"
+TGROUP "status"
+TLOC 3 13
+ENDTEXT
+
+TEXT
+FLOC 25 13
+INFO iteration 5
+FGROUP "status"
+ENDTEXT
+
+TEXT "连接已解决:"
+TGROUP "status"
+TLOC 3 15
+ENDTEXT
+
+TEXT
+FLOC 25 15
+INFO connected 5
+FGROUP "status"
+ENDTEXT
+
+TEXT "总DRC 错误:"
+TGROUP "status"
+TLOC 3 17
+ENDTEXT
+
+TEXT
+FLOC 25 17
+INFO drc_total 5
+FGROUP "status"
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

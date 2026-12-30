@@ -1,0 +1,16 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 36
+HEADER "取消放置过孔阵列"
+
+TILE
+
+FIELD enableviamode
+FLOC 1 1
+CHECKLIST "Enable via and via structures selection mode"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

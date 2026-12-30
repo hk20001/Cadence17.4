@@ -1,0 +1,116 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "刷新"
+
+TILE
+
+TEXT "Refresh Codesign Die (Wirebond)"
+TLOC 1 1
+ENDTEXT
+
+TEXT "文件:"
+TLOC 1 3
+ENDTEXT
+FIELD refresh_dia_name
+FLOC 1 5
+STRFILLIN 20 1024
+ENDFIELD
+FIELD refresh_dia_browse
+FLOC 23 5
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD refresh_dia_ignore_fixed
+FLOC 1 7
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+
+GROUP "Refresh Codesign Die Wire Options"
+GLOC 1 9
+GSIZE 33 13
+ENDGROUP
+
+FIELD match_numbers
+FLOC 3 11
+CHECKLIST "Reconnect wire by pin number" "wire_options"
+ENDFIELD
+
+FIELD match_name
+FLOC 3 13
+CHECKLIST "Reconnect wire by pin name" "wire_options"
+ENDFIELD
+
+FIELD match_nets
+FLOC 3 15
+CHECKLIST "Reconnect wire by net name" "wire_options"
+ENDFIELD
+
+FIELD match_location
+FLOC 3 17
+CHECKLIST "Reconnect wire by pin location" "wire_options"
+ENDFIELD
+
+FIELD ripup
+FLOC 3 19
+CHECKLIST "Rip up existing wires" "wire_options"
+ENDFIELD
+
+GROUP "Adjustment Options"
+GLOC 1 22
+GSIZE 33 5
+ENDGROUP
+
+FIELD realign_fingers
+FLOC 3 24
+CHECKLIST "Realign fingers to wires"
+ENDFIELD
+
+GROUP "移除走线选项"
+GLOC 1 27
+GSIZE 33 7
+ENDGROUP
+
+FIELD delete_dangling
+FLOC 3 29
+CHECKLIST "Delete dangling wires"
+ENDFIELD 
+
+FIELD delete_fingers
+FLOC 3 31
+CHECKLIST "Delete disconnected fingers"
+ENDFIELD 
+
+
+FIELD refresh_dia_log_changes
+FLOC 1 34
+CHECKLIST "Log all changes (impacts performance)"
+ENDFIELD
+
+FIELD refresh_dia_ic_lib_mgr
+FLOC 1 37
+MENUBUTTON "IC 库管理器" 10 3
+ENDFIELD
+
+TEXT ""
+TLOC 18 37
+INFO refresh_library_status 25
+ENDTEXT
+
+FIELD refresh_dia_apply
+FLOC 1 40
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD refresh_dia_cancel
+FLOC 13 40
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+

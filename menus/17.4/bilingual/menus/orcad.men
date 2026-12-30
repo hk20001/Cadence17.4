@@ -1,0 +1,1083 @@
+////////////////////////////////////////////////////////////////////////////////
+// (c) Copyright 1997-2021 Cadence Design Systems, Inc.
+// All rights reserved worldwide.
+// 
+// This work may not be copied, modified, re-published, uploaded, executed,
+// or distributed in any way, in any medium, whether in whole or in part,
+// without prior written permission from Cadence Design Systems, Inc.
+////////////////////////////////////////////////////////////////////////////////
+
+// Loadable Menu File
+// *******************
+//      Menu file for OrCAD PCB products. Has new organization.
+//      Allegro PCB Artist can also use this menu with user pref for OrCAD menu set.
+
+// IMPORTANT NOTICE:
+// Customers should NOT modify this file since it may change in ISRs (hotfixes) and
+// always changes in new base releases. Instead they should dynamically register
+// their menu changes via the Skill axlUIMenuRegister set of interfaces.
+
+// ENVIRONMENT VARIABLES USED
+//  _ORCAD_PROFESSIONAL
+//  _ORCAD_STANDARD
+//  _ORCAD_SI
+//  __unix
+//  enable_ee_beta_functionality
+//  _ALLEGRO_ARTIST     (since this is a Mainstream product, it allows orcad menu usage)
+//
+// Product options
+
+exp_layout MENU DISCARDABLE
+BEGIN
+    POPUP "文件 (&File)"
+    BEGIN
+        MENUITEM "新建 (&New...)",                     "new"
+        MENUITEM "打开 (&Open...)",                    "open"
+        MENUITEM "打开项目 (Open Pro&ject...)",            "open project"
+        MENUITEM SEPARATOR
+        MENUITEM "保存 (&Save)",                       "save"
+        MENUITEM "另存为 (Save &As...)",                 "save_as"
+        MENUITEM SEPARATOR
+        MENUITEM "更新 PCB 布局 (Update &Layout...)",           "design sync eco"
+        MENUITEM "更新原理图 (Update Sche&matic...)",        "design sync back_annotate"
+        MENUITEM SEPARATOR
+        MENUITEM "查看日志 (&Viewlog...)",                 "viewlog -last"
+        MENUITEM "文件查看器 (&File Viewer...)",             "viewlog -browse"
+        MENUITEM SEPARATOR
+        MENUITEM "打印设置 (Print Set&up...)",             "plot setup"
+#ifndef __unix
+        MENUITEM "打印预览 (Print Previe&w)",              "plot preview"
+#endif
+        MENUITEM "打印 (&Print...)",                   "plot"
+        MENUITEM "截取绘图区图像 (Capture &Canvas Image...)",    "capture image"
+        MENUITEM SEPARATOR
+        MENUITEM "属性 (P&roperties...)",              "file_property"
+        MENUITEM "切换编辑器 (C&hange Editor...)",           "toolswap"
+        MENUITEM "脚本 (S&cript...)",                  "script"
+        MENUITEM SEPARATOR
+        POPUP "最近设计 (Recent &Designs)"
+        BEGIN
+            MENUITEM "最近文件 (Recent File List)",        "|mru"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "退出 (E&xit)",                       "exit"
+    END
+    POPUP "导入 (&Import)"
+    BEGIN
+        MENUITEM "网表 (&Netlist...)",                 "netin"
+#ifndef _ORCAD_SIGRITY_ERC
+        POPUP "机械 CAD (MCAD)"
+        BEGIN
+            MENUITEM "DXF 图形交换 (&DXF...)",                 "dxf in"
+            MENUITEM "IDF 机电交换 (&IDF...)",                 "idf in"
+#ifndef _ORCAD_SI
+            MENUITEM "IDX 机电交换 (ID&X...)",                 "idx in"
+#endif
+        END
+#endif
+        MENUITEM "颜色和板级参数 (C&olor/Board Parameters...)",  "param in"
+        MENUITEM "工艺文件 (&Techfile...)",                "techfile in"
+#ifndef _ORCAD_SIGRITY_ERC
+#ifndef _ORCAD_SI
+        MENUITEM "剪贴板 (&Clipboard...)",               "clppaste"
+        MENUITEM "布局 (P&lacement...)",               "plctxt in"
+#endif
+        MENUITEM SEPARATOR
+        POPUP "格式转换器 (Translators)"
+        BEGIN
+            MENUITEM "PADS 格式 (&PADS...)",                "pads in"
+#ifndef _ORCAD_SI
+            MENUITEM "PCAD 格式 (PC&AD...)",                "pcad in"
+            MENUITEM "PADS 库 (PADS Li&brary...)",        "pads lib in"
+#endif
+#ifdef _ORCAD_PROFESSIONAL || _ORCAD_STANDARD
+            MENUITEM "Altium 电路板 (&Altium PCB...)",          "trl altium2pcb"
+            MENUITEM "将 Altium 原理图转换为 DE HDL (Altium &Schematic to DE HDL...)", "trl altium2hdl"
+#endif
+#ifndef __unix
+#ifdef _ALLEGRO_DESIGNER || _ORCAD_PROFESSIONAL || _ORCAD_STANDARD
+#ifdef layout2allegro_unsupported
+            MENUITEM "OrCAD Layout 格式 (&OrCAD Layout...)",        "orcad in"
+#endif
+            MENUITEM "EAGLE 电路板 (&Eagle PCB...)",           "ns_eagle2allegro"
+#endif
+#endif
+        END
+#endif    // _ORCAD_SIGRITY_ERC
+        MENUITEM SEPARATOR
+        POPUP "更多 (&More)"
+        BEGIN
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "光绘 (&Artwork...)",             "load photoplot"
+            MENUITEM "IPF 绘图数据 (&IPF...)",                 "load plot"
+#endif
+            MENUITEM "IPC-2581 制造数据 (I&PC-2581...)",            "ipc2581 in"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "IFF 格式 (I&FF...)",                 "iff in"
+#endif
+            MENUITEM "布线器 (&Router...)",              "specctra_in"
+#ifdef _ORCAD_PROFESSIONAL
+            MENUITEM SEPARATOR
+            MENUITEM "引脚延时 (&Pin Delay...)",           "pin_delay in"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM SEPARATOR
+            MENUITEM "标注 (Annotations...)",          "annotation in"
+#endif
+        END
+    END
+    POPUP "设置 (Set&up)"
+    BEGIN
+        POPUP "应用模式 (&Application Mode)"
+        BEGIN
+            MENUITEM "常规编辑 (&General Edit)",           "generaledit"
+            MENUITEM "布局编辑 (&Placement Edit)",         "placementedit"
+            MENUITEM "布线编辑 (&Etch Edit)",              "etchedit"
+#ifndef _ALLEGRO_SIGRITY_PI || _ORCAD_SIGRITY_ERC
+            MENUITEM "信号完整性 (Signal &Integrity)",       "signalintegrity"
+#endif
+#ifdef _ALLEGRO_SIGRITY_PI
+            MENUITEM "电源分析 (Power &Analysis)",         "sigritypi"
+#endif
+            MENUITEM "铜皮编辑 (&Shape Edit)",             "shapeedit"
+            MENUITEM "无 (&None)",                   "noappmode"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "设计参数 (Design Parameters...)",        "prmed"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "修改绘图尺寸 (Change Drawing Size...)",      "tbx drawingsize"
+#endif
+        MENUITEM "叠层设置 (Cross-&Section...)",           "xsection"
+        MENUITEM "引脚编辑器 (Lead Editor...)",              "lead editor"
+        MENUITEM SEPARATOR
+#ifndef _ALLEGRO_SIGRITY_PI || _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "DesignTrue 可制造性检查向导 (DesignTrue DFM &Wizard...)",   "dt_wizard"
+#endif
+        MENUITEM "约束模式 (Constraint M&odes...)",        "cns cmmodesv2"
+        MENUITEM "约束 (&Constraints...)",             "cmgr"
+        MENUITEM "添加差分对 (Add Differential &Pairs...)",  "diff pairs"
+        MENUITEM "识别直流网络 (&Identify DC Nets...)",        "identify nets"
+        MENUITEM "虚设网络分配 (&Dummy Net Assignment...)",    "cns_dummy_net"
+        MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "定义盲埋孔 (Define B/B &Vias...)",         "define bbvia"
+        MENUITEM "自动定义盲埋孔 (Auto Define &B/B Vias...)",    "auto define bbvia"
+        MENUITEM SEPARATOR
+#endif
+        MENUITEM "颜色 (Co&lors...)",                  "color192"
+        MENUITEM "网格 (&Grids...)",                   "define grid"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox || _ALLEGRO_ARTIST
+        POPUP "极坐标网格 (Polar Grid)"
+        BEGIN
+            MENUITEM "设置 (Setup...)",                "tbx polargrid setup"
+            MENUITEM "放置 (Place...)",                "tbx polargrid place"
+            MENUITEM "布线 (Route...)",                "tbx polargrid route"
+            MENUITEM "形状 (Shape...)",                "tbx polargrid shape"
+            MENUITEM "铜皮挖空 (Shape Void...)",           "tbx polargrid void"
+        END
+#endif
+#ifdef _allegro_option_prodtoolbox || _ALLEGRO_ARTIST
+        POPUP "自定义变量 (Custom Variables)"
+        BEGIN
+            MENUITEM "放置 (Place...)",                "tbx customvar place"
+            MENUITEM "更新 (Update...)",               "tbx customvar update"
+        END
+#endif
+        MENUITEM "更改原点 (C&hange Origin)",              "chg origin"
+        MENUITEM "STEP 模型映射 (S&TEP Mapping...)",            "step pkg map"
+#ifdef _ORCAD_PROFESSIONAL
+        POPUP "分区 (&Zones)"
+        BEGIN
+            MENUITEM "创建 (&Create)",                 "zone create"
+            MENUITEM "管理 (&Manage)",                 "zone manager"
+        END
+#endif
+#ifdef _ORCAD_PROFESSIONAL || _ORCAD_STANDARD
+        POPUP "弯折 (B&end)"
+        BEGIN
+            MENUITEM "创建 (&Create)",                 "bend area create"
+            MENUITEM "编辑 (&Edit)",                   "bend area edit"
+        END
+        MENUITEM "固定三维视图 (Anchor &3D View)",             "anchor 3d view"
+#endif
+        MENUITEM SEPARATOR
+        MENUITEM "自定义数据提示 (Datatip C&ustomization...)",   "custom datatips"
+        MENUITEM "用户首选项 (User Pre&ferences...)",        "enved"
+        MENUITEM SEPARATOR
+        POPUP "更多 (&More)"
+        BEGIN
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "子层 (Su&bclasses...)",          "define subclass"
+#endif
+            MENUITEM "材料 (&Materials...)",           "define materials"
+            MENUITEM SEPARATOR
+            MENUITEM "启用在线设计规则检查 (Enable On-Line D&RC)",     "cns onlinedrc"
+            MENUITEM "启用数据提示 (Enable Data&tips)",        "datatips toggle"
+            MENUITEM SEPARATOR
+            MENUITEM "属性定义 (&Property Definitions...)", "define property"
+            MENUITEM "IPC-2581 规范定义 (IPC&2581 Spec Definitions...)", "define ipc spec"
+            MENUITEM "定义列表 (Define &Lists...)",        "define list"
+#ifndef _ORCAD_SIGRITY_ERC
+            MENUITEM SEPARATOR
+            MENUITEM "信号完整性设计设置 (SI &Design Setup...)",     "signal setup"
+            MENUITEM "信号完整性设计审核 (SI Design &Audit...)",     "signal audit"
+#endif
+            MENUITEM SEPARATOR
+            MENUITEM "自定义工具栏 (&Customize Toolbar...)",   "display toolbar param"
+        END
+    END
+    POPUP "显示 (&Display)"
+    BEGIN
+        POPUP "缩放 (&Zoom)"
+        BEGIN
+            MENUITEM "放大 (&In)",                     "zoom in"
+            MENUITEM "缩小 (&Out)",                    "zoom out"
+            MENUITEM "窗口 (&Window)",                 "zoom points"
+            MENUITEM "适合窗口 (&Fit)",                    "zoom fit"
+            MENUITEM "全局视图 (Worl&d)",                  "zoom world"
+            MENUITEM "居中 (&Center)",                 "zoom center"
+            MENUITEM "上一个 (Pre&vious)",               "zoom previous"
+        END
+        POPUP "视图 (&View)"
+        BEGIN
+            MENUITEM "保存颜色视图 (Color View &Save...)",     "colorview create"
+            MENUITEM "载入颜色视图 (Color View L&oad)",        "colorview load"
+            MENUITEM "恢复上次颜色视图 (Color View Restore &Last)", "colorview restore"
+            MENUITEM "刷新 (&Refresh)",                "redraw"
+            MENUITEM SEPARATOR
+            POPUP "拆分视图 (Split View)"
+            BEGIN
+                MENUITEM "浮动 (Float)",               "showhide views1"
+                MENUITEM "水平 (Horizontal)",          "showhide viewsh"
+                MENUITEM "垂直 (Vertical)",            "showhide viewsv"
+            END
+            MENUITEM "交换视图 (S&wap Views)",             "zoom swap views"
+        END
+#ifndef _ORCAD_SIGRITY_ERC
+        MENUITEM "三维画布 (&3D Canvas)",                  "3d"
+#endif
+        MENUITEM "翻转设计视图 (&Flip Design)",                "flipdesign"
+        MENUITEM SEPARATOR
+        MENUITEM "指定颜色 (&Assign Colors)",              "assign color"
+        MENUITEM "取消指定颜色 (Deassi&gn Color)",             "deassign color"
+        MENUITEM "高亮 (&Highlight)",                  "hilight"
+        MENUITEM "取消高亮 (&Dehighlight)",                "dehilight"
+#ifdef _ORCAD_PROFESSIONAL || _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "高亮跨越铜皮挖空区的走线段 (Segments Over &Voids)"
+        BEGIN
+            MENUITEM "高亮 (&Highlight)",              "highlight sov"
+            MENUITEM "取消高亮 (&Dehighlight)",            "highlight sov clear"
+        END
+#endif
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "类别颜色 (Class Color...)",              "tbx classcolor"
+        MENUITEM "高亮虚设引脚 (Highlight Dummy Pins...)",     "tbx dummypincol"
+#endif
+        MENUITEM SEPARATOR
+        MENUITEM "图层显示优先级 (Layer &Priority...)",          "layer priority"
+        MENUITEM SEPARATOR
+        POPUP "显示飞线 (&Show Rats)"
+        BEGIN
+            MENUITEM "全部 (&All)",                    "rats all"
+            MENUITEM "元件 (&Components)",             "rats component"
+            MENUITEM "网络 (&Nets)",                   "rats net"
+            MENUITEM "已选对象 (&Of Selection)",           "rats show"
+            MENUITEM "仅限端点在视野内的飞线 (&End In View Only)",       "rats end_inview"
+        END
+        POPUP "隐藏飞线 (&Blank Rats)"
+        BEGIN
+            MENUITEM "全部 (&All)",                    "unrats all"
+            MENUITEM "元件 (&Components)",             "unrats component"
+            MENUITEM "网络 (&Nets)",                   "unrats net"
+            MENUITEM "已选对象 (&Of Selection)",           "rats blank"
+        END
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "网络可见性管理器 (Net Visibility Manager...)",   "tbx netcolorview"
+#endif
+        MENUITEM SEPARATOR
+        POPUP "窗口 (&Windows)"
+        BEGIN
+            MENUITEM "命令 (&Command)",                "showhide text"
+            MENUITEM "全局视图 (&World View)",             "showhide view"
+            MENUITEM "选项 (&Options)",                "showhide options"
+            MENUITEM "查找 (&Find)",                   "showhide find"
+            MENUITEM "可见性 (&Visibility)",             "showhide vis"
+            MENUITEM "设计工作流程 (Design Workflow)",         "showhide_workflow"
+            MENUITEM "显示全部 (&Show All)",               "show allpanes"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Vision 管理器 (Vision Manager)",              "vision manager"
+        MENUITEM SEPARATOR
+        POPUP "界面设置 (UI Settings...)"
+        BEGIN
+            MENUITEM "恢复默认界面 (Reset UI to Default...)",  "reset dockwindows"
+            MENUITEM SEPARATOR
+            MENUITEM "最近设置 (Recent Settings...)",      "recent settings"
+            MENUITEM "管理设置 (Manage Settings...)",      "manage_settings"
+            MENUITEM "保存设置 (Save Settings...)",        "save_settings"
+        END
+#ifndef _ALLEGRO_ARTIST
+        MENUITEM "使用旧版菜单（需重启） (Use &Legacy Menu (Requires Restart))", "orcad_allegro_menu"
+#endif
+    END
+    POPUP "板框轮廓 (&Outline)"
+    BEGIN
+        MENUITEM "设计 (&Design...)",                  "board outline"
+        MENUITEM "禁止区 (Keepou&t...)",                 "board keepout"
+        MENUITEM "平面层 (Pla&ne...)",                   "board plane"
+        MENUITEM "布局分区 (R&oom...)",                    "room outline"
+        MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "元件允许放置区 (&Package Keepin)",             "keepin package"
+        MENUITEM "元件禁放区 (Package &Keepout)",            "keepout package"
+        MENUITEM "元件高度限制区 (Package &Height)",             "package_height"
+        MENUITEM SEPARATOR
+        MENUITEM "布线允许区 (&Route Keepin)",               "keepin router"
+        MENUITEM "布线禁止区 (Ro&ute Keepout)",              "keepout router"
+        MENUITEM "导线禁止区 (&Wire Keepout)",               "keepout wire"
+        MENUITEM "过孔禁止区 (&Via Keepout)",                "keepout via"
+        MENUITEM "铜皮禁止区 (&Shape Keepout)",              "keepout shape"
+        MENUITEM SEPARATOR
+#endif
+        MENUITEM "跨层复制 (&Z-Copy)",                     "zcopy shape"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM SEPARATOR
+        POPUP "更多 (&More)"
+        BEGIN
+            MENUITEM "探针禁止区 (Pro&be Keepout)",          "keepout probe"
+            MENUITEM "布线优化禁止区 (&Gloss Keepout)",          "keepout gloss"
+            MENUITEM SEPARATOR
+            MENUITEM "光绘轮廓 (Photoplot &Outline)",      "keepin photo"
+        END
+#endif
+    END
+    POPUP "添加 (&Add)"
+    BEGIN
+        MENUITEM "直线 (&Line)",                       "add line"
+        MENUITEM "按半径绘制圆弧 (&Arc w/ Radius)",              "add rarc"
+        MENUITEM "三点圆弧 (Arc &3pt)",                    "add arc"
+        MENUITEM "圆 (&Circle)",                     "add circle"
+        MENUITEM "矩形 (&Rectangle)",                  "add rect"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "填充矩形 (&Frectangle)",                 "add frect"
+#endif
+        MENUITEM "文字 (&Text)",                       "add text"
+        MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "分割平面参数 (Split Plane &Parameters...)",  "split plane param"
+        MENUITEM "分割平面 (&Split Plane)",                "split plane create"
+        MENUITEM SEPARATOR
+#endif
+        MENUITEM "组 (&Groups)",                     "groupedit"
+#ifndef disable_unsupported_menus
+        MENUITEM SEPARATOR
+        POPUP "未正式支持的原型功能 (Unsupported Protot&ypes)"
+        BEGIN
+            MENUITEM "圆弧 (&Arc)",                    "add farc"
+            MENUITEM SEPARATOR
+            MENUITEM "未正式支持的工具帮助 (Help on Unsupported Utilities)", "helpcmd -unsupported"
+        END
+#endif
+    END
+    POPUP "编辑 (&Edit)"
+    BEGIN
+        MENUITEM "撤销 (&Undo)",                       "undo"
+        MENUITEM "重做 (&Redo)",                       "redo"
+        MENUITEM SEPARATOR
+        MENUITEM "更改对象 (C&hange Objects)",             "change"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "修改宽度 (Change Width...)",             "tbx changewidth"
+#endif
+#ifdef NOTYET
+        MENUITEM "修改走线宽度 (Cline Change &Width)",         "cline change width"
+#endif
+        MENUITEM "对象属性 (&Object Properties)",          "property edit"
+        MENUITEM "IPC-2581 规范 (IPC&2581 Specs)",              "ipc spec edit"
+        MENUITEM "网络属性 (&Net Properties...)",          "net_properties"
+        MENUITEM SEPARATOR
+        MENUITEM "移动 (Mo&ve)",                       "move"
+        MENUITEM "复制 (&Copy)",                       "copy"
+        MENUITEM "粘贴 (P&aste)",                      "paste"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "跨设计复制 (Cross Copy...)",               "tbx crosscopy"
+#endif
+        MENUITEM "镜像 (M&irror)",                     "mirror"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "高级镜像 (Advanced Mirror...)",          "tbx advmirror"
+#endif
+        MENUITEM "旋转 (Ro&tate)",                     "spin"
+        MENUITEM "删除 (&Delete)",                     "delete"
+        MENUITEM SEPARATOR
+        MENUITEM "文字 (Te&xt)",                       "text edit"
+        MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "分割平面 (Split &Plane)",                "split plane create"
+        MENUITEM SEPARATOR
+#endif
+#ifndef _ORCAD_STANDARD
+        MENUITEM "网络连接顺序 (Net Schedu&le)",               "net schedule"
+        MENUITEM SEPARATOR
+#endif
+        POPUP "更多 (&More)"
+        BEGIN
+            MENUITEM "顶点 (&Vertex)",                 "vertex"
+            MENUITEM "删除顶点 (&Delete Vertex)",          "delete vertex"
+            MENUITEM "组 (&Groups)",                 "groupedit"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+            MENUITEM "为过孔分配网络 (Assign Net to Via...)",    "tbx changenet"
+#endif
+        END
+    END
+    POPUP "放置 (&Place)"
+    BEGIN
+        MENUITEM "手动放置元件 (&Components Manually...)",     "done;place manual;FORM plc_manual placement_list;FORM plc_manual categories Components by refdes"
+        MENUITEM "快速布局 (&Quickplace)",                 "quickplace"
+        MENUITEM "机械符号 (M&echanical Symbols...)",      "done;place manual;setwindow form.plc_manual;FORM plc_manual advanced_settings;FORM plc_manual library YES;FORM plc_manual placement_list;FORM plc_manual categories Mechanical symbols"
+        MENUITEM "制图符号 (Drawing &Symbols...)",         "done;place manual;setwindow form.plc_manual;FORM plc_manual advanced_settings;FORM plc_manual library YES;FORM plc_manual placement_list;FORM plc_manual categories Format symbols"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "自动布局 (&Autoplace)"
+        BEGIN
+            MENUITEM "参数 (&Parameters...)",          "place param"
+            MENUITEM "顶面网格 (&Top Grids)",              "place set topgrid"
+            MENUITEM "底面网格 (&Bottom Grids)",           "place set bottomgrid"
+            MENUITEM SEPARATOR
+            MENUITEM "设计 (&Design)",                 "place area design"
+            MENUITEM "布局分区 (&Room)",                   "place area room"
+            MENUITEM "窗口 (&Window)",                 "place area window"
+            MENUITEM "列表 (&List)",                   "place area list"
+        END
+        MENUITEM "交互式 (&Interactive)",                "place interactive"
+#endif
+        MENUITEM SEPARATOR
+#ifdef _ORCAD_PROFESSIONAL || _ORCAD_STANDARD
+        MENUITEM "FSP 工具 (&FSP...)",                     "place fsp"
+        MENUITEM SEPARATOR
+#endif
+        POPUP "交换 (S&wap)"
+        BEGIN
+            MENUITEM "引脚 (&Pins)",                   "swap pins"
+            MENUITEM "功能单元 (&Functions)",              "swap functions"
+            MENUITEM "元件 (&Components)",             "swap components"
+        END
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "自动交换 (A&utoswap)"
+        BEGIN
+            MENUITEM "参数 (&Parameters...)",          "swap param"
+            MENUITEM "设计 (&Design)",                 "swap area design"
+            MENUITEM "布局分区 (&Room)",                   "swap area room"
+            MENUITEM "窗口 (&Window)",                 "swap area window"
+            MENUITEM "列表 (&List)",                   "swap area list"
+        END
+#endif
+#ifndef _ORCAD_STANDARD || _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "过孔阵列 (&Via Array)",                  "via array"
+#endif
+#ifdef _allegro_option_prodtoolbox
+        MENUITEM "对齐到栅格 (Push to Grid...)",             "tbx push2grid"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM SEPARATOR
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "分配位号 (&Assign RefDes)",              "assign refdes"
+        MENUITEM SEPARATOR
+        MENUITEM "更新封装 (Up&date Symbols...)",          "refresh symbol"
+#endif
+   END
+
+   POPUP "布线 (&Route)"
+   BEGIN
+        MENUITEM "交互布线 (&Connect)",                    "add connect"
+        MENUITEM "滑移调整 (&Slide)",                      "slide"
+        MENUITEM "自定义平滑处理 (Cust&om Smooth)",              "custom smooth"
+#ifndef _ORCAD_STANDARD
+        MENUITEM "延时调节 (&Delay Tune)",                 "delay tune"
+#endif
+#ifndef _ORCAD_STANDARD
+        MENUITEM "相位调节 (P&hase Tune)",                 "phase_tune"
+#endif
+        MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "创建扇出 (Create &Fanout)",              "create fanout"
+#endif
+        MENUITEM "复制扇出 (Cop&y Fanout)",                "copy fanout"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "转换扇出 (Conver&t Fanout)"
+        BEGIN
+            MENUITEM "标记 (&Mark)",                   "mark fanout"
+            MENUITEM "清除标记 (&Unmark)",                 "unmark fanout"
+        END
+        POPUP "结构 (Structur&es)"
+        BEGIN
+            MENUITEM "创建 (&Create)",                 "create structure"
+            MENUITEM "放置 (&Place...)",               "place structure"
+            MENUITEM "替换过孔结构 (&Replace)",                "replace via structure"
+            MENUITEM "用结构替换过孔 (&Replace Via with Structure)", "replace via with structure"
+            MENUITEM "刷新 (Re&fresh...)",             "refresh via structure"
+            MENUITEM "重新定义 (Redef&ine)",               "redefine via structure"
+            MENUITEM "解除分组 (&Disband)",                "disband via structure"
+            MENUITEM "全部导出 (&Export All)",             "export all structures"
+        END
+#endif
+#ifdef _allegro_option_prodtoolbox || _ALLEGRO_ARTIST
+        MENUITEM SEPARATOR
+        MENUITEM "线圈设计器 (Coil Designer...)",            "tbx coildes"
+#endif
+#ifdef _allegro_option_prodtoolbox
+        MENUITEM "屏蔽布线工具 (Shield Router...)",            "tbx shieldroute"
+        MENUITEM "屏蔽生成器 (Shield Generator...)",         "tbx shieldgen"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC
+        MENUITEM SEPARATOR
+        POPUP "PCB 布线器 (&PCB Router)"
+        BEGIN
+            MENUITEM "对选定对象扇出 (&Fanout By Pick)",         "fanout_by_pick"
+            MENUITEM "对选定网络布线 (Route Net(s) By &Pick)",   "route_by_pick"
+#ifndef _ORCAD_STANDARD
+            MENUITEM "对选定对象切角 (&Miter By Pick)",          "miter_by_pick"
+            MENUITEM "取消选定对象切角 (&UnMiter By Pick)",        "unmiter_by_pick"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "对选定走线加长 (&Elongation By Pick)",     "elong_by_pick"
+#endif
+            MENUITEM SEPARATOR
+            MENUITEM "布线器检查 (Router C&hecks...)",       "specctra checks"
+            MENUITEM "优化飞线的 T 形分支 (Optimize Rat &Ts)",        "optimize_ts"
+            MENUITEM "自动布线 (Route &Automatic)",        "auto_route"
+            MENUITEM "自定义布线 (Route &Custom...)",        "custom_route"
+            MENUITEM "布线编辑器 (&Route Editor...)",        "specctra"
+#endif// _ORCAD_STANDARD
+        END
+#endif
+
+        POPUP "调整线宽与间距 (Resize/Respace)"
+        BEGIN
+#ifndef _ORCAD_STANDARD || _ORCAD_SIGRITY_ERC
+            MENUITEM "在挖空区之间调整走线间距 (Spread Between &Voids)",   "spread between voids"
+#endif
+            MENUITEM "加宽过孔之间的走线 (Via-Via Line Fattening...)", "line fattening"
+        END
+
+#ifdef _ORCAD_STANDARD
+        MENUITEM "删除泪滴 (D&elete Teardrop)",            "delete fillet"
+#ifdef enable_fixed_fillets
+        MENUITEM SEPARATOR
+        MENUITEM "锁定泪滴 (&Fix Teardrop)",               "fix_fillet"
+        MENUITEM "解除泪滴锁定 (&Unfix Teardrop)",             "unfix_fillet"
+#endif
+        MENUITEM SEPARATOR
+        MENUITEM "走线优化参数 (&Gloss Line Parameters)",      "gloss param"
+#endif
+#ifdef _ORCAD_PROFESSIONAL
+        POPUP "泪滴和渐变走线 (&Teardrop / Tapered Trace)"
+        BEGIN
+            MENUITEM "参数 (&Parameters...)",          "gloss param fillet"
+            MENUITEM "添加泪滴 (&Add Teardrop)",           "add fillet"
+            MENUITEM "删除泪滴 (D&elete Teardrop)",        "delete fillet"
+            MENUITEM "添加渐变宽度走线 (A&dd Tapered Trace)",      "add taper"
+            MENUITEM "删除渐变宽度走线 (De&lete Tapered Trace)",   "delete taper"
+#ifdef enable_fixed_fillets
+            MENUITEM SEPARATOR
+            MENUITEM "锁定泪滴 (&Fix Teardrop)",           "fix_fillet"
+            MENUITEM "解除泪滴锁定 (&Unfix Teardrop)",         "unfix_fillet"
+#endif
+        END
+        POPUP "优化走线 (&Gloss)"
+        BEGIN
+            MENUITEM "参数 (&Parameters...)",          "gloss param"
+            MENUITEM "设计 (&Design)",                 "gloss area design"
+            MENUITEM "布局分区 (&Room)",                   "gloss area room"
+            MENUITEM "窗口 (&Window)",                 "gloss area window"
+            MENUITEM "已高亮对象 (&Highlighted)",            "gloss area highlight"
+            MENUITEM "列表 (&List)",                   "gloss area list"
+        END
+#endif
+#ifndef disable_unsupported_menus
+#ifdef _ALLEGRO_ARTIST
+        MENUITEM SEPARATOR
+        POPUP "未正式支持的原型功能 (&Unsupported Prototypes)"
+        BEGIN
+            MENUITEM "添加射频走线 (Add RF Trace)",            "rf_add_trace"
+            MENUITEM "转换射频走线 (Convert RF Trace)",        "rf_convert_trace"
+        END
+#endif  // _ALLEGRO_ARTIST
+#endif  // disable_unsupported_menus
+   END
+
+    POPUP "铜皮 (&Shape)"
+    BEGIN
+        MENUITEM "多边形 (&Polygon)",                    "shape add"
+        MENUITEM "矩形 (&Rectangular)",                "shape add rect"
+        MENUITEM "圆形 (&Circular)",                   "shape add circle"
+        MENUITEM SEPARATOR
+        MENUITEM "选择铜皮或隔离区、开腔 (&Select Shape or Isolation/Cavity)", "shape select"
+        MENUITEM SEPARATOR
+        POPUP "手动隔离或开腔 (Manual &Isolation/Cavity)"
+        BEGIN
+            MENUITEM "多边形 (&Polygon)",                "shape void polygon"
+            MENUITEM "矩形 (&Rectangular)",            "shape void rectangle"
+            MENUITEM "圆形 (Circ&ular)",               "shape void circle"
+            MENUITEM "删除 (&Delete)",                 "shape void delete"
+            MENUITEM "按元素挖空 (&Element)",                "shape void element"
+            MENUITEM "移动 (&Move)",                   "shape void move"
+            MENUITEM "复制 (&Copy)",                   "shape void copy"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "编辑边界 (Edit &Boundary)",              "shape edit boundary"
+        MENUITEM "删除未连接铜 (&Delete Unconnected Copper)",  "island_delete"
+        MENUITEM "合并铜皮 (Merge S&hapes)",               "shape merge shapes"
+#ifdef _ALLEGRO_DESIGNER || _ORCAD_PROFESSIONAL
+        MENUITEM "创建包围边界 (Create Bounding Shape)",       "create bounding shape"
+#endif
+        MENUITEM SEPARATOR
+        POPUP "铜皮布尔运算 (S&hape Operations)"
+        BEGIN
+            MENUITEM "并集 (&OR)",                     "shape operations or"
+            MENUITEM "交集 (&AND)",                    "shape operations and"
+            MENUITEM "差集 (AND&NOT)",                 "shape operations andnot"
+            MENUITEM "对称差集 (&XOR)",                    "shape operations xor"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "更改铜皮类型 (Change Shape &Type)",          "shape change type"
+        MENUITEM "跨层复制 (&Z-Copy)",                     "zcopy shape"
+        MENUITEM "检查铜皮 (Ch&eck Shapes)",               "shape check"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        POPUP "铜皮实用工具 (Shape Utilities)"
+        BEGIN
+            MENUITEM "布尔运算 (Boolean...)",                  "tbx shapeutils boolean"
+            MENUITEM "高级优先级控制 (Advance Priority Control...)", "tbx shapeutils prio"
+        END
+#endif
+#ifndef _ORCAD_SIGRITY_ERC
+        MENUITEM SEPARATOR
+        MENUITEM "由线段创建铜皮 (Create Shape From &Lines)",    "compose shape"
+        MENUITEM "由铜皮创建线段 (Create Lines &From Shape)",    "decompose shape"
+#endif
+        MENUITEM SEPARATOR
+        MENUITEM "全局动态铜皮参数 (&Global Dynamic Parameters...)", "shape global param"
+        MENUITEM "层动态铜皮参数 (&Layer Dynamic Parameters...)", "shape layer param"
+    END
+    POPUP "检查 (&Check)"
+    BEGIN
+        MENUITEM "设计状态 (Design &Status...)",           "status"
+        MENUITEM SEPARATOR
+        MENUITEM "元素 (&Elements...)",                "show element"
+        MENUITEM "测量 (&Measure)",                    "show measure"
+        MENUITEM "属性 (&Properties...)",              "show property"
+        MENUITEM SEPARATOR
+        MENUITEM "约束 (&Constraints...)",             "cns show"
+        MENUITEM SEPARATOR
+        MENUITEM "更新设计规则检查 (DRC &Update)",                 "drc update"
+        MENUITEM "设计规则检查窗口 (DRC &Window)",                 "drc window"
+#ifdef _ORCAD_SIGRITY_ERC
+        MENUITEM "查看寄生参数 (P&arasitic)",                  "show parasitic"
+#endif
+        MENUITEM SEPARATOR
+        POPUP "豁免设计规则违规项 (Waive &DRCs)"
+        BEGIN
+            MENUITEM "豁免违规项 (&Waive)",                  "waive drc"
+            MENUITEM "显示已豁免的 DRC (&Show)",                   "show waived drcs"
+            MENUITEM "隐藏已豁免的 DRC (&Blank)",                  "blank waived drcs"
+            MENUITEM "还原 (&Restore)",                "restore waived drc"
+            MENUITEM "全部恢复 (Restore &All)",            "restore waived drcs"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "数据库检查 (&Database Check...)",          "dbdoctor"
+    END
+#ifdef _ORCAD_SIGRITY_ERC
+    POPUP "分析 (A&nalyze)"
+    BEGIN
+        MENUITEM "工作流管理器 (Workflow Manager)",            "simulation workflow"
+        MENUITEM SEPARATOR
+        MENUITEM "电气和原理图规则检查 (ERC - SRC)",                   "spdif traceimpedance"
+#ifdef _SIGRITYSI_OPTION_PWRAWRSI || _SPDGEN
+        MENUITEM "SPEED2000 时域仿真 (&SPEED2000...)",               "spdif speed2000"
+#endif
+
+#ifdef _SIGRITYSI_OPTION_PWRAWRSI || _SIGRITYSI_OPTION_SERIALLNKSI || _PowerSI || _3DEM
+        MENUITEM "PowerSI 电源与信号完整性分析 (Po&werSI...)",                 "spdif powersi"
+        MENUITEM "三维电磁分析 (&3D-EM...)",                   "spdif 3d_em"
+        MENUITEM "Clarity 三维布局 (&Clarity 3D Layout...)",       "spdif clarity3dlayout"
+#endif
+
+#ifdef _PowerDC
+        MENUITEM "PowerDC 直流电源分析 (Power&DC...)",                 "spdif powerdc"
+#endif
+#ifdef _OptimizePI
+        MENUITEM "OptimizePI 电源完整性优化 (Opti&mizePI...)",              "spdif optimizepi"
+#endif
+    END
+#endif
+
+#ifdef _ORCAD_PROFESSIONAL || _ORCAD_SI
+    POPUP "分析 (A&nalyze)"
+    BEGIN
+#ifdef _ORCAD_PROFESSIONAL
+        MENUITEM "工作流管理器 (Workflow Manager)",            "simulation workflow"
+        MENUITEM SEPARATOR
+#endif
+        MENUITEM "模型浏览器 (Model &Browser...)",           "signal library"
+        MENUITEM "分配模型 (&Model Assignment...)",        "signal model"
+        MENUITEM "导出或刷新模型 (Model &Dump/Refresh)",         "signal model refresh"
+        MENUITEM "首选项 (&Preferences)",                "signal prefs"
+    END
+#endif
+
+    POPUP "工具 (&Tools)"
+    BEGIN
+        POPUP "焊盘栈 (&Padstack)"
+        BEGIN
+            MENUITEM "修改设计内焊盘栈 (Modify &Design Padstack...)",  "padeditdb"
+            MENUITEM "修改库焊盘栈 (Modify &Library Padstack...)", "padeditlib"
+            MENUITEM "替换焊盘栈 (&Replace...)",             "replace padstack"
+            MENUITEM "编辑组 (&Group Edit...)",          "multpadedit"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "刷新 (Re&fresh...)",             "refresh padstack"
+#endif
+        END
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "焊盘栈查找器 (Padstack Finder...)",          "tbx findpadstack"
+        MENUITEM "快速编辑符号 (Quick Symbol Edit...)",        "tbx quicksymedit"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "焊盘 (P&ad)"
+        BEGIN
+            MENUITEM "边界 (&Boundary)",               "editpad boundary"
+            MENUITEM "还原 (&Restore)",                "editpad restore"
+            MENUITEM "全部恢复 (Restore &ALL)",            "editpad restore all"
+        END
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "推导连接关系 (&Derive Connectivity...)",     "derive connectivity"
+#ifndef _ORCAD_STANDARD
+        MENUITEM "金属用量报告 (M&etal Usage Report...)",      "metal usage report"
+#endif
+        MENUITEM SEPARATOR
+        MENUITEM "导入文件管理器 (Import File Manager...)",      "import file manager"
+        MENUITEM SEPARATOR
+        MENUITEM "机械 CAD 协作 (MCAD Collaboration...)",       "ecadmcad"
+        MENUITEM SEPARATOR
+#endif
+#ifndef _orcad_standard
+        MENUITEM "提取拓扑 (Topology E&xtract...)",        "topology template"
+#endif
+        MENUITEM "设计规则检查浏览器 (DRC &Browser)",                "browse drcs"
+#ifdef _allegro_option_prodtoolbox
+        MENUITEM "Z 向设计规则检查 (Z-DRC...)",                    "tbx zdrc"
+        MENUITEM "导电阳极丝检查 (CAF...)",                      "tbx cafdrc"
+#endif
+        MENUITEM SEPARATOR
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "PCB 设计比较 (PCB Design Compare...)",       "tbx descompare"
+#endif
+        MENUITEM "比较工艺文件 (&Technology File Compare...)", "techfile compare"
+        //        MENUITEM "Documentation Editor", "command name unknown"
+        //        MENUITEM "Library Builder",   "command name unknown"
+#ifdef _ORCAD_SIGRITY_ERC
+#ifdef _SPDGEN || _PowerSI || _3DEM || _PowerDC || _OptimizePI || _SystemSI_Serial_IIC || _SystemSI_Parallel_IIC || _BroadbandSPICE || _T2B
+        MENUITEM SEPARATOR
+#endif
+#ifdef _SIGRITYSI_OPTION_PWRAWRSI || _SPDGEN
+        MENUITEM "SPEED2000 时域仿真 (&SPEED2000...)",               "signal speed2000"
+#endif
+#ifdef _SIGRITYSI_OPTION_PWRAWRSI || _SIGRITYSI_OPTION_SERIALLNKSI || _PowerSI || _3DEM
+        MENUITEM "PowerSI 电源与信号完整性分析 (Po&werSI...)",                 "signal powersi"
+        MENUITEM "三维电磁分析 (&3D-EM...)",                   "signal 3d_em"
+#endif
+#ifdef _PowerDC
+        MENUITEM "PowerDC 直流电源分析 (Power&DC...)",                 "signal powerdc"
+#endif
+#ifdef _OptimizePI
+        MENUITEM "OptimizePI 电源完整性优化 (Opti&mizePI...)",              "signal optimizepi"
+#endif
+#ifdef _SIGRITYSI_OPTION_PWRAWRSI || _SystemSI_Serial_IIC || _SystemSI_Parallel_IIC
+        MENUITEM "SystemSI 并行总线分析 (SystemSI-P&BA...)",            "signal systemsi pba"
+#endif
+#ifdef _SIGRITYSI_OPTION_SERIALLNKSI || _SystemSI_Serial_IIC || _SystemSI_Parallel_IIC
+        MENUITEM "SystemSI 串行链路分析 (SystemSI-S&LA...)",            "signal systemsi sla"
+#endif
+#ifdef _SIGRITYSI_OPTION_PWRAWRSI || _BroadbandSPICE
+        MENUITEM "宽带 SPICE (Broadband SPI&CE...)",         "signal broadband spice"
+#endif
+#ifdef    _SIGRITYSI_OPTION_PWRAWRSI || _T2B
+        MENUITEM "T2B 模型转换 (&T2B...)",                     "signal t2b"
+#endif
+#endif
+#ifdef allegro_procedures_enable
+        MENUITEM SEPARATOR
+        MENUITEM "InspectAR 操作流程 (InspectAR Procedures...)",     "procedures"
+#endif
+        MENUITEM SEPARATOR
+        POPUP "更多 (&More)"
+        BEGIN
+            MENUITEM "文件管理器 (&File Manager...)",        "filemgr"
+            MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "比较设计 (Design &Compare...)",      "design compare"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "数据库历史记录 (Data&base History...)",    "db diary"
+#endif
+            MENUITEM "环境变量 (&Env Variables...)",       "set"
+            MENUITEM "命令别名与功能键 (&Aliases/Function Keys...)", "alias"
+            MENUITEM "键盘命令 (&Keyboard Commands...)",   "helpcmd"
+            MENUITEM "OpenGL 状态 (&OpenGL Status...)",       "opengl report"
+            MENUITEM SEPARATOR
+            MENUITEM "已用许可证 (&Licenses Used...)",       "license_use"
+            MENUITEM "鼠标手势编辑器 (&Stroke Editor...)",       "stroke editor"
+        END
+    END
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+   POPUP "制造输出 (&Manufacture)"
+   BEGIN
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "尺寸标注环境 (&Dimension Environment)",      "dimension edit"
+#endif
+        POPUP "工程制图 (Draftin&g)"
+        BEGIN
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "线型 (&LineFont)",               "linefont"
+            MENUITEM SEPARATOR
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "倒角 (Cha&mfer)",                "draft chamfer"
+            MENUITEM "圆角 (&Fillet)",                 "draft fillet"
+            MENUITEM SEPARATOR
+            MENUITEM "创建局部详图 (Create &Detail)",          "create detail"
+            MENUITEM SEPARATOR
+#endif
+            MENUITEM "延伸线段 (&Extend Segments)",        "extend segments"
+            MENUITEM "修剪线段 (&Trim Segments)",          "trim segments"
+            MENUITEM "连接线段 (&Connect Lines)",          "connect lines"
+            MENUITEM SEPARATOR
+            MENUITEM "添加平行线 (Add &Parallel Line)",      "add parallel line"
+            MENUITEM "添加垂线 (&Add Perpendicular Line)", "add perp line"
+            MENUITEM "添加切线 (Add Tan&gent Line)",       "add tangent line"
+            MENUITEM SEPARATOR
+            MENUITEM "沿线删除 (Delete &By Line)",         "delete by line"
+            MENUITEM "按矩形区域删除 (Delete By &Rectangle)",    "delete by rectangle"
+            MENUITEM SEPARATOR
+            MENUITEM "偏移复制 (&Offset Copy)",            "offset copy"
+            MENUITEM "偏移移动 (Off&set Move)",            "offset move"
+            MENUITEM "相对复制 (Relative Cop&y)",          "relative copy"
+            MENUITEM "相对移动 (Relative Mo&ve)",          "relative move"
+        END
+
+#ifdef _ORCAD_PROFESSIONAL
+        MENUITEM SEPARATOR
+        MENUITEM "背钻 (&Backdrill...)",               "backdrill setup"
+        MENUITEM SEPARATOR
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM SEPARATOR
+        MENUITEM "自定义钻孔表 (C&ustomize Drill Table...)",   "ncdrill customization"
+        MENUITEM "创建钻孔表 (&Create Drill Table...)",      "ncdrill legend"
+        MENUITEM SEPARATOR
+        MENUITEM "层叠截面图 (Cross Section C&hart...)",     "xsection_chart"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "高级层叠图表 (Advanced Cross Section Chart...)", "tbx xsecgen"
+#endif
+        MENUITEM SEPARATOR
+#endif
+#ifdef _ORCAD_STANDARD
+        MENUITEM "自动重编位号 (Auto Rename Re&fdes...)",      "rename param"
+#endif
+#ifndef _ORCAD_STANDARD || _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "自动重编位号 (Auto R&ename Refdes)"
+        BEGIN
+            MENUITEM "重命名 (&Rename...)",              "rename param"
+            MENUITEM "设计 (&Design)",                 "rename area design"
+            MENUITEM "布局分区 (R&oom)",                   "rename area room"
+            MENUITEM "窗口 (&Window)",                 "rename area window"
+            MENUITEM "列表 (&List)",                   "rename area list"
+        END
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "丝印 (&Silkscreen...)",              "silkscreen param"
+#endif
+#ifdef _allegro_option_prodtoolbox
+        MENUITEM "丝印规则检查 (Silkscreen DRC...)",           "tbx silkscreen"
+#endif
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "调整标签 (Label Tune...)",               "tbx labeltune"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM SEPARATOR
+        MENUITEM "工艺补铜 (Thie&ving)",                   "thieving"
+        MENUITEM "裁切标记 (Cut Mar&ks...)",               "cut marks"
+        MENUITEM "铜皮排气孔 (Shape De&gassing...)",         "degas"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        POPUP "条码生成器 (Barcode Generator)"
+        BEGIN
+            MENUITEM "Code 39/128 条码 (Code 39/128...)",          "tbx barcode linear"
+            MENUITEM "二维码 (QR Code...)",              "tbx barcode matrix"
+            MENUITEM "Data Matrix 二维码 (Datamatrix...)",           "tbx barcode datamatrix"
+        END
+#endif
+#endif
+        MENUITEM SEPARATOR
+        MENUITEM "创建测试样条 (&Create Coupons)",             "create coupons"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM SEPARATOR
+        POPUP "测试点 (&Test Points)"
+        BEGIN
+#ifndef _ORCAD_STANDARD
+            MENUITEM "自动 (&Automatic...)",           "testprep automatic"
+#endif
+            MENUITEM "手动 (&Manual)",                 "testprep manual"
+            MENUITEM "属性 (&Properties...)",          "testprep properties"
+            MENUITEM "锁定或解锁测试点 (&Fix/Unfix Test Points...)", "testprep fix"
+            MENUITEM "创建测试点治具 (&Create TP Fixture...)",   "testprep createfixture"
+            MENUITEM "密度检查 (&Density Check...)",       "testprep density"
+            MENUITEM "重新排序 (&Resequence...)",          "testprep resequence"
+            MENUITEM "参数 (Param&eters...)",          "testprep prmed"
+#ifdef _allegro_option_prodtoolbox
+            MENUITEM "高级测试点检查 (Advanced Testpoint Check...)", "tbx advtpcheck"
+#endif
+        END
+#endif
+    END
+#endif
+    POPUP "导出 (E&xport)"
+    BEGIN
+        MENUITEM "IPC-2581 制造数据 (IPC-25&81...)",                "ipc2581 out"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "Gerber 参数 (Gerber &Parameters...)",       "artwork;FORM film_control general_parameters"
+        MENUITEM "Gerber 光绘 (&Gerber...)",                  "artwork"
+        MENUITEM "数控加工参数 (&NC Parameters...)",           "ncdrill param"
+        MENUITEM "数控钻孔 (NC &Drill...)",                "nctape_full"
+        MENUITEM "数控铣削 (NC Ro&ute...)",                "ncroute"
+        MENUITEM "ODB++ 制造数据 (&ODB++ Inside...)",            "odb_out"
+        MENUITEM SEPARATOR
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox || _ALLEGRO_ARTIST
+        MENUITEM "后处理 (Post Processing...)",          "tbx postproc"
+#endif
+        MENUITEM "IPC-356 测试网表 (&IPC-356...)",                 "ipc356 out"
+        MENUITEM SEPARATOR
+        MENUITEM "贴片坐标数据 (Pi&ck/Place Data...)",         "plctxt out"
+        MENUITEM "导入 FABMaster (&FABMaster)",                  "fabmaster out"
+        MENUITEM SEPARATOR
+        MENUITEM "测试点数控钻孔 (&Test Point NC Drill)",        "testprep ncdrill"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM SEPARATOR
+        MENUITEM "PDF 文档 (&PDF...)",                     "pdf out"
+#endif
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "批量绘图 (Batch Plot...)",               "tbx batchplot"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC
+        MENUITEM SEPARATOR
+        POPUP "机械 CAD (MC&AD)"
+        BEGIN
+            MENUITEM "DXF 图形交换 (D&XF...)",                 "dxf out"
+            MENUITEM "IDF 机电交换 (&IDF...)",                 "idf out"
+#ifndef _ORCAD_SI
+            MENUITEM "IDX 机电交换 (I&DX...)",                 "idx out"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+            MENUITEM "可缩放矢量图 (Scalable Vector Graphics...)", "tbx svgexport"
+#endif
+            MENUITEM "STEP 三维模型 (&STEP...)",                "step out"
+#ifndef __unix || _ALLEGRO_ARTIST
+            MENUITEM "Creo View 查看器 (Creo &View...)",           "export creoview"
+#endif
+#endif
+#ifdef __unix
+            MENUITEM "InterComm 接口 (&InterComm...)",           "icm_out"
+#endif
+        END
+#endif    // _ORCAD_SIGRITY_ERC
+        MENUITEM SEPARATOR
+#ifdef _allegro_option_prodtoolbox
+        MENUITEM "掩膜生成器 (Mask Generator...)",           "tbx genmask"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        POPUP "装配变体 (&Variants)"
+        BEGIN
+            MENUITEM "生成装配图 (Create &Assembly Drawing...)",  "variant assembly"
+            MENUITEM "生成物料清单 (Create &Bill of Materials...)", "variant bom"
+        END
+        MENUITEM SEPARATOR
+#endif
+#ifdef _allegro_option_prodtoolbox
+        POPUP "变体文档管理器 (Variant Document Manager)"
+        BEGIN
+            MENUITEM "变体装配 (Variant Assembly...)",     "tbx variassy"
+            MENUITEM "变体物料清单 (Variant BOM...)",          "tbx varibom"
+        END
+        MENUITEM "装配变体三维视图 (Variants 3D...)",     "tbx var3d"
+#endif
+#ifdef _ORCAD_PROFESSIONAL || _ALLEGRO_DESIGNER
+        MENUITEM "制造拼板工具 (Fab Panelization Tool...)",    "tbx panelize"
+#endif
+#ifdef _allegro_option_prodtoolbox
+        MENUITEM "数控拼板铣边 (NC Panel Route)",              "tbx ncedit"
+#endif
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+        MENUITEM "板边电镀 (Edge Plating)",                "tbx edgeplate"
+#endif
+        POPUP "快速报告 (Quick Reports)"
+        BEGIN
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+            MENUITEM "焊盘栈使用报告 (Padstack Usage Report...)", "tbx padusage"
+#endif
+            MENUITEM "报告 (Reports...)", "reports"
+        END
+        MENUITEM "报告 (&Reports)",   "reports"
+        MENUITEM SEPARATOR
+        MENUITEM "反标网表 (&Back Annotation Netlist...)", "feedback"
+        MENUITEM SEPARATOR
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+        MENUITEM "剪贴板 (&Clipboard)",                  "clpcopy"
+        MENUITEM SEPARATOR
+#endif
+        POPUP "更多 (&More)"
+        BEGIN
+            MENUITEM "颜色和板级参数 (Color/&Board Parameters...)", "param out"
+            MENUITEM "工艺文件 (&Techfile...)",            "techfile out"
+            MENUITEM "库 (&Libraries...)",           "dlib"
+#ifdef _allegro_option_prodtoolbox || _orcad_option_prodtoolbox
+            MENUITEM "PCB 库绘图 (PCB Library Plot...)",     "tbx pcblibplot"
+#endif
+            MENUITEM SEPARATOR
+            MENUITEM "带属性的网表 (&Netlist w/ Properties...)","netout"
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "标注 (Ann&otations...)",         "annotation out"
+#endif
+#ifndef _ORCAD_STANDARD
+            MENUITEM "布线器 (&Router...)",              "specctra_out"
+#endif
+#ifndef _ORCAD_SIGRITY_ERC || _ORCAD_SI
+            MENUITEM "IPF 绘图数据 (I&PF...)",                 "create plot"
+#endif
+#ifdef _ORCAD_PROFESSIONAL
+            MENUITEM "封装符号表 (&Symbol Spreadsheet...)",  "symbol to spreadsheet"
+#endif
+#ifdef _ORCAD_PROFESSIONAL
+            MENUITEM SEPARATOR
+            MENUITEM "引脚延时 (&Pin Delay...)",           "pin_delay out"
+#endif
+            MENUITEM SEPARATOR
+            MENUITEM "另存为旧版设计 (&Down Rev Design...)",     "downrev"
+            MENUITEM "精简设计 (Strip Desi&gn...)",        "strip_design"
+        END
+    END
+    POPUP "帮助 (&Help)"
+    BEGIN
+        MENUITEM "文档 (&Documentation)",              "cdsdoc allegro allegrolaunch"
+        MENUITEM "新增功能 (&What's New)",                 "cdsdoc allegro AllegroPN"
+        MENUITEM "搜索 (&Search...)",                  "cdsdoc_search"
+        MENUITEM "消息详情 (&Message Detail)",             "smi_message_detail"
+        POPUP "网络资源 (&Web Resources)"
+        BEGIN
+            MENUITEM "在线支持 (&Online Support)",         "http http://support.cadence.com"
+            MENUITEM "用户社区 (&Community)",              "http http://community.cadence.com"
+            MENUITEM "在线协作 (&Web Collaboration)",      "http http://cdns.webex.com"
+            MENUITEM "培训 (&Training)",               "http http://www.cadence.com/training/pages/default.aspx"
+            MENUITEM SEPARATOR
+            MENUITEM "PCB 论坛 (&PCB Forum)",              "http http://www.cadence.com/community/pcb"
+            MENUITEM "视频 (&Videos)",                 "http https://www.youtube.com/user/TeamAllegro"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "关于 (&About...)",                   "about"
+    END
+END

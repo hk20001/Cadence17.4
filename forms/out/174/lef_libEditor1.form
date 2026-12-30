@@ -1,0 +1,174 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 53 27
+HEADER  "IC 库管理器" 
+
+POPUP <LEFLIBPOPUP>"""".
+
+TILE
+
+GROUP "Library Based on:" library_source
+GLOC 2 0
+GSIZE 50 4
+
+FIELD die_abstract_lib
+FLOC 3 2
+CHECKLIST "Die Abstract" "radio"
+ENDFIELD
+
+FIELD lef_lib
+FLOC 25 2
+CHECKLIST "LEF 库" "radio"
+ENDFIELD
+
+ENDGROUP
+
+GROUP " 文件名 "
+INFO library_type_file 40
+GLOC 2 4
+GSIZE 50 7
+ENDGROUP
+
+TEXT "当前目录:"
+TLOC 4 6
+ENDTEXT
+
+TEXT ""
+TLOC 17 6
+INFO libFileDir 32
+ENDTEXT
+
+TEXT "文件名:"
+TLOC 4 8
+ENDTEXT
+
+FIELD libFilePath
+FLOC 12 8
+STRFILLIN 25 45
+ENDFIELD
+
+FIELD llf_select
+FLOC  40 8
+MENUBUTTON "浏览(&B)" 10 3
+ENDFIELD
+
+    GROUP " 元件库设置 "
+    GLOC 2 11
+    GSIZE 50 32
+    ENDGROUP
+
+    GROUP "Current library from Library Definition file"
+    GLOC 3 13
+    GSIZE 48 6
+    ENDGROUP
+
+    FIELD lef_library
+    FLOC 5 16
+    ENUMSET 17
+    POP "LEFLIBPOPUP"
+    ENDFIELD
+
+    FIELD add_lib
+    FLOC 28 16
+    MENUBUTTON "添加(&A)" 10 3
+    ENDFIELD
+
+    FIELD remove_lib
+    FLOC 40 16
+    MENUBUTTON "移除(&R)" 10 3
+    ENDFIELD
+
+    GROUP " LEF文件 "
+    GLOC 3 19
+    GSIZE 48 23
+    ENDGROUP
+
+    FIELD lefpath
+    FLOC 5 21
+    LIST "" 33 6
+    ENDFIELD
+
+    FIELD up_file
+    FLOC 40 21
+    MENUBUTTON "" 10 3
+    BITMAP arrow_up.bmp
+    ENDFIELD
+
+    FIELD down_file
+    FLOC 40 24
+    MENUBUTTON "" 10 3
+    BITMAP arrow_down.bmp
+    ENDFIELD
+
+    FIELD add_file
+    FLOC 40 27
+    MENUBUTTON "添加(&D)" 10 3
+    ENDFIELD
+
+    FIELD remove_file
+    FLOC 40 30
+    MENUBUTTON "移除(&E)" 10 3
+    ENDFIELD
+
+    FIELD relativePathCheckBox
+    FLOC 5 31
+    CHECKLIST "Use LEF file path relative to LDF file"
+    ENDFIELD
+
+    GROUP " CML设置 "
+    GLOC 4 33
+    GSIZE 46 8
+    ENDGROUP
+
+    TEXT "文件名:"
+    TLOC 6 36
+    ENDTEXT
+
+    TEXT "dieU1.cml"
+    TLOC 15 36
+    INFO cmlFileName 21
+    ENDTEXT
+
+    FIELD cmlOptions
+    FLOC 38 35
+    MENUBUTTON "选项(&O)..." 11 3
+    ENDFIELD
+
+    TEXT "状态:"
+    TLOC 6 38
+    ENDTEXT
+
+    TEXT ""
+    TLOC 15 38
+    INFO cmlFileStatus 23
+    ENDTEXT
+
+    FIELD create_cml
+    FLOC 38 38
+    MENUBUTTON "自动创建" 11 3
+    ENDFIELD
+
+    FIELD remove_cml
+    FLOC 38 38
+    MENUBUTTON "移除" 11 3
+    ENDFIELD
+    
+    FIELD OK
+    FLOC 8 44
+    MENUBUTTON "&OK" 11 3
+    ENDFIELD
+ 
+#    FIELD Cancel
+#    FLOC 22 43
+#    MENUBUTTON "&Cancel" 11 3
+#    ENDFIELD
+
+    FIELD Help
+    FLOC 36 44
+    MENUBUTTON "帮助(&H)" 11 3
+    ENDFIELD
+
+ENDTILE
+
+ENDFORM

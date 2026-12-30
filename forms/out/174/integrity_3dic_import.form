@@ -1,0 +1,78 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 44 18
+HEADER "Integrity 3D-IC Import"
+
+POPUP <INTEGRITY_DESIGN_POPUP> "" "".
+
+TILE
+
+TEXT "Hierarchy Design Level:"
+TLOC 1 1
+ENDTEXT
+
+FIELD integrity_design_level
+FLOC 3 3
+ENUMSET 35
+POP "INTEGRITY_DESIGN_POPUP"
+ENDFIELD
+
+FIELD integrity_tech_file_import
+FLOC 1 5
+CHECKLIST "工艺文件:"
+ENDFIELD
+
+FIELD integrity_tech_file
+FLOC 3 7
+STRFILLIN 32 2048
+ENDFIELD
+
+FIELD integrity_tech_browse
+FLOC 36 7
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+GROUP "更新数据"
+GLOC 1 9
+GSIZE 37 10
+ENDGROUP
+
+FIELD integrity_update_symbols
+FLOC 3 10
+CHECKLIST "符号定义"
+ENDGROUP
+
+FIELD integrity_update_padstacks 
+FLOC 3 12
+CHECKLIST "焊盘栈定义"
+ENDGROUP
+
+FIELD integrity_update_placement
+FLOC 3 14
+CHECKLIST "元件放置"
+ENDFIELD
+
+FIELD integrity_update_physical
+FLOC 3 16
+CHECKLIST "布线"
+ENDFIELD
+
+FIELD done
+FLOC 1 19
+MENUBUTTON "确定" 8 2
+ENDFIELD
+
+FIELD cancel
+FLOC 11 19
+MENUBUTTON "取消" 8 2
+ENDFIELD
+
+FIELD help
+FLOC 30 19
+MENUBUTTON "帮助" 8 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

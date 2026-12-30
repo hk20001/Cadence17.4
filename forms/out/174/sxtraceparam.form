@@ -1,0 +1,128 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 130 50
+HEADER "视图走线模型参数"
+
+POPUP <mnamePOP> "电阻""Resistance","电感""Inductance",\
+"电导""Conductance","电容""Capacitance",\
+"阻抗""Impedance","导纳""Admittance",\
+"速度""Velocity","延时""Delay".
+POPUP <mfreqPOP> "0""0".
+
+ACTIVEFIELD "done"
+
+TILE
+
+GROUP "叠层图例"
+GLOC 1 0
+GSIZE 128 16
+ENDGROUP
+
+FIELD legend
+THUMBNAIL strip5.bmp
+FLOC 34 2
+FSIZE 62 13
+FGROUP "Cross Section Legend"
+ENDFIELD
+
+GROUP "参数数值"
+GLOC 1 16
+GSIZE 128 13
+ENDGROUP
+
+GRID pgrid
+FLOC 2 18
+FSIZE 126 11
+FGROUP "Parameter Values"
+OPTIONS HLINES VLINES USERSIZE
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D
+ENDGHEAD
+GHEAD SIDE
+OPTIONS NUMBER 3D
+HEADSIZE 4
+ENDGHEAD
+ENDGRID
+
+GROUP "Field Solution Results"
+GLOC 1 29
+GSIZE 128 19
+ENDGROUP
+
+FIELD UseCustomFreq
+FLOC 6 31
+CHECKLIST "使用自定义频率:"
+FGROUP "Field Solution Results"
+ENDFIELD
+
+FIELD cutoffFreq
+FLOC 35 31
+FGROUP "Field Solution Results"
+STRFILLIN 8 40
+ENDFIELD
+
+TEXT "单位: "
+TLOC 6 34
+TGROUP "Field Solution Results"
+ENDTEXT
+
+TEXT
+TLOC 13 34
+INFO matrixUnits 16
+TGROUP "Field Solution Results"
+ENDTEXT
+
+TEXT "矩阵:"
+TLOC 54 31
+TGROUP "Field Solution Results"
+ENDTEXT
+
+FIELD matrixName
+FLOC 65 31
+FGROUP "Field Solution Results"
+ENUMSET 18
+POP "mnamePOP"
+ENDFIELD
+
+TEXT "频率:"
+TLOC 54 33
+TGROUP "Field Solution Results"
+ENDTEXT
+
+FIELD matrixFreq
+FLOC 65 33
+FGROUP "Field Solution Results"
+ENUMSET 18
+POP "mfreqPOP"
+ENDFIELD
+
+GRID fsgrid
+FLOC 2 36
+FSIZE 126 12
+FGROUP "Field Solution Results"
+OPTIONS HLINES VLINES 
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D
+ENDGHEAD
+GHEAD SIDE
+OPTIONS NUMBER 3D
+HEADSIZE 4
+ENDGHEAD
+ENDGRID
+
+FIELD done
+FLOC 2 49
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 71 49
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

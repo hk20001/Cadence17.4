@@ -1,0 +1,66 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/rename.form,v 1.11 1999/12/06 09:53:19 fxf Prealpha $ 
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 41 14
+HEADER "重命名位号"
+
+MESSAGE NON_ALPHA_NUM 1 "Character(s) not alpha or numeric"
+MESSAGE MALLOC_ERROR 1 "Unable to allocate memory"
+
+ACTIVEFIELD "rename_all"
+
+TILE
+FIELD use_placement_grid
+FLOC 4 3
+CHECKLIST "用户定义网格" "grid_group"
+ENDFIELD
+
+FIELD use_default_grid
+FLOC 4 5
+CHECKLIST "使用默认网格" "grid_group"
+ENDFIELD
+
+FIELD rename_all
+FLOC 4 8
+CHECKLIST "Rename all components"
+ENDFIELD
+
+FIELD attach_property
+FLOC 1 11
+MENUBUTTON "Attach property, components..." 18 3
+ENDFIELD
+
+FIELD more
+FLOC 11 15
+MENUBUTTON "设置..." 9 3
+ENDFIELD
+
+FIELD rename
+FLOC 1 15
+MENUBUTTON "重命名" 9 3
+ENDFIELD
+
+FIELD close
+FLOC 1 18
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 11 18
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 24 18
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "网格规格"
+GLOC 1 1
+GSIZE 32 6
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

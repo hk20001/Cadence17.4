@@ -1,0 +1,203 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 56 38
+HEADER "DFA审核设置"
+
+POPUP <POPUP2>"符号范围""1","焊盘""2".
+
+POPUP <POPUP4>"符号范围""1","焊盘""2".
+
+POPUP <POPUP6>"符号范围""1","焊盘""2".
+
+POPUP <POPUP8>"符号范围""1","焊盘""2".
+
+POPUP <POPUP_FILTER>"任意""Any","符号""Symbol","器件类型""DevType","位号""RefDes","属性""Property".
+
+POPUP <POPUP_PINFILTER>"任意""Any","引脚类型""Pin Type","属性""Property".
+
+POPUP <POPUP_LAYER>"顶部""TOP","底部""BOTTOM","任一""Either".
+ 
+POPUP <POPUP_SPACING_LAYER>"两者""BOTH","顶部""TOP","底部""BOTTOM".
+
+POPUP <POPUP_EDGE>"任意""Any","左侧""Left","右侧""Right","顶部""Top","底部""Bottom","板面""Side","结束""End".
+
+POPUP <POPUP_SUBCLASS>"PLACE_BOUND""PLACE_BOUND","装配""ASSEMBLY".
+
+POPUP <POPUP_METHOD>"IPC-CM-770A""IPC-CM-770A","MIL-STD-275C""MIL-STD-275C","By List""By List".
+
+POPUP <POPUP_BOOLEAN>"否""No","是""Yes".
+
+POPUP <POPUP_PINTYPE>"输入""Input","输出""Output","Any Pin""Any Pin","过孔""Via","Any Pnt" "Any Pnt".
+
+POPUP <POPUP_PADSTACK>"SMT""SMT","通孔""THRU","任一""Either".
+
+POPUP <POPUP_UNITS>"Mils""Mils","英寸""Inch","微米""Microns","毫米""Millimeter","厘米""Centimeter".
+
+POPUP <POPUP_TREE>"复制""Copy","删除""Delete".
+
+POPUP <ptype>"主体""1","引脚""2","属性""3".
+POPUP <p_name>"逻辑""1","物理""2".
+POPUP <pglobal>"Can""1","Be""2","Seen""3","任意位置""4","放大""5","网格""6",\
+        "主体""7".
+POPUP <penum>"A""1","典型""2","下拉框""3".
+POPUP <ptop>"顶部""1","Of""2","表头""3","弹出菜单""4".
+POPUP <pside>"板面""1","Of""2","表头""3","弹出菜单""4".
+
+
+
+
+TILE
+
+FIELD TreeList
+FLOC 2 2
+FGROUP "Audits"
+TREEVIEW  52 9
+POP "POPUP_TREE"
+ENDFIELD
+ 
+FIELD ImportAudit
+FLOC 2 20 
+FGROUP "Audits"  
+MENUBUTTON "导入审核..." 15 3  
+ENDFIELD 
+
+
+TEXT
+TLOC 2 26
+INFO NameLabel 15
+TGROUP "Constraints"
+ENDTEXT
+
+TEXT
+TLOC 2 28
+INFO FilterLabel1 24
+TGROUP "Constraints"
+ENDTEXT
+ 
+TEXT
+TLOC 29 28
+INFO FilterLabel2 24
+TGROUP "Constraints"
+ENDTEXT
+
+FIELD Name
+FLOC 10 26
+FGROUP "Constraints"
+STRFILLIN 10 50
+ENDFIELD
+
+
+TEXT
+TLOC 2 30
+INFO SelectLabel1 7
+TGROUP "Constraints"
+ENDTEXT
+
+TEXT
+TLOC 2 32
+INFO ValueLabel1 15
+TGROUP "Constraints"
+ENDTEXT
+
+TEXT
+TLOC 29 30
+INFO SelectLabel2 7
+TGROUP "Constraints"
+ENDTEXT
+
+TEXT
+TLOC 29 32
+INFO ValueLabel2 15
+TGROUP "Constraints"
+ENDTEXT
+
+FIELD Filter1
+FLOC 10 30
+FGROUP "Constraints"
+ENUMSET 9
+POP "POPUP_FILTER"
+ENDFIELD
+
+FIELD FilterValue1
+FLOC 10 32
+FGROUP "Constraints"
+STRFILLIN 10 100
+ENDFIELD
+
+ 
+FIELD Filter2
+FLOC 37 30
+FGROUP "Constraints"
+ENUMSET 9
+POP "POPUP_FILTER"
+ENDFIELD
+ 
+FIELD FilterValue2
+FLOC 37 32
+FGROUP "Constraints"
+STRFILLIN 10 100
+ENDFIELD
+
+
+FIELD FilterButton1
+FLOC 22 32
+FGROUP "Constraints"
+MENUBUTTON "..." 2 3
+ENDFIELD
+
+FIELD FilterButton2
+FLOC 49 32
+FGROUP "Constraints"
+MENUBUTTON "..." 2 3 
+ENDFIELD
+
+GRID grid
+
+FLOC 3 35
+FSIZE 52 11
+OPTIONS HLINES VLINES 
+POP "pglobal"
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+POP "ptop"
+ENDGHEAD
+
+ENDGRID
+
+FIELD UserAudits
+FLOC 26 48
+MENUBUTTON "用户审核..." 15 3
+ENDFIELD
+
+
+FIELD done
+FLOC 3 48
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 14 48
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 44 48
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+GROUP "审核"
+GLOC 1 0
+GSIZE 55 23
+ENDGROUP
+
+GROUP "约束"
+GLOC 1 24
+GSIZE 55 23
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

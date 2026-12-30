@@ -1,0 +1,174 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 38
+HEADER "Valor ODB++ Translator"
+POPUP <class>"类""class".
+
+
+
+TILE
+
+TEXT "输出目录:"
+FGROUP "General"
+TLOC 5 3
+ENDTEXT
+
+FIELD output_dir
+FLOC 5 5
+FGROUP "General"
+STRFILLIN 24 1024
+ENDFIELD
+
+FIELD dir_browse
+FLOC 31 5
+FGROUP "General"
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+
+GROUP "常规"
+GLOC 3 1 
+GSIZE 43 12
+ENDGROUP 
+
+FIELD compress
+FLOC 5 7
+FGROUP "General"
+CHECKLIST "压缩"
+ENDFIELD
+
+
+TEXT "轮廓尺寸:"
+FGROUP "General"
+TLOC 5 10
+ENDTEXT
+
+FIELD outline_size
+FLOC 15 10
+FGROUP "General"
+REALFILLIN 5 5
+ENDFIELD
+
+TEXT "符号容差:"
+FGROUP "General"
+TLOC 23 10
+ENDTEXT
+
+FIELD sym_tolerance
+FLOC 37 10
+FGROUP "General"
+REALFILLIN 5 5 
+ENDFIELD
+
+
+GROUP "Padflash"
+GLOC 3 14
+GSIZE 19 7
+ENDGROUP
+
+FIELD padflash_ignore
+FLOC 6 16
+FGROUP "PadFlash"
+CHECKLIST "忽略" "padflash"
+ENDFIELD
+
+FIELD padflash_sub
+FLOC 6 18
+FGROUP "PadFlash"
+CHECKLIST "替换" "padflash"
+ENDFIELD
+
+
+GROUP "元件外框"
+GLOC 25 14
+GSIZE 21 7
+ENDGROUP 
+ 
+FIELD comp_outline_placebound
+FLOC 27 16
+FGROUP "Component Outline"
+CHECKLIST "放置边界" "comp_outline"
+ENDFIELD
+ 
+FIELD comp_outline_assem
+FLOC 27 18
+FGROUP "Component Outline"
+CHECKLIST "装配" "comp_outline"
+ENDFIELD
+
+GROUP "热焊盘"
+GLOC 3 22
+GSIZE 43 9
+ENDGROUP 
+ 
+TEXT "文件:"
+FGROUP "Thermal"
+TLOC 5 25
+ENDTEXT  
+ 
+FIELD thermal_file
+FLOC 10 25
+STRFILLIN 20 1024
+FGROUP "Thermal"
+ENDFIELD 
+ 
+FIELD therm_browse
+FLOC 32 25
+FGROUP "Thermal"
+MENUBUTTON "..." 3 3
+ENDFIELD 
+ 
+ 
+TEXT "名称:"
+TLOC 5 28
+FGROUP "Thermal"
+ENDTEXT  
+ 
+FIELD thermal_name
+FLOC 10 28
+STRFILLIN 20 1024
+FGROUP "Thermal"
+ENDFIELD 
+
+GROUP "提取文件"
+GLOC 3 32
+GSIZE 43 5
+ENDGROUP
+
+FIELD delete_extracts
+FLOC 5 34
+FGROUP "Extract Files"
+CHECKLIST "删除时间完成"
+ENDFIELD
+
+FIELD regen_extracts
+FLOC 25 34
+FGROUP "Extract Files"
+CHECKLIST "重新生成"
+ENDFIELD
+
+FIELD done
+FLOC 2 38
+MENUBUTTON "导出" 9 3
+ENDFIELD
+
+
+FIELD close
+FLOC 14 38
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+ 
+FIELD cancel
+FLOC 26 38
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 40 38
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

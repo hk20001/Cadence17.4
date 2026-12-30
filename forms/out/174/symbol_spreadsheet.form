@@ -1,0 +1,135 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 38 35
+
+HEADER "Symbol to Spreadsheet"
+
+POPUP <data_popup> "" "".
+POPUP <rotation_popup> "0度""0", "90 度""90", "180度""180", "270度""270".
+POPUP <mirror_popup> "无""NO", "X Axis""X", "Y Axis""Y".
+
+TILE
+
+TEXT "文件名:"
+TLOC 1 2
+ENDTEXT
+FIELD report_name
+FLOC 13 2
+STRFILLIN 18 128
+ENDFIELD
+FIELD report_browse
+FLOC 33 2
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT "文件类型:"
+TLOC 1 4
+ENDTEXT
+FIELD xml_output
+FLOC 13 4
+CHECKLIST "XML" "file_type"
+ENDFIELD
+FIELD txt_output
+FLOC 21 4
+CHECKLIST "TXT" "file_type"
+ENDFIELD
+FIELD csv_output
+FLOC 29 4
+CHECKLIST "CSV" "file_type"
+ENDFIELD
+
+FIELD add_to_file
+FLOC 1 6
+CHECKLIST "Add/Update page in existing spreadsheet"
+ENDFIELD
+
+GRID data_grid
+FLOC 1 9
+FSIZE  36 10
+OPTIONS VLINES HLINES USERSIZE
+ENDGRID
+
+TEXT "分隔符:"
+TLOC 1 20
+ENDTEXT
+FIELD delimiter
+FLOC 13 20
+STRFILLIN 23 128
+ENDFIELD
+
+FIELD add_data_labels
+FLOC 1 22
+CHECKLIST "Include data labels in cells"
+ENDFIELD
+
+FIELD add_labels
+FLOC 1 24
+CHECKLIST "Add row and column headers on top/left sides"
+ENDFIELD
+
+TEXT "Rows and columns defined by:"
+TLOC 1 27
+ENDTEXT
+FIELD symbol_pitch
+FLOC 3 29
+CHECKLIST "元件引脚间距" "pitch"
+ENDFIELD
+FIELD unique_pitch
+FLOC 3 31
+CHECKLIST "Unique rows/columns" "pitch"
+ENDFIELD
+FIELD user_pitch
+FLOC 3 33
+CHECKLIST "自定义" "pitch"
+ENDFIELD
+TEXT "X / Width:"
+TLOC 5 35
+ENDTEXT
+FIELD user_x_pitch
+FLOC 13 35
+STRFILLIN 23 128
+ENDFIELD
+TEXT "Y / Height:"
+TLOC 5 37
+ENDTEXT
+FIELD user_y_pitch
+FLOC 13 37
+STRFILLIN 23 128
+ENDFIELD
+
+TEXT "图案旋转:"
+TLOC 1 40
+ENDTEXT
+FIELD sym_rotation
+FLOC 13 40
+ENUMSET 23
+POP "rotation_popup"
+ENDFIELD
+
+TEXT "图案镜像:"
+TLOC 1 42
+ENDTEXT
+FIELD sym_mirror
+FLOC 13 42
+ENUMSET 23
+POP "mirror_popup"
+ENDFIELD
+
+FIELD done
+FLOC 1 47
+MENUBUTTON "确定" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 11 47
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 28 47
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

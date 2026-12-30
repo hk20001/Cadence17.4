@@ -1,0 +1,135 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 75 7
+HEADER "IDX 机电交换缩小"
+
+POPUP <formatList>"标准""STANDARD","增强""ENHANCED".
+
+MESSAGE nerror 0 "Error occurred - Check logfile."
+MESSAGE ndone 0 "Translation complete."
+MESSAGE ndemo 0 "Cannot Run in Demo Mode."
+MESSAGE nbaseline1 0 "Baseline field is empty."
+MESSAGE nbaseline2 0 "Baseline file not found."
+MESSAGE nexist 0 "Using Board name for Output File Name."
+
+TILE
+
+TEXT "IDX feature mode:"
+TLOC 2 1
+ENDTEXT
+
+FIELD featureOption
+FLOC 18 1
+ENUMSET 10
+POP "formatList"
+ENDFIELD
+
+FIELD enhanced_msg
+FLOC 32 1
+MENUBUTTON "?" 3 3
+ENDFIELD
+
+
+TEXT "输出文件名:"
+TLOC 2 4
+ENDTEXT
+
+FIELD outnameField
+FLOC 18 4
+STRFILLIN 50 1024
+ENDFIELD
+
+FIELD browse
+FLOC 70 4
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "设计版本:"
+TLOC 2 7
+ENDTEXT
+
+FIELD versionField
+FLOC 18 7
+LONGFILLIN 5 5
+MIN 0
+ENDFIELD
+
+TEXT "Source identification:"
+TLOC 2 10
+ENDTEXT
+
+FIELD srcField
+FLOC 18 10
+STRFILLIN 30 256
+ENDFIELD
+
+TEXT "Board thickness tolerance plus:"
+INFO brdThickTolPlusLabel 32
+TLOC 2 13
+ENDTEXT
+
+FIELD brdThickTolPlus
+FLOC 24 13
+STRFILLIN 24 256
+ENDFIELD
+
+TEXT "导出筛选:"
+TLOC 2 16
+ENDTEXT
+
+FIELD baseFilter
+FLOC 18 16
+MENUBUTTON "筛选选项" 10 3
+ENDFIELD
+
+TEXT "Re-baseline:"
+TLOC 2 19
+ENDTEXT
+
+FIELD re_baseline
+FLOC 18 19
+MENUBUTTON "Re-Baseline" 10 3
+ENDFIELD
+
+FIELD clean_idx
+FLOC 38 19
+MENUBUTTON "Clear IDX Data" 10 3
+ENDFIELD
+
+
+FIELD compare_file
+FLOC 53 7
+MENUBUTTON "导出比较文件" 20 3
+ENDFIELD
+
+FIELD Customized_shapes
+FLOC 53 10
+MENUBUTTON "导出用户图层" 20 3
+ENDFIELD
+
+FIELD execute
+FLOC 2 22
+MENUBUTTON "导出" 10 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 15 22
+MENUBUTTON "查看日志" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 28 22
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 41 22
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+
+ENDTILE
+
+ENDFORM
+

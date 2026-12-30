@@ -1,0 +1,115 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "刷新"
+
+TILE
+
+TEXT "Refresh Codesign Die (Flip Chip)"
+TLOC 1 1
+ENDTEXT
+
+TEXT "文件:"
+TLOC 1 3
+ENDTEXT
+FIELD refresh_dia_name
+FLOC 1 5
+STRFILLIN 20 1024
+ENDFIELD
+FIELD refresh_dia_browse
+FLOC 23 5
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD refresh_dia_ignore_fixed
+FLOC 1 7
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+
+GROUP "Refresh Codesign Die Etch Options"
+GLOC 1 9
+GSIZE 33 14
+ENDGROUP
+
+FIELD match_numbers
+FLOC 3 11
+CHECKLIST "Reconnect etch by pin number" "etch_options"
+ENDFIELD
+
+FIELD match_name
+FLOC 3 13
+CHECKLIST "Reconnect etch by pin name" "etch_options"
+ENDFIELD
+
+FIELD match_nets
+FLOC 3 15
+CHECKLIST "Reconnect etch by net name" "etch_options"
+ENDFIELD
+
+FIELD match_location
+FLOC 3 17
+CHECKLIST "Reconnect etch by pin location" "etch_options"
+ENDFIELD
+
+FIELD ripup
+FLOC 3 19
+CHECKLIST "Rip up existing etch" "etch_options"
+ENDFIELD
+
+FIELD nochange_etch
+FLOC 3 21
+CHECKLIST "Do not update etch" "etch_options"
+ENDFIELD
+
+GROUP "重新连接选项"
+GLOC 1 23
+GSIZE 33 9
+ENDGROUP
+
+FIELD stretch_etch
+FLOC 3 25
+CHECKLIST "Stretch to new pin location" "stretch_group"
+ENDFIELD 
+
+FIELD move_etch
+FLOC 3 27
+CHECKLIST "Move to new pin location" "stretch_group"
+ENDFIELD 
+
+FIELD delete_dangling
+FLOC 3 29
+CHECKLIST "Delete disconnected etch"
+ENDFIELD 
+
+FIELD refresh_dia_log_changes
+FLOC 1 34
+CHECKLIST "Log all changes (impacts performance)"
+ENDFIELD
+
+FIELD refresh_dia_ic_lib_mgr
+FLOC 1 37
+MENUBUTTON "IC 库管理器" 10 3
+ENDFIELD
+
+TEXT ""
+TLOC 18 37
+INFO refresh_library_status 25
+ENDTEXT
+
+FIELD refresh_dia_apply
+FLOC 1 40
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD refresh_dia_cancel
+FLOC 13 40
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+

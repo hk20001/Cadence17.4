@@ -1,0 +1,124 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 9
+HEADER "Design Outline Sysfp"
+
+POPUP <SUBSYSTEMS>" ""0".
+
+TILE
+
+TEXT "Current subsystem:"
+TLOC 2 2
+ENDTEXT
+
+FIELD fpBoCurrentSubsystem
+FLOC 15 2
+ENUMSET 20
+POP "SUBSYSTEMS"
+ENDFIELD
+
+FIELD fpBoCreate
+FLOC 2 6
+CHECKLIST "创建" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBoEdit
+FLOC 13 6
+CHECKLIST "编辑" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBoMove
+FLOC 25 6
+CHECKLIST "移动" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBoDelete
+FLOC 37 6
+CHECKLIST "删除" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+GROUP "命令操作"
+GLOC 1 4
+GSIZE 48 4
+ENDGROUP
+
+#TEXT "Design edge clearance:"
+#TLOC 2 9
+#INFO fpBoClrLabel 21
+#ENDTEXT
+#
+#FIELD fpBoClearance
+#FLOC 25 9
+#STRFILLIN 22 31
+#ENDFIELD
+
+FIELD fpBoDrawRect
+FLOC 2 13
+CHECKLIST "绘制矩形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+FIELD fpBoPlaceRect
+FLOC 2 15
+CHECKLIST "放置矩形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+FIELD fpBoDrawPoly
+FLOC 2 17
+CHECKLIST "绘制多边形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+TEXT
+TLOC 27 14
+INFO fpBoWdtLabel 4
+TGROUP "Create Options"
+ENDTEXT
+
+FIELD fpBoPlaceWdt
+FLOC 33 14
+STRFILLIN 11 30
+FGROUP "Create Options"
+ENDFIELD
+
+TEXT
+TLOC 27 16
+INFO fpBoHgtLabel 4
+TGROUP "Create Options"
+ENDTEXT
+
+FIELD fpBoPlaceHgt
+FLOC 33 16
+STRFILLIN 11 30
+FGROUP "Create Options"
+ENDFIELD
+
+GROUP "创建选项"
+GLOC 1 11
+GSIZE 48 9
+ENDGROUP
+
+FIELD Done
+FLOC 1 21
+MENUBUTTON "确定" 9 3
+ENDFIELD
+ 
+FIELD Cancel
+FLOC 11 21
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 40 21
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

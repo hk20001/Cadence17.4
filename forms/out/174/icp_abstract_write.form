@@ -1,0 +1,66 @@
+FILE_TYPEt=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 34
+HEADER "Die Abstract Write"
+
+
+TILE
+
+POPUP <diePop> "" "".
+POPUP <versionPop>"" "".
+
+TEXT "Die to write abstract for:"
+TLOC 1 1
+ENDTEXT
+FIELD die_comp
+FLOC 3 3
+ENUMSET 53
+POP "diePop"
+ENDFIELD
+
+FIELD write_dia
+FLOC 1 6
+CHECKLIST "裸片摘要文件:"
+ENDFIELD
+
+FIELD dia_file
+FLOC 3 8
+STRFILLIN 50 1024
+ENDFIELD
+
+FIELD dia_browse
+FLOC 55 8
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+FIELD version_txt
+FLOC 1 11
+CHECKLIST "版本:"
+ENDFIELD
+
+FIELD dia_version
+FLOC 3 13
+ENUMSET 14
+POP "versionPop"
+ENDFIELD
+
+FIELD write
+FLOC 1 17
+MENUBUTTON "写入" 9 3
+ENDFIELD
+
+FIELD close
+FLOC 13 17
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 50 17
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

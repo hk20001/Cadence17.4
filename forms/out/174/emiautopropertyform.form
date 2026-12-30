@@ -1,0 +1,256 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 69 29
+    HEADER "EMC自动属性"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+
+    POPUP <numberOfClassList> "0" "0","1" "1","2" "2","3" "3","4" "4","5" "5"
+
+    GROUP ""
+        GLOC 1 0
+        GSIZE 68 26
+    ENDGROUP
+
+    TEXT "类数量"
+        TLOC 15 2
+        TGROUP ""
+    ENDTEXT
+
+    FIELD classNumber
+        FLOC 32 2
+        INTFILLIN 10 10
+        POP "numberOfClassList"
+        FGROUP ""
+    ENDFIELD
+
+    TEXT "频率"
+        TLOC 2 4
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "Voltage Swing"
+        TLOC 17 4
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "Rise/fall time"
+        TLOC 37 4
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "Slew Rate"
+        TLOC 54 4
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "类"
+        TLOC 4 5
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "(V)"
+        TLOC 20 5
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "(ns)"
+        TLOC 40 5
+        TGROUP ""
+    ENDTEXT
+
+    TEXT "(V/ns)"
+        TLOC 56 5
+        TGROUP ""
+    ENDTEXT
+
+    FIELD stateClass0
+        FLOC 2 8
+        CHECKLIST "Class1"
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dvClass0
+        FLOC 12 8
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dtClass0
+        FLOC 32 8
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD slewRate0
+        FLOC 51 8
+        REALFILLIN 15 15
+        REALMIN 0.00
+        DECIMAL 3
+        FGROUP ""
+    ENDFIELD
+
+    FIELD stateClass1
+        FLOC 2 11
+        CHECKLIST "Class2"
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dvClass1
+        FLOC 12 11
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dtClass1
+        FLOC 32 11
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD slewRate1
+        FLOC 51 11
+        REALFILLIN 15 15
+        REALMIN 0.00
+        DECIMAL 3
+        FGROUP ""
+    ENDFIELD
+
+    FIELD stateClass2
+        FLOC 2 14
+        CHECKLIST "Class3"
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dvClass2
+        FLOC 12 14
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dtClass2
+        FLOC 32 14
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD slewRate2
+        FLOC 51 14
+        REALFILLIN 15 15
+        REALMIN 0.00
+        DECIMAL 3
+        FGROUP ""
+    ENDFIELD
+
+    FIELD stateClass3
+        FLOC 2 17
+        CHECKLIST "Class4"
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dvClass3
+        FLOC 12 17
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dtClass3
+        FLOC 32 17
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD slewRate3
+        FLOC 51 17
+        REALFILLIN 15 15
+        REALMIN 0.00
+        DECIMAL 3
+        FGROUP ""
+    ENDFIELD
+
+    FIELD stateClass4
+        FLOC 2 20
+        CHECKLIST "Class5"
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dvClass4
+        FLOC 12 20
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD dtClass4
+        FLOC 32 20
+        REALFILLIN 15 15
+        REALMIN 0.00
+        FGROUP ""
+    ENDFIELD
+
+    FIELD slewRate4
+        FLOC 51 20
+        REALFILLIN 15 15
+        REALMIN 0.00
+        DECIMAL 3
+        FGROUP ""
+    ENDFIELD
+
+    FIELD supersede
+        FLOC 12 23
+        CHECKLIST "覆盖设置现有属性"
+        FGROUP ""
+    ENDFIELD
+
+    FIELD Done
+        FLOC 3 27
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD AutoPropertyTag
+        FLOC 21 27
+        MENUBUTTON "标签" 15 3
+    ENDFIELD
+
+    FIELD Help
+        FLOC 50 27
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD    
+
+    ENDTILE
+
+ENDFORM
+
+

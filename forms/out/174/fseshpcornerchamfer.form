@@ -1,0 +1,76 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 20
+HEADER "拐角倒角"
+
+POPUP <class>"类""class".
+POPUP <subclass>"子类""subclass".
+
+TILE
+
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class
+FLOC 5 4
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 7
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD allarc
+FLOC 1 11
+CHECKLIST "Chamfer to arc" "ChamferModes"
+ENDFIELD
+
+TEXT "圆弧半径:"
+TLOC 3 13 
+ENDTEXT
+
+FIELD radius
+FLOC 16 13
+REALFILLIN 10 128
+ENDFIELD
+
+FIELD allmiter
+FLOC 1 16
+CHECKLIST "Chamfer to miter" "ChamferModes"
+ENDFIELD
+
+TEXT "左侧切角长度:"
+TLOC 3 18
+ENDTEXT
+
+FIELD leftmiter
+FLOC 16 18
+REALFILLIN 10 128
+ENDFIELD
+
+TEXT "右侧切角长度:"
+TLOC 3 20
+ENDTEXT
+
+FIELD rightmiter
+FLOC 16 20
+REALFILLIN 10 128
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

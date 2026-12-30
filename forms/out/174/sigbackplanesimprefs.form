@@ -1,0 +1,46 @@
+BFILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 70 11 
+HEADER "仿真器首选项"
+
+ACTIVEFIELD "Close"
+
+TILE
+
+TEXT "仿真器命令"
+TLOC 3 3 
+FGROUP "Backplane Simulator Preferences"
+ENDTEXT
+
+FIELD SimulatorCommand
+FLOC 23 3 
+STRFILLIN 45 80 
+FGROUP "Backplane Simulator Preferences"
+ENDFIELD
+
+FIELD SimulatorOptions
+FLOC 23 6 
+MENUBUTTON "设置仿真器选项..." 25 3
+FGROUP "Backplane Simulator Preferences"
+ENDFIELD
+
+GROUP "仿真器首选项"
+GLOC 1 0
+GSIZE 70 9
+ENDGROUP
+
+FIELD Close
+FLOC 4 11
+MENUBUTTON "关闭" 11 3
+ENDFIELD
+
+
+FIELD help
+FLOC 58 11
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

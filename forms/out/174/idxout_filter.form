@@ -1,0 +1,44 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM AUTOGREYTEXT
+FIXED
+PORT 44 50
+HEADER "IDX 机电交换缩小筛选设置"
+
+MESSAGE nedit 2 "Not editable while in interactive command."
+
+TILE
+
+TEXT "The selected objects will be EXCLUDED from IDX Output"
+FLOC 2 1
+ENDTEXT
+
+FIELD filter_tree
+FLOC 2 3
+TREEVIEW  29 0
+ENDFIELD
+
+FIELD filter_ok
+FLOC 32 3
+MENUBUTTON "确定" 10 3
+ENDFIELD
+ 
+FIELD filter_cancel
+FLOC 32 7
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+  
+FIELD filter_reset
+FLOC 32 11
+MENUBUTTON "重置" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 32 34
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

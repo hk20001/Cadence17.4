@@ -1,0 +1,160 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 88 18
+HEADER "光绘片定义"
+
+POPUP <AWROTPOP> "0""0","90""2","180""4","270""6".
+
+MESSAGE NEG 2 "Full Contact Thermals on neg film only."
+MESSAGE ALREADY_EDITING 1 "Already editing film."
+MESSAGE NOSAVE 3 "Can't open file %s."
+
+ACTIVEFIELD "rotation"
+
+TILE
+TEXT "光绘片名:"
+TLOC 2 1
+ENDTEXT
+
+TEXT
+TLOC 17 1
+INFO name 20
+ENDTEXT
+
+TEXT "当前格式:"
+TLOC 2 3
+ENDTEXT
+
+TEXT
+TLOC 17 3
+INFO edit_active_format 18
+ENDTEXT
+
+TEXT "旋转:"
+TLOC 5 9
+TGROUP "Available Options"
+ENDTEXT
+
+TEXT "X 偏移:"
+TLOC 5 11
+TGROUP "Available Options"
+ENDTEXT
+
+TEXT "Y:"
+TLOC 12 13
+TGROUP "Available Options"
+ENDTEXT
+
+TEXT "光绘极性:"
+TLOC 5 15
+TGROUP "Available Options"
+ENDTEXT
+
+TEXT "零宽线替代宽度:"
+TLOC 5 19
+TGROUP "Available Options"
+ENDTEXT
+
+FIELD list
+FLOC 43 4
+FGROUP "Layers"
+LIST "" 41 13
+ENDFIELD
+
+FIELD save_as
+FLOC 69 29
+FGROUP "Layers"
+MENUBUTTON "另存为..." 12 3
+ENDFIELD
+
+FIELD rotation
+FLOC 16 9
+FGROUP "Available Options"
+ENUMSET 4
+POP "AWROTPOP"
+ENDFIELD
+
+FIELD x_offset
+FLOC 16 11
+FGROUP "Available Options"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD y_offset
+FLOC 16 13
+FGROUP "Available Options"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD positive
+FLOC 16 15
+FGROUP "Available Options"
+CHECKLIST "正片" "AWMODEGROUP"
+ENDFIELD
+
+FIELD negative
+FLOC 16 17
+FGROUP "Available Options"
+CHECKLIST "负片" "AWMODEGROUP"
+ENDFIELD
+
+FIELD undefined_line_width
+FLOC 26 19
+FGROUP "Available Options"
+STRFILLIN 8 10
+ENDFIELD
+
+FIELD mirror
+FLOC 3 21
+FGROUP "Available Options"
+CHECKLIST "镜像光绘片"
+ENDFIELD
+
+FIELD full_contact
+FLOC 3 23
+FGROUP "Available Options"
+CHECKLIST "热焊盘全接触"
+ENDFIELD
+
+FIELD suppress_unconnect
+FLOC 3 25
+FGROUP "Available Options"
+CHECKLIST "省略未连接焊盘"
+ENDFIELD
+
+FIELD draw_missing_apts
+FLOC 3 27
+FGROUP "Available Options"
+CHECKLIST "绘制缺失光圈的焊盘"
+ENDFIELD
+
+FIELD use_aperture_rot
+FLOC 3 29
+FGROUP "Available Options"
+CHECKLIST "使用光圈旋转"
+ENDFIELD
+
+FIELD done
+FLOC 2 33
+MENUBUTTON "完成" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 76 33
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "图层"
+GLOC 41 1
+GSIZE 45 31
+ENDGROUP
+
+GROUP "可用选项"
+GLOC 2 6
+GSIZE 36 26
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

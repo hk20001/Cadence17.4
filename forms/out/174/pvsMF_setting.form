@@ -1,0 +1,201 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 75 40
+HEADER "PVS Metal Fill Run Setting"
+
+TILE
+
+POPUP <modeOld> "局部""local".
+POPUP <mode> "局部""local", "LSF 模式""lsf".
+POPUP <strOutMode> "Use Built In Setting""builtIn", "Use Stream Out GUI Setting""strOutGuiSetting".
+
+MESSAGE illegalchar  3 "Name contains illegal char '%s'. Please re-enter."
+MESSAGE no_folder    3 "No folder name specified. Please re-enter."
+MESSAGE no_lsf_mode  3 "Direct read from Memory doesn't support LSF mode. Change to Local mode."
+
+GROUP "PVS运行设置"
+GLOC 2 1 
+GSIZE 72 12
+ENDGROUP
+
+TEXT "PVSUSER:"
+TLOC 5 4
+ENDTEXT
+FIELD pvsuser
+FLOC 15 4
+STRFILLIN 15 512
+ENDFIELD
+
+TEXT "PVSHOST:"
+TLOC 5 7
+ENDTEXT
+FIELD pvshost
+FLOC 15 7
+STRFILLIN 15 512
+ENDFIELD
+
+TEXT "端口:"
+TLOC 45 4
+ENDTEXT
+FIELD port 
+FLOC 52 4
+STRFILLIN 15 512
+ENDFIELD
+
+TEXT "PVS MF run folder:"
+TLOC 36 7
+ENDTEXT
+FIELD  pvs_folder
+FLOC 52 7
+STRFILLIN 15 512
+ENDFIELD
+
+
+TEXT "SSH 密钥:"
+TLOC 5 10
+ENDTEXT
+FIELD key
+FLOC 15 10
+STRFILLIN 45 2048
+ENDFIELD
+FIELD browse_key
+FLOC 63 10
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+FIELD mode
+FLOC 2 14
+ENUMSET 10 
+POP "mode"
+ENDFIELD
+
+TEXT "DP:"
+TLOC 18 14
+ENDTEXT
+FIELD dp
+FLOC 22 14
+STRFILLIN 3 128
+ENDFIELD
+
+
+GROUP "LSF设置"
+GLOC 2 16 
+GSIZE 72 18
+ENDGROUP
+
+TEXT "最小CPUs"
+TLOC 5 19
+ENDTEXT
+FIELD mincpu
+FLOC 13 19
+STRFILLIN 7 512
+ENDFIELD
+
+TEXT "Memory(MB)"
+TLOC 25 19
+ENDTEXT
+FIELD memory
+FLOC 35 19
+STRFILLIN 10 512
+ENDFIELD
+
+TEXT "系统名"
+TLOC 50 19
+ENDTEXT
+FIELD osname
+FLOC 58 19
+STRFILLIN 10 512
+ENDFIELD
+
+TEXT "提交选项"
+TLOC 5 22
+ENDTEXT
+FIELD options
+FLOC 17 22
+STRFILLIN 51 1024
+ENDFIELD
+
+TEXT "资源"
+TLOC 5 25
+ENDTEXT
+FIELD resource
+FLOC 13 25
+STRFILLIN 55 1024
+ENDFIELD
+
+TEXT "有效资源"
+TLOC 5 28
+ENDTEXT
+FIELD effective
+FLOC 20 28
+STRFILLIN 48 1024
+ENDFIELD
+
+TEXT "匹配主机"
+TLOC 5 31
+ENDTEXT
+FIELD matched
+FLOC 16 31
+STRFILLIN 31 1024
+ENDFIELD
+
+FIELD getHosts
+FLOC 50 31 
+MENUBUTTON "获取匹配主机" 19 3
+ENDFIELD
+
+
+GROUP "GDS Stream Out Setting"
+GLOC 2 34 
+GSIZE 72 6
+ENDGROUP
+
+FIELD str_out_mode
+FLOC 5 37
+ENUMSET 30
+POP "strOutMode"
+ENDFIELD
+
+FIELD str_out_setting
+FLOC 40 37
+MENUBUTTON "Stream Out Setting" 20 3
+ENDFIELD
+
+
+GROUP "Import PVS Metal Fill Setting"
+GLOC 2 40 
+GSIZE 72 6
+ENDGROUP
+
+FIELD enable_import
+FLOC 5 43
+CHECKLIST "Enable (import Resutls_db)"
+ENDFIELD
+
+FIELD clr_existing_fills
+FLOC 32 43
+CHECKLIST "Clear existing metal fills on Manufacturing layers"
+ENDFIELD
+
+
+FIELD get_pvs_ver
+FLOC 2 48
+MENUBUTTON "Get PVS ver." 10 3
+ENDFIELD
+
+FIELD OK
+FLOC 15 48
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD CANCEL
+FLOC 27 48
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+
+
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,43 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM AUTOGREYTEXT
+FIXED
+FLEXMODE StandButtons
+PORT 42 26
+HEADER "IDF缩小筛选设置"
+
+MESSAGE nedit 2 "Not editable while in interactive command."
+
+TILE
+
+TEXT "The selected objects will be excluded from IDF Output"
+FLOC 2 1
+ENDTEXT
+
+FIELD filter_tree
+FLOC 2 3
+TREEVIEW  0 0
+ENDFIELD
+
+FIELD filter_ok
+FLOC 32 3
+MENUBUTTON "确定" 10 2
+ENDFIELD
+ 
+FIELD filter_cancel
+FLOC 32 5
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD filter_reset
+FLOC 32 7
+MENUBUTTON "重置" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 32 15
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

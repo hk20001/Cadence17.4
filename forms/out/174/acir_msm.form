@@ -1,0 +1,117 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/acir_msm.form /main/99 2011-01-27 10:45:42 akryukov $
+#
+# Options for Add Ciecle command
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "圆属性"
+
+TILE
+
+TPANEL 1
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+TEXT "线宽:"
+TLOC 1 12
+ENDTEXT
+
+TEXT "线型:"
+TLOC 1 14
+ENDTEXT
+
+FIELD class
+FLOC 5 4
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 7
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD line_width
+FLOC 13 12
+REALFILLIN 12 12
+DECIMAL 6
+ENDFIELD
+
+FIELD line_font_id
+FLOC 13 14
+ENUMSET 8
+POP "line_font_type"
+ENDFIELD
+
+GROUP "创建圆形"
+FLOC 1 17
+FSIZE 30 15
+ENDGROUP
+
+FIELD cir_draw
+FLOC 3 19
+CHECKLIST "绘制圆形" "click"
+ENDFIELD
+
+FIELD cir_place
+FLOC 3 21
+CHECKLIST "放置圆形" "click"
+ENDFIELD
+
+FIELD cir_specify
+FLOC 3 23
+CHECKLIST "圆心/半径" "click"
+ENDFIELD
+
+FIELD cir_create
+FLOC 21 23
+MENUBUTTON "创建" 8 3
+ENDFIELD
+
+TEXT "半径:"
+TLOC 3 26
+ENDTEXT
+
+FIELD cir_radius
+FLOC 10 26
+REALFILLIN 12 12
+ENDFIELD
+
+TEXT
+TLOC 22 26
+INFO cir_rad_units 8
+ENDTEXT
+
+TEXT "中心 X:"
+TLOC 3 29
+ENDTEXT
+
+FIELD cir_x_coord
+FLOC 10 29
+REALFILLIN 12 12
+ENDFIELD
+
+TEXT "Y:"
+TLOC 19 29
+ENDTEXT
+
+FIELD cir_y_coord
+FLOC 21 29
+REALFILLIN 12 12
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

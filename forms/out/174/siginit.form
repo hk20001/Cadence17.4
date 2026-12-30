@@ -1,0 +1,132 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 70 22
+HEADER "信号分析初始化"
+
+POPUP <DesignLinkPOP>"无""none".
+
+
+ACTIVEFIELD "Cancel"
+
+TILE
+
+
+TEXT "系统配置:"
+TLOC 2 4
+TGROUP "System Configuration Setup"
+ENDTEXT
+
+
+TEXT "Current Case:""CurrentCaseTitle"
+TLOC 2 12
+TGROUP "Case Setup"
+ENDTEXT
+
+TEXT
+TLOC 16 12
+INFO CurCase 45
+ENDTEXT
+{
+TEXT
+TLOC 2 37
+INFO License 35
+TGROUP "SigNoise Licensing"
+ENDTEXT
+}
+FIELD ActiveDesignLink
+FLOC 24 4
+FGROUP "System Configuration Setup"
+STRFILLIN 45 100
+POP "DesignLinkPOP"
+ENDFIELD
+
+FIELD SDLBrowse
+FLOC 54 7
+FGROUP "System Configuration Setup"
+MENUBUTTON "浏览..." 15 3
+ENDFIELD
+
+FIELD NewDesignLink
+FLOC 2 7
+FGROUP "System Configuration Setup"
+MENUBUTTON "New DesignLink ..." 15 3
+ENDFIELD
+
+
+FIELD EditDesignLink
+FLOC 24 7
+FGROUP "System Configuration Setup"
+MENUBUTTON "Edit DesignLink ..." 20 3
+ENDFIELD
+
+FIELD Case
+FLOC 2 14
+LIST "" 67 8
+FGROUP "Case Setup"
+ENDFIELD
+
+FIELD SetCaseDesc
+FLOC 24 29
+MENUBUTTON "Set Desc..." 20 3
+FGROUP "Case Setup"
+ENDFIELD
+
+FIELD NewCase
+FLOC 2 29
+MENUBUTTON "新增工况" 15 3
+FGROUP "Case Setup"
+ENDFIELD
+
+FIELD RemoveCase
+FLOC 54 29
+MENUBUTTON "移除工况" 15 3
+FGROUP "Case Setup"
+ENDFIELD
+
+FIELD AskCaseUpdates
+FLOC 3 32
+CHECKLIST "Ask about case updates when project changes"
+FGROUP "Case Setup"
+ENDFIELD
+{
+FIELD GetGiveUpLicense
+FLOC 52 37
+FGROUP "SigNoise Licensing"
+MENUBUTTON "Give Up License" 17 3
+ENDFIELD
+}
+FIELD OK
+FLOC 1 36
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 11 36
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 61 36
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "系统配置设置"
+GLOC 1 1
+GSIZE 69 9
+ENDGROUP
+
+GROUP "Case Setup""CaseSetupGroup"
+GLOC 1 10
+GSIZE 69 25
+ENDGROUP
+
+{
+GROUP "SigNoise Licensing"
+GLOC 1 34
+GSIZE 69 6
+ENDGROUP
+}
+ENDTILE
+
+ENDFORM

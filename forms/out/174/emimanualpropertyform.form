@@ -1,0 +1,259 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 97 50
+    HEADER "EMC手动属性"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE
+
+    POPUP <classValueList>"CLASS1""CLASS1","CLASS2""CLASS2","CLASS3""CLASS3","CLASS4""CLASS4","CLASS5""CLASS5","无""NONE".
+    POPUP <emcObjtypeList>"器件类型""COMP_DEV","Comp (RefDes)""COMP_REF","Comp (Package)""COMP_PACKAGE","网络""NET","分区""ROOM","属性""PROPERTY".
+    POPUP <comptypeList>"BIDIR_TRANS""BIDIR_TRANS","BYPASS_CAP""BYPASS_CAP","CLOCK_GEN""CLOCK_GEN","FAST_SWITCH_TRANSISTOR""FAST_SWITCH_TRANSISTOR","围栏""FENCE","筛选""FILTER","GND_SCREW""GND_SCREW","LINE_DRIVER""LINE_DRIVER","LINE_RECEIVER""LINE_RECEIVER","MOUNTING_HOLE""MOUNTING_HOLE","无""NONE".
+    POPUP <emcComptypeList>"EMC_COMP_TYPE""EMC_COMP_TYPE".
+    POPUP <emcNettypeList>"EMC_NET_TYPE""EMC_NET_TYPE".
+    POPUP <emcCritPropList>"EMC_CRITICAL_IC""EMC_CRITICAL_IC","EMC_CRITICAL_NET""EMC_CRITICAL_NET","EMC_CRITICAL_REGION""EMC_CRITICAL_REGION".
+
+    GROUP "视图"
+        GLOC 1 0
+        GSIZE 44 8
+    ENDGROUP
+
+    GROUP "已选属性"
+        GLOC 52 0
+        GSIZE 45 8
+    ENDGROUP
+
+
+    GROUP "可选对象"
+        GLOC 1 8
+        GSIZE 44 28
+    ENDGROUP
+
+    GROUP "已选对象"
+        GLOC 52 8
+        GSIZE 45 28
+    ENDGROUP
+
+    TEXT "       对象"
+        TLOC 2 2
+        TGROUP "View"
+    ENDTEXT
+
+    FIELD viewObjField
+        FLOC 20 2
+        FGROUP "View"
+        ENUMSET 21
+        POP "emcObjtypeList"
+    ENDFIELD
+
+    FIELD selectClassTog
+        FLOC 53 2
+        FGROUP "Selected Properties"
+        CHECKLIST ""
+    ENDFIELD
+ 
+    TEXT 
+        TLOC 56 2
+        INFO selectClassLabel 20
+        TGROUP "Selected Properties"
+    ENDTEXT
+
+    FIELD selectCritPropField
+        FLOC 56 2
+        FGROUP "Selected Properties"
+        ENUMSET 18
+        POP "emcCritPropList"
+    ENDFIELD
+
+    FIELD selectClassField
+        FLOC 80 2
+        FGROUP "Selected Properties"
+        ENUMSET 13
+        POP "classValueList"
+    ENDFIELD
+
+    TEXT "  名称过滤"
+        TLOC 2 5
+        TGROUP "View"
+    ENDTEXT
+
+    FIELD viewNameFilterField
+        FLOC 20 5
+        FGROUP "View"
+        STRFILLIN 22 32
+    ENDFIELD
+
+    FIELD selectComptypeTog
+        FLOC 53 5
+        FGROUP "Selected Properties"
+        CHECKLIST ""
+    ENDFIELD
+
+    FIELD selectNettypeTog
+        FLOC 53 5
+        FGROUP "Selected Properties"
+        CHECKLIST ""
+    ENDFIELD
+
+    FIELD selectComptypeLabel
+        TLOC 56 5
+        STRFILLIN 18 100
+        TGROUP "Selected Properties"
+        POP "emcComptypeList"
+    ENDTEXT
+
+    FIELD selectNettypeLabel
+        TLOC 56 5
+        STRFILLIN 18 100
+        TGROUP "Selected Properties"
+        POP "emcNettypeList"
+    ENDTEXT
+
+    FIELD selectComptypeField
+        FLOC 80 5
+        FGROUP "Selected Properties"
+        STRFILLIN 11 100
+        POP "comptypeList"
+    ENDFIELD
+
+    FIELD selectNettypeField
+        FLOC 80 5
+        FGROUP "Selected Properties"
+        STRFILLIN 13 100
+    ENDFIELD
+
+    FIELD availObjList
+        FLOC 2 10
+        FGROUP "Available Objects"
+        LIST "" 42 10
+    ENDFIELD
+
+    FIELD selectObjList
+        FLOC 53 10
+        FGROUP "Selected Objects"
+        LIST "" 43 10
+    ENDFIELD
+
+    FIELD allToSelect
+        FLOC 46 15
+        MENUBUTTON "全部 →" 6 3
+    ENDFIELD
+
+    FIELD allToAvail
+        FLOC 46 21
+        MENUBUTTON "← 全部" 6 3
+    ENDFIELD
+
+    FIELD availClassTog
+        FLOC 2 30
+        FGROUP "Available Objects"
+        CHECKLIST ""
+    ENDFIELD
+
+    TEXT 
+        TLOC 5 30
+        INFO availClassLabel 19
+        TGROUP "Available Objects"
+    ENDTEXT
+
+    FIELD availClassField
+        FLOC 28 30
+        FGROUP "Available Objects"
+        ENUMSET 13
+        POP "classValueList"
+    ENDFIELD
+
+    FIELD availValueFilterField
+        FLOC 28 30
+        FGROUP "Available Objects"
+        STRFILLIN 13 32
+    ENDFIELD
+
+    FIELD availComptypeTog
+        FLOC 2 33
+        FGROUP "Available Objects"
+        CHECKLIST ""
+    ENDFIELD
+
+    FIELD availNettypeTog
+        FLOC 2 33
+        FGROUP "Available Objects"
+        CHECKLIST ""
+    ENDFIELD
+
+    FIELD availComptypeLabel
+        TLOC 5 33
+        STRFILLIN 17 100
+        TGROUP "Available Objects"
+        POP "emcComptypeList"
+    ENDTEXT
+
+    FIELD availNettypeLabel
+        TLOC 5 33
+        STRFILLIN 17 100
+        TGROUP "Available Objects"
+        POP "emcNettypeList"
+    ENDTEXT
+
+    FIELD availComptypeField
+        FLOC 28 33
+        FGROUP "Available Objects"
+        STRFILLIN 11 100
+        POP "comptypeList"
+    ENDFIELD
+
+    FIELD availNettypeField
+        FLOC 28 33
+        FGROUP "Available Objects"
+        STRFILLIN 13 100
+    ENDFIELD
+
+    FIELD manualPropertyShowObj
+        FLOC 54 33
+        MENUBUTTON "显示对象" 15 3
+    ENDFIELD
+
+    FIELD manualPropertyApply
+        FLOC 79 33
+        MENUBUTTON "应用" 15 3
+    ENDFIELD
+    
+    FIELD Done
+        FLOC 3 37
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 76 37
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+   ENDFIELD    
+
+
+    ENDTILE
+
+ENDFORM
+
+

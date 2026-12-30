@@ -1,0 +1,59 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/mini.form /main/76 15-Oct-02.17:38:41 fxf $
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 44 13
+
+HEADER "创建分割平面"
+
+POPUP <subclass>"子类""subclass".
+
+TILE 
+TEXT "Select layer for split plane creation:"
+TLOC 1 1
+ENDTEXT
+
+FIELD subclass
+FLOC 9 3
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "Layer will have all shapes and thermal reliefs deleted"
+FLOC 5 6
+ENDFIELD
+
+TEXT "铜皮类型所需:"
+TLOC 1 9
+ENDTEXT
+
+FIELD dynamic 
+FLOC 17 9
+CHECKLIST "动态" shape
+ENDFIELD
+
+FIELD static 
+FLOC 17 11
+CHECKLIST "静态" shape
+ENDFIELD
+
+FIELD create
+FLOC 2 14
+MENUBUTTON "创建" 12 3
+ENDFIELD
+
+FIELD cancel
+FLOC 19 14
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 34 14
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,68 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 25 6
+HEADER "铜皮转过孔"
+
+POPUP <padstackPopup>"""".
+POPUP <layerPopup>"""".
+
+TILE
+
+FIELD convert_shapes
+FLOC 1 2
+CHECKLIST "转换匹配的铜皮"
+ENDFIELD
+
+FIELD convert_lines
+FLOC 1 4
+CHECKLIST "转换匹配的图形线"
+ENDFIELD
+
+FIELD convert_clines
+FLOC 1 6
+CHECKLIST "转换匹配的走线"
+ENDFIELD
+
+TEXT "直径:"
+TLOC 1 9
+ENDTEXT
+
+FIELD search_diameter
+FLOC 12 9
+STRFILLIN 16 50
+ENDFIELD
+
+TEXT "层:"
+TLOC 1 11
+ENDTEXT
+
+FIELD search_layer
+FLOC 12 11
+ENUMSET 16
+POP "layerPopup"
+ENDFIELD
+
+TEXT "过孔焊盘栈:"
+TLOC 1 13
+ENDTEXT
+
+FIELD via_padstack
+FLOC 12 13
+ENUMSET 16
+POP "padstackPopup"
+ENDFIELD
+
+FIELD via_bond_finger
+FLOC 1 16
+CHECKLIST "创建键合指"
+ENDFIELD
+
+FIELD replace
+FLOC 1 19
+MENUBUTTON "替换项目" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

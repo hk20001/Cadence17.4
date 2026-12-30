@@ -1,0 +1,174 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 67 17
+HEADER "STEP导出"
+
+POPUP <unitList>"毫米""Millimeter","微米""Micron","英寸""Inch".
+POPUP <protocolist>"AP-203""203","AP-214""214","AP-242""242".
+
+MESSAGE nerror 3 "A problem occurred, check the logfile using Viewlog."
+MESSAGE nwarn  2 "STEP file generated with warnings."
+MESSAGE ndone  0 "STEP output completed."
+MESSAGE nofile 2 "No output file name entered."
+
+TILE
+
+#------------------------
+TEXT "输出文件名:"
+TLOC 2 1
+ENDTEXT
+
+FIELD fileName
+FLOC 14 1
+STRFILLIN 48 256
+ENDFIELD
+
+FIELD browse
+FLOC 64 1
+MENUBUTTON "..." 3 3
+ENDFIELD
+#------------------------
+TEXT "输出单位:"
+TLOC 2 4
+ENDTEXT
+
+FIELD unit
+FLOC 14 4
+ENUMSET 10
+POP "unitList"
+ENDFIELD
+#------------------------
+TEXT "STEP Protocol:"
+TLOC 34 4
+ENDTEXT
+
+FIELD protocol
+FLOC 45 4
+ENUMSET 10
+POP "protocolist"
+ENDFIELD
+#------------------------
+TEXT "Source identification :"
+TLOC 2 7
+ENDTEXT
+
+FIELD source_id 
+FLOC 17 7
+STRFILLIN 45 256
+ENDFIELD
+#------------------------
+GROUP "导出选项" "export_grp"
+GLOC 1 9
+GSIZE 66 33
+ENDGROUP
+#------------------------
+GROUP "元件" "part_grp"
+GLOC 2 11
+GSIZE 64 12
+ENDGROUP
+#----
+FIELD mapped_pkg
+FLOC 4 13
+CHECKLIST "Parts with STEP models"
+ENDFIELD
+
+FIELD alt_step
+FLOC 7 15
+CHECKLIST "使用次要STEP模型"
+ENDFIELD
+
+FIELD ignore_stepDef
+FLOC 35 15
+CHECKLIST "忽略STEP模型定义"
+ENDFIELD
+#----
+FIELD unmapped_pkg
+FLOC 4 17
+CHECKLIST "Parts without STEP models"
+ENDFIELD
+
+FIELD mech_part
+FLOC 4 19
+CHECKLIST "Assemblies and enclosures parts"
+ENDFIELD
+
+FIELD hilighted_pkg
+FLOC 4 21
+CHECKLIST "Selected and highlighted parts only"
+ENDFIELD
+#-----------------------
+GROUP "钻孔" "drill_grp"
+GLOC 2 24
+GSIZE 64 8
+ENDGROUP
+
+FIELD mech_drill
+FLOC 4 26
+CHECKLIST "机械孔"
+ENDFIELD
+
+FIELD elec_drill
+FLOC 4 28
+CHECKLIST "电气通孔孔"
+ENDFIELD
+
+FIELD pin_drill
+FLOC 7 30
+CHECKLIST "引脚"
+ENDFIELD
+
+FIELD via_drill
+FLOC 14 30
+CHECKLIST "过孔"
+ENDFIELD
+#-----------------------
+GROUP "铜图层" "copper_grp"
+GLOC 2 33
+GSIZE 64 6
+ENDGROUP
+
+FIELD external_copper
+FLOC 4 35
+CHECKLIST "External copper (Traces, Pads, Shapes)"
+ENDFIELD
+
+FIELD inner_copper
+FLOC 4 37
+CHECKLIST "Internal copper (Traces, Pads, Shapes)"
+ENDFIELD
+#-----------------------
+FIELD bare_board
+FLOC 3 40
+CHECKLIST "Bare board"
+ENDFIELD
+#-----------------------
+FIELD zip_file
+FLOC 3 43
+CHECKLIST "Compress output file(.zip)"
+ENDFIELD
+#-----------------------
+FIELD done
+FLOC 2 46
+MENUBUTTON "导出" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 14 46
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 26 46
+MENUBUTTON "查看日志" 9 3 
+ENDFIELD
+
+FIELD help
+FLOC 56 46
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+#-----------------------
+
+ENDTILE
+
+ENDFORM

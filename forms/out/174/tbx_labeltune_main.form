@@ -1,0 +1,281 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+DEFAULT done
+PORT 39 45
+HEADER "调整标签"
+POPUP <outline_layer_popup> "1" "1","2" "2".
+POPUP <label_name_popup> "位号" "refdes","值" "value","料号" "part_number","器件类型" "device_type","容差" "tolerance".
+POPUP <label_layer_popup> "1" "1","2" "2".
+POPUP <deg_absolute_popup> "0" "0","90" "90","180" "180","270" "270".
+POPUP <deg_horizontal_popup> "0" "0","180" "180".
+POPUP <deg_vertical_popup> "90" "90","270" "270".
+
+TILE
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 38 40
+TAB "主"
+
+GROUP "对象"
+GLOC 1 1
+GSIZE 35 14
+ENDGROUP
+TEXT "标签名称"
+TLOC 3 3
+ENDTEXT
+FIELD label_name
+FLOC 16 3
+ENUMSET 15
+POP "label_name_popup"
+ENDFIELD
+TEXT "标签层"
+TLOC 3 6
+ENDTEXT
+FIELD label_layer
+FLOC 16 6
+ENUMSET 15
+POP "label_layer_popup"
+ENDFIELD
+TEXT "轮廓数据"
+TLOC 3 9
+ENDTEXT
+FIELD outline_layer
+FLOC 16 9
+ENUMSET 15
+POP "outline_layer_popup"
+ENDFIELD
+FIELD prioritize_labeltune_outline 
+HELPTIP <body>If footprint contains a shape on PACKAGE GEOMETRY/LABELTUNE_TOP, its bounding box takes priority over specified outline layer.
+HELPTIP Useful when regular layer contains multiple graphic items (lines, arcs, shapes, text).</body>
+FLOC 16 12
+CHECKLIST "Prioritize Labeltune outline" 
+ENDFIELD
+
+GROUP "可见性控制"
+GLOC 1 16
+GSIZE 35 7
+ENDGROUP
+FIELD limit_layers
+FLOC 3 18
+MENUBUTTON "限制图层" 12 2
+ENDFIELD
+TEXT "顶部"
+TLOC 17 17
+ENDTEXT
+FIELD toggle_top
+FLOC 24 17
+MENUBUTTON "On/Off" 8 2
+ENDFIELD
+TEXT "底部"
+TLOC 17 19
+ENDTEXT
+FIELD toggle_bottom
+FLOC 24 19
+MENUBUTTON "On/Off" 8 2
+ENDFIELD
+
+GROUP "Components on bottom side"
+GLOC 1 24
+GSIZE 35 4
+ENDGROUP
+FIELD mirror_bottom 
+FLOC 3 25
+CHECKLIST "标签已镜像" 
+ENDFIELD
+
+GROUP "模式"
+GLOC 1 29
+GSIZE 35 10
+ENDGROUP
+FIELD  rotate_text
+FLOC 3 30
+CHECKLIST "旋转文字"
+ENDFIELD
+FIELD center_text
+FLOC 3 33
+CHECKLIST "中心文字"
+ENDFIELD
+TEXT "Dx"
+TLOC 14 33
+ENDTEXT
+FIELD offset_x
+FLOC 17 33
+REALFILLIN 7 10
+DECIMAL 2
+ENDFIELD
+TEXT "Dy"
+TLOC 25 33
+ENDTEXT
+FIELD offset_y
+FLOC 28 33
+REALFILLIN 7 10
+DECIMAL 2
+ENDFIELD
+FIELD fit_text
+FLOC 3 36
+CHECKLIST "Fit text"
+ENDFIELD
+TEXT ""
+TLOC 3 37
+ENDTEXT
+ENDTAB
+
+TAB "高级"
+GROUP "文字旋转"
+GLOC 1 1
+GSIZE 35 17
+ENDGROUP
+FIELD  spin_long_side
+FLOC 3 3
+CHECKLIST "Longest side" "rot"
+ENDFIELD
+TEXT "顶部水平:"
+TLOC 6 5
+ENDTEXT
+FIELD deg_top_horizontal
+FLOC 22 5
+ENUMSET 4
+POP "deg_horizontal_popup"
+ENDFIELD
+TEXT "度"
+TLOC 30 5
+ENDTEXT
+TEXT "顶部垂直:"
+TLOC 6 7
+ENDTEXT
+FIELD deg_top_vertical
+FLOC 22 7
+ENUMSET 4
+POP "deg_vertical_popup"
+ENDFIELD
+TEXT "度"
+TLOC 30 7
+ENDTEXT
+TEXT "底部水平:"
+TLOC 6 9
+ENDTEXT
+FIELD deg_bottom_horizontal 
+FLOC 22 9
+ENUMSET 4
+POP "deg_horizontal_popup"
+ENDFIELD
+TEXT "度"
+TLOC 30 9
+ENDTEXT
+TEXT "底部垂直:"
+TLOC 6 11
+ENDTEXT
+FIELD deg_bottom_vertical
+FLOC 22 11
+ENUMSET 4
+POP "deg_vertical_popup"
+ENDFIELD
+TEXT "度"
+TLOC 30 11
+ENDTEXT
+FIELD  spin_absolute 
+FLOC 3 13
+CHECKLIST "固定角度" "rot"
+ENDFIELD
+FIELD deg_absolute
+FLOC 22 13
+ENUMSET 4
+POP "deg_absolute_popup"
+ENDFIELD
+TEXT "度"
+TLOC 30 13
+ENDTEXT
+FIELD spin_relative
+FLOC 3 15
+CHECKLIST "Relative angle from symbol definition" "rot"
+ENDFIELD
+
+GROUP "文字中心"
+GLOC 1 19
+GSIZE 35 5
+ENDGROUP
+TEXT "Offset correction:"
+TLOC 4 20
+ENDTEXT
+FIELD offset_correction
+FLOC 22 20
+REALFILLIN 8 10
+DECIMAL 2
+MIN -0.5
+MAX 0.5
+ENDFIELD
+
+GROUP "Text fit"
+GLOC 1 25
+GSIZE 35 12
+ENDGROUP
+FIELD  text_match_minmax_height
+FLOC 3 25
+CHECKLIST "Specify by height" "txt_match"
+ENDFIELD
+TEXT "最小"
+TLOC 5 27
+ENDTEXT
+FIELD min_height
+FLOC 10 27
+REALFILLIN 8 10
+DECIMAL 2
+MIN 0.0
+ENDFIELD
+TEXT "最大"
+TLOC 20 27
+ENDTEXT
+FIELD max_height
+FLOC 23 27
+REALFILLIN 8 10
+DECIMAL 2
+MIN 0.0
+ENDFIELD
+FIELD  text_match_block_range
+FLOC 3 30
+CHECKLIST "Specify by block" "txt_match"
+ENDFIELD
+
+TEXT "块"
+TLOC 5 32
+ENDTEXT
+FIELD block_range
+FLOC 10 32
+STRFILLIN 21 255
+ENDFIELD
+
+FIELD user_info
+FLOC 32 32
+MENUBUTTON "?" 1 2
+ENDFIELD
+
+TEXT "Clearance to boundary:"
+TLOC 3 35
+ENDTEXT
+FIELD boundary_clearance
+FLOC 23 35
+REALFILLIN 8 10
+DECIMAL 3
+ENDFIELD
+ENDTAB
+ENDTABSET
+
+FIELD done
+FLOC 2 42
+MENUBUTTON "确定" 9 2
+ENDFIELD
+FIELD cancel 
+FLOC 15 42
+MENUBUTTON "取消" 9 2
+ENDFIELD
+FIELD ptb_help
+FLOC 28  42
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

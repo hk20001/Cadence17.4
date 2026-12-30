@@ -1,0 +1,229 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 72 16
+HEADER "信号分析串扰表格"
+
+POPUP <TableNamesPopup>"""0".
+
+TILE
+
+TEXT
+TLOC 2 1
+INFO DesignLabel 38
+ENDTEXT
+
+TEXT
+TLOC 30 1
+INFO DesignName 40
+ENDTEXT
+
+GROUP "选择表格"
+GLOC 1 3
+GSIZE 89 12
+ENDGROUP
+
+TEXT "已选表格:"
+TLOC 2 6
+TGROUP "Select Table"
+ENDTEXT
+
+FIELD SelectedTable
+FLOC 25 6
+ENUMSET 29
+POP "TableNamesPopup"
+FGROUP "Select Table"
+ENDFIELD
+
+FIELD ExportTable
+FLOC 71 6
+MENUBUTTON "导出表格..." 15 3
+FGROUP "Select Table"
+ENDFIELD
+
+FIELD ImportTable
+FLOC 71 9
+MENUBUTTON "导入表格..." 15 3
+FGROUP "Select Table"
+ENDFIELD
+
+FIELD DeleteTable
+FLOC 71 12
+MENUBUTTON "删除表格" 15 3
+FGROUP "Select Table"
+ENDFIELD
+
+TEXT "表格仿真使用模式"
+TLOC 2 9
+TGROUP "Select Table"
+ENDTEXT
+
+FIELD UseMode_Fast
+FLOC 25 9
+CHECKLIST "快速" "UseMode"
+FGROUP "Select Table"
+ENDFIELD
+
+FIELD UseMode_Typical
+FLOC 36 9
+CHECKLIST "典型" "UseMode"
+FGROUP "Select Table"
+ENDFIELD
+
+FIELD UseMode_Slow
+FLOC 49 9
+CHECKLIST "慢速" "UseMode"
+FGROUP "Select Table"
+ENDFIELD
+
+GROUP "创建表格"
+GLOC 1 16
+GSIZE 89 20
+ENDGROUP
+
+TEXT "表格名称:"
+TLOC 2 19
+TGROUP "Create Table"
+ENDTEXT
+
+FIELD NewTableName
+FLOC 26 19
+STRFILLIN 30 35
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD CreateTable
+FLOC 71 19
+MENUBUTTON "创建表格" 14 3
+FGROUP "Create Table"
+ENDFIELD
+
+TEXT "Transmission Line Impedances:"
+TLOC 2 22
+TGROUP "Create Table"
+ENDTEXT
+
+FIELD NewImpedance1
+FLOC 26 22
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD NewImpedance2
+FLOC 41 22
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD NewImpedance3
+FLOC 56 22
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD NewImpedance4
+FLOC 71 22
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+TEXT "表格仿真创建模式:"
+TLOC 2 25
+TGROUP "Create Table"
+ENDTEXT
+
+FIELD SimulationModeFast
+FLOC 26 25
+CHECKLIST "快速"
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD SimulationModeTypical
+FLOC 37 25
+CHECKLIST "典型"
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD SimulationModeSlow
+FLOC 50 25
+CHECKLIST "慢速"
+FGROUP "Create Table"
+ENDFIELD
+
+TEXT "线间距数值:"
+TLOC 2 28
+TGROUP "Create Table"
+ENDTEXT
+
+FIELD LineSeparation1
+FLOC 26 28
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation2
+FLOC 41 28
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation3
+FLOC 56 28
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation4
+FLOC 71 28
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation5
+FLOC 26 30
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation6
+FLOC 41 30
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation7
+FLOC 56 30
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD LineSeparation8
+FLOC 71 30
+STRFILLIN 14 10
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD IncludePlaneLayers
+FLOC 2 33
+CHECKLIST "包含平面图层"
+FGROUP "Create Table"
+ENDFIELD
+
+FIELD Close
+FLOC 2 37
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD Preferences
+FLOC 29 37
+MENUBUTTON "首选项" 13 3
+ENDFIELD
+
+FIELD help
+FLOC 62 37
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

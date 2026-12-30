@@ -1,0 +1,83 @@
+# $Header: /net/wicked/pcs/data/cuiforms/cmpshape.form,v 1.10 1902/05/02 09:08:37 pbernard Exp $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 41 24
+HEADER "状态栏"
+
+ACTIVEFIELD "extend_trim"
+
+TILE
+ 
+GROUP "线交点"
+FLOC 1 0
+FSIZE 29 12
+ENDGROUP
+ 
+FIELD autoTolerance
+FLOC 3 3
+CHECKLIST "使用自动间隙"
+FSIZE 13 2
+ENDTEXT
+
+TEXT "最大间隙:"
+TLOC 5 5
+ENDTEXT
+
+FIELD gapTolerance
+FLOC 16 5
+STRFILLIN 12 20
+ENDFIELD
+
+FIELD round_corner
+FLOC 3 7
+CHECKLIST "圆角"
+ENDFIELD
+
+TEXT "半径:"
+TLOC 5 9
+ENDTEXT
+
+FIELD radius
+FLOC 16 9
+STRFILLIN 12 20
+ENDFIELD
+
+POPUP <class_list>"""".
+
+TEXT "当前类:" 
+TLOC 3 13
+ENDTEXT 
+
+FIELD class_name
+FLOC 6 15
+ENUMSET 20
+OPTIONS prettyprint
+POP "class_list"
+ENDFIELD
+
+POPUP <subclass_list>"""".
+
+TEXT "Add line to subclass:" 
+TLOC 3 17
+ENDTEXT 
+ 
+FIELD subclass_name
+FLOC 6 19
+ENUMSET 20
+OPTIONS prettyprint ownerdrawn
+POP "subclass_list"
+ENDFIELD
+
+FIELD hide_lines
+FLOC 3 22
+CHECKLIST "删除原始图形线"
+ENDFIELD
+
+TEXT
+TLOC 3 24
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,174 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "Vias To Component"
+
+POPUP <PADSTACK_POPUP> "" "".
+POPUP <STRUCTURE_POPUP> "" "".
+POPUP <default_net_vals>"""".
+POPUP <REPLACEMENT_MODE>"单个""Single","差分对""DiffPair".
+POPUP <SELECT_MODE>"替换""Replace","筛选""Filter".
+
+TILE
+
+TEXT "替换:"
+TLOC 1 1
+ENDTEXT
+
+FIELD replacement_mode_single
+FLOC 11 1
+CHECKLIST "单过孔" "replacement_type_label"
+ENDFIELD
+
+FIELD replacement_mode_diffpair
+FLOC 21 1
+CHECKLIST "差分对过孔" "replacement_type_label"
+ENDFIELD
+
+FIELD ignore_fixed
+FLOC 1 3
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD replace_struct_with_via
+FLOC 1 5
+CHECKLIST "Replace structure with vias"
+ENDFIELD
+
+#ifdef FORM_REPLACE_STRUCT_WITH_VIA
+
+##################################
+# Structure Selection Filter #
+##################################
+GROUP "结构选择过滤器"
+GLOC 1 7
+GSIZE 33 9
+INFO selection_filter_group
+ENDGROUP
+
+TEXT "结构:"
+TLOC 3 9
+INFO selection_type_text
+ENDTEXT
+
+FIELD structure
+FLOC 4 11
+ENUMSET 20
+POP "STRUCTURE_POPUP"
+ENDFIELD
+
+FIELD struct_filter_select
+FLOC 26 11
+MENUBUTTON "选择" 3 3
+ENDFIELD
+
+#############################
+# Via for replacement #
+#############################
+GROUP "Via Padstack for Replacement"
+GLOC 1 17
+GSIZE 33 9
+INFO replacement_group
+ENDGROUP
+
+FIELD padstack
+FLOC 4 19
+ENUMSET 20
+POP "PADSTACK_POPUP"
+ENDFIELD
+
+#else
+
+##################################
+# Via Selection Filter #
+##################################
+GROUP "过孔选择过滤器"
+GLOC 1 7
+GSIZE 33 9
+INFO selection_filter_group
+ENDGROUP
+
+TEXT "焊盘栈:"
+TLOC 3 9
+INFO selection_type_text
+ENDTEXT
+
+FIELD padstack
+FLOC 4 11
+ENUMSET 20
+POP "PADSTACK_POPUP"
+ENDFIELD
+
+FIELD padstack_filter_select
+FLOC 24 11
+MENUBUTTON "选择" 3 3
+ENDFIELD
+
+#############################
+# Structure for replacement #
+#############################
+GROUP "Structure for Replacement"
+GLOC 1 17
+GSIZE 33 11
+INFO replacement_group
+ENDGROUP
+
+FIELD repvvs_load_design
+FLOC 3 19
+CHECKLIST "设计"
+ENDFIELD
+
+FIELD repvvs_load_library
+FLOC 12 19
+CHECKLIST "元件库"
+ENDFIELD
+
+FIELD structure
+FLOC 4 21
+ENUMSET 20
+POP "STRUCTURE_POPUP"
+ENDFIELD
+
+TEXT "分配回流网络"
+TLOC 3 24
+INFO assign_text_text
+ENDTEXT
+
+FIELD vsrpv_net_sel
+FLOC 4 26
+STRFILLIN 20 255
+POP "default_net_vals"
+#ENUMSET 32
+ENDFIELD
+
+FIELD vsrpv_load_net
+FLOC 24 26
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+#############################
+#          Parameters       #
+#############################
+FIELD via_pitch_tolerance_enable
+FLOC 1 29
+CHECKLIST "过孔节距容差"
+ENDFIELD
+
+FIELD via_pitch_tolerance_value
+FLOC 25 29
+REALFILLIN 10 128
+ENDFIELD
+
+#endif
+#############################
+#          Action           #
+#############################
+FIELD execute
+FLOC 1 31
+MENUBUTTON "Batch replace all instances" 22 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

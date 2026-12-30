@@ -1,0 +1,139 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 58 28
+HEADER "标志导入"
+
+POPUP <class_pop>"""".
+POPUP <subclass_pop>"""".
+POPUP <angles_pop>"0""1","90""2","180""3","270""4".
+
+MESSAGE bmpsup 0 "Only .bmp files are supported."
+MESSAGE nexist 0 "Enter a bmp file."
+MESSAGE nlgname 0 "Enter the Logo Name."
+MESSAGE nclscl 0 "Select Class and Subclass for logo."
+MESSAGE error 0 "A problem occurred, check the logfile."
+MESSAGE done 0 "Logo file import completed."
+
+TILE
+
+TEXT "输入标志文件:"
+TLOC 1 1
+ENDTEXT
+
+FIELD logofile
+FLOC 3 4
+STRFILLIN 48 512
+ENDFIELD
+
+FIELD browse
+FLOC 54 4
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "Class and Subclass Selection"
+GLOC 3 7
+GSIZE 43 9
+ENDGROUP
+
+TEXT "类:"
+TLOC 4 10
+ENDTEXT
+
+FIELD class_pop
+FLOC 12 10 
+ENUMSET 30
+OPTIONS prettyprint ownerdrawn
+POP "class_pop"
+ENDFIELD
+
+TEXT "子类:"
+TLOC 4 13
+ENDTEXT
+
+FIELD subclass_pop
+FLOC 12 13
+ENUMSET 30
+OPTIONS prettyprint ownerdrawn
+POP "subclass_pop"
+ENDFIELD
+
+FIELD import
+FLOC 48 11
+MENUBUTTON "导入" 9 3
+ENDFIELD
+
+GROUP "标志参数"
+GLOC 3 16
+GSIZE 43 9
+ENDGROUP
+
+TEXT "缩放系数:"
+FLOC 4 19
+ENDFIELD
+
+FIELD scale_factor
+FLOC 15 19
+STRFILLIN 8 4
+ENDFIELD
+
+TEXT "旋转:"
+FLOC 27 19
+ENDFIELD
+
+FIELD rotation
+FLOC 35 19
+ENUMSET 7
+OPTIONS prettyprint ownerdrawn
+POP "angles_pop"
+ENDFIELD
+
+TEXT "位置X:"
+FLOC 4 22
+ENDFIELD
+
+FIELD logo_location_x
+FLOC 15 22
+STRFILLIN 8 12
+ENDFIELD
+
+TEXT "位置Y:"
+FLOC 27 22
+ENDFIELD
+
+FIELD logo_location_y
+FLOC 35 22
+STRFILLIN 8 12
+ENDFIELD
+
+FIELD modify
+FLOC 48 20
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD ok
+FLOC 4 26
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 18 26
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 32 26
+MENUBUTTON "查看日志" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 46 26
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+
+

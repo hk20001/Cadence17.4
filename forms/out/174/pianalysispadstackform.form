@@ -1,0 +1,112 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2013                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 109 30
+    HEADER "焊盘栈电镀参数"
+
+    ACTIVEFIELD DrillGrid
+    DEFAULT Done
+
+    TILE
+    
+    GROUP "钻孔电镀信息" "DrillGroup"
+        GLOC 1 0
+        GSIZE 108 27
+    ENDGROUP
+    
+    FIELD pq_decap_intro_bitmap
+        THUMBNAIL pqIRDropDrill.bmp
+        FLOC 2 2
+        FSIZE 15 20
+    ENDFIELD
+    
+    TEXT "焊盘栈:"
+        TLOC 17 2
+    ENDTEXT
+
+    POPUP <PadstackNamePop>"""".
+    FIELD PadstackName
+        FLOC 27 2
+        STRFILLIN 17 64
+        POP "PadstackNamePop"
+    ENDFIELD
+    
+#    TEXT "Units:  Mil"
+#        TLOC 99 2
+#    ENDTEXT
+    
+    POPUP <DrillGridSelMaterialPopup>"""".
+#    POPUP <DrillGridPlatingThickness>"Reset""Reset".
+    POPUP <DrillGridHeadPopup>"""".
+    GRID DrillGrid
+    FLOC 17 4
+    FSIZE 91 23
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "DrillGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+    
+    FIELD Done
+        FLOC 1 28
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 12 28
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+	POPUP <ParamAdvancePopup>"导入设置...""ParamImport","导出设置...""ParamExport".
+    FIELD ParamAdvance
+        FLOC 59 28
+        MENUBUTTON "参数设置" 14 3
+        POP "ParamAdvancePopup"
+    ENDFIELD
+
+    FIELD Apply
+        FLOC 77 28
+        MENUBUTTON "应用" 10 3
+    ENDFIELD
+
+    FIELD Reset
+        FLOC 88 28
+        MENUBUTTON "重置" 10 3
+    ENDFIELD
+
+    FIELD Help
+        FLOC 99 28
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+
+    FLEXMODE EdgeGravity
+    FLEX pq_decap_intro_bitmap 0 0 0 1
+    FLEX DrillGroup    0 0 1 1
+    FLEX PadstackName  0 0 1 0
+    FLEX DrillGrid     0 0 1 1
+
+    ENDTILE
+ENDFORM

@@ -1,0 +1,344 @@
+FILE_TYPE=FORM_DEF VERSION=2
+FORM fixed_font
+FIXED
+PORT 71 44
+HEADER "过孔模型生成器"
+
+POPUP <BeginLayersPopup>"""".
+POPUP <EndLayersPopup>"""".
+POPUP <ModelGenerationOptionsPopup>"""".
+POPUP <ViaTypePopup>"""".
+POPUP <ViaSelectionPopup>"""".
+POPUP <LayersFilterPopup>"""".
+POPUP <FrequencyValue2Popup>"""".
+POPUP <SelectedTopologyLayerStacksPopup>"""".
+
+ACTIVEFIELD "Help"
+
+TILE
+
+TABSET "Via_Modeling_Tabs"
+FLOC 0 1
+TSSIZE 71 48
+
+#**********************************************************************
+
+TAB "说明" 
+
+GROUP "过孔选择"
+GLOC 1 0
+GSIZE 69 13
+ENDGROUP
+
+TEXT "过孔类型:"
+TLOC 2 2
+ENDTEXT
+
+FIELD ViaType
+FLOC 12 2
+ENUMSET 29
+POP "ViaTypePopup"
+ENDFIELD
+
+TEXT
+TLOC 4 5
+INFO SeparationDistanceLabel 15
+ENDTEXT
+
+FIELD SeparationDistance
+FLOC 22 5
+STRFILLIN 12 15
+ENDFIELD
+
+TEXT
+TLOC 4 8
+INFO NumGndViasLabel 15
+ENDTEXT
+
+FIELD NumGndVias
+FLOC 22 8
+STRFILLIN 12 15
+ENDFIELD
+
+FIELD SelectedViaPicture
+THUMBNAIL Single_Via.bmp
+FLOC 45 1
+FSIZE 23 9
+ENDFIELD
+
+GROUP "层跨度信息"
+GLOC 1 13
+GSIZE 69 32
+ENDGROUP
+
+TEXT "Select Layer Stackup From:"
+TLOC 2 16
+INFO LayerStackFromLabel 26
+ENDTEXT
+
+FIELD LayerStackFromFile
+FLOC 29 16
+CHECKLIST "设计文件" "LayerStackSourceFromFile"
+ENDFIELD
+
+FIELD LayerStackFromTopology
+FLOC 45 16
+CHECKLIST "拓扑叠层" "LayerStackSourceFromTopology"
+ENDFIELD
+
+TEXT "叠层:"
+TLOC 2 18
+ENDTEXT
+
+FIELD SelectedFileLayerStack
+FLOC 13 18
+STRFILLIN 42 80
+ENDFIELD
+
+FIELD SelectedTopologyLayerStack
+FLOC 13 18
+ENUMSET 52
+POP "SelectedTopologyLayerStacksPopup"
+ENDFIELD
+
+FIELD BrowseFiles
+FLOC 58 18
+MENUBUTTON "浏览" 10 3
+ENDFIELD
+
+TEXT "过孔:"
+TLOC 2 21
+ENDTEXT
+
+FIELD ViaSelection
+FLOC 13 21
+ENUMSET 15
+POP "ViaSelectionPopup"
+ENDFIELD
+
+FIELD CopyFrom
+FLOC 39 21
+MENUBUTTON "Copy From Signal Via 2" 29 3
+ENDFIELD
+
+TEXT "起始层:"
+TLOC 2 24
+ENDTEXT
+
+FIELD BeginLayer
+FLOC 17 24
+ENUMSET 15
+POP "BeginLayersPopup"
+ENDFIELD
+
+TEXT "结束层:"
+TLOC 2 26
+ENDTEXT
+
+FIELD EndLayer
+FLOC 17 26
+ENUMSET 15
+POP "EndlayersPopup"
+ENDFIELD
+
+FIELD ExpandedView
+FLOC 52 30
+MENUBUTTON "Expanded View:" 16 3
+ENDFIELD
+
+TEXT "层类型筛选:"
+TLOC 2 30
+ENDTEXT
+
+FIELD LayersFilter
+FLOC 21 30
+ENUMSET 15
+POP "LayersFilterPopup"
+ENDFIELD
+
+TEXT "钻孔直径:"
+TLOC 39 24
+ENDTEXT
+
+FIELD DrillDiameter
+FLOC 56 24
+STRFILLIN 10 20
+ENDFIELD
+
+TEXT "反焊盘直径:"
+TLOC 39 26 
+ENDTEXT
+
+FIELD AntiPadDiameter
+FLOC 56 26
+STRFILLIN 10 20
+ENDFIELD
+
+TEXT
+TLOC 39 28
+INFO PadDiameterLabel 12
+ENDTEXT
+
+FIELD PadDiameter
+FLOC 56 28
+STRFILLIN 10 20
+ENDFIELD
+
+GRID LayersGrid
+FLOC 2 32
+FSIZE 67 13
+OPTIONS HLINES VLINES USERSIZE
+
+GHEAD TOP
+HEADSIZE 4
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+##******************************************************************************
+TAB "建模选项" 
+
+GROUP "模型生成选项"
+GLOC 1 0
+GSIZE 68 6
+ENDGROUP
+
+FIELD ModelGenerationOptions
+FLOC 5 3
+ENUMSET 35
+POP "ModelGenerationOptionsPopup"
+ENDFIELD
+
+GROUP "输出格式"
+GLOC 1 7
+GSIZE 68 10
+ENDGROUP
+
+FIELD SParameterFormat
+FLOC 2 10
+CHECKLIST "S参数" "Analytical"
+FGROUP ""
+ENDFIELD
+
+FIELD WidebandFormat
+FLOC 2 12
+CHECKLIST "Wideband Equivalent Circuit" "Analytical"
+FGROUP ""
+ENDFIELD
+
+FIELD NarrowbandFormat
+FLOC 2 14
+CHECKLIST "Narrow Band Equivalent Circuit" "Analytical"
+FGROUP ""
+ENDFIELD
+
+FIELD SParameterWaveformDisplay
+FLOC 20 10
+MENUBUTTON "绘图" 15 3
+ENDFIELD
+
+FIELD NoSimulation
+FLOC 38 10
+CHECKLIST "Do not Regenerate"
+ENDFIELD
+
+GROUP "Frequency Dependent Parameters"
+GLOC 1 18
+GSIZE 68 11
+ENDGROUP
+
+TEXT
+TLOC 2 21
+INFO FrequencyLabel1 17
+ENDTEXT
+
+FIELD FrequencyValue1
+FLOC 22 21
+STRFILLIN 10 20
+ENDFIELD
+
+TEXT
+TLOC 2 23
+INFO FrequencyLabel2 17
+ENDTEXT
+
+FIELD FrequencyValue2
+FLOC 22 23
+STRFILLIN 7 7
+POP FrequencyValue2Popup
+ENDFIELD
+
+TEXT
+TLOC 2 25
+INFO FrequencyLabel3 17
+ENDTEXT
+
+FIELD FrequencyValue3
+FLOC 22 25
+STRFILLIN 10 20
+ENDFIELD
+
+TEXT
+TLOC 36 21
+INFO FrequencyLabel4 17
+ENDTEXT
+
+FIELD FrequencyValue4
+FLOC 54 21
+STRFILLIN 10 20
+ENDFIELD
+
+TEXT
+TLOC 36 23
+INFO FrequencyLabel5 17
+ENDTEXT
+
+TEXT
+FLOC 54 23
+INFO FrequencyValue5 10
+ENDFIELD
+
+TEXT
+TLOC 36 25
+INFO FrequencyLabel6 17
+ENDTEXT
+
+TEXT
+FLOC 54 25
+INFO FrequencyValue6 10
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+TEXT "过孔模型名"
+TLOC 2 50
+ENDTEXT
+
+FIELD ViaModelName
+FLOC 20 50
+STRFILLIN 43 80
+ENDFIELD
+
+FIELD Close
+FLOC 1 53
+MENUBUTTON "关闭" 9 4
+ENDFIELD
+
+FIELD Generate
+FLOC 14 53
+MENUBUTTON "生成" 9 4
+ENDFIELD
+
+FIELD help
+FLOC 58 53
+MENUBUTTON "帮助" 9 4
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

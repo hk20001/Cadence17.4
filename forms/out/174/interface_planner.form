@@ -1,0 +1,63 @@
+#
+# Interface Planner Form for the Thoreau project (System Level Interface Planning)
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 85 14
+HEADER "接口规划器"
+
+POPUP <component_pop>"""0".
+
+POPUP <actionPOP>"分配""ASSIGN", "取消分配""UNASSIGN", "Unassign all" "UNASSIGNALL".
+
+TILE
+
+TEXT "元件"
+TLOC 2 0
+ENDTEXT
+
+FIELD component
+FLOC 2 2
+STRFILLIN 10 255
+POP "component_pop"
+ENDFIELD
+
+GRID interfaceDefs
+FLOC 2 5
+FSIZE 83 40
+POP "actionPop"
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+ENDGHEAD
+
+ENDGRID
+
+FIELD ok
+FLOC 2 45
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD apply
+FLOC 12 45
+MENUBUTTON "应用" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 22 45
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 75 45
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+FLEXMODE Edgegravity
+FLEX interfaceDefs 0 0 1 0.5
+ENDTILE
+
+ENDFORM

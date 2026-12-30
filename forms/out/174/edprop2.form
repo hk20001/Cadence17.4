@@ -1,0 +1,788 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+VARIABLE
+PORT 52 14
+HEADER "编辑属性"
+
+POPUP <SHOW>"按对象排序""1","按属性排序""2","继承的属性""3","关闭显示""4".
+
+POPUP <BOOLEAN_VALUES>"真""T","""F".
+POPUP <ENUM_DIR_CON_VALUES>"dummy""0".
+POPUP <ENUM_TS_VALUES>"dummy""0".
+POPUP <ENUM_RAT_VALUES>"dummy""0".
+POPUP <ENUM_PINUSE_VALUES>"dummy""0".
+POPUP <ENUM_EDGESENS_VALUES>"dummy""0".
+POPUP <ENUM_FIRSTINC_VALUES>"dummy""0".
+POPUP <ENUM_NETSCHED_VALUES>"dummy""0".
+POPUP <ENUM_DIFF_RTMETHOD_VALUES>"dummy""0".
+POPUP <ENUM_DIFF_GATHER_VALUES>"dummy""0".
+POPUP <ENUM_DIFF_PHASE_VALUES>"dummy""0".
+POPUP <ENUM_DYN_THERMAL_VALUES>"dummy""0".
+POPUP <ENUM_DYN_CLEARANCE_VALUES>"dummy""0".
+POPUP <ENUM_BOOLEAN_PROP_VALUES>"dummy""0".
+POPUP <ENUM_CDS_XNET_NAME_VALUES>"dummy""0".
+POPUP <ENUM_ONOFF_PROP_VALUES>"dummy""0".
+POPUP <ENUM_EMBEDDED_PROP_VALUES>"dummy""0".
+POPUP <ENUM_PKG_PIN1_ORIENTATION_VALUES>"dummy""0".
+POPUP <ENUM_BACKDRILL_EXCLUDE_VALUES>"dummy""0".
+POPUP <ENUM_DYN_FILL_XHATCH_CELLS>"dummy""0".
+POPUP <ENUM_GEOMETRY_MARKUSAGE_VALUES>"dummy""0".
+POPUP <ENUM_XNET_CONNECTION_VALUES>"dummy""0".
+POPUP <ENUM_COMPTYPE_VALUES>"dummy""0".
+POPUP <ENUM_PAD_CONNECT_TYPE_VALUES>"dummy""0".
+
+MESSAGE invalprop 0 "Unknown property: '%s'."
+MESSAGE invalrange 0 "Value '%s' must be in the range %.*f-%.*f."
+MESSAGE invlowrange 0 "Value '%s' must be greater than %.*f."
+MESSAGE invhighrange 0 "Value '%s' must be less than %.*f."
+MESSAGE badvalue 0 "'%s' is an illegal value for property %s."
+MESSAGE badmksval 0 "'%s' couldn't be converted to the proper units for prop %s."
+MESSAGE badintvalue 0 "Illegal value '%s'; %s requires an integer value."
+MESSAGE badfloatvalue 0 "Illegal value '%s'; %s requires a floating point value."
+MESSAGE uniterr 0 "Illegal value '%s'; value may not contain a unit specifer."
+MESSAGE badunitspec 0 "Value '%s' contains a bad unit specifer; should be '%s'."
+MESSAGE parasemiexp 0 "Missing semicolon in '%s'; value pairs must be in the form n:m;"
+MESSAGE paracolonexp 0 "Missing colon in '%s'; value pairs must be in the form n:m;"
+MESSAGE paranovalue 0 "Missing value in '%s'; value pairs must be in the form n:m;"
+MESSAGE paratoomany 0 "Value '%s' may contain only 4 value pairs."
+MESSAGE badviachar 0 "Illegal character in '%s'; use only A-Z, a-z, 0-9, '-', '_'."
+MESSAGE badviadelim 0 "Illegal delimiter in '%s'; value must be in the form a,b."
+MESSAGE mispstkname 0 "Missing padstack name in value '%s'."
+MESSAGE boolvalue 0 "To ignore property, toggle value field to blank."
+MESSAGE popvalue 0 "Select popup in the value field, or leave blank to ignore."
+MESSAGE stringvalue 0 "Enter a string in the value field, or leave blank to ignore."
+MESSAGE numericvalue 0 "Enter a number in the value field, or leave blank to ignore."
+MESSAGE numrngvalue 0 "Enter a number in the range %.*f-%.*f %s, or leave blank to ignore."
+MESSAGE numgrevalue 0 "Enter a number greater than %.*f %s, or leave blank to ignore."
+MESSAGE numlesvalue 0 "Enter a number less than %.*f %s, or leave blank to ignore."
+MESSAGE badroomtype 0 "Value must be HARD, SOFT, INCLUSIVE, HARD_STRADDLE or INCLUSIVE_STRADDLE."
+MESSAGE syntax_err 0 "'%s'; %s"
+
+TILE header_tile
+TPANEL 0
+TEXT "删除"
+OPTIONS bold
+TLOC 1 0
+ENDTEXT
+
+TEXT "属性"
+OPTIONS bold
+TLOC 11 0
+ENDTEXT
+
+TEXT "值"
+OPTIONS bold
+TLOC 35 0
+ENDTEXT
+
+ENDTILE
+
+TILE standard_tile
+TPANEL 2
+FIELD reset
+FLOC 1 1
+MENUBUTTON "重置" 9 2
+ENDFIELD
+
+FIELD apply
+FLOC 11 1
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD show
+FLOC 21 1
+MENUBUTTON "显示" 9 2
+POP "SHOW"
+ENDFIELD
+
+ENDTILE
+
+TILE prop_value_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD ele_prop_value
+FLOC 33 0
+STRFILLIN 16 1023
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE bool_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD bool_prop_value
+FLOC 33 0
+ENUMSET 5
+POP "BOOLEAN_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_dir_con_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_dir_con_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_DIR_CON_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_ts_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_ts_prop_value
+FLOC 33 0
+ENUMSET 18
+POP "ENUM_TS_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_edgesens_prop_tile
+TPANEL 1  
+TEXT   
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT   
+ 
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+ 
+FIELD enum_edgesens_prop_value
+FLOC 33 0
+ENUMSET 18
+POP "ENUM_EDGESENS_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_firstinc_prop_tile
+TPANEL 1  
+TEXT   
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT   
+ 
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+ 
+FIELD enum_firstinc_prop_value
+FLOC 33 0
+ENUMSET 18
+POP "ENUM_FIRSTINC_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_netsched_prop_tile
+TPANEL 1  
+TEXT     
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT   
+
+FIELD prop_state
+FLOC 2 0  
+CHECKLIST ""
+ENDFIELD  
+
+FIELD enum_netsched_prop_value
+FLOC 33 0 
+ENUMSET 18
+POP "ENUM_NETSCHED_VALUES"
+ENDFIELD  
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_rat_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_rat_prop_value
+FLOC 33 0
+ENUMSET 18
+POP "ENUM_RAT_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_pinuse_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_pinuse_prop_value
+FLOC 33 0
+ENUMSET 7
+POP "ENUM_PINUSE_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_diff_rtmethod_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_diff_rtmethod_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_DIFF_RTMETHOD_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_diff_gather_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_diff_gather_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_DIFF_GATHER_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_diff_phase_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_diff_phase_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_DIFF_PHASE_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_dyn_thermal_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+ 
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+ 
+FIELD enum_dyn_thermal_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_DYN_THERMAL_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_dyn_clearance_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+ 
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+ 
+FIELD enum_dyn_clearance_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_DYN_CLEARANCE_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_boolean_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_boolean_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_BOOLEAN_PROP_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_cds_xnet_name_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_cds_xnet_name_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_CDS_XNET_NAME_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_onoff_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_onoff_prop_value
+FLOC 33 0
+ENUMSET 12
+POP "ENUM_ONOFF_PROP_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_embedded_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_embedded_prop_value
+FLOC 33 0
+ENUMSET 14
+POP "ENUM_EMBEDDED_PROP_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+#--------------
+TILE pkg_pin1_orientation_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_pkg_pin1_orientation_prop_value
+FLOC 33 0
+ENUMSET 14
+POP "ENUM_PKG_PIN1_ORIENTATION_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+#--------------
+TILE backdrill_exclude_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_backdrill_exclude_prop_value
+FLOC 33 0
+ENUMSET 14
+POP "ENUM_BACKDRILL_EXCLUDE_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+#--------------
+
+
+TILE dyn_fill_xhatch_cells
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_dyn_fill_xhatch_cells_value
+FLOC 33 0
+ENUMSET 14
+POP "ENUM_DYN_FILL_XHATCH_CELLS"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+
+TILE geometry_markusage_prop_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_geometry_markusage_prop_value
+FLOC 33 0
+ENUMSET 14
+POP "ENUM_GEOMETRY_MARKUSAGE_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_xnet_conn_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD enum_xnet_connection_prop_value
+FLOC 33 0
+ENUMSET 14
+POP "ENUM_XNET_CONNECTION_VALUES"
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_comptype_prop_tile
+TPANEL 1  
+TEXT     
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT   
+
+FIELD prop_state
+FLOC 2 0  
+CHECKLIST ""
+ENDFIELD  
+
+FIELD enum_comptype_prop_value
+FLOC 33 0 
+ENUMSET 18
+POP "ENUM_COMPTYPE_VALUES"
+ENDFIELD  
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE enum_pad_connect_type_prop_tile
+TPANEL 1  
+TEXT     
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT   
+
+FIELD prop_state
+FLOC 2 0  
+CHECKLIST ""
+ENDFIELD  
+
+FIELD enum_pad_connect_type_prop_value
+FLOC 33 0 
+ENUMSET 18
+POP "ENUM_PAD_CONNECT_TYPE_VALUES"
+ENDFIELD  
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+
+TILE prop_button_tile
+TPANEL 1
+TEXT
+TLOC 6 0
+INFO ele_prop_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+FIELD prop_state
+FLOC 2 0
+CHECKLIST ""
+ENDFIELD
+
+FIELD ele_prop_button
+FLOC 33 0
+MENUBUTTON "分配..." 9 2
+ENDFIELD
+
+# HIDDEN field to store text string
+TEXT 
+OPTIONS invisible
+FLOC 42 0
+INFO ele_data_store 1
+ENDFIELD
+
+SPACER 
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+ENDFORM
+

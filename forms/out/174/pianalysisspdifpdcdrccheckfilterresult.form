@@ -1,0 +1,92 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2014                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 45 30
+    HEADER "筛选"
+
+    ACTIVEFIELD Mark
+    DEFAULT Mark
+
+    TILE 
+	
+	#GROUP "DRCType:" contents
+    #    GLOC 3 1
+    #   GSIZE 45 10
+    #ENDGROUP
+	
+	TEXT ""
+	FLOC 20 1
+	INFO expand 50
+	ENDFIELD
+	
+	TEXT "DC类型" Type
+	TLOC 5 1
+	INFO Type 40
+	ENDFIELD
+	
+	TEXT "筛选内容:" column
+        TLOC 5 3
+		INFO column 40
+    ENDTEXT
+	
+	 TEXT "最小:" "MinFilterValueTitle"
+        TLOC 5 6
+    ENDTEXT
+	
+	TEXT ""
+        TLOC 10 6
+        INFO MinFilterValueTitleInfo 11
+    ENDTEXT
+    
+    FIELD MinFilterValue
+        FLOC 10 6
+        STRFILLIN 21 32
+    ENDFIELD
+	
+	TEXT "最大:" "MaxFilterValueTitle"
+        TLOC 5 9
+    ENDTEXT
+	
+	TEXT ""
+	TLOC 10 9
+	INFO MaxFilterValueTitleInfo 11
+    ENDTEXT
+    
+    FIELD MaxFilterValue
+        FLOC 10 9
+        STRFILLIN 21 32
+    ENDFIELD
+    
+    FIELD Done
+        FLOC 24 12
+        MENUBUTTON "完成" 10 3
+    ENDFIELD
+	
+    FIELD Cancel
+        FLOC 35 12
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+    ENDTILE
+    
+ENDFORM
+
+
+
+

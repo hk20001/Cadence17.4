@@ -1,0 +1,63 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 64 24
+HEADER "将 Altium 原理图转换为 DE HDL"
+POPUP <frame_size_popup> "自定义" "custom","A-SIZE" "a","B-SIZE" "b","C-SIZE" "c","D-SIZE" "d","E-SIZE" "e","字母" "letter","Legal" "legal","Tabloid" "tabloid","A4-SIZE" "a4","A3-SIZE" "a3","A2-SIZE" "a2","A1-SIZE" "a1","A0-SIZE" "a0".
+TILE
+TEXT "Altium PrjPCB File:"
+TLOC 2 1
+ENDTEXT
+FIELD prjpcb_l
+FLOC 17 1
+STRFILLIN 40 800
+ENDFIELD
+FIELD prjpcb
+FLOC 59 1
+MENUBUTTON "..." 3 2
+ENDFIELD
+TEXT "输出工程:"
+TLOC 2 3
+ENDTEXT
+FIELD projloc_l
+FLOC 17 3
+STRFILLIN 40 800
+ENDFIELD
+FIELD projloc
+FLOC 59 3
+MENUBUTTON "..." 3 2
+ENDFIELD
+FIELD simple_sym_graphic
+FLOC 2 6
+CHECKLIST "Simple Symbol Graphic"
+ENDFIELD
+FIELD simple_sym_pin
+FLOC 2 8
+CHECKLIST "简单符号引脚"
+ENDFIELD
+FIELD run_translator
+FLOC 2 11
+MENUBUTTON "转换" 12 2
+ENDFIELD
+FIELD report
+FLOC 15 11
+MENUBUTTON "查看日志" 12 2
+ENDFIELD
+FIELD done
+FLOC 29 11
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+FIELD my_help
+FLOC 49 11
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+TEXT "Frame Size:"
+TLOC 34 6
+ENDTEXT
+FIELD frame_size
+FLOC 44 6
+ENUMSET 9
+POP "frame_size_popup"
+ENDFIELD
+ENDTILE
+ENDFORM

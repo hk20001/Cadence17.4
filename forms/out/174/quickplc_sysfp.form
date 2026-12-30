@@ -1,0 +1,365 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/quickplc.form /main/23 2014-12-02T16:30:07-05:00 fxf $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+DEFAULT place
+PORT 51 51
+HEADER "快速放置"
+
+POPUP <PROPERTYPOP>" ""0".
+POPUP <LAYERPOP>" ""0".
+POPUP <VALUEPOP>" ""0".
+POPUP <ROOM>" ""0".
+POPUP <PARTITION>" ""0".
+POPUP <ASSOC_COMPS>" ""0".
+POPUP <SUBSYSTEMS>" ""0".
+MESSAGE NO_EDGE 3 "No edge is selected."
+MESSAGE PLC_ERR 3 "Component(s) could not be placed.  See logfile for errors."
+MESSAGE PLC_SUCCESS 1 "Quickplace completed successfully."
+MESSAGE REFDES_NOLIST 1 "Refdes string must be pattern to match - lists not accepted."
+MESSAGE PARTNUM_NOLIST 1 "Part number string must be pattern to match - lists not accepted."
+MESSAGE NETNAME_NOLIST 1 "Net name string must be pattern to match - lists not accepted."
+MESSAGE PAGENUM_NOLIST 1 "Page num string must be pattern to match - lists not accepted."
+MESSAGE NETGROUP_NOLIST 1 "Net group string must be pattern to match - lists not accepted."
+MESSAGE REFDES_ILLEGAL 1 "Illegal char(s) in refdes entry."
+MESSAGE PARTNUM_ILLEGAL 1 "Illegal char(s) in part number entry."
+MESSAGE NETNAME_ILLEGAL 1 "Illegal char(s) in net name entry."
+MESSAGE PAGENUM_ILLEGAL 1 "Illegal char(s) in page number entry."
+MESSAGE NETGROUPNAME_ILLEGAL 1 "Illegal char(s) in net group entry."
+MESSAGE NO_PROPERTY 1 "No property is selected."
+MESSAGE PICK_POINT 1 "Select an origin for placement."
+MESSAGE ORIGIN_SELECTED 1 "Origin is selected."
+MESSAGE NO_ROOM 1 "Room is not present on the board."
+MESSAGE NO_PARTITION 1 "No partitions exist in the board."
+TILE
+
+GROUP "布局筛选"
+GLOC  1 4
+GSIZE  50 14
+ENDGROUP
+
+FIELD place_all
+FLOC 2 6
+CHECKLIST "Place all components"   "aaa"
+ENDFIELD
+
+FIELD place_by_room
+FLOC 2 8
+CHECKLIST "Place by room"  "aaa"
+ENDFIELD
+
+FIELD by_room
+FLOC 25 8
+ENUMSET 11
+OPTIONS prettyprint dispatchsame
+POP "ROOM"
+ENDFIELD
+
+FIELD place_net_name
+FLOC 2  10
+CHECKLIST "Place by net name" "aaa"
+ENDFIELD
+
+FIELD net_name
+FLOC 25 10
+STRFILLIN 12 255
+ENDFIELD
+
+FIELD net_name_browse
+FLOC 39 10
+MENUBUTTON "..." 6 3
+ENDFIELD
+
+FIELD place_page_num
+FLOC 2 12
+CHECKLIST "Place by schematic page number"   "aaa"
+ENDFIELD
+
+FIELD page_num
+FLOC 39 12
+MENUBUTTON "..." 6 3
+ENDFIELD
+
+FIELD place_by_assoc_comp
+FLOC 2 14
+CHECKLIST "Place by associated components"   "aaa"
+ENDFIELD
+
+FIELD assoc_comp
+FLOC 39 14
+ENUMSET 9
+OPTIONS prettyprint dispatchsame
+POP "ASSOC_COMPS"
+ENDFIELD
+	
+FIELD place_by_refdes
+FLOC 2 16
+CHECKLIST "Place by type"   "aaa"
+ENDFIELD
+
+FIELD type_ic
+FLOC 25 16
+CHECKLIST "IC"
+ENDFIELD
+
+FIELD type_io
+FLOC 32 16
+CHECKLIST "IO"
+ENDFIELD
+
+FIELD type_discrete
+FLOC 39 16
+CHECKLIST "分立器件"
+ENDFIELD
+
+#FIELD place_by_property
+#FLOC 2 2
+#CHECKLIST "Place by property/value"  "aaa"
+#ENDFIELD
+
+#FIELD by_property
+#FLOC 25 2
+#ENUMSET 11
+#OPTIONS prettyprint dispatchsame
+#POP "PROPERTYPOP"
+#ENDFIELD
+
+#FIELD by_value
+#FLOC 39 2
+#ENUMSET 9
+#OPTIONS prettyprint dispatchsame
+#POP "VALUEPOP"
+#ENDFIELD
+
+#FIELD place_part_num
+#FLOC 2 6
+#CHECKLIST "Place by part number" "aaa"
+#ENDFIELD
+
+#FIELD part_num
+#FLOC 25 6
+#STRFILLIN 12 1024
+#ENDFIELD
+
+#FIELD part_num_browse
+#FLOC 39 6
+#MENUBUTTON "..." 6 3
+#ENDFIELD
+
+TEXT "Current subsystem"
+TLOC 24 1
+ENDTEXT
+
+FIELD current_subsystem
+FLOC 19 2
+ENUMSET 20
+POP "SUBSYSTEMS"
+ENDFIELD
+
+#FIELD place_netgroup_name
+#FLOC 2 8
+#CHECKLIST "Place by net group name" "aaa"
+#ENDFIELD
+
+#FIELD netgroup_name
+#FLOC 25 8
+#STRFILLIN 12 255
+#ENDFIELD
+
+#FIELD netgroup_name_browse
+#FLOC 39 10
+#MENUBUTTON "..." 6 3
+#ENDFIELD
+
+#GROUP "Place by REFDES"
+#GLOC 3 12
+#GSIZE 46 4
+#ENDGROUP
+
+#TEXT "Type:"
+#TLOC 5 14
+#ENDTEXT
+
+#TEXT "Refdes:"
+#TLOC 5 16
+#ENDTEXT
+
+#FIELD refdes_include
+#FLOC 20 16
+#CHECKLIST "Include" "REFDESGROUP"
+#ENDFIELD
+
+#FIELD refdes_include_filter
+#FLOC 39 16
+#STRFILLIN 5 31
+#ENDFIELD
+
+#FIELD refdes_exclude
+#FLOC 20 18
+#CHECKLIST "Exclude" "REFDESGROUP"
+#ENDFIELD
+
+#FIELD refdes_exclude_filter
+#FLOC 39 18
+#STRFILLIN 5 31
+#ENDFIELD
+
+#TEXT "Number of pins:"
+#TLOC 5 20
+#ENDTEXT
+
+#TEXT "Min:"
+#TLOC 20 20
+#ENDTEXT
+
+#FIELD min_pin
+#FLOC 25 20
+#LONGFILLIN 5 6
+#MIN 0
+#MAX 100000
+#ENDFIELD
+
+#TEXT "Max:"
+#TLOC 34 20
+#ENDTEXT
+
+#FIELD max_pin
+#FLOC 39 20
+#LONGFILLIN 5 6
+#MIN 0
+#MAX 100000
+#ENDFIELD
+
+GROUP "布局位置"
+GLOC  1 18
+GSIZE 50 15
+ENDGROUP
+
+FIELD place_assoc_comps_on_ppins
+FLOC 2 20
+CHECKLIST "Place associated components on parent pins"
+ENDFIELD
+
+FIELD origin_select_mode
+FLOC 2 22
+CHECKLIST "By user pick"  "sac"
+ENDFIELD
+
+FIELD place_by_package_keepout
+FLOC 2 24
+CHECKLIST "Around board outline"  "sac"
+ENDFIELD
+
+GROUP "边缘"
+GLOC 3 26
+GSIZE 24 6
+ENDGROUP
+
+FIELD top_edge
+FLOC  10 28
+CHECKLIST "顶部"
+ENDFIELD
+
+FIELD bottom_edge
+FLOC  10 30
+CHECKLIST "底部"
+ENDFIELD
+
+FIELD left_edge
+FLOC  4 29
+CHECKLIST "左侧"
+ENDFIELD
+
+FIELD right_edge
+FLOC 19 29
+CHECKLIST "右侧"
+ENDFIELD
+
+GROUP "板层"
+GLOC  28 26
+GSIZE  22 6
+ENDGROUP
+
+FIELD board_layer
+FLOC 29 28
+ENUMSET 17
+POP "LAYERPOP"
+ENDFIELD
+
+FIELD undo_last_place
+FLOC 1 35
+MENUBUTTON "撤销末放置" 13 3
+ENDFIELD
+
+TEXT "符号已放置:"
+TLOC 17 35
+ENDTEXT
+
+TEXT 
+TLOC 30 35
+INFO num_applic_placed 5
+ENDTEXT
+
+TEXT "of"
+TLOC 36 35
+ENDTEXT
+
+TEXT 
+TLOC 40 35
+INFO total_applic_sym 5
+ENDTEXT
+
+FIELD modules
+FLOC 1 38
+CHECKLIST "Place components from modules"
+ENDTEXT
+
+# This is the trouble-maker
+TEXT ""
+TLOC 29 38
+INFO xy 22
+ENDTEXT
+
+TEXT "Unplaced symbol count:"
+TLOC 1 40
+ENDTEXT
+
+TEXT 
+TLOC 20 40
+INFO numsym 5
+ENDTEXT
+
+FIELD viewlog
+FLOC 41 40
+MENUBUTTON "查看日志" 9 3
+ENDFIELD
+
+FIELD place
+FLOC 1 42
+MENUBUTTON "放置" 9 3
+ENDFIELD
+
+FIELD unplace
+FLOC 11 42
+MENUBUTTON "取消放置" 9 3
+ENDFIELD
+
+FIELD done
+FLOC 1 47
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 11 47
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 41 47
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

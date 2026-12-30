@@ -1,0 +1,351 @@
+//------------------------------------------------------------------------
+//
+//  Cadence Design Systems
+//
+// (C) COPYRIGHT, Cadence Design Systems, Inc. 2000
+// All Rights Reserved
+// Licensed Materials - Property of Cadence Design Systems
+//
+// No part of this file may be reproduced, stored in a retrieval system,
+// or transmitted in any form or by any means --- electronic, mechanical,
+// photocopying, recording, or otherwise --- without prior written permission
+// of Cadence Design Systems, Inc.
+//
+// WARRANTY:
+// Use all material in this file at your own risk.  Cadence Design Systems
+// makes no claims about any material contained in this file.
+//
+//------------------------------------------------------------------------
+//
+// Loadable Menu File
+// **************************  SPECCTRAQUEST        **********************
+
+SPECCTRAQUEST MENU DISCARDABLE
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "新建(&N)...",         "new"
+        MENUITEM "打开(&O)...",            "open"
+        MENUITEM "打开项目(&j)...", 	  "open project"
+        MENUITEM SEPARATOR
+        MENUITEM "保存(&S)",           "save"
+        MENUITEM "另存为(&A)...",         "save_as"
+        MENUITEM SEPARATOR
+        MENUITEM "设计同步(&g)...",     "design sync"
+    POPUP "导入(&I)"
+    BEGIN
+        MENUITEM "逻辑和网表(&L)...",       "netin"
+        MENUITEM SEPARATOR
+            MENUITEM "布线器(&R)...",               "specctra_in"
+        MENUITEM SEPARATOR
+        MENUITEM "工艺文件(&f)...",         "techfile in"
+        MENUITEM "信号活动时间(&T)...",     "signal atimes"
+        MENUITEM "时序(&i)...",       "import timing"
+        MENUITEM SEPARATOR
+        MENUITEM "Mentor 格式(&M)...",       "import mentor"
+        MENUITEM "电路板(&B)...",        "boardoutline import"
+    END
+    POPUP "导出(&E)"
+    BEGIN
+            MENUITEM "逻辑和网表(&L)...",        "feedback"
+            MENUITEM "带属性的网表(&N)...", "netout"
+            MENUITEM SEPARATOR
+            MENUITEM "布线器(&R)...",               "specctra_out"
+            MENUITEM SEPARATOR
+        MENUITEM "工艺文件(&T)...",         "techfile out"
+            MENUITEM SEPARATOR
+            MENUITEM "保存设计为 16.01 版...",  "downrev"
+    END
+        MENUITEM SEPARATOR
+        MENUITEM "查看日志(&V)...",         "viewlog -last"
+        MENUITEM "文件查看器(&F)...",     "viewlog -browse"
+        MENUITEM "绘图设置(&u)...",      "plot setup"
+#ifndef __unix
+    MENUITEM "绘图预览(&w)...",            "plot preview"
+#endif
+        MENUITEM "绘图输出(&P)...",            "plot"
+        MENUITEM SEPARATOR
+    MENUITEM "属性(&r)...",      "file_property"
+        MENUITEM "切换编辑器(&h)...",           "toolswap"
+        MENUITEM "脚本(&c)...",          "script"
+        MENUITEM SEPARATOR
+        POPUP "最近设计(&D)"
+        BEGIN
+            MENUITEM "最近文件",        "|mru"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&x)",           "exit"
+    END
+    POPUP "编辑(&E)"
+    BEGIN
+        MENUITEM "撤销(&U)",                       "undo"
+        MENUITEM "重做(&R)",                       "redo"
+        MENUITEM SEPARATOR
+        MENUITEM "移动(&M)",                       "move"
+        MENUITEM "复制(&C)",                       "copy"
+        MENUITEM "镜像(&i)",                     "mirror"
+        MENUITEM "旋转(&S)",                       "spin"
+        MENUITEM "修改(&h)",                     "change"
+        MENUITEM "删除(&D)",                     "delete"
+        MENUITEM SEPARATOR
+        MENUITEM "顶点(&V)",                     "vertex"
+        MENUITEM "删除顶点(&x)",              "delete vertex"
+        MENUITEM SEPARATOR
+        MENUITEM "属性(&r)",                 "property edit"
+        MENUITEM "网络属性(&N)...",          "net_properties"
+    END
+    POPUP "视图(&V)"
+    BEGIN
+        MENUITEM "按框缩放(&Z)",     "zoom points"
+        MENUITEM "缩放至全图(&F)",           "zoom fit"
+        MENUITEM "放大(&I)",            "zoom in"
+        MENUITEM "缩小(&O)",           "zoom out"
+        MENUITEM "显示全图(&W)",         "zoom world"
+        MENUITEM "居中缩放(&m)",        "zoom center"
+        MENUITEM "上一视图(&v)",              "zoom previous"
+        MENUITEM SEPARATOR
+        MENUITEM "保存颜色视图(&S)",            "colorview create"
+        MENUITEM "恢复上次颜色视图(&L)",    "colorview restore"
+        MENUITEM SEPARATOR
+        MENUITEM "刷新(&R)",            "redraw"
+      POPUP "窗口(&n)"
+      BEGIN
+         MENUITEM "命令",          "showhide text"
+         MENUITEM "全局视图",       "showhide view"
+         MENUITEM "选项",          "showhide options"
+         MENUITEM "查找",             "showhide find"
+         MENUITEM "可见性",       "showhide vis"
+		 MENUITEM "设计工作流程",  "showhide_workflow"
+         MENUITEM "显示全部",         "show allpanes"
+      END
+      MENUITEM "自定义工具栏(&C)...",             "display toolbar param"
+      POPUP "界面设置..."
+        BEGIN
+                MENUITEM "恢复默认界面布局...",	"reset dockwindows"
+                MENUITEM SEPARATOR
+                MENUITEM "最近设置...", "recent settings"
+                MENUITEM "管理设置...", "manage_settings"
+                MENUITEM "保存设置...", "save_settings"
+        END
+    END
+    POPUP "显示(&D)"
+    BEGIN
+        MENUITEM "颜色和可见性(&C)...",    "color192"
+        MENUITEM "图层显示优先级(&L)...",          "layer priority"
+        MENUITEM SEPARATOR
+        MENUITEM "状态(&t)...",                  "status"
+        MENUITEM "显示对象信息(&E)",            "show element"
+        MENUITEM "测量(&M)",            "show measure"
+        MENUITEM "约束(&i)",         "cns show"
+        MENUITEM "查看寄生参数(&a)",          "show parasitic"
+        MENUITEM "属性(&r)...",        "show property"
+        POPUP "高亮跨越铜皮挖空区的走线段(&V)"
+        BEGIN
+            MENUITEM "高亮(&H)",          "highlight sov"
+            MENUITEM "取消高亮(&D)",        "highlight sov clear"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "高亮或取消高亮(&H)...",  "view hilite"
+    MENUITEM "指定显示颜色(&A)",               "assign color"
+        MENUITEM "点选高亮(&l)",          "hilight"
+        MENUITEM "点选取消高亮(&D)",       "dehilight"
+        MENUITEM SEPARATOR
+        POPUP "豁免设计规则违规项(&W)"
+        BEGIN
+            MENUITEM "豁免违规项(&W)",            "waive drc"
+            MENUITEM "显示已豁免的 DRC(&S)",             "show waived drcs"
+            MENUITEM "隐藏已豁免的 DRC(&B)",            "blank waived drcs"
+            MENUITEM "还原(&R)",          "restore waived drc"
+            MENUITEM "全部恢复(&R)",      "restore waived drcs"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "飞线(&R)...",                "ratsnest"
+        MENUITEM "隐藏所有飞线(&B)",             "unrats all"
+        MENUITEM "显示所有飞线(&S)",              "rats all"
+    END
+    POPUP "设置(&u)"
+    BEGIN
+        MENUITEM "设计参数(&g)...",        "prmed"
+        MENUITEM "网格(&G)...",                   "define grid"
+        MENUITEM "叠层设置(&C)...",           "xsection"
+        MENUITEM "材料(&M)...",               "define materials"
+        POPUP "应用模式(&t)"
+        BEGIN
+          MENUITEM "常规编辑",              "generaledit"
+          MENUITEM "布线编辑",                 "etchedit" 
+          MENUITEM "铜皮编辑",                "shapeedit"
+          MENUITEM "无",                      "noappmode"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "启用在线设计规则检查(&R)",         "cns onlinedrc"
+        POPUP "约束(&n)"
+        BEGIN
+           MENUITEM "检查模式(&M)...",                "cns cmmodesv2"
+           MENUITEM "电气规则(&E)...",           "cmgr_elec"
+           MENUITEM "物理规则(&P)...",             "cmgr_phys"
+           MENUITEM "间距(&S)...",              "cmgr_spac"
+           MENUITEM "同网络间距(&m)...",       "cmgr_snspac"
+           MENUITEM "网络级物理约束覆盖(&P)...", "property edit -net_data"
+           MENUITEM "网络级间距约束覆盖(&S)...",  "property edit -net_space"
+           MENUITEM "约束管理器(&C)...",   "cmgr"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "属性定义(&r)...",    "define property"
+        MENUITEM "定义列表(&L)...",        "define list"
+        MENUITEM SEPARATOR
+        POPUP "轮廓(&u)"
+        BEGIN
+            MENUITEM "板框(&D)...",   "board outline"
+            MENUITEM "禁止区(&K)...",         "board keepout"
+            MENUITEM "平面层轮廓(&P)...",   "board plane"
+            MENUITEM "布局分区轮廓(&R)...",    "room outline"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "注释(&s)...",                   "edit note"
+        MENUITEM SEPARATOR
+        MENUITEM "信号完整性设计设置(&D)...",         "signal setup"
+        MENUITEM "信号完整性设计审核(&A)...",         "signal audit"
+        MENUITEM SEPARATOR
+        MENUITEM "自定义数据提示...",    "custom datatips"
+        MENUITEM "用户首选项(&U)...",        "enved"
+    END
+    POPUP "铜皮(&S)"
+    BEGIN
+        MENUITEM "多边形(&P)",                "shape add"
+        MENUITEM "矩形(&R)",            "shape add rect"
+        MENUITEM "圆形(&C)",               "shape add circle"
+        MENUITEM SEPARATOR
+        MENUITEM "选择铜皮或挖空(&S)",   "shape select"
+        MENUITEM SEPARATOR
+        POPUP "手动挖空(&V)"
+        BEGIN
+            MENUITEM "多边形(&P)",            "shape void polygon"
+            MENUITEM "矩形(&R)",        "shape void rectangle"
+            MENUITEM "圆形(&C)",           "shape void circle"
+            MENUITEM "删除(&D)",             "shape void delete"
+            MENUITEM "按元素挖空(&E)",            "shape void element"
+            MENUITEM "移动(&M)",               "shape void move"
+            MENUITEM "复制(&C)",               "shape void copy"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "编辑边界(&B)",      "shape edit boundary"
+        MENUITEM "删除孤岛(&D)",     "island_delete"
+        MENUITEM SEPARATOR
+        MENUITEM "更改铜皮类型(&y)",  "shape change type"
+        MENUITEM "合并铜皮(&M)",       "shape merge shapes"
+        MENUITEM "检查(&k)",          "shape check"
+        MENUITEM SEPARATOR
+        MENUITEM "合成铜皮(&o)",       "compose shape"
+        MENUITEM "分解铜皮(&e)",     "decompose shape"
+        MENUITEM SEPARATOR
+        MENUITEM "全局动态铜皮参数(&G)...",    "shape global param"
+    END
+    POPUP "逻辑(&L)"
+    BEGIN
+    MENUITEM "零件清单(&P)...",              "edit parts"
+        MENUITEM SEPARATOR
+        MENUITEM "编辑网络(&E)(&N)...",              "edit nets"
+    MENUITEM "网络逻辑(&L)",                  "net logic"        
+    MENUITEM "网络连接顺序(&N)",       "net schedule"
+    MENUITEM "分配差分对(&D)...", "diff pairs"
+        MENUITEM SEPARATOR
+    MENUITEM "识别直流网络(&I)...",        "identify nets"
+    MENUITEM "创建网络列表(&C)...",     "create nets"
+        MENUITEM SEPARATOR
+    MENUITEM "布局区域分配(&A)...",         "component assign"
+        MENUITEM SEPARATOR
+    MENUITEM "引脚类型(&T)...",                "topology pinuse"
+        MENUITEM SEPARATOR
+    MENUITEM "定义端接器件(&f)...",      "termination edit"
+    MENUITEM "封装端接器件(&a)...",     "termination package"
+    END
+    POPUP "放置(&P)"
+    BEGIN
+        MENUITEM "手动放置(&M)...",                "place manual"
+        MENUITEM "快速布局(&Q)...",              "quickplace"
+        MENUITEM SEPARATOR
+    MENUITEM "固定元件位置(&F)...",  "component fix"
+    MENUITEM SEPARATOR
+        POPUP "交换(&w)"
+        BEGIN
+            MENUITEM "引脚(&P)",                   "swap pins"
+            MENUITEM "功能单元(&F)",              "swap functions"
+            MENUITEM "元件(&C)",             "swap components"
+        END
+    END
+    POPUP "布线(&R)"
+    BEGIN
+        MENUITEM "交互布线(&C)",                    "add connect"
+        MENUITEM "滑移调整(&S)",                      "slide"
+        MENUITEM "延时调节(&D)",         "delay tune"
+        MENUITEM "相位调节(&h)",			"phase_tune"
+        MENUITEM "自定义平滑处理(&o)",              "custom smooth"
+        MENUITEM SEPARATOR
+        MENUITEM "在挖空区之间调整走线间距(&V)",       "spread between voids"
+        POPUP "优化走线(&G)"
+        BEGIN
+#ifndef _PCB_PDN
+            MENUITEM "添加泪滴(&A)",           "add fillet"
+            MENUITEM "删除泪滴(&e)",        "delete fillet"
+#ifdef enable_fixed_fillets
+            MENUITEM SEPARATOR
+            MENUITEM "锁定泪滴(&F)",           "fix_fillet"
+            MENUITEM "解除泪滴锁定(&U)",         "unfix_fillet"
+#endif
+#endif
+            MENUITEM SEPARATOR
+            MENUITEM "参数(&P)...",          "gloss param"
+            MENUITEM "设计(&D)",                 "gloss area design"
+            MENUITEM "布局分区(&R)",                   "gloss area room"
+            MENUITEM "窗口(&W)",                 "gloss area window"
+            MENUITEM "已高亮对象(&H)",            "gloss area highlight"
+            MENUITEM "列表(&L)",                   "gloss area list"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "定义网络优先级(&t)",        "route priority"
+    END
+    POPUP "分析(&n)"
+    BEGIN
+        MENUITEM "初始化(&I)...",              "signal init"
+#ifndef _ALLEGRO_SIGRITY_PI
+        MENUITEM "模型浏览器(&B)...",           "signal library"
+        MENUITEM "分配模型(&M)...",        "signal model"
+        MENUITEM "导出或刷新模型(&f)...",      "signal model refresh"
+#endif
+        MENUITEM "首选项(&r)",                "signal prefs"
+#ifndef _PCB_PI_XL
+        MENUITEM SEPARATOR
+        MENUITEM "电源分配网络分析(&P)...",            "pdns pi"
+#endif
+    END
+    POPUP "工具(&T)"
+    BEGIN
+        MENUITEM "报告(&R)...",         "reports"
+        POPUP "快速报告"
+        BEGIN
+            MENUITEM "报告...", "reports"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "拓扑编辑器(&T)...",     "topology editor"
+        MENUITEM "模型完整性(&M)...",     "model integrity"
+        MENUITEM SEPARATOR
+        MENUITEM "数据库检查(&C)...",      "dbdoctor"
+    MENUITEM "更新设计规则检查(&U)",                 "drc update"
+    MENUITEM "区域设计规则检查(&W)",                 "drc window"
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "文档(&D)",              "cdsdoc specctraquest HSmast"
+        MENUITEM "新增功能(&W)",                 "cdsdoc specctraquest SqPN"
+        POPUP "网络资源(&W)"
+        BEGIN
+           MENUITEM "在线支持(&O)",      "http http://support.cadence.com"
+           MENUITEM "用户社区(&C)",           "http http://community.cadence.com"
+           MENUITEM "在线协作(&W)",   "http http://cdns.webex.com"
+           MENUITEM "培训(&T)",            "http http://www.cadence.com/training/pages/default.aspx"
+           MENUITEM "软件更新(&U)",        "http http://downloads.cadence.com"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "关于(&A)...",                   "about"
+    END
+END

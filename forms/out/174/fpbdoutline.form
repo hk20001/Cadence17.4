@@ -1,0 +1,117 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 9
+HEADER "设计外框"
+
+TILE
+
+FIELD fpBoCreate
+FLOC 2 2
+CHECKLIST "创建" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBoEdit
+FLOC 13 2
+CHECKLIST "编辑" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBoMove
+FLOC 25 2
+CHECKLIST "移动" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBoDelete
+FLOC 37 2
+CHECKLIST "删除" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+GROUP "命令操作"
+GLOC 1 0
+GSIZE 48 4
+ENDGROUP
+
+TEXT "设计边缘净距:"
+TLOC 2 5
+INFO fpBoClrLabel 21
+ENDTEXT
+
+FIELD fpBoClearance
+FLOC 28 5
+STRFILLIN 18 31
+ENDFIELD
+
+FIELD fpBoDrawRect
+FLOC 2 9
+CHECKLIST "绘制矩形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+FIELD fpBoPlaceRect
+FLOC 2 11
+CHECKLIST "放置矩形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+FIELD fpBoDrawPoly
+FLOC 2 13
+CHECKLIST "绘制多边形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+TEXT
+TLOC 22 10
+INFO fpBoWdtLabel 4
+TGROUP "Create Options"
+ENDTEXT
+
+FIELD fpBoPlaceWdt
+FLOC 28 10
+STRFILLIN 18 30
+FGROUP "Create Options"
+ENDFIELD
+
+TEXT
+TLOC 22 12
+INFO fpBoHgtLabel 4
+TGROUP "Create Options"
+ENDTEXT
+
+FIELD fpBoPlaceHgt
+FLOC 28 12
+STRFILLIN 18 30
+FGROUP "Create Options"
+ENDFIELD
+
+GROUP "创建选项"
+GLOC 1 7
+GSIZE 48 9
+ENDGROUP
+
+FIELD Done
+FLOC 1 17
+MENUBUTTON "确定" 9 2
+ENDFIELD
+ 
+FIELD Apply
+FLOC 11 17
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD Cancel
+FLOC 21 17
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 40 17
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,74 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "菊花链"
+
+TILE
+
+POPUP <direction_popup> "" "".
+POPUP <start_popup> "" "".
+
+FIELD ignore_connected
+FLOC 1 1
+CHECKLIST "跳过已布线引脚"
+ENDFIELD
+
+FIELD create_nets
+FLOC 1 3
+CHECKLIST "Create nets for pin pairs"
+ENDFIELD
+FIELD nets_with_refdes
+FLOC 3 5
+CHECKLIST "Include refdes in net name"
+ENDFIELD
+
+TEXT "方向:"
+TLOC 1 10
+ENDTEXT
+FIELD chain_direction
+FLOC 17 10
+ENUMSET 15
+POP "direction_popup"
+ENDFIELD
+
+TEXT "起始拐角:"
+TLOC 1 12
+ENDTEXT
+FIELD start_corner
+FLOC 17 12
+ENUMSET 15
+POP "start_popup"
+ENDFIELD
+
+TEXT "Pins between pairs:"
+TLOC 1 14
+ENDTEXT
+FIELD num_between
+FLOC 17 14
+INTFILLIN 15 1024
+ENDFIELD
+
+FIELD chain_staggered
+FLOC 1 16
+CHECKLIST "起始图案交错"
+ENDFIELD
+
+
+FIELD add_clines
+FLOC 1 21
+CHECKLIST "创建走线"
+ENDFIELD
+
+TEXT "走线宽度:"
+TLOC 3 23
+ENDTEXT
+FIELD line_width
+FLOC 17 23
+STRFILLIN 15 1024
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

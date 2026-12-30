@@ -1,0 +1,164 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 34 13
+HEADER "板边电镀"
+POPUP <guide_angle_popup> "水平"  "horizontal", "垂直" "vertical".
+POPUP <angle_type_popup> "相对"  "relative", "绝对" "absolute".
+POPUP <padstack_name_popup> "1"  "1", "2" "2".
+
+TILE
+GROUP "操作"
+GLOC 1 1 
+GSIZE 33  30
+ENDGROUP
+
+FIELD  wraparound_plating
+FLOC 2 3
+CHECKLIST "Wraparound Edge Plating" "emp"
+ENDFIELD
+TEXT "偏移外部"
+FLOC 5 5
+ENDTEXT
+FIELD offset_outside
+FLOC 18 5
+REALFILLIN 11 9
+MIN 0.0
+ENDFIELD
+TEXT "偏移内部"
+FLOC 5 7
+ENDTEXT
+FIELD offset_inside
+FLOC 18 7
+REALFILLIN 11 9
+MIN 0.0
+ENDFIELD
+TEXT "净距"
+FLOC 5 9
+ENDTEXT
+FIELD drc_clearance
+FLOC 18 9
+REALFILLIN 11 9
+MIN 0.0
+ENDFIELD
+FIELD annotate_net_labels
+FLOC 5 11
+CHECKLIST "Display Detected Nets" 
+ENDFIELD
+TEXT "块"
+FLOC 8 13
+ENDTEXT
+FIELD text_block
+FLOC 18 13
+INTSLIDEBAR 11 4
+MIN 1
+MAX 64
+ENDFIELD
+
+FIELD castellated_plating
+FLOC 2 16
+CHECKLIST "Castellated Holes Plating" "emp"
+ENDFIELD
+TEXT "间距"
+FLOC 5 18
+ENDTEXT
+FIELD spacing
+FLOC 18 18
+REALFILLIN 11 20
+MIN 0.0
+ENDFIELD
+TEXT "数量"
+FLOC 5 20
+ENDTEXT
+FIELD quantity
+FLOC 18 20
+INTFILLIN 11 20
+MIN 1
+ENDFIELD
+FIELD quantity_decr
+FLOC 30 20
+MENUBUTTON "-" 2 2
+ENDFIELD
+FIELD quantity_incr
+FLOC 32 20
+MENUBUTTON "+" 2 2
+ENDFIELD
+
+TEXT "Via/structure"
+FLOC 5 22
+ENDTEXT
+FIELD padstack_name
+FLOC 18 22
+ENUMSET 13
+POP padstack_name_popup
+ENDFIELD
+TEXT "角度"
+FLOC 5 24
+ENDTEXT
+FIELD angle_degree
+FLOC 18 24
+REALFILLIN 11 8
+REALMIN 0.000
+REALMAX 360.000
+ENDFIELD
+TEXT "角度类型"
+FLOC 5 26
+ENDTEXT
+FIELD angle_type
+FLOC 18 26
+ENUMSET 11
+POP angle_type_popup
+ENDFIELD
+TEXT "放置偏移"
+FLOC 5 28
+ENDTEXT
+FIELD place_offset
+FLOC 18 28
+REALFILLIN 11 20
+MIN 0.0
+ENDFIELD
+
+GROUP "常规"
+GLOC 1 32
+GSIZE 33  11
+ENDGROUP
+TEXT "引导"
+FLOC 5 34
+ENDTEXT
+FIELD guide_angle
+FLOC 18 34
+STRFILLIN 11 20
+POP guide_angle_popup
+ENDFIELD
+FIELD snap_to_grid
+FLOC 30 34
+CHECKLIST "吸附网格"
+ENDFIELD
+TEXT "引导长度"
+FLOC 5 36
+ENDTEXT
+FIELD  guide_length
+FLOC 18 36
+REALFILLIN 11 23
+MIN 0.0
+ENDFIELD
+TEXT "增量"
+FLOC 5 38
+ENDTEXT
+FIELD  guide_length_incr_value
+FLOC 18 38
+REALFILLIN  11 23
+MIN 0.0
+ENDFIELD
+FIELD guide_length_decr
+FLOC 30 38
+MENUBUTTON "-" 2 2
+ENDFIELD
+FIELD guide_length_incr
+FLOC 32 38
+MENUBUTTON "+" 2 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

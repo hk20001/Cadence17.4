@@ -1,0 +1,111 @@
+#
+# Example form file -- goes with axlform.il
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM AUTOGREYTEXT 
+FIXED
+#FLEXMODE FIXEDSIZE
+FLEXMODE EdgeGravity
+PORT 150 90
+HEADER "Ravel Rules Form"
+
+POPUP <TREE>"展开全部""expand_all","折叠全部""collapse_all","关于""aboutRavelGui".
+POPUP <pglobal>"启用单元""enableCell","禁用单元""disableCell","Set Enum""setEnum","Unset Enum""unsetEnum".
+POPUP <BUTPOP>"保存选择...""1","Load Earlier Selection...""2","添加用户定义规则...""3".
+
+
+TILE
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 2 1
+FSIZE 65 50
+
+TAB "PCBRules"
+
+FIELD treePCB
+FLOC 2 3
+TREEVIEW  0 0
+POP "TREE"
+ENDFIELD
+
+ENDTAB
+
+TAB "用户定义规则"
+
+FIELD treeAddRules
+FLOC 2 3
+TREEVIEW  0 0
+POP "TREE"
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD done
+FLOC 6 52
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 20 52
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD apply
+FLOC 34 52 
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD loadsave
+FLOC 48 52
+MENUBUTTON "规则" 15 3
+POP "BUTPOP"
+ENDFIELD
+
+FIELD clear
+FLOC 67 52
+MENUBUTTON "Clear CM" 10 3
+ENDFIELD
+
+FIELD showhelp
+FLOC 83 52
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+FIELD bmp1
+THUMBNAIL rule1
+FLOC 78 3
+FSIZE 30 20
+ENDFIELD
+
+
+
+TEXT "DFM Ravel Rules" 
+FLOC 71 25
+FSIZE 30 4
+INFO rule_help 45
+ENDTEXT
+
+
+
+GRID grid
+FLOC 69 28
+FSIZE 50 23
+#ifdef MSEL
+OPTIONS HLINES VLINES MULTISELROW 
+#else
+OPTIONS HLINES VLINES 
+#endif
+POP "pglobal"
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+ENDTILE
+
+ENDFORM

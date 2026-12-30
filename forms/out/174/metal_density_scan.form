@@ -1,0 +1,409 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 101 65
+
+HEADER "金属密度扫描"
+
+POPUP <mds_select_pop> "" "".
+POPUP <mds_start_pop> "" "".
+POPUP <sort_pop> "" "".
+POPUP <grid_pop> "" "".
+POPUP <op_color_popup>      "" "".
+
+TILE HEADER
+
+## "WHAT" to scan
+
+GROUP "扫描选项" AREAS
+GLOC 1 1
+GSIZE 100 7
+ENDGROUP
+
+    TEXT "扫描区域:"
+    TLOC 3 3
+    ENDTEXT
+
+    FIELD mds_select_option
+    FLOC 18 3
+    ENUMSET 17
+    POP "mds_select_pop"
+    ENDFIELD
+
+    #TEXT "Scan area:"
+    #TLOC 38 3
+    #ENDTEXT
+
+    TEXT "((0,0) (0,0))"
+    TLOC 40 3
+    INFO mds_scan_area 40
+    ENDTEXT
+
+    TEXT "扫描起始位置:"
+    TLOC 3 5
+    ENDTEXT
+
+    FIELD mds_start_option
+    FLOC 18 5
+    ENUMSET 17
+    POP "mds_start_pop"
+    ENDFIELD
+
+## "HOW" to scan
+
+GROUP "Scan Partitioning" PARTS
+GLOC 1 8
+GSIZE 100 7
+ENDGROUP
+
+    TEXT "Display can be in units or percents. User may enter either type, it will be converted as necessary."
+    TLOC 3 10
+    ENDTEXT
+    
+    FIELD mds_specify_scangrid_size
+    FLOC 3 12
+    CHECKLIST "" "mds_scangrid_type"
+    ENDFIELD
+    TEXT "Display scan size and scan step in units"
+    TLOC 6 12
+    INFO mds_scan_size_units 30
+    ENDTEXT
+    
+    FIELD mds_specify_scangrid_percent
+    FLOC 51 12
+    CHECKLIST "Display scan size as % of region, scan step as % of scan size" "mds_scangrid_type"
+    ENDFIELD
+
+## WHERE to check
+
+#ifdef auto_metal_balancing
+GROUP "图层" LAYERS
+GLOC 1 15
+GSIZE 100 6
+ENDGROUP
+
+    GRID mds_layer_grid
+    FLOC 2 17
+    FSIZE  98 4
+    OPTIONS VLINES HLINES USERSIZE CONTENTSIZE
+    GHEAD TOP
+    HEADSIZE 3
+    OPTIONS 3D MULTI
+    ENDGHEAD
+    ENDGRID
+#else
+GROUP "图层" LAYERS
+GLOC 1 15
+GSIZE 100 13
+ENDGROUP
+
+    GRID mds_layer_grid
+    FLOC 2 17
+    FSIZE  98 11
+    OPTIONS VLINES HLINES USERSIZE CONTENTSIZE
+    GHEAD TOP
+    HEADSIZE 3
+    OPTIONS 3D MULTI
+    ENDGHEAD
+    ENDGRID
+#endif
+
+## For future use...
+## Global (i.e. not 'per-layer') checkc
+#
+# GROUP "Additional Checks" CHECKS
+# GLOC 1 40
+# GSIZE 100 5
+# ENDGROUP
+#
+#    FIELD mds_use_delta_max
+#    FLOC 3 42
+#    CHECKLIST "Max Delta %"
+#    ENDFIELD
+#
+#        FIELD mds_delta_max
+#        FLOC 21 42
+#        REALFILLIN 4 10
+#        ENDFIELD
+
+## Ways to do output
+
+#ifdef auto_metal_balancing
+GROUP "输出" OUTPUTS
+GLOC 1 21
+GSIZE 100 11
+ENDGROUP
+
+    FIELD mds_write_report
+    FLOC 3 23
+    CHECKLIST "写入报告"
+    ENDFIELD
+
+    TEXT "报告文件名称:"
+    TLOC 3 25
+    ENDTEXT
+    FIELD mds_report_name
+    FLOC 16 25
+    STRFILLIN 20 128
+    ENDFIELD
+    FIELD mds_report_browse
+    FLOC 38 25
+    MENUBUTTON "..." 4 3
+    ENDFIELD
+
+    FIELD mds_view_report
+    FLOC 22 23
+    CHECKLIST "查看报告"
+    ENDFIELD
+
+    FIELD mds_sort_by_density
+    FLOC 3 27
+    CHECKLIST "Sort scan results by density"
+    ENDFIELD
+
+    FIELD mds_draw_on_layers
+    FLOC 44 23
+    CHECKLIST "Results drawn into design"
+    ENDFIELD
+
+    FIELD mds_include_drc_markers
+    FLOC 47 25
+    CHECKLIST "Create DRCs"
+    ENDFIELD
+
+    FIELD mds_clear_existing_drc_markers
+    FLOC 47 27
+    CHECKLIST "清除现有设计规则检查"
+    ENDFIELD
+
+    FIELD mds_show_grids
+    FLOC 47 29
+    CHECKLIST "创建扫描网格"
+    ENDFIELD
+    
+    FIELD mds_use_violation_colors
+    FLOC 66 23
+    CHECKLIST "使用违规颜色"
+    ENDFIELD
+    
+    TEXT "最小密度:" MIND
+    TLOC 69 25
+    ENDTEXT
+    FIELD mds_min_density_color
+    FLOC 78 25
+    ENUMSET 19
+    OPTIONS prettyprint ownerdrawn
+    POP "op_color_popup"
+    ENDFIELD
+    
+    TEXT "最大密度:" MAXD
+    TLOC 69 27
+    ENDTEXT
+    FIELD mds_max_density_color
+    FLOC 78 27
+    ENUMSET 17
+    OPTIONS prettyprint ownerdrawn
+    POP "op_color_popup"
+    ENDFIELD
+
+    TEXT "增量密度:" DELD
+    TLOC 68 29
+    ENDTEXT
+    FIELD mds_del_density_color
+    FLOC 78 29
+    ENUMSET 19
+    OPTIONS prettyprint ownerdrawn
+    POP "op_color_popup"
+    ENDFIELD
+
+GROUP "Auto Metal Balancing Setting File (Optional)" CONFIG
+GLOC 1 32
+GSIZE 100 7
+ENDGROUP
+    FIELD mds_amb_run
+    FLOC 3 34
+    CHECKLIST "Run metal balancing"
+    ENDFIELD
+
+    TEXT "设置文件名:"
+    TLOC 3 36
+    ENDTEXT
+
+    FIELD mds_amb_setting_name
+    FLOC 16 36
+    STRFILLIN 20 256
+    ENDFIELD
+
+    FIELD mds_amb_setting_browse
+    FLOC 38 36
+    MENUBUTTON "浏览..." 9 3
+    ENDFIELD
+
+    FIELD mds_amb_clear_existing_voids
+    FLOC 44 34
+    CHECKLIST "清除已有挖空"
+    ENDFIELD
+
+#else
+GROUP "输出" OUTPUTS
+GLOC 1 28
+GSIZE 100 11
+ENDGROUP
+
+    FIELD mds_write_report
+    FLOC 3 30
+    CHECKLIST "写入报告"
+    ENDFIELD
+
+    TEXT "报告文件名称:"
+    TLOC 3 32
+    ENDTEXT
+    FIELD mds_report_name
+    FLOC 16 32
+    STRFILLIN 20 128
+    ENDFIELD
+    FIELD mds_report_browse
+    FLOC 38 32
+    MENUBUTTON "..." 4 3
+    ENDFIELD
+
+    FIELD mds_view_report
+    FLOC 22 30
+    CHECKLIST "查看报告"
+    ENDFIELD
+
+    FIELD mds_sort_by_density
+    FLOC 3 34
+    CHECKLIST "Sort scan results by density"
+    ENDFIELD
+
+    FIELD mds_draw_on_layers
+    FLOC 44 30
+    CHECKLIST "Results drawn into design"
+    ENDFIELD
+
+    FIELD mds_include_drc_markers
+    FLOC 47 32
+    CHECKLIST "Create DRCs"
+    ENDFIELD
+
+    FIELD mds_clear_existing_drc_markers
+    FLOC 47 34
+    CHECKLIST "清除现有设计规则检查"
+    ENDFIELD
+
+    FIELD mds_show_grids
+    FLOC 47 36
+    CHECKLIST "创建扫描网格"
+    ENDFIELD
+    
+    FIELD mds_use_violation_colors
+    FLOC 66 30
+    CHECKLIST "使用违规颜色"
+    ENDFIELD
+    
+    TEXT "最小密度:" MIND
+    TLOC 69 32
+    ENDTEXT
+    FIELD mds_min_density_color
+    FLOC 78 32
+    ENUMSET 19
+    OPTIONS prettyprint ownerdrawn
+    POP "op_color_popup"
+    ENDFIELD
+    
+    TEXT "最大密度:" MAXD
+    TLOC 69 34
+    ENDTEXT
+    FIELD mds_max_density_color
+    FLOC 78 34
+    ENUMSET 19
+    OPTIONS prettyprint ownerdrawn
+    POP "op_color_popup"
+    ENDFIELD
+
+    TEXT "增量密度:" DELD
+    TLOC 68 36
+    ENDTEXT
+    FIELD mds_del_density_color
+    FLOC 78 36
+    ENUMSET 19
+    OPTIONS prettyprint ownerdrawn
+    POP "op_color_popup"
+    ENDFIELD
+#endif
+
+GROUP "Config File (Optional)" CONFIG
+GLOC 1 39
+GSIZE 100 5
+ENDGROUP
+
+    TEXT "配置文件名:"
+    TLOC 3 41
+    ENDTEXT
+    FIELD mds_config_name
+    FLOC 16 41
+    STRFILLIN 20 128
+    ENDFIELD
+
+    FIELD mds_load
+    FLOC 38 41
+    MENUBUTTON "加载..." 9 3
+    ENDFIELD
+
+    FIELD mds_save
+    FLOC 48 41
+    MENUBUTTON "保存..." 9 3
+    ENDFIELD
+
+## Actions! 
+
+FIELD mds_scan
+FLOC 1 45
+MENUBUTTON "扫描" 9 3
+ENDFIELD
+
+FIELD mds_clear
+FLOC 11 45
+MENUBUTTON "清除" 9 3
+ENDFIELD
+
+FIELD mds_close
+FLOC 21 45
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD mds_help
+FLOC 92 45
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+FLEXMODE EdgeGravityOne 101 60
+#    LABEL                        X Y W H
+FLEX AREAS                        0 0 1 0
+FLEX mds_select_option            0 0 0.33 0.5
+FLEX mds_start_option             0 1 0.33 0.5
+FLEX mds_scan_area                0.5 0 0 0
+FLEX PARTS                        0 0 1 0 
+FLEX mds_specify_scangrid_size    0   0 0 0
+FLEX mds_specify_scangrid_percent 0.5 0 0 0 
+FLEX LAYERS                       0 0 1 1 
+FLEX mds_layer_grid               0 0 1 1 
+# FLEX CHECKS                       0 1 1 0 
+FLEX OUTPUTS                      0 1 1 0 
+FLEX mds_draw_on_layers           0.5 0 0 0
+FLEX mds_include_drc_markers      0.5 0 0 0
+FLEX mds_clear_existing_drc_markers 0.5 0 0 0
+FLEX mds_show_grids               0.5 0 0 0
+FLEX mds_clear_existing_voids     0.5 0 0 0
+FLEX MIND                         1 1 1 0
+FLEX mds_min_density_color        1 1 0 0
+FLEX MAXD                         1 1 1 0
+FLEX mds_max_density_color        1 1 0 0
+FLEX DELD                         1 1 1 0
+FLEX mds_del_density_color        1 1 0 0
+FLEX CONFIG                       0 1 1 0 
+FLEX mds_help                     1 1 0 0
+
+ENDTILE
+ENDFORM

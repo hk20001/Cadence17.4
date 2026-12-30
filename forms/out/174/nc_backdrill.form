@@ -1,0 +1,412 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 93 40
+HEADER "背钻设置与分析"
+
+MESSAGE ILLEGAL_DB_VALUE 1 "Illegal value"
+MESSAGE VALUE_MUST_BE_GE_ZERO 1 "Value cannot be negative"
+MESSAGE VALUE_MUST_BE_LE_ZERO 1 "Value cannot be positive"
+
+POPUP <objects_pop> "引脚"      "1",\
+                    "过孔"      "2",\
+                    "Pins&Vias" "3".
+
+POPUP <right_mouse> "Dummy"     "Dummy".
+
+TILE
+
+TABSET "BackdrillParametersTABS"
+FLOC 1 1
+TSSIZE 92 35
+
+#--------------------------------------------
+TAB "层对"
+
+GRID PassGrid
+FLOC 1 1
+FSIZE 90 27
+OPTIONS HLINES VLINES USERSIZE
+POP "right_mouse"
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD custom_pairs
+FLOC 1 30
+MENUBUTTON "层对初始化" 9 2
+ENDFIELD
+
+TEXT "背钻错误: "
+TLOC 55 30
+INFO error_label 16
+ENDTEXT
+
+ENDTAB
+#--------------------------------------------
+TAB "钻孔参数"
+
+TEXT "单位: 密尔"
+TLOC 2 2
+INFO drill_unit_label 16
+ENDTEXT
+ENDFIELD
+
+TEXT "制造残桩长度:"
+TLOC 2 4
+ENDTEXT
+
+FIELD min_mfg_stub
+FLOC 21 4
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD BACKDRILL_MFG_STUB_DRAWING
+THUMBNAIL
+FLOC 6 8
+FSIZE 30 15
+OPTIONS STRETCH
+ENDFIELD
+
+ENDTAB
+#--------------------------------------------
+TAB "焊盘栈参数"
+
+GROUP "参数设置"
+GLOC 1 0
+GSIZE 76 26
+ENDGROUP
+
+TEXT "单位: 密尔"
+TLOC 2 2
+INFO pad_unit_label 16
+ENDTEXT
+#------
+TEXT "1. 背钻直径加大量:"
+TLOC 2 4
+ENDTEXT
+
+FIELD backdrill_oversize 
+FLOC 40 4
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD btn_bd_oversize
+FLOC 52 4
+MENUBUTTON "?" 3 2
+ENDFIELD
+#------
+TEXT "2. 负片层反焊盘加大量:"
+TLOC 2 6
+ENDTEXT
+
+FIELD internal_oversize_anti_pad 
+FLOC 40 6
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD btn_antipad_oversize
+FLOC 52 6
+MENUBUTTON "?" 3 2
+ENDFIELD
+#------
+TEXT "3. 背钻层禁布区加大量:"
+TLOC 2 8
+ENDTEXT
+
+FIELD keepout_oversize
+FLOC 40 8
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD btn_keepout_oversize
+FLOC 52 8
+MENUBUTTON "?" 3 2
+ENDFIELD
+#------
+TEXT "4. 起始层常规焊盘减小量:"
+TLOC 2 10
+ENDTEXT
+
+FIELD start_undersize_regular_pad 
+FLOC 40 10
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD btn_startpad_undersize
+FLOC 52 10
+MENUBUTTON "?" 3 2
+ENDFIELD
+#------
+TEXT "5. 起始层阻焊开窗加大量:"
+TLOC 2 12
+ENDTEXT
+
+FIELD start_undersize_soldermask_pad
+FLOC 40 12
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD btn_maskpad_undersize
+FLOC 52 12
+MENUBUTTON "?" 3 2
+ENDFIELD
+#------
+
+TEXT "备注:"
+TLOC 2 16
+INFO note_label_0
+ENDTEXT
+
+TEXT "1. 焊盘栈中已定义的背钻数据优先于上方的参数"
+TLOC 2 18
+INFO note_label_1
+ENDTEXT
+
+TEXT "2. 第 2 至 5 项的加大或减小量以背钻尺寸为基准"
+TLOC 2 20
+INFO note_label_2
+ENDTEXT
+
+TEXT "3. 背钻后将自动用这些参数更新焊盘栈定义"
+TLOC 2 22
+INFO note_label_3
+ENDTEXT
+
+TEXT "焊盘栈背钻数据状态:"
+TLOC 2 28
+INFO msg_library_audit 40
+ENDTEXT
+
+TEXT "提示: 当前设计焊盘栈中没有用户定义的背钻数据"
+TLOC 2 30
+INFO msg_no_bd_in_padstack 60
+ENDTEXT
+
+FIELD padstack_report
+FLOC 58 30
+MENUBUTTON "详情" 9 2
+ENDFIELD
+
+FIELD padstack_param_export
+FLOC 78 1
+MENUBUTTON "导出" 9 2
+ENDFIELD
+
+FIELD padstack_param_import
+FLOC 78 4
+MENUBUTTON "导入" 9 2
+ENDFIELD
+
+ENDTAB
+#--------------------------------------------
+TAB "标记代码"
+ 
+TEXT "以下标记字符将用于子类上标出的错误或情况"
+TLOC 2 2
+INFO flag_code_label_1
+ENDTEXT
+
+TEXT "MANUFACTURING : BACKDRILL-FLAG-TOP/BOT/ANY."
+TLOC 2 4
+INFO flag_code_label_2
+ENDTEXT
+#------
+TEXT "    X - Pin/via has property EXCLUDE_BOTH, EXCLUDE_TOP, EXCLUDE_BOTTOM."
+TLOC 2 8
+INFO flag_code_x
+ENDTEXT
+#------
+TEXT "    T - 引脚或过孔是本面测试点"
+TLOC 2 10
+INFO flag_code_t
+ENDTEXT
+#------
+TEXT "    C - 引脚在元件面"
+TLOC 2 12
+INFO flag_code_c
+ENDTEXT
+#------
+TEXT "    R - 引脚或过孔没有走线连接"
+TLOC 2 14
+INFO flag_code_r
+ENDTEXT
+#------
+TEXT "    O - Pin/via has property BACKDRILL_OVERRIDE."
+TLOC 2 16
+INFO flag_code_o
+ENDTEXT
+#------
+TEXT "    W - 引脚或过孔存在带警告的覆盖设置"
+TLOC 2 18
+INFO flag_code_w
+ENDTEXT
+
+TEXT "    S - 超出最大残桩长度"
+TLOC 2 20
+INFO flag_code_s
+ENDTEXT
+
+TEXT "    P - 引脚金属化通孔长度不足"
+TLOC 2 22
+INFO flag_code_p
+ENDTEXT
+
+SPACER
+FLOC 2 24
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+#--------------------------------------------
+
+#--------------------------------------------
+TAB "设置"
+
+FIELD suppress_backdrilled_pads
+FLOC 2 2
+CHECKLIST "抑制背钻焊盘"
+ENDFIELD
+
+FIELD enable_dynamic_backdrill
+FLOC 2 6
+CHECKLIST "启用动态背钻"
+ENDFIELD
+
+FIELD dynamic_auto_error_flag
+FLOC 2 10
+CHECKLIST "自动显示背钻错误标记"
+ENDFIELD
+
+FIELD disable_oversize_antipad
+FLOC 2 14
+CHECKLIST "禁用反焊盘加大"
+ENDFIELD
+
+FIELD disable_oversize_keepout
+FLOC 2 18
+CHECKLIST "禁用禁布区加大"
+ENDFIELD
+
+FIELD disable_undersize_start_pad
+FLOC 2 22
+CHECKLIST "禁用起始焊盘减小"
+ENDFIELD
+
+FIELD disable_oversize_soldermask_pad
+FLOC 2 26
+CHECKLIST "禁用阻焊开窗加大"
+ENDFIELD
+
+SPACER
+FLOC 2 28
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+#--------------------------------------------
+
+ENDTABSET
+
+FIELD disable_dyn_shape_fill
+FLOC 2 38
+CHECKLIST "背钻时禁用动态铜皮更新及 DRC 以提升性能"
+ENDFIELD
+
+# OUT OF STATUS
+FIELD status_color
+FLOC 50 38
+COLOR 2 1
+ENDFIELD
+
+TEXT "待更新的背钻"
+TLOC 52 38
+INFO out_of_status_label 20
+ENDTEXT
+
+# Dynamic Update Status
+FIELD dynamic_status_color
+FLOC 75 38
+COLOR 2 1
+ENDFIELD
+
+TEXT "动态背钻已启用"
+TLOC 77 38
+INFO dynamic_status_label 20
+ENDTEXT
+
+FIELD close
+FLOC 2 42
+MENUBUTTON "确定" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 12 42
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD analyze
+FLOC 26 42
+MENUBUTTON "分析" 9 2
+ENDFIELD
+
+FIELD view_log     
+FLOC 36 42
+MENUBUTTON "查看日志" 9 2
+ENDFIELD
+
+FIELD apply
+FLOC 46 42
+MENUBUTTON "背钻" 9 2
+ENDFIELD
+
+FIELD purge
+FLOC 60 42
+MENUBUTTON "清理" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 80 42
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+FLEXMODE EdgeGravityOne
+FLEX BackdrillParametersTABS 0 0 1 1
+FLEX PassGrid 0 0 1 1
+FLEX note_label_0 0 0 0 0
+FLEX note_label_1 0 0 0 0
+FLEX note_label_2 0 0 0 0
+FLEX note_label_3 0 0 0 0
+FLEX note_label_4 0 0 0 0
+FLEX msg_library_audit 0 0 0 0 
+FLEX msg_no_bd_in_padstack 0 0 0 0
+FLEX padstack_report 0 0 0 0
+FLEX padstack_param_export 0 0 0 0
+FLEX padstack_param_import 0 0 0 0
+FLEX btn_maskpad_undersize 0 0 0 0
+FLEX btn_keepout_oversize 0 0 0 0
+FLEX btn_startpad_undersize 0 0 0 0
+FLEX btn_interpad_oversize 0 0 0 0
+FLEX btn_antipad_oversize 0 0 0 0
+FLEX btn_bd_oversize 0 0 0 0
+FLEX flag_code_label_1 0 0 0 0
+FLEX flag_code_label_2 0 0 0 0
+FLEX flag_code_x 0 0 0 0
+FLEX flag_code_t 0 0 0 0
+FLEX flag_code_c 0 0 0 0
+FLEX flag_code_r 0 0 0 0
+FLEX flag_code_o 0 0 0 0
+FLEX flag_code_w 0 0 0 0
+FLEX flag_code_s 0 0 0 0
+FLEX flag_code_p 0 0 0 0
+FLEX status_color 0 1 0 0
+FLEX out_of_status_label 0 1 0 0
+FLEX help 1 1 0 0
+
+ENDTILE
+
+ENDFORM

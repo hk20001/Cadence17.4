@@ -1,0 +1,200 @@
+FILE_TYPE=FORM_DEFN VERSION=1
+FORM autogreytext
+FIXED
+PORT 36 50
+
+HEADER "键合线过孔估算"
+
+POPUP <diestack_vals> """".
+POPUP <line_width_dbrep_vals> "0""0".
+POPUP <via_pad_size_dbrep_vals> "0""0".
+POPUP <via_list> """".
+POPUP <line_to_line_space_dbrep_vals> "0""0".
+POPUP <via_pad_to_line_space_dbrep_vals> "0""0".
+POPUP <via_pad_to_via_pad_space_dbrep_vals> "0""0".
+POPUP <via_pad_to_finger_space_dbrep_vals> "0""0".
+POPUP <via_pad_to_die_outline_space_dbrep_vals> "0""0".
+POPUP <via_pad_to_shape_space_dbrep_vals> "0""0".
+POPUP <via_pad_to_pin_space_dbrep_vals> "0""0".
+POPUP <number_of_escape_layers_vals> "1""1","2""2","3""3","4""4","5""5","6""6","7""7","8""8","9""9","10""10".
+
+TILE VIAEST
+
+TEXT "裸片堆叠"
+FLOC 1 1
+INFO die_or_diestack_label 10
+ENDTEXT
+
+FIELD diestack
+FLOC 12 1
+ENUMSET 12
+POP "diestack_vals"
+ENDFIELD
+
+TEXT "1) 线宽"
+FLOC 1 3
+ENDTEXT
+
+FIELD line_width
+FLOC 27 3
+STRFILLIN 10 10
+POP "line_width_dbrep_vals"
+ENDFIELD
+
+TEXT "2) 过孔焊盘尺寸"
+FLOC 1 5
+ENDTEXT
+
+FIELD padstack_form
+FLOC 12 4
+MENUBUTTON "焊盘栈..." 12 2
+ENDFIELD
+
+FIELD via_pad_size
+FLOC 27 5
+STRFILLIN 10 10
+POP "via_pad_size_dbrep_vals"
+ENDFIELD
+
+#TEXT "From Padstack"
+#FLOC 4 7
+#ENDTEXT
+#
+#FIELD padstack
+#FLOC 17 7
+#ENUMSET 16
+#POP "via_list"
+#ENDFIELD
+
+TEXT "3) 线间距"
+FLOC 1 7
+ENDTEXT
+
+FIELD line_to_line_space
+FLOC 27 7
+STRFILLIN 10 10
+POP "line_to_line_space_dbrep_vals"
+ENDFIELD
+
+TEXT "4) 过孔焊盘到线间距"
+FLOC 1 9
+ENDTEXT
+
+FIELD via_pad_to_line_space
+FLOC 27 9
+STRFILLIN 10 10
+POP "via_pad_to_line_space_dbrep_vals"
+ENDFIELD
+
+TEXT "5) 过孔焊盘间距"
+FLOC 1 11
+ENDTEXT
+
+FIELD via_pad_to_via_pad_space
+FLOC 27 11
+STRFILLIN 10 10
+POP "via_pad_to_via_pad_space_dbrep_vals"
+ENDFIELD
+
+TEXT "6) 过孔焊盘到键合指间距"
+FLOC 1 13
+ENDTEXT
+
+FIELD via_pad_to_finger_space
+FLOC 27 13
+STRFILLIN 10 10
+POP "via_pad_to_finger_space_dbrep_vals"
+ENDFIELD
+
+TEXT "7) 过孔焊盘到裸片轮廓间距"
+FLOC 1 15
+ENDTEXT
+
+FIELD via_pad_to_die_outline_space
+FLOC 27 15
+STRFILLIN 10 10
+POP "via_pad_to_die_outline_space_dbrep_vals"
+ENDFIELD
+
+TEXT "8) 过孔焊盘到铜皮间距"
+FLOC 1 17
+ENDTEXT
+
+FIELD via_pad_to_shape_space
+FLOC 27 17
+STRFILLIN 10 10
+POP "via_pad_to_shape_space_dbrep_vals"
+ENDFIELD
+
+TEXT "9) 过孔焊盘到封装引脚间距"
+FLOC 1 19
+ENDTEXT
+
+FIELD via_pad_to_pin_space
+FLOC 27 19
+STRFILLIN 10 10
+POP "via_pad_to_pin_space_dbrep_vals"
+ENDFIELD
+
+TEXT "引出图层数量"
+FLOC 1 21
+ENDTEXT
+
+FIELD number_of_escape_layers
+FLOC 27 21
+ENUMSET 10
+POP "number_of_escape_layers_vals"
+ENDFIELD
+
+FIELD include_voltage_nets
+FLOC 1 23
+CHECKLIST "包含电压网络"
+ENDFIELD
+
+FIELD parameter_diagram
+FLOC 22 28
+MENUBUTTON "参数示意图..." 20 2
+ENDFIELD
+
+TEXT "显示选项:"
+FLOC 1 26
+ENDTEXT
+
+FIELD show_escape_lines
+FLOC 4 28
+CHECKLIST "显示引出图形线"
+ENDFIELD
+
+FIELD show_finger_to_via_lines
+FLOC 4 30
+CHECKLIST "显示键合指至过孔的线"
+ENDFIELD
+
+FIELD run_via_estimation
+FLOC 2 33
+MENUBUTTON "开始估算过孔" 20 2
+ENDFIELD
+
+FIELD delete_via_markers
+FLOC 22 33
+MENUBUTTON "删除过孔标记" 20 2
+ENDFIELD
+
+FIELD ok
+FLOC 2 36
+MENUBUTTON "确定" 8 2
+ENDFIELD
+
+FIELD cancel
+FLOC 12 36
+MENUBUTTON "取消" 8 2
+ENDFIELD
+
+FIELD help
+FLOC 27 36
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

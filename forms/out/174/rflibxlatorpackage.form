@@ -1,0 +1,85 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 68 60
+HEADER "SMT Library Translator - Components"
+
+POPUP <PART_TYPE> "电阻""Resistor", "电容""Capacitor", "电感""Inductor", "二极管""Diode", "三极管""Triode", "SMT IC""SMT IC".
+
+TILE
+
+	GROUP "封装列表"
+		FLOC 2 0
+		FSIZE 33 36
+	ENDGROUP
+	
+	FIELD ComponentTreeList
+        FLOC 5 3
+        TREEVIEW  28 16
+    ENDFIELD
+
+	GROUP "封装"
+		FLOC 38 0
+		FSIZE 28 18
+	ENDGROUP
+	
+	FIELD MAPPING_MODE
+		FLOC 40 3
+		CHECKLIST "映射方式"
+	ENDFIELD
+	
+	TEXT "JEDEC 类型:"
+		FLOC 40 6
+	ENDTEXT
+	
+	FIELD JEDEC_TYPE
+        FLOC 40 8
+        STRFILLIN 16 256
+    ENDFIELD
+    
+    FIELD JEDEC_TYPE_BROWSER
+    	FLOC 59 8
+    	MENUBUTTON "..." 5 3
+    ENDFIELD
+    
+    TEXT "焊盘栈:"
+    	FLOC 40 11
+	ENDTEXT
+	
+	FIELD PADSTACK
+		FLOC 40 13
+		STRFILLIN 22 256
+	ENDFIELD
+	
+	TEXT "当前元件:"
+		FLOC 38 20
+	ENDTEXT
+	
+	FIELD CurComp
+		FLOC 38 22
+		STRFILLIN 26 256
+	ENDFIELD
+	
+	FIELD BACK
+		FLOC 3 37
+		MENUBUTTON "<上步" 9 3
+	ENDFIELD
+	
+	FIELD NEXT
+		FLOC 18 37
+		MENUBUTTON "转换" 9 3
+	ENDFIELD
+	
+	FIELD Cancel
+		FLOC 35 37
+		MENUBUTTON "取消" 9 3
+	ENDFIELD
+	
+	FIELD HELP
+		FLOC 50 37
+		MENUBUTTON "帮助" 9 3
+	ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,116 @@
+FILE_TYPEt=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 80 33
+HEADER "Text Wizard Step 2, File Info."
+
+POPUP <UNITPOPUP>"""".
+
+TILE
+
+TEXT "Identify the coordinate specifications and column delimiters used in this file. Delimiters are characters used to mark the boundary between two columns of data."
+TLOC 1 0
+FSIZE 72 10
+ENDTEXT
+
+GROUP "坐标"
+GLOC 1 12
+GSIZE 15 9
+ENDTEXT
+
+FIELD file_units
+FLOC 3 14
+ENUMSET 8
+POP "UNITPOPUP"
+ENDFIELD
+
+FIELD file_abs_coords
+FLOC 3 16
+CHECKLIST "绝对" "coordinates"
+ENDFIELD
+
+FIELD file_rel_coords
+FLOC 3 18
+CHECKLIST "相对" "coordinates"
+ENDFIELD
+
+GROUP "分隔符"
+GLOC 18 12
+GSIZE 57 9
+ENDGROUP
+
+FIELD delimiter_tab
+FLOC 20 14
+CHECKLIST "选项卡"
+ENDFIELD
+
+FIELD delimiter_semicolon
+FLOC 20 16
+CHECKLIST "分号"
+ENDFIELD
+
+FIELD delimiter_comma
+FLOC 20 18
+CHECKLIST "逗号"
+ENDFIELD
+
+FIELD delimiter_space
+FLOC 33 14
+CHECKLIST "间距"
+ENDFIELD
+
+FIELD delimiter_other
+FLOC 33 16
+CHECKLIST "其他:"
+ENDFIELD
+
+FIELD delimiter_char
+FLOC 40 16
+STRFILLIN 1 1
+ENDFIELD
+
+FIELD delimiter_consec
+FLOC 48 14
+CHECKLIST "Ignore consecutive delimiters"
+ENDFIELD
+
+FIELD delimiter_trailing
+FLOC 48 16
+CHECKLIST "移除尾随分隔符"
+ENDFIELD
+
+TEXT "文件名:"
+TLOC 1 23
+INFO file_name 55
+ENDGROUP
+
+GRID grid
+FLOC 1 25
+FSIZE 0 0
+OPTIONS USERSIZE CONTENTSIZE STRETCHLAST
+ENDGRID
+
+FIELD back
+FLOC 1 42
+MENUBUTTON "<上步" 9 2
+ENDFIELD
+
+FIELD next
+FLOC 11 42
+MENUBUTTON "下步>" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 22 42
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 67 42
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

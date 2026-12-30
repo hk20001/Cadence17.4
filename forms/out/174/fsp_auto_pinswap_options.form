@@ -1,0 +1,61 @@
+# $Header: 
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 49 20
+HEADER "FSP 工具自动交换引脚选项"
+
+POPUP <comp_vals>"""".
+
+TILE
+
+GROUP "优化"
+FLOC 1 1
+FSIZE 47 9
+ENDGROUP
+
+FIELD rake_order
+FLOC 4 3
+CHECKLIST "Rake Order" "optimization"
+ENDFIELD
+
+FIELD radial_order
+FLOC 4 5
+CHECKLIST "引出顺序" "optimization"
+ENDFIELD
+
+FIELD reassign_bundle
+FLOC 4 7
+CHECKLIST "Reassign Bundle Pins" "optimization"
+ENDFIELD
+
+TEXT "Swap Pins On:                         "
+INFO swap_label
+TLOC 1 11
+ENDFIELD
+
+FIELD swap_comp
+FLOC 17 11
+ENUMSET 10
+POP "comp_vals"
+ENDFIELD
+
+FIELD ok
+FLOC 1 14
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 14
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 25 14
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

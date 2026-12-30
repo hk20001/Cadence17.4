@@ -1,0 +1,123 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 70  50 
+HEADER "Mill Tab Specifications"
+POPUP <mill_tab_name_popup> "1" "1","2"  "2".
+POPUP <drill_groups_popup> "无" "0","1"  "1", "2"  "2", "3"  "3" , "4"  "4", "5"  "5" .
+POPUP <drill_group_id_popup> "组1" "grp1", "组2" "grp2", "组3" "grp3", "组4" "grp4", "组5" "grp5".
+POPUP <more_popup> "Add mill tab"  "add" , "Copy mill tab"  "copy", "Rename mill tab"  "rename", "Delete mill tab"  "delete", "保存设置" "save", "加载设置" "load".
+TILE
+GROUP Parameters
+GLOC 1 1 
+GSIZE 68  27
+ENDGROUP
+TEXT "选项卡"
+TLOC 3  3
+ENDTEXT
+FIELD mill_tab_name
+FLOC  9 3
+ENUMSET 19
+POP  mill_tab_name_popup
+ENDFIELD
+
+FIELD mill_tab_image
+THUMBNAIL tbx_ncedit_milltab
+FLOC 32 3
+FSIZE 37 19
+ENDFIELD
+
+# FIELD add
+# FLOC 28 3
+# MENUBUTTON "Add" 5 3
+# ENDFIELD
+# FIELD delete
+# FLOC 33 3
+# MENUBUTTON "Delete" 5 3
+# ENDFIELD
+
+TEXT "选项卡尺寸(W)"
+TLOC 3  6
+ENDTEXT
+FIELD tab_size 
+FLOC  16 6
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+TEXT "钻孔组数量"
+TLOC 3  8
+ENDTEXT
+FIELD drill_groups
+FLOC  16 8
+ENUMSET 12
+POP  drill_groups_popup
+ENDFIELD
+
+TEXT "钻孔"
+TLOC 3  10
+ENDTEXT
+FIELD drill_group_id
+FLOC  16 10
+ENUMSET 12
+POP  drill_group_id_popup
+ENDFIELD
+
+TEXT "孔数量"
+TLOC 3  12
+ENDTEXT
+FIELD hole_cnt
+FLOC  16 12
+INTFILLIN 12 15
+MIN 0
+MAX 10
+ENDFIELD
+
+TEXT "孔尺寸"
+TLOC 3  14
+ENDTEXT
+FIELD hole_size
+FLOC  16 14
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+TEXT "孔间距(S)"
+TLOC 3  16
+ENDTEXT
+FIELD hole_spacing
+FLOC  16 16
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+TEXT "孔偏移(A)"
+TLOC 3 18
+ENDTEXT
+FIELD hole_offset
+FLOC  16 18
+REALFILLIN 12  15
+MIN 0.0
+ENDFIELD
+
+FIELD done
+FLOC 2 29
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 16 29
+MENUBUTTON "取消" 12 2
+ENDFIELD
+FIELD more 
+FLOC 28 29
+MENUBUTTON "更多..." 15  2
+POP more_popup
+ENDFIELD
+FIELD ptb_help
+FLOC 46 29
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

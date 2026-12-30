@@ -1,0 +1,297 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+TOOLTIPHELP
+
+#ifdef __unix
+PORT 72 12
+#else
+FLEXMODE FIXEDSIZE
+PORT 100 65
+#endif
+
+HEADER "导入逻辑和网表 (Import Logic/Netlist)"
+
+MESSAGE DIR_HDL 0 "Source must be a directory for Design Entry HDL"
+MESSAGE DIR_CAPTURE 0 "Source must be a directory for Capture"
+MESSAGE DIR_SCALD 0 "Source must be a directory for SCALD"
+MESSAGE READ_ONLY_MASTER 1 "Not editable with exported partitions."
+
+TILE
+
+TABSET "tab"
+FLOC 1 1
+TSSIZE 59 35
+
+TAB "Cadence" cadence
+
+TEXT "设计来源："
+TLOC 2 1
+ENDTEXT
+
+TEXT
+TLOC 10 1
+INFO current_state 44
+ENDTEXT
+
+GROUP "导入逻辑类型"
+GLOC 2 3
+GSIZE 31 11
+ENDGROUP
+
+FIELD five_dot_x
+FLOC 4 5
+CHECKLIST "从 Design Entry HDL 或 System Capture 导入" "netlist_group"
+ENDFIELD
+
+FIELD capture_netlist
+FLOC 4 7
+CHECKLIST "从 Capture 导入网表" "netlist_group"
+ENDFIELD
+
+#ifdef SCALD
+FIELD netrev_netlist
+FLOC 4 9
+CHECKLIST "SCALD" "netlist_group"
+ENDFIELD
+#endif
+
+GROUP "放置已变更的元件"
+GLOC 34 3
+GSIZE 24 11
+ENDGROUP
+
+FIELD place_always
+FLOC 35 5
+CHECKLIST "始终" "pl"
+ENDFIELD
+
+FIELD place_never
+FLOC 35 7
+CHECKLIST "从不" "pl"
+ENDFIELD
+
+FIELD place_if_same
+FLOC 35 9
+CHECKLIST "封装相同时放置" "pl"
+ENDFIELD
+
+FIELD place_unconditional
+FLOC 35 11
+CHECKLIST "无条件放置" "pl"
+ENDFIELD
+
+GROUP "HDL 约束管理流程选项"
+GLOC 2 15
+GSIZE 56 8
+ENDGROUP
+
+FIELD cmgr_diff3
+FLOC 4 17
+CHECKLIST "仅导入变更" "cmgr"
+ENDFIELD
+
+FIELD cmgr_override
+FLOC 35 17
+CHECKLIST "覆盖当前约束" "cmgr"
+ENDFIELD
+
+FIELD cmgr_vdd_report
+FLOC 4 19
+CHECKLIST "显示约束差异报告"
+ENDFIELD
+
+FIELD remove_etch
+FLOC 2 23
+CHECKLIST "允许工程变更移除走线"
+ENDFIELD
+
+FIELD ignore_fixed
+FLOC 2 25
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD user_properties
+FLOC 2 27
+CHECKLIST "创建用户自定义属性"
+ENDFIELD
+
+FIELD dump_pcbxml
+FLOC 2 29
+CHECKLIST "从输入数据生成 PCB XML"
+ENDFIELD
+
+FIELD step_map
+FLOC 2 31
+CHECKLIST "更新器件 STEP 映射"
+ENDFIELD
+
+FIELD pcb_compare
+FLOC 35 23
+MENUBUTTON "设计比较" 22 2
+ENDFIELD
+
+#ifdef specctraquest
+FIELD rename_refdes
+FLOC 2 33
+CHECKLIST "重命名现有位号"
+ENDFIELD
+#endif
+
+FIELD dir_import
+CHECKLIST "导入目录：" "import_type_group"
+TLOC 2 33
+ENDFIELD
+
+FIELD directory
+FLOC 14 33
+STRFILLIN 38 1024
+ENDFIELD
+
+FIELD browse
+FLOC 54 33
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+FIELD pulse_import
+CHECKLIST "从 Pulse 导入：" "import_type_group"
+TLOC 2 35
+ENDFIELD
+
+FIELD pulse_url_path
+FLOC 14 35
+STRFILLIN 38 1024
+ENDFIELD
+
+FIELD pulse_url_browse
+FLOC 54 35
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+SPACER 
+FLOC 2 37
+FSIZE 1 0
+ENDSPACER 
+
+ENDTAB
+
+TAB "其他" other
+
+TEXT "导入网表："
+TLOC 2 1
+ENDTEXT
+
+FIELD filename
+FLOC 14 1
+STRFILLIN 39 1024
+ENDFIELD
+
+FIELD browse_filename
+FLOC 54 1
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+FIELD syntax_check_only
+FLOC 2 3
+CHECKLIST "仅检查语法"
+ENDFIELD
+
+FIELD supercede
+FLOC 2 5
+CHECKLIST "替换全部逻辑数据"
+ENDFIELD
+
+FIELD append_device_log
+FLOC 2 7
+CHECKLIST "追加器件文件日志"
+ENDFIELD
+
+FIELD remove_etch_other
+FLOC 2 9
+CHECKLIST "允许工程变更移除走线"
+ENDFIELD
+
+FIELD ignore_fixed_other
+FLOC 2 11
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD step_map_other
+FLOC 2 13
+CHECKLIST "更新器件 STEP 映射"
+ENDFIELD
+
+#ifdef specctraquest
+FIELD rename_refdes_other
+FLOC 2 13
+CHECKLIST "重命名现有位号"
+ENDFIELD
+#endif
+
+SPACER 
+FLOC 2 15
+FSIZE 1 0
+ENDSPACER 
+
+GROUP "放置已变更的元件"
+GLOC 30 3
+GSIZE 24 10
+ENDGROUP
+
+FIELD place_always_other
+FLOC 33 5
+CHECKLIST "始终" "p2"
+ENDFIELD
+
+FIELD place_never_other
+FLOC 33 7
+CHECKLIST "从不" "p2"
+ENDFIELD
+
+FIELD place_if_same_other
+FLOC 33 9
+CHECKLIST "封装相同时放置" "p2"
+ENDFIELD
+
+SPACER 
+FLOC 33 11
+FSIZE 1 0
+ENDSPACER 
+
+ENDTAB
+
+ENDTABSET
+
+FIELD import
+FLOC 61 3
+MENUBUTTON "导入" 11 2
+ENDFIELD
+
+FIELD view_log
+FLOC 61 6
+MENUBUTTON "查看日志" 11 2
+ENDFIELD
+
+FIELD close
+FLOC 61 9
+MENUBUTTON "确定" 11 2
+ENDFIELD
+
+FIELD cancel
+FLOC 61 12
+MENUBUTTON "取消" 11 2
+ENDFIELD
+
+FIELD help
+#ifdef __unix
+FLOC 61 34
+#else
+FLOC 61 30
+#endif
+MENUBUTTON "帮助" 11 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

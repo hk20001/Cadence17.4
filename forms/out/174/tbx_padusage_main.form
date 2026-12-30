@@ -1,0 +1,85 @@
+# PTB 5  GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 56 18
+HEADER "Pastack Usage"
+POPUP <report_type_popup>   "标准" "standard_report", "详细" "detailed_report", "Where-Used" "where_used_report".
+POPUP <report_format_popup>   "文字" "text","MS Open XML" "excel","HTML" "html".
+POPUP <report_units_popup>   "Mils" "mils","毫米" "mm","微米" "um".
+TILE
+
+GROUP "模式"
+GLOC 1 1
+GSIZE 54 11
+ENDGROUP
+FIELD single_dir_mode
+FLOC 3 3
+CHECKLIST "选择单目录"    "dm" 
+ENDFIELD
+FIELD dir_path 
+FLOC 5 5
+STRFILLIN 45 250
+ENDFIELD
+FIELD browse_dir 
+FLOC 51 5
+MENUBUTTON "..." 3 2
+ENDFIELD
+FIELD psm_dir_mode
+FLOC 3 9
+CHECKLIST "Process all libraries specified by psmpath" "dm" 
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 12
+GSIZE 28 7
+ENDGROUP
+TEXT "类型"
+TLOC 3  14
+ENDTEXT
+FIELD report_type
+FLOC 8 14
+ENUMSET 17 
+POP report_type_popup
+ENDFIELD
+
+GROUP "输出"
+GLOC 30 12 
+GSIZE 25 7
+ENDGROUP
+TEXT "格式"
+TLOC 32  14
+ENDTEXT
+FIELD report_format
+FLOC  41 14
+ENUMSET 12
+POP report_format_popup
+ENDFIELD
+TEXT "单位"
+TLOC 32  16
+ENDTEXT
+FIELD report_units
+FLOC  41 16
+ENUMSET 12
+POP report_units_popup
+ENDFIELD
+
+FIELD done
+FLOC 4 20
+MENUBUTTON "关闭" 10 2
+ENDFIELD
+FIELD apply
+FLOC 16 20
+MENUBUTTON "运行" 12 2
+ENDFIELD
+FIELD ptb_help
+FLOC 30 20
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+FIELD cancel
+FLOC 42 20
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

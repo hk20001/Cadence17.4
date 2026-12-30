@@ -1,0 +1,320 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 65 22
+HEADER "SI模型浏览器"
+
+POPUP <DmlLibraryFilterPopup> "placeholder""0".
+
+POPUP <DmlModelTypePopup>"placeholder""0".
+
+POPUP <AddDmlModelPopup>"placeholder""0".
+
+POPUP <ImlModelTypePopup>"placeholder""0".
+
+POPUP <ImlLibraryFilterPopup>"placeholder""0".
+
+POPUP <AddImlModelPopup>"placeholder""0".
+
+POPUP <ImlFieldSolverPopup>"placeholder""0".
+
+ACTIVEFIELD "Close"
+
+TILE
+
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 65 45
+
+TAB "IBIS" IBIS_Models
+
+TEXT "文件名过滤"
+TLOC 1 1
+ENDTEXT
+
+FIELD IbisFileNameFilter
+FLOC 19 1
+STRFILLIN 42 50
+ENDFIELD
+
+TEXT "模型名筛选"
+TLOC 1 4
+ENDTEXT
+
+FIELD IbisModelTypeFilter
+FLOC 19 4
+STRFILLIN 42 50
+ENDFIELD
+
+TEXT "IBIS文件名模型类型"
+TLOC 7 7
+ENDTEXT
+
+#ifndef USE_IBIS_INDEX_FILES
+
+FIELD IbisModelTree
+FLOC 1 9
+TREEVIEW 62 14
+ENDFIELD
+
+TEXT 
+TLOC 1 37
+INFO SelectedIbisFilePath 62
+ENDTEXT
+
+FIELD DeleteIbisModel
+FLOC 1 40
+MENUBUTTON "删除派生模型" 12 3
+ENDFIELD
+
+FIELD EditIbisModel
+FLOC 25 40
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+FIELD TranslateIbisModel
+FLOC 40 40
+MENUBUTTON "加载" 13 3
+ENDFIELD
+
+FIELD AssignIbisModel
+FLOC 54 40
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+#else
+
+FIELD IbisModelTree
+FLOC 1 8
+TREEVIEW 62 13
+ENDFIELD
+
+TEXT 
+TLOC 1 36
+INFO SelectedIbisFilePath 62
+ENDTEXT
+
+FIELD DeleteIbisModel
+FLOC 1 38
+MENUBUTTON "删除派生模型" 24 3
+ENDFIELD
+
+FIELD EditIbisModel
+FLOC 25 38
+MENUBUTTON "模型编辑器" 18 3
+ENDFIELD
+
+FIELD TranslateIbisModel
+FLOC 43 38
+MENUBUTTON "加载" 11 3
+ENDFIELD
+
+FIELD AssignIbisModel
+FLOC 55 38
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+FIELD DefineIbisIndexFiles
+FLOC 1 41
+MENUBUTTON "Define Index Files" 24 3
+ENDFIELD
+
+FIELD ShowIbisModelInfo
+FLOC 25 41
+MENUBUTTON "显示模型信息" 18 3
+ENDFIELD
+
+#endif
+
+ENDTAB
+
+TAB "ESPICE" DML_Models
+
+TEXT "库过滤"
+TLOC 1 1
+ENDTEXT
+
+
+TEXT "模型名称模式"
+TLOC 1 5
+ENDTEXT
+
+TEXT "模型名模型类型"
+TLOC 10 7
+ENDTEXT
+
+FIELD DmlLibraryFilter
+FLOC 22 1
+ENUMSET 39
+POP "DmlLibraryFilterPopup"
+ENDFIELD
+
+
+FIELD DmlModelNamePattern
+FLOC 22 5
+STRFILLIN 39 40
+ENDFIELD
+
+FIELD DmlModels
+FLOC 1 9
+LIST "" 62 13
+OPTIONS multiselect
+ENDFIELD
+
+TEXT "元件库:"
+TLOC 1 34
+ENDTEXT
+
+TEXT
+TLOC 10 34
+INFO SelectedDmlLib 33
+ENDTEXT
+
+
+TEXT "工作库:"
+TLOC 1 36
+ENDTEXT
+
+TEXT
+TLOC 18 36
+INFO WorkingDmlLibrary 43
+ENDTEXT
+
+FIELD DeleteDmlModel
+FLOC 13 38
+MENUBUTTON "删除" 10 3
+ENDFIELD
+
+FIELD EditDmlModel
+FLOC 25 38
+MENUBUTTON "编辑" 10 3
+ENDFIELD
+
+FIELD AssignDmlModel
+FLOC 37 38
+MENUBUTTON "分配" 10 3
+ENDFIELD
+
+ENDTAB
+
+TAB "IML" IML_Models
+
+TEXT "库过滤"
+TLOC 1 1
+ENDTEXT
+
+TEXT "模型类型过滤"
+TLOC 1 3
+ENDTEXT
+
+TEXT "模型名称模式"
+TLOC 1 5
+ENDTEXT
+
+TEXT "模型字段求解器"
+TLOC 1 7
+ENDTEXT
+
+TEXT "模型名称及类型"
+TLOC 10 9
+ENDTEXT
+
+FIELD ImlLibraryFilter
+FLOC 22 1
+ENUMSET 39
+POP "ImlLibraryFilterPopup"
+ENDFIELD
+
+FIELD ImlModelTypeFilter
+FLOC 22 3
+ENUMSET 39
+POP "ImlModelTypePopup"
+ENDFIELD
+
+FIELD ImlModelNamePattern
+FLOC 22 5
+STRFILLIN 39 40
+ENDFIELD
+
+FIELD ImlModelFieldSolverFilter
+FLOC 22 7
+ENUMSET 39
+POP "ImlFieldSolverPopup"
+ENDFIELD
+
+FIELD ImlModels
+FLOC 1 11
+LIST "" 62 12
+OPTIONS multiselect
+ENDFIELD
+
+TEXT "元件库:"
+TLOC 1 34
+ENDTEXT
+
+TEXT
+TLOC 10 34
+INFO SelectedImlLib 33
+ENDTEXT
+
+TEXT "工作库:"
+TLOC 1 36
+ENDTEXT
+
+TEXT
+TLOC 18 36
+INFO WorkingImlLibrary 43
+ENDTEXT
+
+FIELD AddImlModel
+FLOC 1 38
+MENUBUTTON "添加" 10 3
+POP "AddImlModelPopup"
+ENDFIELD
+
+FIELD DeleteImlModel
+FLOC 13 38
+MENUBUTTON "删除" 10 3
+ENDFIELD
+
+FIELD EditImlModel
+FLOC 25 38
+MENUBUTTON "编辑" 10 3
+ENDFIELD
+
+FIELD AssignImlModel
+FLOC 37 38
+MENUBUTTON "分配" 10 3
+ENDFIELD
+
+FIELD ModelEditImlModel
+FLOC 49 38
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+ENDTAB
+ENDTABSET
+
+FIELD Close
+FLOC 3 47
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+FIELD SetSearchPath
+FLOC 17 47
+MENUBUTTON "设置搜索路径" 14 3
+ENDFIELD
+
+FIELD Refresh
+FLOC 37 47
+MENUBUTTON "刷新" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 52 47
+MENUBUTTON "帮助" 12 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

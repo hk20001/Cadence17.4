@@ -1,0 +1,155 @@
+# PTB 3 GW
+FILE_TYP6=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 60 42
+HEADER "设计比较"
+POPUP <master_units_popup>  "Mils" "mils", "英寸" "inches", "微米"  "microns", "毫米" "millimeters", "厘米" "centimeters" .
+TILE
+GROUP "比较设计"
+GLOC 1 1
+GSIZE 59 9
+ENDGROUP
+TEXT "第一组:"
+TLOC 2 4
+ENDTEXT
+FIELD first_dsn 
+FLOC 9 4
+STRFILLIN 42 1024
+ENDFIELD
+FIELD first_dsn_browse
+FLOC 54 4
+MENUBUTTON "..." 4 3
+ENDFIELD
+TEXT "第二组:"
+TLOC 2 7
+ENDTEXT
+FIELD second_dsn 
+FLOC 9 7
+STRFILLIN 42 1024
+ENDFIELD
+FIELD second_dsn_browse
+FLOC 54 7
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 11
+GSIZE 59 30 
+ENDGROUP
+FIELD standard_compare
+FLOC 3 12
+CHECKLIST "Standard Compare (Netlist, Placement, BOM, Testpoints...)" "cmp"
+ENDFIELD
+FIELD split_html_report
+HELPTIP <body>By default a single html report file will be written with collapse/expand navigation aids. However, processing large amout of data
+HELPTIP can lead to browser perfomance issuses. Using the checkbox, multiple html files will be generated for each section.</body>  
+FLOC 6 14
+CHECKLIST "分割报告" 
+ENDFIELD
+FIELD layer_compare
+FLOC 3 17
+CHECKLIST "Graphical Compare (based on IPC2581)" "cmp"
+ENDFIELD
+FIELD   use_previous_session
+HELPTIP <body>If checked import will be skipped, when data from previous import is still available.</body> 
+FLOC 6 20
+CHECKLIST "Use data from previous session (skip IPC export/import)
+ENDFIELD
+FIELD  create_new_database
+HELPTIP <body>If checked IPC data from both design will be imported into a new empty database. Helps increasing performance.</body>
+FLOC 6 23
+CHECKLIST "Create new database (Recommended):"
+ENDFIELD
+FIELD diff_dsn
+FLOC 9 25
+STRFILLIN 42 1024
+ENDFIELD
+FIELD diff_dsn_browse
+FLOC 54 25
+MENUBUTTON "..." 4 3
+ENDFIELD
+FIELD   use_default_artwork
+HELPTIP <body>If enabled default films will be created for etch, soldermask and pastemask layers plus a film containing the outline details.<br>
+HELPTIP If disbabled you may select individual films to compare. Note: Films have to be defined in both designs.</body>
+FLOC 6 29
+CHECKLIST "使用默认光绘片定义"
+ENDFIELD
+FIELD select_artworks
+FLOC 38 29
+MENUBUTTON "选择" 12 2
+ENDFIELD
+FIELD  include_drill_layers 
+HELPTIP <body>If enabled IPC2581 export will create additional layers showing drill holes from pins and vias.</body>
+FLOC 6 32
+CHECKLIST "Include drill data/layers"
+ENDFIELD
+TEXT "包含:"
+TLOC 6 35
+ENDTEXT
+FIELD   include_etch
+HELPTIP <body>Only applies to etch related films. Unchecked items will be removed from film definition.<br>
+HELPTIP For example turn off <i>Etch</i> and <i>Vias</i> if you are only interested in pin shape changes from layer TOP.</body>
+FLOC 15 35
+CHECKLIST "布线"
+ENDFIELD
+FIELD   include_pins
+HELPTIP <body>Only applies to etch related films. Unchecked items will be removed from film definition.<br>
+HELPTIP For example turn off <i>Etch</i> and <i>Vias</i> if you are only interested in pin shape changes from layer TOP.</body>
+FLOC 23 35
+CHECKLIST "引脚"
+ENDFIELD
+FIELD  include_vias
+HELPTIP <body>Only applies to etch related films. Unchecked items will be removed from film definition.<br>
+HELPTIP For example turn off <i>Etch</i> and <i>Vias</i> if you are only interested in pin shape changes from layer TOP.</body>
+FLOC 31 35
+CHECKLIST "过孔"
+ENDFIELD
+TEXT "覆盖设置未定义宽度:"
+TLOC 6 38
+ENDTEXT
+TEXT "图形线: "
+TLOC 26 38
+ENDTEXT
+FIELD undef_line_width 
+FLOC  31 38
+REALFILLIN 6 10
+DECIMAL 3
+ENDFIELD
+TEXT "文字:"
+TLOC 41 38
+ENDTEXT
+FIELD undef_photo_width 
+FLOC 46 38
+REALFILLIN 6 10
+DECIMAL 3
+ENDFIELD
+
+GROUP "常规"
+GLOC 1 42
+GSIZE 59 6 
+ENDGROUP
+TEXT "单位"
+TLOC 3 44
+ENDTEXT
+FIELD master_units
+FLOC 10 44
+ENUMSET 12
+POP "master_units_popup"
+ENDFIELD
+
+FIELD load_data
+FLOC 5 50
+MENUBUTTON "开始" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 25 50
+MENUBUTTON "取消" 12 2
+ENDFIELD
+FIELD ptb_help
+FLOC 44 50
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+ENDTILE
+ENDFORM

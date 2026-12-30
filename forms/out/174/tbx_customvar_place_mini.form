@@ -1,0 +1,130 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "自定义变量"
+POPUP <text_align_popup> "左侧" "LEFT","居中" "CENTER","右侧" "RIGHT".
+POPUP <text_mirror_popup> "是" "YES","否" "NO".
+POPUP <hist_level_popup> "无"  "none" , "1" "1","2" "2","3" "3","4" "4","5" "5","6" "6","7" "7","8" "8","9" "9".
+POPUP <placeholder_type_popup> "标准" "standard","上下文" "context", "组"  "group" .
+TILE
+
+TEXT "参数"
+TLOC  1 1
+OPTIONS bold
+ENDTEXT
+TEXT "变量"
+TLOC 3 3
+ENDTEXT
+FIELD variable_name
+FLOC 8 3
+STRFILLIN 16 30
+ENDFIELD
+TEXT "显示"
+TLOC 3 5
+ENDTEXT
+FIELD display_value
+FLOC 8 5
+STRFILLIN 16 30
+ENDFIELD
+TEXT "层"
+TLOC 3 9
+ENDTEXT
+FIELD class
+FLOC 6 11
+ENUMSET 18
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+# option
+FIELD subcolor
+FLOC 3 13
+COLOR 2 1
+ENDFIELD
+FIELD subclass
+FLOC 6 13
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "属性"
+TLOC  1 17
+OPTIONS bold
+ENDTEXT
+TEXT "块"
+TLOC 3 19
+ENDTEXT
+FIELD text_block
+FLOC 7 19
+INTSLIDEBAR 3 4
+MIN 1
+MAX 50
+ENDFIELD
+TEXT "Rot"
+TLOC 14 19
+ENDTEXT
+FIELD text_rotation
+FLOC 19 19
+REALFILLIN 4 10
+MIN 0.0
+MAX 360.0
+ENDFIELD
+TEXT "对齐"
+TLOC 3 21
+ENDTEXT
+FIELD text_align
+FLOC 7 21
+ENUMSET 5
+POP "text_align_popup"
+ENDFIELD
+TEXT "镜像"
+TLOC 14 21
+ENDTEXT
+FIELD text_mirror
+FLOC 19 21
+ENUMSET 3
+POP "text_mirror_popup"
+ENDFIELD
+
+TEXT "高级"
+TLOC  1 25
+OPTIONS bold
+ENDTEXT
+TEXT "类型"
+TLOC 3 27
+ENDTEXT
+FIELD placeholder_type
+FLOC 11 27
+ENUMSET 8 
+POP "placeholder_type_popup"
+ENDFIELD
+TEXT "历史"
+TLOC 3 29
+ENDTEXT
+FIELD hist_level
+FLOC 11 29
+ENUMSET 8 
+POP "hist_level_popup"
+ENDFIELD
+
+TEXT "模式"
+TLOC  1 33
+OPTIONS bold
+ENDTEXT
+FIELD add_placeholder
+FLOC 3 35
+CHECKLIST "Add placeholder" "pmode"
+ENDFIELD
+FIELD modify_placeholder
+FLOC 3 38
+CHECKLIST "Modify placeholder" "pmode"
+ENDFIELD
+FIELD delete_placeholder
+FLOC 3 41
+CHECKLIST "Delete placeholder" "pmode"
+ENDFIELD
+
+ENDTILE
+ENDFORM

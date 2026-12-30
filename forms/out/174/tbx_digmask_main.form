@@ -1,0 +1,255 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 80 40
+HEADER "数字器件阻焊"
+POPUP <config_name_popup>  "1" "1" , "2"  "2".
+POPUP <config_customize_popup> "添加区域掩膜"  "add_region_mask", "添加元件掩膜"  "add_component_mask", "添加焊盘环掩膜" "add_pad_ring_mask", "添加焊盘条目掩膜"  "add_pad_entry_mask", "添加走线掩膜" "add_trace_mask", "删除" "delete_config" , "Save all" "save_all" , "加载" "load_config" . 
+POPUP <grid_etch_layer> "1"  "1", "1"  "2".
+POPUP <grid_mask_layer> "1"  "1", "2"  "2".
+POPUP <grid_ruleset>    "1"  "1", "2"  "2".
+POPUP <grid_popup>  "插入行" "insert_row", "追加行"  "append_row" , "删除行" "delete_row", "刷新"  "refresh", "限制视图" "limit_view", "Limit view all" "limit_view_all".
+POPUP <ruleset_name_popup> "1"  "1" ,  "2"  "2".
+POPUP <ruleset_customize_popup> "添加区域规则集"  "add_region_mask" , "添加元件规则集"  "add_component_mask", "添加焊盘环规则集" "add_pad_ring_mask", "添加焊盘条目规则集"  "add_pad_entry_mask", "添加走线规则集" "add_trace_mask", "删除当前规则集"  "delete_ruleset".
+POPUP <comp_boundary_popup> "PLACE_BOUND" "PLACE_BOUND", "DFA_BOUND" "DFA_BOUND".
+POPUP <class_name_popup> "1" "1","2" "2".
+TILE
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 78 37
+
+TAB "常规   "  main
+GROUP "配置"
+GLOC 1 1 
+GSIZE 78 26
+ENDGROUP
+TEXT "当前"
+FLOC 2 3
+ENDTEXT
+FIELD config_name
+HELPTIP <body>Active configuration settings when generating masks interactively. Refer to RMB context menu.</body>
+FLOC 15 3
+ENUMSET 15
+POP config_name_popup
+ENDFIELD
+TEXT "类型:"
+FLOC 2 6
+ENDTEXT
+TEXT
+FLOC 15 6
+INFO cfg_scope 15
+ENDTEXT
+TEXT "映射"
+FLOC 2 10
+ENDTEXT
+GRID grid
+FLOC 3 12
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE  CONTENTSIZE STRETCHLAST
+POP grid_popup
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+GROUP "选项"
+GLOC 1 28
+GSIZE 78 8
+ENDGROUP
+FIELD clip_window_select
+HELPTIP <body>Clips mask data to the selection window when interactively selecting items.<br>
+HELPTIP <b>Note</b>: When selecting region or zones, data will be always clipped.</body>
+FLOC 2 30
+CHECKLIST "Clip to selection window" 
+ENDFIELD
+FIELD config_customize
+FLOC 2 32
+MENUBUTTON "配置..."  25 2
+POP config_customize_popup
+ENDFIELD
+SPACER
+FLOC 1 34
+FSIZE 1 0
+ENDSPACER
+ENDTAB
+
+TAB "规则集   "   ruleset
+GROUP Parameters
+GLOC 1 1 
+GSIZE 78  27
+ENDGROUP
+TEXT "名称"
+TLOC 3  3
+ENDTEXT
+FIELD ruleset_name
+FLOC  11 3
+ENUMSET 19
+POP  ruleset_name_popup
+ENDFIELD
+TEXT "类型"
+TLOC 3  6
+ENDTEXT
+TEXT
+FLOC 11 6
+INFO ruleset_scope 15
+ENDTEXT
+FIELD digmask_image
+THUMBNAIL tbx_digmask_region.svg
+FLOC 36 3
+FSIZE 40 20
+ENDFIELD
+FIELD void_pins
+FLOC 3 9
+CHECKLIST "挖空引脚" 
+ENDFIELD
+FIELD pin_gap
+FLOC 15 9
+REALFILLIN 10 15
+ENDFIELD
+FIELD void_vias
+FLOC 3 11
+CHECKLIST "挖空过孔" 
+ENDFIELD
+FIELD via_gap
+FLOC 15 11
+REALFILLIN 10 15
+ENDFIELD
+FIELD via_hole_only
+FLOC  26 11
+CHECKLIST "仅孔" 
+ENDFIELD
+TEXT "元件边界"   comp_boundary_label
+FLOC 3 13
+ENDTEXT
+FIELD comp_boundary
+HELPTIP <body>Specifies outline to be used while generating component masks.</body>
+FLOC 15 13
+ENUMSET 11
+POP comp_boundary_popup
+ENDFIELD
+TEXT "宽度"   width_label
+FLOC 3 13
+ENDTEXT
+FIELD width
+FLOC 15 13
+REALFILLIN 10 15
+ENDFIELD
+TEXT "加大量"   oversize_label
+FLOC 3 13
+ENDTEXT
+FIELD oversize
+FLOC 15 13
+REALFILLIN 10 15
+ENDFIELD
+FIELD include_connected_pads
+HELPTIP <body>If checked pin and via pads connected to trace will be included in mask calculation.</body>
+FLOC  3 15
+CHECKLIST "Include pin and vias connected to trace" 
+ENDFIELD
+TEXT "长度偏移"   length_offset_label
+FLOC 3 15
+ENDTEXT
+FIELD length_offset
+FLOC 15 15
+REALFILLIN 10 15
+ENDFIELD
+TEXT "焊盘裕量"   pad_margin_label
+FLOC 3 17
+ENDTEXT
+FIELD pad_margin
+FLOC 15 17
+REALFILLIN 10 15
+ENDFIELD
+TEXT "最小光圈"   min_aperture_size_label
+FLOC 3 19
+ENDTEXT
+FIELD min_aperture_size
+FLOC 15 19
+REALFILLIN 10 15
+ENDFIELD
+FIELD ruleset_customize
+FLOC 3 23
+MENUBUTTON "规则集..." 20  2
+POP ruleset_customize_popup
+ENDFIELD
+ENDTAB
+
+TAB "层设置   "   layer_setup
+TEXT "可用"
+TLOC 1 1
+ENDGROUP
+FIELD available_layers
+FLOC 1 3
+LIST "" 0 0
+OPTIONS multiselect
+ENDFIELD
+FIELD add_selected
+FLOC 38 9
+MENUBUTTON ">>" 3  2
+ENDFIELD
+FIELD remove_selected
+FLOC 38 12
+MENUBUTTON "<<" 3  2
+FIELD move_up
+FLOC 38 15
+MENUBUTTON "向上" 4 2
+ENDFIELD
+FIELD move_down
+FLOC 38 18
+MENUBUTTON "Dwn" 4 2
+ENDFIELD
+TEXT "掩膜层"
+TLOC 42 1
+ENDGROUP
+ENDTEXT
+FIELD selected_layers
+FLOC 42 3
+LIST "" 0 0
+OPTIONS multiselect
+ENDFIELD
+GROUP "添加手动放置" 
+GLOC 1 25
+GSIZE 78 7
+ENDGROUP
+TEXT "类" 
+TLOC 3 27
+ENDTEXT
+FIELD class_name
+FLOC 12 27
+ENUMSET 21
+POP "class_name_popup"
+ENDFIELD
+FIELD add_new
+FLOC 38 27
+MENUBUTTON "添加新增" 8  2
+ENDFIELD
+TEXT ""
+TLOC 43 27
+ENDTEXT
+ENDTAB
+ENDTABSET
+
+FIELD done
+FLOC 2 38
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 16 38
+MENUBUTTON "取消" 12 2
+ENDFIELD
+FIELD ptb_help
+FLOC 46 38
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

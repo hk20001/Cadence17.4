@@ -1,0 +1,57 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 85 20
+HEADER "Via Estimation: Parameter Diagram"
+
+TILE
+
+FIELD parameter_diagram_graphic
+THUMBNAIL viaest_parameter_diagram
+FLOC 1 1
+FSIZE 58 40
+ENDFIELD
+
+TEXT "1) 线宽"
+FLOC 60 3
+ENDFIELD
+
+TEXT "2) 过孔焊盘尺寸"
+FLOC 60 5
+ENDFIELD
+
+TEXT "3) 线间距"
+FLOC 60 7
+ENDFIELD
+
+TEXT "4) 过孔焊盘到线间距"
+FLOC 60 9
+ENDFIELD
+
+TEXT "5) 过孔焊盘间距"
+FLOC 60 11
+ENDFIELD
+
+TEXT "6) 过孔焊盘到键合指间距"
+FLOC 60 13
+ENDFIELD
+
+TEXT "7) 过孔焊盘到裸片轮廓间距"
+FLOC 60 15
+ENDFIELD
+
+TEXT "8) 过孔焊盘到铜皮间距"
+FLOC 60 17
+ENDFIELD
+
+TEXT "9) 过孔焊盘到封装引脚间距"
+FLOC 60 19
+ENDFIELD
+
+FIELD close
+FLOC 1 42
+MENUBUTTON "关闭" 6 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

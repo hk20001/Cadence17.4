@@ -1,0 +1,367 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 73 50
+HEADER "分析报告生成器"
+
+POPUP <c_column9>"网络""Net".
+
+POPUP <c_column10>"网络""Net".
+
+POPUP <c_column11>"网络""Net".
+
+POPUP <c_column12>"网络""Net".
+
+POPUP <c_sort>"高电平噪声容限""NMHigh","低电平噪声容限""NMLow","首次切换延迟""SwitchDly","最终稳定延迟""SettleDly",\
+"高端过冲""OshootHigh","低端过冲""OshootLow".
+
+POPUP <c_column1>"低电平噪声容限""NMLow","首次切换延迟""SwitchDly","最终稳定延迟""SettleDly","高端过冲""OshootHigh",\
+"低端过冲""OshootLow","高电平噪声容限""NMHigh".
+
+POPUP <c_column2>"低电平噪声容限""NMLow","首次切换延迟""SwitchDly","最终稳定延迟""SettleDly","高端过冲""OshootHigh",\
+"低端过冲""OshootLow","高电平噪声容限""NMHigh".
+
+POPUP <c_column3>"首次切换延迟""SwitchDly","最终稳定延迟""SettleDly","高端过冲""OshootHigh","低端过冲""OshootLow",\
+"高电平噪声容限""NMHigh","低电平噪声容限""NMLow".
+
+POPUP <c_column4>"最终稳定延迟""SettleDly","高端过冲""OshootHigh","低端过冲""OshootLow","高电平噪声容限""NMHigh",\
+"低电平噪声容限""NMLow","首次切换延迟""SwitchDly".
+
+POPUP <c_column5>"高电平噪声容限""NMHigh","低电平噪声容限""NMLow","首次切换延迟""SwitchDly","最终稳定延迟""SettleDly",\
+"高端过冲""OshootHigh","低端过冲""OshootLow".
+
+POPUP <c_column6>"高电平噪声容限""NMHigh".
+
+POPUP <c_column7>"高电平噪声容限""NMHigh".
+
+POPUP <c_column8>"高电平噪声容限""NMHigh".
+
+POPUP <CasePOP>"case1""case1".
+
+POPUP <NetSelectionPOP> "All Selected Nets" "All Selected Nets", "仅高亮网络" "Highlighted Net Only".
+
+POPUP <DriverSelectionPOP> "Fastest Driver" "Fastest Driver", "Hilighted Driver Only" "Hilighted Driver Only", "All Xnet Drivers" "All Xnet Drivers".
+
+POPUP <OddEvenPOP>"奇数""Odd","偶数""Even","奇/偶""Odd/Even".
+
+POPUP <NetNeighborSelectionPOP> "All Neighbors Simultaneously" "All Neighbors Simultaneously", "Fastest Neighbor" "Fastest Neighbor", "All TWGroups" "All TWGroups".
+
+POPUP <DriverNeighborSelectionPOP> "Fastest Driver" "Fastest Driver".
+
+POPUP <RptPOP> "无" "none"
+
+TILE
+
+#TABSET "TABS"
+#FLOC 1 1
+#TSSIZE 72 49
+
+#TAB "Standard Report"
+
+GROUP "工况选择" "StdCaseSelection"
+GLOC 1 0
+GSIZE 69 4
+ENDGROUP
+
+TEXT
+TLOC 2 2
+INFO StdCurrentCaseLabel 14
+TGROUP "StdCaseSelection"
+ENDTEXT
+
+FIELD StdCurrentCase
+FLOC 16 2
+ENUMSET 50 
+POP "CasePOP"
+FGROUP "StdCaseSelection"
+ENDFIELD
+
+GROUP "报告类型"
+GLOC 2 2
+GSIZE 69 10
+ENDGROUP
+
+#FIELD RptReflectionSummary
+#FLOC 3 5
+#CHECKLIST "Reflection Summary"
+#FGROUP "Report Types"
+#ENDFIELD
+
+FIELD RptParasitics
+FLOC 52 5
+CHECKLIST "寄生参数"
+FGROUP "Report Types"
+ENDFIELD
+
+FIELD RptCrosstalkEstimated
+FLOC 27 5
+CHECKLIST "Estimated Crosstalk"
+FGROUP "Report Types"
+ENDFIELD
+
+FIELD RptDelay
+FLOC 3 8
+CHECKLIST "延时"
+FGROUP "Report Types"
+ENDFIELD
+
+#FIELD RptSSN
+#FLOC 25 8
+#CHECKLIST "SSN"
+#FGROUP "Report Types"
+#ENDFIELD
+
+#FIELD RptCrosstalkSummary
+#FLOC 47 7
+#CHECKLIST "Crosstalk Summary"
+#FGROUP "Report Types"
+#ENDFIELD
+
+FIELD RptRinging
+FLOC 3 5
+CHECKLIST "Waveform Quality"
+FGROUP "Report Types"
+ENDFIELD
+
+    #ifdef CHIPIO 
+FIELD RptSPEFParasitic
+FLOC 25 10
+CHECKLIST "SPEF寄生参数"
+FGROUP "Report Types"
+ENDFIELD
+    #endif
+
+FIELD RptCrosstalkDetailed
+FLOC 27 8
+CHECKLIST "Simulated Crosstalk"
+FGROUP "Report Types"
+ENDFIELD
+
+#FIELD RptEMISN
+#FLOC 2 12 
+#CHECKLIST "Single Net EMI"
+#FGROUP "Report Types"
+#ENDFIELD
+
+
+GROUP "快/典型/慢模式"
+GLOC 2 13
+GSIZE 69 5
+ENDGROUP
+
+FIELD StandardFast
+FLOC 3 15
+CHECKLIST "快速"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD StandardTypical
+FLOC 14 15
+CHECKLIST "典型"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD StandardSlow
+FLOC 27 15
+CHECKLIST "慢速"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD StandardFastSlow
+FLOC 40 15
+CHECKLIST "快/慢"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD StandardSlowFast
+FLOC 54 15
+CHECKLIST "慢/快"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+
+GROUP "主网络"
+GLOC 2 19
+GSIZE 69 8
+ENDGROUP
+
+TEXT "网络选择:"
+TLOC 3 21
+TGROUP "Primary Net"
+ENDTEXT
+
+FIELD StandardNetSelection
+FLOC 27 21
+ENUMSET 25
+POP "NetSelectionPOP"
+FGROUP "Primary Net"
+ENDFIELD
+
+TEXT "驱动器选择:"
+TLOC 3 24
+TGROUP "Primary Net"
+ENDTEXT
+
+FIELD StandardDriverSelection
+FLOC 27 24
+ENUMSET 25
+POP "DriverSelectionPOP"
+FGROUP "Primary Net"
+ENDFIELD
+
+
+GROUP "干扰源"
+GLOC 2 28
+GSIZE 69 11
+ENDGROUP
+
+TEXT "切换模式:" SwitchModeTxT
+TLOC 3 30
+TGROUP "Aggressor"
+ENDTEXT
+
+FIELD RptOddEven
+FLOC 27 30
+ENUMSET 12
+POP "OddEvenPOP"
+FGROUP "Aggressor"
+ENDFIELD
+
+TEXT "网络选择:" AggressorNetTxT
+TLOC 3 33
+TGROUP "Aggressor"
+ENDTEXT
+
+FIELD RptNeighborNetSelection
+FLOC 27 33
+ENUMSET 30
+POP "NetNeighborSelectionPOP"
+#FGROUP "Aggressor"
+ENDFIELD
+
+TEXT "驱动器选择:" AggressorDriverTxT
+TLOC 3 36
+TGROUP "Aggressor"
+ENDTEXT
+
+FIELD RptNeighborDriverSelection
+FLOC 27 36
+ENUMSET 35
+POP "DriverNeighborSelectionPOP"
+FGROUP "Aggressor"
+ENDFIELD
+
+
+GROUP "激励"
+GLOC 2 40
+GSIZE 69 6
+ENDGROUP
+
+#TEXT "Type:"
+#TLOC 2 34
+#TGROUP "Reflection Data Simulation"
+#ENDTEXT
+
+#FIELD RptReflForReflData
+#FLOC 8 34
+#CHECKLIST "Reflection" "simType"
+#FGROUP "Reflection Data Simulation"
+#ENDFIELD
+
+#FIELD RptCompOddForReflData
+#FLOC 8 36
+#CHECKLIST "Comprehensive Odd" "simType"
+#FGROUP "Reflection Data Simulation"
+#ENDFIELD
+
+#FIELD RptCompEvenForReflData
+#FLOC 8 38
+#CHECKLIST "Comprehensive Even" "simType"
+#FGROUP "Reflection Data Simulation"
+#ENDFIELD
+
+#FIELD RptCompStatForReflData
+#FLOC 8 40
+#CHECKLIST "Comprehensive Static" "simType"
+#FGROUP "Reflection Data Simulation"
+#ENDFIELD
+
+#TEXT "Measurement:"
+#TLOC 35 34
+#TGROUP "Reflection Data Simulation"
+#ENDTEXT
+
+FIELD RptMeasTypePulse
+FLOC 6 43
+CHECKLIST "脉冲" "measType"
+FGROUP "Reflection Data Simulation"
+ENDFIELD
+
+FIELD RptMeasTypeRiseFall
+FLOC 20 43
+CHECKLIST "Rise/Fall" "measType"
+FGROUP "Reflection Data Simulation"
+ENDFIELD
+
+FIELD RptMeasTypeCustom
+FLOC 38 43
+CHECKLIST "自定义激励" "measType"
+FGROUP "Reflection Data Simulation"
+ENDFIELD
+
+FIELD AssignStimulus
+FLOC 57 43 
+MENUBUTTON "分配..." 10 3
+ENDFIELD
+
+FIELD StandardUseTimingWindows
+FLOC 10 48
+CHECKLIST "使用时序窗口"
+ENDFIELD
+
+FIELD StandardSaveCkt
+FLOC 35 48
+CHECKLIST "保存电路文件"
+ENDFIELD
+
+#FIELD StandardSaveWave
+#FLOC 48 48
+#CHECKLIST "Save Waveforms"
+#ENDFIELD
+
+FIELD StandardCreateReport
+FLOC 26 52
+MENUBUTTON "创建报告" 20 3
+ENDFIELD
+
+#ENDTAB
+
+
+
+
+#ENDTABSET
+
+FIELD SimPrefs
+FLOC 35 55
+MENUBUTTON "首选项..." 20 3
+ENDFIELD
+
+FIELD OK
+FLOC 2 55
+MENUBUTTON "确定" 11 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 16 55
+MENUBUTTON "取消" 11 3
+ENDFIELD
+
+FIELD Help
+FLOC 62 55
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

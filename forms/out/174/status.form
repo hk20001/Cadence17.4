@@ -1,0 +1,810 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 20
+HEADER "设计状态 (Status)"
+
+POPUP <LINELP>"关闭""0","45""45","90""90".
+
+POPUP <ADDAP>"0""0","45""45","90""90","135""135",\
+"180""180","225""225","270""270","315""315".
+
+POPUP <JUSTP>"左对齐""1","居中""3","右对齐""2".
+
+POPUP <lockmode>"直线""1","圆弧""0".
+
+POPUP <RJOGP>"折线""0","直线""1".
+
+POPUP <PRINTP>"输出到文件""0","输出到打印机""1","输出到脚本""2".
+
+POPUP <RNETDISTPOP>"最近端点""0","引脚到引脚""1".
+
+POPUP <TEXT_POP>"a""a".
+
+MESSAGE nedit 2 "Not editable while in interactive command."
+MESSAGE mustarc 3 "Lock fields must be set to Arc and not be Off."
+MESSAGE must45 3 "Lock fields must be set to Line and 45."
+MESSAGE dodrc 0 "Running DRC, wait..."
+MESSAGE drcdone 0 "DRC done."
+MESSAGE nodrcrun 2 "DRC Update can not be run while command active."
+MESSAGE noshape 2 "Shape Update can not be run while command active."
+MESSAGE nodone 2 "Finish current interactive command before closing form."
+MESSAGE wdrcno   2 "Refresh can not be run while command is active."
+MESSAGE wdrcdo   0 "Updating Waived DRC display, wait..."
+MESSAGE wdrcdone 0 "Waived DRC display updated."
+
+
+TILE
+TABSET "tab_selector"
+FLOC 2 1
+TSSIZE 58 50
+
+TAB "设计状态"
+
+#ifdef _symbol
+
+GROUP "引脚"
+FLOC 2 3
+FSIZE 53 8
+ENDFIELD
+
+TEXT "连接引脚："
+TLOC 5 6
+ENDTEXT
+
+TEXT
+TLOC 25 6
+INFO connectpin_count 10
+OPTIONS right
+ENDTEXT
+
+TEXT "机械引脚："
+TLOC 5 8
+ENDTEXT
+
+TEXT
+TLOC 25 8
+INFO mechpin_count 10
+OPTIONS right
+ENDTEXT
+
+#else
+
+# SYMBOLS
+
+GROUP "封装与网络"
+FLOC 2 1
+FSIZE 53 10
+ENDFIELD
+
+FIELD symbol_color
+FLOC 4 4
+COLOR 2 1
+ENDFIELD
+
+TEXT "未放置封装："
+TLOC 7 4
+ENDTEXT
+
+TEXT
+TLOC 26 4
+INFO symbol_count 10
+OPTIONS right
+ENDTEXT
+
+TEXT 
+TLOC 39 4
+INFO symbol_percent 6
+OPTIONS right
+ENDTEXT
+
+# NETS
+FIELD net_color
+FLOC 4 6
+INFO_ONLY
+COLOR 2 1
+ENDFIELD
+
+TEXT "未布通网络："
+TLOC 7 6
+ENDTEXT
+
+TEXT 
+TLOC 26 6
+INFO net_count 10
+OPTIONS right
+ENDTEXT
+
+TEXT  
+TLOC 39 6
+INFO net_percent 6
+OPTIONS right
+ENDTEXT
+
+# FROM-TO
+FIELD fromto_color
+FLOC 4 8
+COLOR 2 1
+ENDFIELD
+
+TEXT "未布通连接："
+TLOC 7 8
+ENDTEXT
+
+TEXT 
+TLOC 26 8
+INFO fromto_count 10
+OPTIONS right
+ENDTEXT
+
+TEXT  
+TLOC 39 8
+INFO fromto_percent 6
+OPTIONS right
+ENDTEXT
+
+GROUP "铜皮"
+FLOC 2 11
+FSIZE 53 13
+ENDFIELD
+
+# ISOLATED SHAPES
+FIELD isolated_color
+FLOC 4 14
+COLOR 2 1
+ENDFIELD
+
+TEXT "孤立铜皮："
+TLOC 7 14
+ENDTEXT
+
+TEXT
+TLOC 26 14
+INFO isolated_count 10
+OPTIONS right
+ENDTEXT
+
+# UNASSIGENED SHAPES (shapes not on a real net)
+FIELD netless_color
+FLOC 4 16
+COLOR 2 1
+ENDFIELD
+
+TEXT "未分配铜皮："
+TLOC 7 16
+ENDTEXT
+
+TEXT
+TLOC 26 16
+INFO netless_count 10
+OPTIONS right
+ENDTEXT
+
+# SHAPES
+FIELD shape_color
+FLOC 4 18
+COLOR 2 1
+ENDFIELD
+
+TEXT "待更新的铜皮："
+TLOC 7 18
+ENDTEXT
+
+TEXT
+TLOC 26 18
+INFO shape_count 10
+OPTIONS right
+ENDTEXT
+
+FIELD fill_update
+FLOC 39 18
+MENUBUTTON "更新为平滑填充" 14 3
+ENDFIELD
+
+#endif
+
+#ifndef _symbol
+
+TEXT "动态填充："
+TLOC 4 21
+ENDTEXT
+
+FIELD fill_wysiwyg
+FLOC 13 21
+CHECKLIST "平滑" dcp
+ENDFIELD
+
+FIELD fill_rough
+FLOC 22 21
+#ifdef shape_rough_gridded
+CHECKLIST "快速网格填充" dcp
+#else
+CHECKLIST "快速" dcp
+#endif
+ENDFIELD
+
+FIELD fill_disabled
+FLOC 29 21
+CHECKLIST "已禁用" dcp
+ENDFIELD
+
+FIELD force_update
+FLOC 39 21
+MENUBUTTON "全部更新" 14 3
+ENDFIELD
+#endif
+
+GROUP "规则检查与背钻"
+FLOC 2 24
+FSIZE 53 16
+ENDFIELD
+
+FIELD drc_color
+FLOC 4 27
+COLOR 2 1
+ENDFIELD
+
+TEXT "DRC 错误："
+TLOC 7 27
+ENDTEXT
+
+TEXT
+TLOC 16 27
+INFO drc_status 18
+OPTIONS prettyprint
+ENDTEXT
+
+TEXT
+TLOC 30 27
+INFO drc_count 6
+OPTIONS right
+ENDTEXT
+
+FIELD drc_update
+FLOC 39 27
+MENUBUTTON "更新设计规则检查" 14 3
+ENDFIELD
+
+FIELD shorts_drc_color
+FLOC 7 29
+COLOR 2 1
+ENDFIELD
+
+TEXT "短路错误："
+TLOC 10 29
+ENDTEXT
+
+TEXT
+TLOC 29 29
+INFO shorts_drc_count 7
+OPTIONS right
+ENDTEXT
+
+FIELD waived_drc_color
+FLOC 4 32
+COLOR 2 1
+ENDFIELD
+
+TEXT "已豁免 DRC 错误："
+TLOC 7 32
+ENDTEXT
+
+TEXT
+TLOC 29 32
+INFO waived_drc_count 7
+OPTIONS right
+ENDTEXT
+
+FIELD shorts_waive_color
+FLOC 7 34
+COLOR 2 1
+ENDFIELD
+
+TEXT "已豁免短路错误："
+TLOC 10 34
+ENDTEXT
+
+TEXT
+TLOC 29 34
+INFO shorts_waive_count 7
+OPTIONS right
+ENDTEXT
+
+FIELD drc_on
+FLOC 39 30
+CHECKLIST "在线设计规则检查" 
+ENDFIELD
+
+FIELD dfmdrc_on
+FLOC 39 32
+CHECKLIST "在线可制造性检查" 
+ENDFIELD
+
+
+#----------------
+FIELD backdrill_color
+FLOC 4 37
+COLOR 2 1
+ENDFIELD
+
+TEXT "待更新的背钻"
+TLOC 7 37
+INFO backdrill_out_of_status_label 15
+ENDTEXT
+
+FIELD backdrill_update
+FLOC 39 37
+MENUBUTTON "更新背钻" 14 3
+ENDFIELD
+#----------------
+
+GROUP "统计"
+FLOC 2 40
+FSIZE 53 7
+ENDFIELD
+
+TEXT "上次保存者："
+TLOC 4 42
+ENDTEXT
+
+TEXT ""
+FLOC 18 42
+INFO save_user 20
+#OPTIONS right
+ENDFIELD
+
+TEXT "编辑时间："
+TLOC 4 45
+ENDTEXT
+
+TEXT ""
+FLOC 18 45
+INFO edit_time 20
+#OPTIONS right
+ENDFIELD
+
+FIELD reset_time
+FLOC 39 45
+MENUBUTTON "重置" 14 3
+ENDFIELD
+
+ENDTAB
+
+#ifdef STATUS_ALL_TABS
+
+TAB "显示"
+
+TEXT "连接点大小："
+TLOC 4 1
+ENDTEXT
+
+FIELD cpoint_size
+FLOC 22 1
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+
+TEXT "DRC 标记大小："
+TLOC 4 3
+ENDTEXT
+
+FIELD drc_marker_size
+FLOC 22 3
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+
+TEXT "飞线 T 点大小："
+TLOC 4 5
+ENDTEXT
+
+FIELD rat_t_size
+FLOC 22 5
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+
+TEXT "最大动态飞线数："
+TLOC 4 7
+ENDTEXT
+
+FIELD max_rubberband
+FLOC 22 7
+INTFILLIN 5 5
+MIN 0
+MAX 500
+ENDFIELD
+
+TEXT "飞线形态："
+TLOC 4 9
+ENDTEXT
+
+FIELD ratsnest_display
+FLOC 22 9
+ENUMSET 9
+POP "RJOGP"
+ENDFIELD
+
+TEXT "飞线连接点："
+TLOC 4 11
+ENDTEXT
+
+FIELD ratsnest_distance
+FLOC 22 11
+ENUMSET 16
+POP "RNETDISTPOP"
+ENDFIELD
+
+GROUP "增强显示模式"
+GLOC 1 14
+GSIZE 42 18
+ENDGROUP
+
+FIELD display_plated_holes
+FLOC 2 16
+CHECKLIST "显示镀孔"
+ENDFIELD
+ 
+FIELD display_non_plated_holes
+FLOC 2 18
+CHECKLIST "显示非镀孔"
+ENDFIELD
+
+FIELD display_enhance
+FLOC 2 20
+CHECKLIST "填充显示焊盘"
+ENDFIELD
+
+FIELD display_endcaps
+FLOC 2 22
+CHECKLIST "走线端帽"
+ENDFIELD
+
+FIELD display_thermal
+FLOC 2 24
+CHECKLIST "显示热焊盘"
+ENDFIELD
+
+# This field is turned off until the display_modules command is fixed.
+#FIELD display_module_members
+#FLOC 2 25
+#CHECKLIST "Display module members"
+#ENDFIELD
+
+FIELD display_fat_rats
+FLOC 2 26
+CHECKLIST "显示总线飞线"
+ENDFIELD
+
+FIELD display_grid
+FLOC 2 28
+CHECKLIST "栅格"
+ENDFIELD
+
+FIELD waived_drc_on
+FLOC 2 30
+CHECKLIST "显示已豁免的 DRC 违规" 
+ENDFIELD
+
+ENDTAB
+
+TAB "文字"
+
+TEXT "对齐方式："
+TLOC 4 2
+ENDTEXT
+
+TEXT "参数块："
+TLOC 4 4
+ENDTEXT
+
+TEXT "文字标记大小："
+TLOC 4 6
+ENDTEXT
+
+FIELD text_justification
+FLOC 22 2
+ENUMSET 7
+POP "JUSTP"
+ENDFIELD
+
+FIELD text_block
+FLOC 22 4
+INTSLIDEBAR 2 2
+MIN 1
+MAX 64
+ENDFIELD
+
+FIELD text_marker_size
+FLOC 22 6
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+#endif
+
+#ifdef STATUS_ALL_TABS && specctraquest
+TEXT "Refdes:
+TLOC 4 11
+ENDTEXT
+
+TEXT "布局区域名称："
+TLOC 4 13
+ENDTEXT
+
+TEXT "备注："
+TLOC 4 15
+ENDTEXT
+
+FIELD reftext
+FLOC 22 11
+ENUMSET 14
+POP "TEXT_POP"
+ENDFIELD
+
+FIELD roomtext
+FLOC 22 13
+ENUMSET 14
+POP "TEXT_POP"
+ENDFIELD
+
+FIELD notetext
+FLOC 22 15
+ENUMSET 14
+POP "TEXT_POP"
+ENDFIELD
+
+GROUP "信号完整性文字尺寸"
+GLOC 2 8
+GSIZE 39 10
+ENDGROUP
+#endif
+
+#ifdef STATUS_ALL_TABS
+ENDTAB
+
+TAB "线段锁定"
+
+TEXT "锁定方向："
+TLOC 4 2
+ENDTEXT
+
+TEXT "锁定模式："
+TLOC 4 4
+ENDTEXT
+
+TEXT "最小半径："
+TLOC 4 6
+ENDTEXT
+
+FIELD lock_direction
+FLOC 22 2
+ENUMSET 4
+POP "LINELP"
+ENDFIELD
+ 
+FIELD lock_mode
+FLOC 22 4
+ENUMSET 4
+POP "lockmode"
+ENDFIELD
+
+FIELD min_radius
+FLOC 22 6
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+ 
+FIELD fixed_45
+FLOC 2 8
+CHECKLIST "固定 45° 段长："
+ENDFIELD
+ 
+FIELD length_45
+FLOC 22 8
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+
+FIELD fixed_radius
+FLOC 2 10
+CHECKLIST "固定半径："
+ENDFIELD
+
+FIELD length_radius
+FLOC 22 10
+REALFILLIN 7 7
+DECIMAL 0
+ENDFIELD
+
+FIELD lock_tangent
+FLOC 2 12
+CHECKLIST "相切"
+ENDFIELD
+
+ENDTAB
+
+TAB "符号"
+
+TEXT "角度："
+TLOC 4 2
+ENDTEXT
+
+FIELD symbol_angle
+FLOC 12 2
+REALFILLIN 7 7
+POP "ADDAP"
+DECIMAL 3
+ENDFIELD
+
+FIELD symbol_mirror
+FLOC 2 4
+CHECKLIST "镜像"
+ENDFIELD
+
+ENDTAB
+#endif
+
+#ifdef _RF_STATUS_SHOW
+TAB "射频状态"
+
+TEXT "从 packaged 目录导入逻辑："
+TLOC 2 1
+ENDTEXT
+
+FIELD directory
+FLOC 2 3
+STRFILLIN 34 1024
+ENDFIELD
+
+FIELD browse
+FLOC 38 3
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD load
+FLOC 48 3
+MENUBUTTON "加载" 6 3
+ENDFIELD
+
+TEXT
+TLOC 2 5
+INFO rf_file_status 50
+ENDTEXT
+
+GROUP "状态变更计数"
+FLOC 2 8
+FSIZE 53 22
+ENDFIELD
+
+FIELD unplaced_color
+FLOC 4 11
+COLOR 2 1
+ENDFIELD
+
+TEXT "未放置器件："
+TLOC 7 11
+ENDTEXT
+
+TEXT
+TLOC 38 11
+INFO unplaced_count 10
+ENDTEXT
+
+TEXT
+TLOC 48 11
+INFO unplaced_percent 5
+ENDTEXT
+
+FIELD net_logic_color
+FLOC 4 14
+COLOR 2 1
+ENDFIELD
+
+TEXT "变更的逻辑网络："
+TLOC 7 14
+ENDTEXT
+
+TEXT
+TLOC 38 14
+INFO net_logic_count 10
+ENDTEXT
+
+FIELD parameter_changed_color
+FLOC 4 17
+COLOR 2 1
+ENDFIELD
+
+TEXT "参数变更的器件："
+TLOC 7 17
+ENDTEXT
+
+TEXT
+TLOC 38 17
+INFO parameter_changed_count 10
+ENDTEXT
+
+TEXT
+TLOC 48 17
+INFO parameter_changed_percent 5
+ENDTEXT
+
+FIELD type_changed_color
+FLOC 4 20
+COLOR 2 1
+ENDFIELD
+
+TEXT "RF 类型变更的器件："
+TLOC 7 20
+ENDTEXT
+
+TEXT
+TLOC 38 20
+INFO type_changed_count 10
+ENDTEXT
+
+TEXT
+TLOC 48 20
+INFO type_changed_percent 5
+ENDTEXT
+
+FIELD added_color
+FLOC 4 23
+COLOR 2 1
+ENDFIELD
+
+TEXT "新增器件："
+TLOC 7 23
+ENDTEXT
+
+TEXT
+TLOC 38 23
+INFO added_count 10
+ENDTEXT
+
+TEXT
+TLOC 48 23
+INFO added_percent 5
+ENDTEXT
+
+FIELD deleted_color
+FLOC 4 26
+COLOR 2 1
+ENDFIELD
+
+TEXT "删除的器件："
+TLOC 7 26
+ENDTEXT
+
+TEXT
+TLOC 38 26
+INFO deleted_count 10
+ENDTEXT
+
+SPACER
+FLOC 2 39
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+#endif
+
+ENDTABSET
+
+FIELD done
+FLOC 2 52
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD refresh
+FLOC 27 52
+MENUBUTTON "刷新" 8 3
+ENDFIELD
+
+FIELD help
+FLOC 51 52
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

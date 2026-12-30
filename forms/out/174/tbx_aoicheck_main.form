@@ -1,0 +1,160 @@
+# PTB  2 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT  82 65
+HEADER "AOI Check"
+POPUP <directionPopup2D>    "全部"  "all", "水平" "horizontal", "垂直" "vertical".
+POPUP <directionPopup3D>    "水平" "horizontal", "垂直" "vertical".
+POPUP <comp_boundary_popup> "DFA_Bound" "DFA_BOUND", "Place_Bound" "PLACE_BOUND".
+POPUP <runDrcPopup>         "AOI 2D" "aoi2D", "AOI 3D" "aoi3D".
+POPUP <clearPopup>          "清除标记"  "clearMarkers", "清除铜皮"  "clearShapes", "清除全部"  "clearAll".
+POPUP <reportPopup>         "元件高度"  "compHeight", "元件间距"  "compSpacing". 
+TILE
+TABSET "aoitab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 80 25
+TAB "AOI 2D     "
+GROUP "参数"
+GLOC 1 1
+GSIZE 37 20
+ENDGROUP
+TEXT "Camera angle"
+TLOC 3 2
+ENDTEXT
+FIELD camAngle2D
+FLOC 23 2
+REALFILLIN 12 15
+MIN 0.0
+MAX 90.0
+ENDFIELD
+TEXT "方向"
+TLOC 3 5
+ENDTEXT
+FIELD direction2D
+FLOC 23 5 
+STRFILLIN 9 15
+POP "directionPopup2D"
+ENDFIELD
+TEXT "附加距离"
+TLOC 3 8
+ENDTEXT
+FIELD addDistance2D
+FLOC 23 8
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+GROUP "示意图"
+GLOC 39 1
+GSIZE 39 20
+ENDGROUP
+FIELD aoiImage2D
+THUMBNAIL tbx_aoi_2d
+FLOC 40 2
+FSIZE 37 19
+ENDFIELD
+ENDTAB
+TAB "AOI 3D     "
+GROUP "参数"
+GLOC 1 1
+GSIZE 37 20
+ENDGROUP
+TEXT "Camera angle"
+TLOC 3 2
+ENDTEXT
+FIELD camAngle3D
+FLOC 23 2
+REALFILLIN 12 15
+MIN 0.0
+MAX 90.0
+ENDFIELD
+TEXT "方向"
+TLOC 3 5
+ENDTEXT
+FIELD direction3D
+FLOC 23 5 
+STRFILLIN 9 15
+POP "directionPopup3D"
+ENDFIELD
+TEXT "比例系数"
+TLOC 3 8
+ENDTEXT
+FIELD scaleFactor3D
+FLOC 23 8
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+GROUP "示意图"
+GLOC 39 1
+GSIZE 39 20
+ENDGROUP
+FIELD aoiImage3D
+THUMBNAIL tbx_aoi_3d
+FLOC 40 2
+FSIZE 37 19
+ENDFIELD
+ENDTAB
+ENDTABSET
+GROUP "常规"
+GLOC 1 26
+GSIZE 38 12 
+ENDGROUP
+TEXT "元件边界"
+TLOC 3 28
+ENDTEXT
+FIELD compBoundary 
+FLOC  19 28
+ENUMSET 12 
+POP "comp_boundary_popup"
+ENDFIELD
+FIELD  deriveHeightFromSymbolNDevice
+FLOC 3 31
+CHECKLIST "Derive height from symbol and device"
+ENDFIELD
+FIELD  calculateEffectivePad
+FLOC 3 34
+CHECKLIST "计算有效焊盘区域"
+ENDFIELD
+GROUP "阴影"
+GLOC 40 26
+GSIZE 41 12 
+ENDGROUP
+FIELD  extendShadowByCompPad
+FLOC 43 28
+CHECKLIST "Extend shadow by component pad"
+ENDFIELD
+FIELD  generateShadowAreas
+FLOC 43 31 
+CHECKLIST "Generate shadow areas"
+ENDFIELD
+FIELD  attachShapesToSymbol
+FLOC 43 34
+CHECKLIST "Attach shapes to symbol"
+ENDFIELD
+FIELD done
+FLOC  3 40 
+MENUBUTTON "关闭" 10 2
+ENDFIELD
+FIELD runDrc
+FLOC  18 40 
+MENUBUTTON "运行" 10 2
+POP runDrcPopup
+ENDFIELD
+FIELD clear
+FLOC  33 40 
+MENUBUTTON "清除" 10 2
+POP clearPopup
+ENDFIELD
+FIELD report
+FLOC  48 40
+MENUBUTTON "报告" 10 2
+POP reportPopup
+ENDFIELD
+FIELD ptb_help
+FLOC  63 40
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

@@ -1,0 +1,75 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 45 12
+HEADER "Bump Pattern Die Text In Creation"
+
+POPUP <REFDES_POPUP> "" "".
+
+MESSAGE NOTHING_SELECTED 0 "Please make a selection first"
+
+TILE
+
+GROUP "文件"
+GLOC 1 1
+GSIZE 41 7
+ENDGROUP
+
+TEXT "Die Text In File"
+TLOC 2 3
+ENDTEXT
+
+FIELD txt_in
+FLOC 2 5
+STRFILLIN 24 1024
+ENDFIELD
+
+FIELD txt_in_browse
+FLOC 30 5
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+GROUP "操作"
+GLOC 1 8
+GSIZE 49 12
+ENDGROUP
+
+FIELD delete_pins
+FLOC 2 10
+CHECKLIST "删除现有引脚"
+ENDFIELD
+
+FIELD ic_assignement
+FLOC 2 12
+CHECKLIST "Assign IC Nets to IC Side of the Bumps"
+ENDFIELD
+
+FIELD pkg_assignement
+FLOC 2 14
+CHECKLIST "Assign Pkg Nets to Pkg Side of the Bumps"
+ENDFIELD
+
+#ifdef vcad_allow_ic_netlist_changes
+FIELD pkg_propagate
+FLOC 2 16
+CHECKLIST "Force Propagating Package Nets as IC Nets"
+ENDFIELD
+
+TEXT "(when there is no corresponding IC net)"
+TLOC 4 18
+ENDTEXT
+#endif
+
+FIELD done
+FLOC 5 21
+MENUBUTTON "生成" 12 3
+ENDFIELD
+
+FIELD close
+FLOC 24 21
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

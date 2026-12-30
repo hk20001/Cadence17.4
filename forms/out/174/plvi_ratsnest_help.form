@@ -1,0 +1,58 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 120 49
+
+HEADER "飞线视图"
+
+TILE RATSNEST_VISION_HELP
+
+GROUP ""
+FLOC 1 0
+INFO help_title 1
+FSIZE 90 34
+ENDFIELD
+
+# TEXT "Sample Description."
+TEXT
+FLOC 2 1
+INFO help_description 1
+FSIZE 85 32
+ENDFIELD
+
+FIELD help_graphic
+# THUMBNAIL rvi1.bmp
+THUMBNAIL
+FLOC 1 35
+OPTIONS STRETCH
+FSIZE 90 18
+ENDFIELD
+
+#FIELD xnet_vision
+#TEXT "Xnets Vision"
+#FLOC 1 1
+#ENDFIELD
+
+#FIELD ratsnest_vision
+#FLOC 1 3
+#CHECKLIST "Ratsnest Vision"
+#ENDFIELD
+
+#FIELD assoc_comp_vision
+#FLOC 1 5
+#CHECKLIST "Associated Component Vision"
+#ENDFIELD
+
+FIELD ok
+FLOC 2 54
+MENUBUTTON "确定" 6 2
+ENDFIELD
+
+#FIELD cancel
+#FLOC 8 43
+#MENUBUTTON "Cancel" 6 2
+#ENDFIELD
+
+ENDTILE
+
+ENDFORM

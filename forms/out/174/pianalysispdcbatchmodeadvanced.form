@@ -1,0 +1,384 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2015                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 101 100
+    HEADER "直流分析批处理模式"
+
+    ACTIVEFIELD Done
+    DEFAULT Done
+
+    TILE
+    
+    GROUP "通用选项" "GenericOptions"
+        GLOC 1 0
+        GSIZE 100 7
+    ENDGROUP
+    
+    FIELD SpdFileNameandLocation
+        FLOC 2 2
+        CHECKLIST "Spd File Name and Location"
+    ENDFIELD
+    
+    FIELD BoardStackup
+        FLOC 36 2
+        CHECKLIST "板叠层"
+    ENDFIELD
+    
+    FIELD LayoutTopandBottomLayerViews
+        FLOC 66 2
+        CHECKLIST "Layout Top and Bottom Layer Views"
+    ENDFIELD
+    
+    FIELD SimulationSetup
+        FLOC 2 4
+        CHECKLIST "仿真设置"
+    ENDFIELD
+    
+    FIELD ResultTable
+        FLOC 36 4
+        CHECKLIST "结果表格"
+    ENDFIELD
+    
+    FIELD DCAnalysisBlockDiagramResult
+        FLOC 66 4
+        CHECKLIST "DC Analysis Block Diagram Result"
+    ENDFIELD
+    
+    GROUP "违规选项" "ViolationOptions"
+        GLOC 1 7
+        GSIZE 100 7
+    ENDGROUP
+    
+    FIELD ViaInformation
+        FLOC 2 9
+        CHECKLIST "过孔信息"
+    ENDFIELD
+   
+    TEXT "最大编号:"
+        TLOC 4 11
+    ENDTEXT
+    
+    FIELD ViaMaxNumber
+        FLOC 14 11
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    FIELD PlaneInformation
+        FLOC 36 9
+        CHECKLIST "平面信息"
+    ENDFIELD
+    
+    TEXT "最大编号:"
+        TLOC 38 11
+    ENDTEXT
+    
+    FIELD PlaneMaxNumber
+        FLOC 48 11
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    FIELD TraceInformation
+        FLOC 66 9
+        CHECKLIST "走线信息"
+    ENDFIELD
+    
+    TEXT "最大编号:"
+        TLOC 68 11
+    ENDTEXT
+    
+    FIELD TraceMaxNumber
+        FLOC 78 11
+        STRFILLIN 8 24
+    ENDFIELD
+  
+    GROUP "Plots Options" "PlotsOptions"
+        GLOC 1 14
+        GSIZE 100 19
+    ENDGROUP
+    
+    FIELD ViaCurrentPlot
+        FLOC 2 17
+        CHECKLIST "过孔当前绘图"
+    ENDFIELD
+    
+    FIELD PlaneCurrentDensityPlot
+        FLOC 2 19
+        CHECKLIST "平面当前密度绘图"
+    ENDFIELD
+    
+    FIELD VoltageDistributionPlot
+        FLOC 2 21
+        CHECKLIST "电压分布绘图"
+    ENDFIELD
+    
+    FIELD DisplayOnePlotforPowerandGround
+        FLOC 2 23
+        CHECKLIST "One Plot for Each Power and Ground"
+    ENDFIELD
+    
+    POPUP <LayerSelectionGridHeadPopup>"全选""SelectALL","全部取消选择""UnselectALL".
+    GRID LayerSelectionGrid
+    FLOC 33 16
+    FSIZE 30 16
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "LayerSelectionGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+    
+    POPUP <NetSelectionGridPopup>"全选""SelectALL","全部取消选择""UnselectALL","升序排列""SortAscending","降序排列""SortDescending".
+    GRID NetSelectionGrid
+    FLOC 66 16
+    FSIZE 30 16
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "NetSelectionGridPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+    
+    GROUP "仿真结果选项" "PlotControl"
+        GLOC 1 33
+        GSIZE 100 21
+    ENDGROUP
+    
+    GROUP "垂直范围控制" "VerticalRangeControl"
+        GLOC 3 35
+        GSIZE 42 15
+    ENDGROUP
+    
+    TEXT "最小"
+        TLOC 23 37
+    ENDTEXT
+    
+    TEXT "最大"
+        TLOC 33 37
+    ENDTEXT
+    
+    TEXT "Voltage(V):"
+        TLOC 4 39
+    ENDTEXT
+    
+    FIELD VoltageControlMin
+        FLOC 24 39
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    FIELD VoltageControlMax
+        FLOC 34 39
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    TEXT "Plane Current Density(A/m2):"
+        TLOC 4 41
+    ENDTEXT
+    
+    FIELD PlaneCurrentDensityMin
+        FLOC 24 41
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    FIELD PlaneCurrentDensityMax
+        FLOC 34 41
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    TEXT "Via Current(A):"
+        TLOC 4 43
+    ENDTEXT
+    
+    FIELD ViaCurrentMin
+        FLOC 24 43
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    FIELD ViaCurrentMax
+        FLOC 34 43
+        STRFILLIN 8 24
+    ENDFIELD
+    
+    FIELD VerticalRangeControlEnable
+        FLOC 4 47
+        CHECKLIST "启用"
+    ENDFIELD
+    
+    GROUP "垂直范围缩放比例" "VerticalRangeScale"
+        GLOC 47 35
+        GSIZE 25 15
+    ENDGROUP
+    
+    TEXT "缩放比例:"
+        TLOC 48 37
+    ENDTEXT
+    
+    FIELD RangeScale
+        FLOC 54 37
+        STRFILLIN 8 36
+    ENDFIELD
+    
+    TEXT "%"
+        TLOC 64 37
+    ENDTEXT
+    
+    FIELD ShowPlotsBelowScale
+        FLOC 48 40
+        CHECKLIST "Show Plots Below The Scale"
+    ENDFIELD
+
+	FIELD UseNominalVoltage
+        FLOC 48 42
+        CHECKLIST "Use Nominal Voltage"
+    ENDFIELD
+    
+    FIELD VerticalRangeScaleEnable
+        FLOC 48 47
+        CHECKLIST "启用"
+    ENDFIELD
+    
+    GROUP "Area Based" "AreaBased"
+        GLOC 74 35
+        GSIZE 25 15
+    ENDGROUP
+    
+    TEXT "左上(X):"
+        TLOC 75 37
+    ENDTEXT
+    
+    FIELD CoordLeft
+        FLOC 86 37
+        STRFILLIN 10 24
+    ENDFIELD
+    
+    TEXT "左上(Y):"
+        TLOC 75 39
+    ENDTEXT
+    
+    FIELD CoordTop
+        FLOC 86 39
+        STRFILLIN 10 24
+    ENDFIELD
+    
+    TEXT "右下(X):"
+        TLOC 75 41
+    ENDTEXT
+    
+    FIELD CoordRight
+        FLOC 86 41
+        STRFILLIN 10 24
+    ENDFIELD
+    
+    TEXT "右下(Y):"
+        TLOC 75 43
+    ENDTEXT
+    
+    FIELD CoordBottom
+        FLOC 86 43
+        STRFILLIN 10 24
+    ENDFIELD
+    
+#    FIELD AreaSelection
+#        FLOC 82 45
+#        MENUBUTTON "Area Selection" 12 3
+#    ENDFIELD
+    
+    FIELD AreaSelectionEnable
+        FLOC 75 47
+        CHECKLIST "启用"
+    ENDFIELD
+    
+    FIELD ShowHotSpots
+        FLOC 2 51
+        CHECKLIST "Show Hot Spots"
+    ENDFIELD
+    
+    FIELD ShowColdSpots
+        FLOC 36 51
+        CHECKLIST "Show Cold Spots"
+    ENDFIELD
+    
+    FIELD IgonreLayersWithoutPlane
+        FLOC 66 51
+        CHECKLIST "Ignore Layers without Plane"
+    ENDFIELD
+    
+	GROUP "PowerDC Report Template" "PowerDCHtmlTemplate"
+        GLOC 1 54
+        GSIZE 100 5
+    ENDGROUP
+
+	TEXT "报告模板:"
+        TLOC 2 56
+    ENDTEXT
+    
+    FIELD HtmlTemplate
+        FLOC 15 56
+        STRFILLIN 80 280
+    ENDFIELD
+
+	FIELD TemplateBrowse
+       FLOC 97 56
+       MENUBUTTON "..." 3 3
+    ENDFIELD
+
+    GROUP "帮助信息" "HelpInfo"
+        GLOC 1 59
+        GSIZE 100 8
+    ENDGROUP
+    
+    TEXT "动态帮助信息..." "DynamicHelpInfo"
+        FLOC 2 60
+        FSIZE 98 7
+    ENDTEXT
+    
+     FIELD Done
+        FLOC 1 68
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 12 68
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+#    FIELD Apply
+#        FLOC 80 61
+#        MENUBUTTON "Apply" 10 3
+#    ENDFIELD
+
+    FIELD Help
+        FLOC 91 68
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+    
+#    FLEXMODE EdgeGravity
+   
+    ENDTILE
+ENDFORM

@@ -1,0 +1,66 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 46 7
+HEADER "DBDoctor (Database health monitor)"
+DEFAULT execute
+
+MESSAGE external 0 "Deleted %d external DRCs."
+MESSAGE ndone 0 "Dbdoctor completed."
+MESSAGE nerror 0 "Dbdoctor failed."
+MESSAGE inprogress 0 "Dbdoctor in progress - wait..."
+
+TILE
+FIELD drc
+FLOC 1 2	 	  
+CHECKLIST "Update all DRC (including Batch)"
+ENDFIELD 
+
+FIELD shapes
+FLOC 1 4	 	  
+CHECKLIST "检查铜皮轮廓"
+ENDFIELD
+
+FIELD xnets
+FLOC 1 6	  
+CHECKLIST "重新生成扩展网络"
+ENDFIELD
+
+FIELD perfChk
+FLOC 1 9
+MENUBUTTON "Performance advisor..." 30 2
+ENDFIELD
+
+FIELD external_drcs
+FLOC 1 12	  
+MENUBUTTON "删除外部设计规则检查" 30 2
+ENDFIELD
+
+FIELD cnspurge
+FLOC 1 15 	  
+MENUBUTTON "清理未用项约束" 30 2
+ENDFIELD
+
+
+FIELD execute
+FLOC 34 2
+MENUBUTTON "检查" 11 2
+ENDFIELD
+
+FIELD close
+FLOC 34 5
+MENUBUTTON "关闭" 11 2
+ENDFIELD
+
+FIELD vlog
+FLOC 34 8
+MENUBUTTON "查看日志..." 11 2
+ENDFIELD
+
+FIELD help
+FLOC 34 11
+MENUBUTTON "帮助" 11 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

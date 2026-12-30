@@ -1,0 +1,224 @@
+# Native command IDs used as tooltip lookup keys. They are never rewritten.
+cmgr|打开约束管理器
+cmgr_phys|在约束管理器中查看物理约束
+cmgr_elec|在约束管理器中查看电气约束
+cmgr_spac|在约束管理器中查看间距约束
+cmgr_snspac|在约束管理器中查看同网络间距约束
+cmgr_manufacturing|在约束管理器中查看制造约束
+cmgr_adrc|打开约束管理器的 ADRC 设置
+cns cmmodesv2|设置约束分析模式
+cns show|显示约束
+cns onlinedrc|在线设计规则检查
+cns onlinedfmdrc|在线可制造性规则检查
+cns_dummy_net|分配虚设网络
+dfa_spreadsheet|打开可装配性约束表
+property edit -net_data|编辑网络级物理约束覆盖
+property edit -net_space|编辑网络级间距约束覆盖
+dt_wizard|启动 DesignTrue DFM 向导
+prmed|设置设计参数
+xsection|设置 PCB 叠层
+xsection_chart|生成叠层截面图
+chg origin|更改设计原点
+color192|设置颜色与可见性
+dbdoctor|检查并修复设计数据库
+drc update|更新设计规则检查结果
+drc window|检查指定区域的设计规则
+blank waived drcs|隐藏已豁免的 DRC 标记
+restore waived drc|撤销所选 DRC 豁免
+restore waived drcs|撤销全部 DRC 豁免
+show waived drcs|显示已豁免的 DRC 标记
+waive drc|豁免所选设计规则违规项
+flipdesign|翻转设计视图
+show element|显示对象信息
+show measure|测量距离
+show property|显示对象属性
+show parasitic|显示寄生参数
+calc min airgap|计算最小净距
+add ruler|添加测量标尺
+hilight|高亮显示所选对象
+dehilight|取消对象高亮
+status|查看设计状态
+tbx drawingsize|设置图纸尺寸
+tbx netcolorview|按网络颜色查看
+tbx classcolor|设置类别颜色
+datatips toggle|切换数据提示的显示状态
+xprobe toggle|切换交叉定位
+define grid|设置栅格
+define subclass|定义子类
+step pkg map|设置 STEP 模型与封装的映射
+component_height|设置元件高度限制区
+keepin component|绘制元件允许放置区
+keepin package|绘制封装允许放置区
+keepin photo|绘制光绘轮廓
+keepin router|绘制布线允许区
+keepout component|绘制元件禁放区
+keepout package|绘制封装禁放区
+keepout gloss|绘制禁止布线优化的区域
+keepout probe|绘制探针禁止区
+keepout router|绘制禁止布线区
+keepout shape|绘制禁止铺铜区
+keepout via|绘制禁止过孔区
+keepout wire|绘制引线禁止区
+package_height|设置封装高度限制区
+room outline|绘制布局分区轮廓
+etchedit|切换到布线编辑模式
+generaledit|切换到常规编辑模式
+placementedit|切换到布局编辑模式
+shapeedit|切换到铜皮编辑模式
+symboledit|切换到符号编辑模式
+wbedit|切换到键合引线编辑模式
+signalintegrity|切换到信号完整性分析模式
+ifp|切换到布线流向规划模式
+noappmode|退出当前应用模式
+rats layer|设置飞线显示层
+rats blank|隐藏所选对象的飞线
+rats bundled blank_all|隐藏全部已成束飞线
+unrats all|隐藏全部飞线
+unrats component|隐藏元件的飞线
+unrats net|隐藏网络的飞线
+interface_vis rat|设置接口飞线的可见性
+rats all|显示全部飞线
+rats bundled show_all|显示全部已成束飞线
+rats unbundled show_all|显示全部未成束飞线
+rats component|显示元件的飞线
+rats net|显示网络的飞线
+rats show|显示所选对象的飞线
+rats show unplanned|显示未规划的飞线
+rats end_inview|只显示端点位于当前视图内的飞线
+rats outside partition|显示分区外的飞线
+add connect|添加走线
+slide|滑移调整走线
+delay tune|调整走线延时
+phase_tune|调整走线相位
+gloss param|设置布线优化参数
+fanout_by_pick|对选定对象执行扇出
+route_by_pick|对选定网络布线
+elong_by_pick|加长选定走线
+miter_by_pick|对选定走线切角
+unmiter_by_pick|取消选定走线的切角
+spread between voids|调整挖空区域之间的走线间距
+optimize_ts|优化飞线的 T 形分支
+specctra|打开 SPECCTRA 布线器
+specctra checks|执行 SPECCTRA 布线检查
+create structure|创建过孔结构
+disband via structure|解除过孔结构分组
+place structure|放置过孔结构
+redefine via structure|重新定义过孔结构
+refresh via structure|刷新过孔结构
+replace via structure|替换过孔结构
+replace via with structure|用过孔结构替换过孔
+tbx shieldroute|添加屏蔽走线
+tbx shieldgen|生成屏蔽结构
+tbx coildes|打开线圈设计器
+tvision|打开 Timing Vision 时序视图
+add frect|添加填充矩形
+add flash|添加闪光符号
+add rarc|按半径添加圆弧
+compose symbol from geometry|根据几何图形创建符号
+change sym owner|更改符号归属
+cline change width|更改走线宽度
+muunlock|解除多用户锁定
+redo|重做上一步操作
+undo|撤销上一步操作
+property edit|编辑对象属性
+tbx advmirror|高级镜像
+tbx changewidth|修改线宽
+zcopy shape|跨层复制铜皮
+shape add|添加多边形铜皮
+shape add circle|添加圆形铜皮
+shape add rect|添加矩形铜皮
+shape change type|更改铜皮类型
+shape check|检查铜皮
+shape edit boundary|编辑铜皮边界
+shape global param|设置全局铜皮参数
+shape layer param|设置当前层的铜皮参数
+shape merge shapes|合并铜皮
+shape select|选择铜皮
+tbx shapeutils boolean|对铜皮执行布尔运算
+tbx shapeutils prio|设置铜皮优先级
+shape void circle|在铜皮中挖圆形开窗
+shape void rectangle|在铜皮中挖矩形开窗
+shape void polygon|在铜皮中挖多边形开窗
+shape void delete|删除铜皮挖空区
+shape void copy|复制铜皮挖空区
+shape void move|移动铜皮挖空区
+shape void element|按已有对象对铜皮挖空
+shape operations and|计算铜皮交集
+shape operations or|计算铜皮并集
+shape operations andnot|计算铜皮差集
+shape operations xor|计算铜皮对称差集
+island_delete|删除孤立铜皮
+assign refdes|分配元件位号
+component fix|固定元件
+component assign|分配元件
+place interactive|交互式放置元件
+place manual|手动放置元件
+refresh symbol|更新设计中的封装符号
+swap pins|交换引脚
+tbx push2grid|将对象对齐到栅格
+check symbol|检查符号
+edit parts|编辑元件
+partedit|编辑元件
+partlogic|编辑元件逻辑
+purge unplaced comps|清除未放置的元件
+tbx changenet|更改网络
+design sync back_annotate|将 PCB 更改反标至原理图
+design sync eco|根据原理图变更更新 PCB 布局
+create device|创建器件
+create symbol|创建符号
+import mentor|导入 Mentor 数据
+orbit import|导入 OrbitIO 数据
+plctxt in|导入元件布局
+plctxt out|导出元件布局
+specctra_in|导入 SPECCTRA 布线数据
+specctra_out|导出 SPECCTRA 布线数据
+trl altium2pcb|导入 Altium PCB
+ns_eagle2allegro|将 EAGLE 电路板转换为 Allegro 设计
+trl altium2hdl|将 Altium 原理图转换为 DE HDL
+strip_design|精简设计数据
+symbol to spreadsheet|将封装符号导出到电子表格
+export creoview|导出 Creo View 数据
+fabmaster out|导出 Fabmaster 数据
+dlib|导出设计库
+netin|导入逻辑与网表
+multpadedit|批量编辑焊盘栈
+padeditdb|修改设计中的焊盘栈
+padeditlib|修改库中的焊盘栈
+padstack drillreport|生成焊盘栈钻孔报告
+refresh padstack|刷新焊盘栈
+rename padstack|重命名焊盘栈
+replace padstack|替换焊盘栈
+backdrill setup|设置并分析背钻
+ncdrill customization|自定义数控钻孔
+ncdrill legend|生成钻孔图例
+stream out|导出 GDSII 版图数据
+tbx ncedit|编辑数控加工数据
+tbx genmask|生成掩膜
+tbx panelize|设计拼板
+tbx silkscreen|生成丝印
+tbx xsecgen|生成叠层截面图
+tbx edgeplate|设置板边电镀
+tbx advtpcheck|高级测试点检查
+view3d back|三维后视图
+view3d front|三维前视图
+view3d bottom|三维仰视图
+view3d top|三维俯视图
+view3d left|三维左视图
+view3d right|三维右视图
+view3d zoom_fit|将三维视图缩放至窗口大小
+view3d exit|退出三维视图
+view3d export|导出三维视图
+view3d boundingbox|显示三维包围框
+view3d default_colors|恢复三维视图默认颜色
+view3d nocomp|隐藏三维视图中的元件
+view3d nodrill|隐藏三维视图中的钻孔
+view3d noetch|隐藏三维视图中的走线
+view3d nointernal_layers|隐藏三维视图中的内层
+view3d nolayer|隐藏三维视图中的图层
+view3d nopad|隐藏三维视图中的焊盘
+view3d noshape_fill|隐藏三维视图中的铜皮填充
+view3d refresh_auto|自动刷新三维视图
+view3d zscale|设置 Z 轴缩放比例
+view3d noenclosures|隐藏三维视图中的外壳
+view3d transp_enclosures|将三维视图中的外壳设为透明
+view3d wireframe|使用三维线框视图

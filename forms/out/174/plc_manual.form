@@ -1,0 +1,368 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/plc_manual.form /main/23 2012-11-21T16:13:39-05:00 amiles $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM nodefaultbutton
+FIXED 
+PORT 160 61
+HEADER "放置"
+
+
+POPUP <CURSPOP>" ""0".
+POPUP <SELECTPOP>"任意""0","IC""1","IO""2","分立器件""3","机械""4","放置标签""5","器件类型""6".
+POPUP <DEVICEPOP>" ""0".
+POPUP <CATEGORYPOP>"Components by refdes""0","Module instances""1","模块定义""2","封装符号""3","机械符号""4","格式符号""5","Components by net group""6","新建元件""7".
+POPUP <REFDESPOP>"""0".
+
+#quick place stuff
+POPUP <VALUEPOP>" ""0".
+POPUP <ROOM>" ""0".
+POPUP <PROPERTYPOP>" ""0".
+
+
+TILE
+TABSET  "tabs"
+FLOC 1 1
+TSSIZE 59 37
+
+TAB "布局列表"
+
+FIELD categories
+FLOC 1 1
+ENUMSET 24
+POP "CATEGORYPOP"
+ENDFIELD
+
+FIELD tree
+FLOC 1 3
+TREEVIEW 25 16
+ENDFIELD
+
+GROUP "选择过滤器" sel_filter1
+GLOC 27 0
+GSIZE 31 21
+ENDGROUP
+
+GROUP "选择过滤器" sel_filter2
+GLOC 27 0
+GSIZE 31 16
+ENDGROUP
+
+TEXT
+TLOC 28 2
+INFO alpha_info 10
+ENDTEXT
+
+FIELD plc_by_alphanumeric
+FLOC 28 2
+CHECKLIST "匹配:"  "aaa"
+ENDFIELD
+
+FIELD alpha_filter
+FLOC 39 2
+STRFILLIN 16 512
+#POP "CURSPOP"
+ENDFIELD
+
+FIELD place_by_property
+FLOC 28 5
+CHECKLIST "属性:"  "aaa"
+ENDFIELD
+
+FIELD by_property
+FLOC 39 5
+ENUMSET 15
+OPTIONS prettyprint dispatchsame
+POP "PROPERTYPOP"
+ENDFIELD
+
+TEXT
+TLOC 30 7
+INFO value_field 10
+ENDTEXT
+
+FIELD by_value
+FLOC 39 7
+ENUMSET 15
+OPTIONS prettyprint dispatchsame
+POP "VALUEPOP"
+ENDFIELD
+
+FIELD place_by_room
+FLOC 28 9
+CHECKLIST "分区:"  "aaa"
+ENDFIELD
+
+FIELD by_room
+FLOC 39 9
+ENUMSET 11
+OPTIONS prettyprint dispatchsame
+POP "ROOM"
+ENDFIELD
+
+FIELD place_part_num
+FLOC 28 11
+CHECKLIST "Part #:" "aaa"
+ENDFIELD
+
+FIELD part_num
+FLOC 39 11
+STRFILLIN 12 1024
+ENDFIELD
+
+FIELD part_num_browse
+FLOC 54 11
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD place_net_name
+FLOC 28 13
+CHECKLIST "网络:" "aaa"
+ENDFIELD
+
+FIELD net_name
+FLOC 39 13
+STRFILLIN 12 512
+ENDFIELD
+
+FIELD net_name_browse
+FLOC 54 13
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD place_netgroup_name
+FLOC 28 15
+CHECKLIST "网络组:" "aaa"
+ENDFIELD
+
+FIELD netgroup_name
+FLOC 39 15
+STRFILLIN 12 255
+ENDFIELD
+
+FIELD netgroup_name_browse
+FLOC 54 15
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD place_page_num
+FLOC 28 17
+CHECKLIST "原理图页面编号"   "aaa"
+ENDFIELD
+
+FIELD page_num
+FLOC 54 17
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD place_by_refdes
+FLOC 28 19
+CHECKLIST "按位号放置"   "aaa"
+ENDFIELD
+
+GROUP "" qv_ref_group
+GLOC 27 21
+GSIZE 31 14
+ENDGROUP
+
+FIELD qvprevwnd
+THUMBNAIL
+FLOC 33 23
+FSIZE 21 9
+OPTIONS STRETCH
+ENDFIELD
+
+FIELD qvpropwnd
+FLOC 33 23
+STRFILLIN 8190 8190
+FSIZE 21 9
+ENDFIELD
+
+FIELD prevbtn
+FLOC 33 32
+CHECKLIST "图形" "quick"
+ENDFIELD
+
+FIELD propbtn
+FLOC 48 32
+CHECKLIST "文字" "quick"
+ENDFIELD
+
+TEXT "默认位号:" refdes_label
+FLOC 28 16
+ENDTEXT
+
+FIELD refdes_txt
+FLOC 28 18
+ENUMSET 20
+STRFILLIN 25 31
+POP "REFDESPOP"
+ENDFIELD
+
+TEXT
+TLOC 28 23
+INFO type_filter 11
+ENDTEXT
+
+FIELD selectors
+FLOC 28 25
+ENUMSET 12
+POP "SELECTPOP"
+ENDFIELD
+
+FIELD device_filter
+FLOC 43 25
+STRFILLIN 13 512
+POP "DEVICEPOP"
+ENDFIELD
+
+TEXT
+TLOC 28 28
+INFO number_of_pins 15
+ENDTEXT
+
+TEXT
+TLOC 30 30
+INFO min_info 8
+ENDTEXT
+
+FIELD min_pin
+FLOC 34 30
+LONGFILLIN 8 7
+MIN 0
+MAX 100000
+ENDFIELD
+
+TEXT
+TLOC 44 30
+INFO max_info 8
+ENDTEXT
+
+FIELD max_pin
+FLOC 48 30
+LONGFILLIN 8 7
+MIN 0
+MAX 100000
+ENDFIELD
+
+ENDTAB
+
+TAB "高级设置"
+
+GROUP "构建列表"
+GLOC 1 1
+GSIZE 49 11
+ENDGROUP
+
+TEXT "Display definitions from:"
+TLOC 4 3
+ENDTEXT
+
+FIELD database
+FLOC 6 5
+CHECKLIST "数据库"
+ENDFIELD
+
+FIELD library   
+FLOC 6 7
+CHECKLIST "元件库"
+ENDFIELD 
+
+#ifdef NOT_IMPLEMENTED
+TEXT "Component/module interplay:"
+TLOC 24 3
+ENDTEXT
+
+FIELD display_modules 
+FLOC 26 5
+CHECKLIST "仅显示模块" "com_mod"
+ENDFIELD
+
+FIELD display_components 
+FLOC 26 7
+CHECKLIST "仅显示元件" "com_mod"
+ENDFIELD
+
+FIELD display_both  
+FLOC 26 9 
+CHECKLIST "显示两者" "com_mod"
+ENDFIELD
+#endif
+
+GROUP "Symbols and Module Definitions"
+GLOC 1 12
+GSIZE 28 7
+ENDGROUP
+
+TEXT "自动继续:"
+TLOC 4 14
+ENDTEXT
+
+FIELD place_always
+FLOC 12 14
+CHECKLIST "已启用" "place_group"
+ENDFIELD
+
+FIELD place_never
+FLOC 12 16
+CHECKLIST "禁用" "place_group"
+ENDFIELD
+
+FIELD autohide
+FLOC 34 15
+CHECKLIST "自动隐藏"
+ENDFIELD
+
+GROUP "Modules net exception list"
+GLOC 1 19
+GSIZE 49 8
+ENDGROUP
+
+TEXT "文件:"
+TLOC 2 21
+ENDTEXT
+ 
+FIELD alpha
+FLOC 6 21
+STRFILLIN 35 1024
+ENDFIELD
+
+FIELD browse
+FLOC 43 21
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD create
+FLOC 14 24
+MENUBUTTON "创建..." 10 3
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD done
+FLOC 2 39
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD hide
+FLOC 15 39
+MENUBUTTON "隐藏" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 38 39 
+MENUBUTTON "取消" 7 3
+ENDFIELD
+
+FIELD help
+FLOC 51 39
+MENUBUTTON "帮助" 7 3
+ENDFIELD
+ENDTILE
+
+FLEXMODE EdgeGravityOne
+FLEX tabs 0 0 1 1
+FLEX tree 0 0 1 1
+FLEX help .97 1 0 0
+
+ENDFORM

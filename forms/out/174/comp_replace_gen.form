@@ -1,0 +1,101 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 35 40
+HEADER "Component Replace"
+
+POPUP <PADMAP_POPUP>"网络名""NET","引脚编号""PINNUM","引脚位置""PINLOC".
+
+TILE
+
+TEXT "Component to replace:"
+TLOC 1 1
+ENDTEXT
+FIELD old_comp
+FLOC 13 1
+STRFILLIN 20 128
+ENDFIELD 
+
+GROUP "焊盘栈映射"
+GLOC 1 3
+GSIZE 33 6
+ENDGROUP
+
+TEXT "Map pin padstacks based on:"
+TLOC 3 4
+ENDTEXT
+
+FIELD pin_padstack_map_type
+FLOC 7 6
+ENUMSET 0
+POP "PADMAP_POPUP"
+ENDFIELD
+
+GROUP "替换选项"
+GLOC 1 9
+GSIZE 33 16
+ENDGROUP
+
+FIELD nochange_etch
+FLOC 3 10
+CHECKLIST "Do not update etch" "wire_options"
+ENDFIELD
+
+FIELD match_numbers
+FLOC 3 12
+CHECKLIST "Reconnect etch by pin number" "wire_options"
+ENDFIELD
+
+FIELD match_name
+FLOC 3 14
+CHECKLIST "Reconnect etch by pin name" "wire_options"
+ENDFIELD
+
+FIELD match_nets
+FLOC 3 16
+CHECKLIST "Reconnect etch by net name" "wire_options"
+ENDFIELD
+
+FIELD match_location
+FLOC 3 18
+CHECKLIST "Reconnect etch by pin location" "wire_options"
+ENDFIELD
+
+FIELD ripup
+FLOC 3 20
+CHECKLIST "Rip up existing etch" "wire_options"
+ENDFIELD
+
+GROUP "重新连接选项"
+GLOC 1 26
+GSIZE 33 8
+ENDGROUP
+
+FIELD stretch_etch
+FLOC 3 27
+CHECKLIST "Stretch to new pin location" "stretch_group"
+ENDFIELD 
+
+FIELD move_etch
+FLOC 3 29
+CHECKLIST "Move to new pin location" "stretch_group"
+ENDFIELD 
+
+FIELD delete_dangling
+FLOC 3 31
+CHECKLIST "Delete disconnected etch"
+ENDFIELD 
+
+FIELD done
+FLOC 1 35
+MENUBUTTON "确定" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 26 35
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

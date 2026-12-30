@@ -1,0 +1,220 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 36
+HEADER "过孔阵列边界"
+
+POPUP <netslist>"""".
+POPUP <padstacklist>"""".
+POPUP <clinemode>"走线单侧""1","走线两侧""2","走线中心""3".
+POPUP <avpthcpop>"正交""1","对角""0","全连接""2","八向连接""3", "无""4".
+
+TILE
+
+GROUP "常规选项:"
+GLOC 1 0
+GSIZE 26 14
+ENDGROUP
+
+FIELD enabledrc
+FLOC 2 2
+CHECKLIST "启用 DRC 检查"
+ENDFIELD
+
+FIELD enablesndrc
+FLOC 2 4
+CHECKLIST "启用同网络 DRC 检查"
+ENDFIELD
+
+FIELD groupmode
+FLOC 2 6
+CHECKLIST "启用分组"
+ENDFIELD
+
+FIELD enablepreview
+FLOC 2 8
+CHECKLIST "启用预览"
+ENDFIELD
+
+FIELD disableextend
+FLOC 2 10
+CHECKLIST "启用延长走线"
+ENDFIELD
+
+FIELD enablestartpoint
+FLOC 2 12
+CHECKLIST "启用走线起点"
+ENDFIELD
+
+GROUP "过孔网络和焊盘栈:"
+GLOC 1 14
+GSIZE 26 11
+ENDGROUP
+
+TEXT "过孔网络:"
+TLOC 2 16
+ENDTEXT
+
+FIELD availablenetslist
+FLOC 2 18
+STRFILLIN 16 36
+POP "netslist"
+ENDFIELD
+
+FIELD netbrowser
+FLOC 23 18
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "焊盘栈:"
+TLOC 2 20
+ENDTEXT
+
+FIELD availablepadstackslist
+FLOC 2 22
+STRFILLIN 19 36
+POP "padstacklist"
+ENDFIELD
+
+GROUP "全局环参数:"
+GLOC 1 25
+GSIZE 26 19
+ENDGROUP
+
+FIELD staggeredring
+FLOC 2 27
+CHECKLIST "交错环"
+ENDFIELD
+
+FIELD insiderings
+FLOC 2 29
+CHECKLIST "铜皮/挖空内"
+ENDFIELD
+
+FIELD fillobject
+FLOC 2 31
+CHECKLIST "填充铜皮/挖空"
+ENDFIELD
+
+FIELD tangentmode
+FLOC 2 33
+CHECKLIST "铜皮相切模式"
+ENDFIELD
+
+TEXT "走线:"
+TLOC 2 35
+ENDTEXT
+
+FIELD clinemodes
+FLOC 6 35
+ENUMSET 17
+POP "clinemode"
+ENDFIELD
+
+TEXT "环数量:"
+TLOC 2 37
+ENDTEXT
+
+FIELD rings
+FLOC 16 37
+LONGFILLIN 8 8
+ENDFIELD
+
+TEXT "环间距:"
+TLOC 2 39
+ENDTEXT
+
+FIELD ringgap
+FLOC 16 39
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "相对角度:"
+TLOC 2 41
+ENDTEXT
+
+FIELD relativeangle
+FLOC 16 41
+REALFILLIN 8 128
+ENDFIELD
+
+GROUP "对象环参数"
+GLOC 1 44
+GSIZE 26 16
+ENDGROUP
+
+FIELD noncircular
+FLOC 2 46
+CHECKLIST "非圆形对象设置" "ObjectType"
+ENDFIELD
+
+FIELD circular
+FLOC 2 48
+CHECKLIST "圆形对象设置" "ObjectType"
+ENDFIELD
+
+TEXT "孔到对象偏移:" voffsetinfo
+TLOC 3 50
+ENDTEXT
+
+FIELD voffset
+FLOC 16 50
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "最大孔间距:" vvgapinfo
+TLOC 3 52
+ENDTEXT
+
+FIELD vvgap
+FLOC 18 52
+REALFILLIN 6 128
+ENDFIELD
+
+FIELD relradius
+FLOC 3 50
+CHECKLIST "相对边界半径"
+ENDFIELD
+
+TEXT "过孔阵列半径:" vradiusinfo
+TLOC 3 52
+ENDTEXT
+
+FIELD vradius
+FLOC 16 52
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "孔间角度:" vangleinfo
+TLOC 3 54
+ENDTEXT
+
+FIELD vangle
+FLOC 16 54
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "起始角:" startangleinfo
+TLOC 3 56
+ENDTEXT
+
+FIELD startangle
+FLOC 16 56
+REALFILLIN 8 128
+ENDFIELD
+
+GROUP "热焊盘连接"
+GLOC 1 60
+GSIZE 26 5
+ENDGROUP
+
+FIELD thermconnects
+FLOC 2 62
+ENUMSET 16
+POP "avpthcpop"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

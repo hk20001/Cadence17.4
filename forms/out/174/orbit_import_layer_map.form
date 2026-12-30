@@ -1,0 +1,80 @@
+#
+# Orbit Import Command Form
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 80 30
+HEADER "Orbit Layer Map"
+
+POPUP <ROOT_DEVICE_POPUP> """".
+POPUP <LAYER_POPUP> """".
+POPUP <NEW_SIP_LAYER_OPTIONS_POPUP> "Use Orbit Layers" "1", "使用原SiP图层" "0".
+
+TILE
+
+TEXT "Select root device of the import design:"
+TLOC 2 1
+ENDTEXT
+
+FIELD orbit_root_device
+FLOC 2 3
+ENUMSET 74
+POP "ROOT_DEVICE_POPUP"
+ENDFIELD
+
+###############################
+
+GROUP "Set layer mapping from:"
+GLOC 2 5
+GSIZE 77 34
+ENDGROUP
+
+FIELD layer_mapping_csv
+FLOC 5 7
+CHECKLIST "CSV文件:" "radioLayerMapping"
+ENDFIELD
+
+FIELD csv_file_name
+FLOC 15 7
+STRFILLIN 50 1024
+ENDFIELD
+
+FIELD csv_file_browse
+FLOC 69 7
+MENUBUTTON "浏览..." 8 3
+ENDFIELD
+
+FIELD layer_mapping_table
+FLOC 5 10
+CHECKLIST "表格:" "radioLayerMapping"
+ENDFIELD
+
+GRID orbit_layer_grid
+FLOC 15 10
+FSIZE 63 28
+OPTIONS VLINES HLINES USERSIZE
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+POP "LAYER_POPUP"
+ENDGHEAD
+
+ENDGRID
+
+###############################
+
+FIELD orbit_layer_ok
+FLOC 2 42
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD orbit_layer_cancel
+FLOC 13 42
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

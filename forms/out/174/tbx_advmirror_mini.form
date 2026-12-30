@@ -1,0 +1,88 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 34 30
+HEADER "镜像"
+POPUP <rotation_type_popup>   "绝对" "absolute", "增量" "incremental".
+POPUP <angle_value_popup>   "0"  "0", "45" "45", "90" "90", "135" "135", "180" "180", "225" "225", "270" "270", "315" "315".
+TILE
+GROUP "镜像方式"
+GLOC 1 0
+GSIZE 30 17
+ENDGROUP
+FIELD no_mirror
+FLOC 3 2
+CHECKLIST "无" "mt" 
+ENDFIELD
+FIELD geometry_and_layer
+FLOC 3 4 
+CHECKLIST "Geometry and Layer" "mt" 
+ENDFIELD
+FIELD replace_via
+FLOC 5 6
+CHECKLIST "Replace via"
+ENDFIELD
+FIELD specify_via_map
+FLOC 19 6
+MENUBUTTON "映射" 8 3
+ENDFIELD
+TEXT ""
+TLOC 29 6
+ENDTEXT
+FIELD geometry_only
+FLOC 3 8
+CHECKLIST "仅几何形状" "mt" 
+ENDFIELD
+FIELD via_mirror
+FLOC 5 10 
+CHECKLIST "镜像过孔焊盘栈"
+ENDFIELD
+FIELD text_mirror
+FLOC 5 12
+CHECKLIST "镜像文字"
+ENDFIELD
+FIELD smart_rotate
+FLOC 5 14
+CHECKLIST "Smart spin 2-pin devices"
+ENDFIELD
+
+GROUP "模式"
+GLOC 1 18
+GSIZE 30 6
+ENDGROUP
+FIELD move_mode
+FLOC 3 19
+CHECKLIST "移动" "mmode" 
+ENDFIELD
+FIELD copy_mode
+FLOC 15 19 
+CHECKLIST "复制" "mmode" 
+ENDFIELD
+
+GROUP "旋转"
+GLOC 1 25
+GSIZE 30 6
+ENDGROUP
+TEXT "类型"
+FLOC 3 26
+ENDTEXT
+FIELD rotation_type
+FLOC 8 26
+ENUMSET 14
+POP "rotation_type_popup"
+ENDFIELD
+TEXT "角度"
+FLOC 3 28
+ENDTEXT
+FIELD angle_value
+FLOC 8 28
+ENUMSET 14
+POP "angle_value_popup"
+ENDFIELD
+TEXT ""
+TLOC 3 30
+ENDTEXT
+
+ENDTILE
+ENDFORM

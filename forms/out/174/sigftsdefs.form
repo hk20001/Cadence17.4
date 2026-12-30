@@ -1,0 +1,837 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 63 16
+HEADER "Fast/Typical/Slow Simulations Definition"
+
+POPUP <LaunchDelayTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <LaunchDelayFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <LaunchDelaySlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <DieCapacitanceFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <DieCapacitanceTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <DieCapacitanceSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <RampRatesFast>"快速压摆""FastSlew","典型压摆""TypSlew","慢速压摆""SlowSlew".
+
+POPUP <RampRatesTyp>"快速压摆""FastSlew","典型压摆""TypSlew","慢速压摆""SlowSlew".
+
+POPUP <RampRatesSlow>"快速压摆""FastSlew","典型压摆""TypSlew","慢速压摆""SlowSlew".
+
+POPUP <ParasiticResFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticResTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticResSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticCapFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticCapTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticCapSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticIndFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticIndTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ParasiticIndSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullUpVRefFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullDownVRefFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PowerClampVRefFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullUpVRefTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullUpVRefSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullDownVRefTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullDownVRefSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PowerClampVRefTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PowerClampVRefSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <GroundClmpVRefFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <GroundClmpVRefTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <GroundClmpVRefSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PullUpVICFast>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PullUpVICTyp>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PullUpVICSlow>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PullDownVICFast>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PullDownVICTyp>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PullDownVICSlow>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PowerClampVICFast>"低阻""Low","TypZ""Typical","高阻""High","温控""Temp".
+
+POPUP <PowerClampVICTyp>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <PowerClampVICSlow>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <GroundClampVICFast>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <GroundClampVICTyp>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <GroundClampVICSlow>"低阻""Low","典型阻抗""Typical","高阻""High","温控""Temp".
+
+POPUP <AcResFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <AcResTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <AcResSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <AcCapFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <AcCapTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <AcCapSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PowerResFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PowerResTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <PowerResSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <GroundResFast>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <GroundResTyp>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <GroundResSlow>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+POPUP <ThresholdsPOP>"最小值""Minimum","典型""Typical","最大值""Maximum".
+
+ACTIVEFIELD "Cancel"
+
+TILE
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 62 23
+
+TAB "常规"
+
+GROUP "常规"
+GLOC 1 0
+GSIZE 59 13
+ENDGROUP
+
+TEXT "快速"
+TLOC 23 2
+ENDTEXT
+
+TEXT "典型"
+TLOC 35 2
+ENDTEXT
+
+TEXT "慢速"
+TLOC 49 2
+ENDTEXT
+
+TEXT "启动延迟"
+TLOC 3 4
+ENDTEXT
+
+TEXT "裸片电容"
+TLOC 3 6
+ENDTEXT
+
+TEXT "Ramp Rates"
+TLOC 3 8
+ENDTEXT
+
+FIELD LaunchDelayFast
+FLOC 23 4
+ENUMSET 10
+POP "LaunchDelayFast"
+ENDFIELD
+
+FIELD LaunchDelayTyp
+FLOC 35 4
+ENUMSET 10
+POP "LaunchDelayTyp"
+ENDFIELD
+
+FIELD LaunchDelaySlow
+FLOC 49 4
+ENUMSET 10
+POP "LaunchDelaySlow"
+ENDFIELD
+
+FIELD DieCapacitanceFast
+FLOC 23 6
+ENUMSET 10
+POP "DieCapacitanceFast"
+ENDFIELD
+
+FIELD DieCapacitanceTyp
+FLOC 35 6
+ENUMSET 10
+POP "DieCapacitanceTyp"
+ENDFIELD
+
+FIELD DieCapacitanceSlow
+FLOC 49 6
+ENUMSET 10
+POP "DieCapacitanceSlow"
+ENDFIELD
+
+FIELD RampRatesFast
+FLOC 23 8
+ENUMSET 10
+POP "RampRatesFast"
+ENDFIELD
+
+FIELD RampRatesTyp
+FLOC 35 8
+ENUMSET 10
+POP "RampRatesTyp"
+ENDFIELD
+
+FIELD RampRatesSlow
+FLOC 49 8
+ENUMSET 10
+POP "RampRatesSlow"
+ENDFIELD
+
+ENDTAB
+
+TAB "引脚寄生参数"
+
+GROUP "引脚寄生参数"
+GLOC 1 0
+GSIZE 59 13
+ENDGROUP
+
+TEXT "快速"
+TLOC 23 2
+ENDTEXT
+
+TEXT "典型"
+TLOC 35 2
+ENDTEXT
+
+TEXT "慢速"
+TLOC 49 2
+ENDTEXT
+
+TEXT "电阻"
+TLOC 8 4
+TGROUP "Pin Parasitics"
+ENDTEXT
+
+TEXT "电容"
+TLOC 7 6
+TGROUP "Pin Parasitics"
+ENDTEXT
+
+TEXT "电感"
+TLOC 8 8
+TGROUP "Pin Parasitics"
+ENDTEXT
+
+FIELD ParasiticResFast
+FLOC 19 4
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticResFast"
+ENDFIELD
+
+FIELD ParasiticResTyp
+FLOC 32 4
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticResTyp"
+ENDFIELD
+
+FIELD ParasiticResSlow
+FLOC 45 4
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticResSlow"
+ENDFIELD
+
+FIELD ParasiticCapFast
+FLOC 19 6
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticCapFast"
+ENDFIELD
+
+FIELD ParasiticCapTyp
+FLOC 32 6
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticCapTyp"
+ENDFIELD
+
+FIELD ParasiticCapSlow
+FLOC 45 6
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticCapSlow"
+ENDFIELD
+
+FIELD ParasiticIndFast
+FLOC 19 8
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticIndFast"
+ENDFIELD
+
+FIELD ParasiticIndTyp
+FLOC 32 8
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticIndTyp"
+ENDFIELD
+
+FIELD ParasiticIndSlow
+FLOC 45 8
+FGROUP "Pin Parasitics"
+ENUMSET 10
+POP "ParasiticIndSlow"
+ENDFIELD
+
+ENDTAB
+
+TAB "Reference Voltages"
+
+GROUP "Reference Voltages"
+GLOC 1 0
+GSIZE 59 13
+ENDGROUP
+
+TEXT "快速"
+TLOC 23 2
+ENDTEXT
+
+TEXT "典型"
+TLOC 35 2
+ENDTEXT
+
+TEXT "慢速"
+TLOC 49 2
+ENDTEXT
+
+TEXT "上拉"
+TLOC 12 4
+TGROUP "Reference Voltages"
+ENDTEXT
+
+TEXT "下拉"
+TLOC 10 6
+TGROUP "Reference Voltages"
+ENDTEXT
+
+TEXT "Power Clamp"
+TLOC 7 8
+TGROUP "Reference Voltages"
+ENDTEXT
+
+TEXT "Ground Clamp"
+TLOC 6 10
+TGROUP "Reference Voltages"
+ENDTEXT
+
+FIELD PullUpVRefFast
+FLOC 19 4
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PullUpVRefFast"
+ENDFIELD
+
+FIELD PullUpVRefTyp
+FLOC 32 4
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PullUpVRefTyp"
+ENDFIELD
+
+FIELD PullUpVRefSlow
+FLOC 45 4
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PullUpVRefSlow"
+ENDFIELD
+
+FIELD PullDownVRefFast
+FLOC 19 6
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PullDownVRefFast"
+ENDFIELD
+
+FIELD PullDownVRefTyp
+FLOC 32 6
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PullDownVRefTyp"
+ENDFIELD
+
+FIELD PullDownVRefSlow
+FLOC 45 6
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PullDownVRefSlow"
+ENDFIELD
+
+FIELD PowerClampVRefFast
+FLOC 19 8
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PowerClampVRefFast"
+ENDFIELD
+
+FIELD PowerClampVRefTyp
+FLOC 32 8
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PowerClampVRefTyp"
+ENDFIELD
+
+FIELD PowerClampVRefSlow
+FLOC 45 8
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "PowerClampVRefSlow"
+ENDFIELD
+
+FIELD GroundClmpVRefFast
+FLOC 19 10
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "GroundClmpVRefFast"
+ENDFIELD
+
+FIELD GroundClmpVRefTyp
+FLOC 32 10
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "GroundClmpVRefTyp"
+ENDFIELD
+
+FIELD GroundClmpVRefSlow
+FLOC 45 10
+FGROUP "Reference Voltages"
+ENUMSET 10
+POP "GroundClmpVRefSlow"
+ENDFIELD
+
+ENDTAB
+
+TAB "V/I Currents"
+
+GROUP "V/I Currents"
+GLOC 1 0
+GSIZE 59 13
+ENDGROUP
+
+TEXT "快速"
+TLOC 23 2
+ENDTEXT
+
+TEXT "典型"
+TLOC 35 2
+ENDTEXT
+
+TEXT "慢速"
+TLOC 49 2
+ENDTEXT
+
+TEXT "上拉"
+TLOC 12 4
+TGROUP "V/I Currents"
+ENDTEXT
+
+TEXT "下拉"
+TLOC 10 6
+TGROUP "V/I Currents"
+ENDTEXT
+
+TEXT "Power Clamp"
+TLOC 7 8
+TGROUP "V/I Currents"
+ENDTEXT
+
+TEXT "Ground Clamp"
+TLOC 6 10
+TGROUP "V/I Currents"
+ENDTEXT
+
+FIELD PullUpVICFast
+FLOC 19 4
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PullUpVICFast"
+ENDFIELD
+
+FIELD PullUpVICTyp
+FLOC 32 4
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PullUpVICTyp"
+ENDFIELD
+
+FIELD PullUpVICSlow
+FLOC 45 4
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PullUpVICSlow"
+ENDFIELD
+
+FIELD PullDownVICFast
+FLOC 19 6
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PullDownVICFast"
+ENDFIELD
+
+FIELD PullDownVICTyp
+FLOC 32 6
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PullDownVICTyp"
+ENDFIELD
+
+FIELD PullDownVICSlow
+FLOC 45 6
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PullDownVICSlow"
+ENDFIELD
+
+FIELD PowerClampVICFast
+FLOC 19 8
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PowerClampVICFast"
+ENDFIELD
+
+FIELD PowerClampVICTyp
+FLOC 32 8
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PowerClampVICTyp"
+ENDFIELD
+
+FIELD PowerClampVICSlow
+FLOC 45 8
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "PowerClampVICSlow"
+ENDFIELD
+
+FIELD GroundClampVICFast
+FLOC 19 10
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "GroundClampVICFast"
+ENDFIELD
+
+FIELD GroundClampVICTyp
+FLOC 32 10
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "GroundClampVICTyp"
+ENDFIELD
+
+FIELD GroundClampVICSlow
+FLOC 45 10
+FGROUP "V/I Currents"
+ENUMSET 10
+POP "GroundClampVICSlow"
+ENDFIELD
+
+ENDTAB
+
+TAB "端接器"
+
+GROUP "端接器"
+GLOC 1 0
+GSIZE 59 13
+ENDGROUP
+
+TEXT "快速"
+TLOC 23 2
+ENDTEXT
+
+TEXT "典型"
+TLOC 35 2
+ENDTEXT
+
+TEXT "慢速"
+TLOC 49 2
+ENDTEXT
+
+TEXT "AC电阻"
+TLOC 7 4
+TGROUP "Terminators"
+ENDTEXT
+
+TEXT "AC电容"
+TLOC 6 6
+TGROUP "Terminators"
+ENDTEXT
+
+TEXT "电源电阻"
+TLOC 4 8
+TGROUP "Terminators"
+ENDTEXT
+
+TEXT "接地电阻"
+TLOC 3 10
+TGROUP "Terminators"
+ENDTEXT
+
+FIELD AcResFast
+FLOC 19 4
+FGROUP "Terminators"
+ENUMSET 10
+POP "AcResFast"
+ENDFIELD
+
+FIELD AcResTyp
+FLOC 32 4
+FGROUP "Terminators"
+ENUMSET 10
+POP "AcResTyp"
+ENDFIELD
+
+FIELD AcResSlow
+FLOC 45 4
+FGROUP "Terminators"
+ENUMSET 10
+POP "AcResSlow"
+ENDFIELD
+
+FIELD AcCapFast
+FLOC 19 6
+FGROUP "Terminators"
+ENUMSET 10
+POP "AcCapFast"
+ENDFIELD
+
+FIELD AcCapTyp
+FLOC 32 6
+FGROUP "Terminators"
+ENUMSET 10
+POP "AcCapTyp"
+ENDFIELD
+
+FIELD AcCapSlow
+FLOC 45 6
+FGROUP "Terminators"
+ENUMSET 10
+POP "AcCapSlow"
+ENDFIELD
+
+FIELD PowerResFast
+FLOC 19 8
+FGROUP "Terminators"
+ENUMSET 10
+POP "PowerResFast"
+ENDFIELD
+
+FIELD PowerResTyp
+FLOC 32 8
+FGROUP "Terminators"
+ENUMSET 10
+POP "PowerResTyp"
+ENDFIELD
+
+FIELD PowerResSlow
+FLOC 45 8
+FGROUP "Terminators"
+ENUMSET 10
+POP "PowerResSlow"
+ENDFIELD
+
+FIELD GroundResFast
+FLOC 19 10
+FGROUP "Terminators"
+ENUMSET 10
+POP "GroundResFast"
+ENDFIELD
+
+FIELD GroundResTyp
+FLOC 32 10
+FGROUP "Terminators"
+ENUMSET 10
+POP "GroundResTyp"
+ENDFIELD
+
+FIELD GroundResSlow
+FLOC 45 10
+FGROUP "Terminators"
+ENUMSET 10
+POP "GroundResSlow"
+ENDFIELD
+
+ENDTAB
+
+TAB "阈值"
+
+GROUP "输入逻辑阈值"
+GLOC 1 0
+GSIZE 59 9
+ENDGROUP
+
+GROUP "Buffer Delay Thresholds (V measure)"
+GLOC 1 9
+GSIZE 59 9
+ENDGROUP
+
+TEXT "快速"
+TLOC 23 2
+TGROUP "Input Logic Thresholds"
+ENDTEXT
+
+TEXT "典型"
+TLOC 35 2
+TGROUP "Input Logic Thresholds"
+ENDTEXT
+
+TEXT "慢速"
+TLOC 49 2
+TGROUP "Input Logic Thresholds"
+ENDTEXT
+
+TEXT "高"
+TLOC 14 4
+TGROUP "Input Logic Thresholds"
+ENDTEXT
+
+TEXT "低"
+TLOC 14 6
+TGROUP "Input Logic Thresholds"
+ENDTEXT
+
+FIELD InputHighFast
+FLOC 19 4
+FGROUP "Input Logic Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD InputHighTyp
+FLOC 32 4
+FGROUP "Input Logic Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD InputHighSlow
+FLOC 45 4
+FGROUP "Input Logic Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD InputLowFast
+FLOC 19 6
+FGROUP "Input Logic Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD InputLowTyp
+FLOC 32 6
+FGROUP "Input Logic Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD InputLowSlow
+FLOC 45 6
+FGROUP "Input Logic Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+TEXT "上升"
+TLOC 14 12
+TGROUP "Buffer Delay Thresholds"
+ENDTEXT
+
+TEXT "下降"
+TLOC 14 14
+TGROUP "Buffer Delay Thresholds"
+ENDTEXT
+
+FIELD VmeasRiseFast
+FLOC 19 12
+FGROUP "Buffer Delay Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD VmeasRiseTyp
+FLOC 32 12
+FGROUP "Buffer Delay Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD VmeasRiseSlow
+FLOC 45 12
+FGROUP "Buffer Delay Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD VmeasFallFast
+FLOC 19 14
+FGROUP "Buffer Delay Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD VmeasFallTyp
+FLOC 32 14
+FGROUP "Buffer Delay Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+FIELD VmeasFallSlow
+FLOC 45 14
+FGROUP "Buffer Delay Thresholds"
+ENUMSET 10
+POP "ThresholdsPOP"
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD OK
+FLOC 1 25
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 27 25
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 53 25
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,174 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 48 44
+HEADER "规格属性定义"
+
+MESSAGE ILLEGAL_DB_VALUE 1 "Illegal value"
+MESSAGE VALUE_MUST_BE_GE_ZERO 1 "Value cannot be negative"
+MESSAGE VALUE_MUST_BE_LE_ZERO 1 "Value cannot be positive"
+
+POPUP <right_mouse> "Dummy"     "Dummy".
+
+POPUP <unit_list> "MM""MM","英寸""INCH",\
+"微米""MICRON","OHMS""OHMS", "MHO/CM""MHO/CM","SIEMENS/M""SIEMENS/M",\
+"摄氏度""CELCIUS","华氏度""FARANHEIT","Hz""Hz","度""DEGREES",\
+"RMAX""RMAX","RZ""RZ","RMS""RMS","区段""SECTION","类""CLASS",\
+"项目""ITEM","规格""GAUGE","百分比""PERCENT","其他""OTHER".
+
+POPUP <unit_list1> "Dummy"     "Dummy".
+
+TILE
+
+#--------------------------------------------
+TEXT "规格类型: "
+TLOC 2 1
+INFO display_spec_type 60
+ENDTEXT
+ENDFIELD
+
+TEXT "数据类型:"
+TLOC 2 3
+ENDTEXT
+
+FIELD data_type_text
+FLOC 11 3
+CHECKLIST "文字" "data_type"
+ENDFIELD 
+
+FIELD data_type_number
+FLOC 19 3
+CHECKLIST "编号" "data_type"
+ENDFIELD 
+
+#------
+GROUP "文字"
+GLOC 2 5
+GSIZE 44 10
+ENDGROUP
+
+FIELD text_value
+FLOC 3 7
+STRFILLIN 20 102400
+FSIZE 42 4
+ENDFIELD
+
+FIELD browse
+FLOC 28 12
+MENUBUTTON "导入..." 8 3
+ENDFIELD
+
+FIELD text_viewer
+FLOC 37 12
+MENUBUTTON "视图..." 8 3
+ENDFIELD
+
+#------
+
+GROUP "编号"
+GLOC 2 16
+GSIZE 44 13
+ENDGROUP
+
+
+TEXT "值:"
+TLOC 3 18
+ENDTEXT
+
+FIELD value_value 
+FLOC 12 18
+STRFILLIN 28 22
+ENDFIELD
+
+#------
+TEXT "单位:"
+TLOC 3 20
+ENDTEXT
+
+FIELD unit_value
+FLOC 12 20
+ENUMSET 20
+POP "unit_list"
+ENDFIELD
+
+#------
+TEXT "Tol. By:"
+TLOC 3 22
+ENDTEXT
+
+FIELD tol_by_value
+FLOC 12 22
+CHECKLIST "值" "Tol_Type"
+ENDFIELD 
+
+FIELD tol_by_percentage
+FLOC 21 22
+CHECKLIST "百分比" "Tol_Type"
+ENDFIELD 
+
+#------
+TEXT "Tol. Plus:"
+TLOC 3 24
+ENDTEXT
+
+FIELD tolPlus_value
+FLOC 12 24
+STRFILLIN 28 22
+ENDFIELD
+
+TEXT "%"
+TLOC 42 24
+INFO plus_percent_sign 2
+ENDTEXT
+ENDFIELD
+#------
+TEXT "Tol. Minus:"
+TLOC 3 26
+ENDTEXT
+
+FIELD tolMinus_value
+FLOC 12 26
+STRFILLIN 28 20
+ENDFIELD
+
+TEXT "%"
+TLOC 42 26
+INFO minus_percent_sign 2
+ENDTEXT
+ENDFIELD
+
+#------
+GROUP "注释"
+GLOC 2 30
+GSIZE 44 6
+ENDGROUP
+
+FIELD comment_value
+FLOC 3 32
+STRFILLIN 32 1024
+FSIZE 42 3
+ENDFIELD
+
+#--------------------------------------------
+
+FIELD ipc_prop_ok
+FLOC 2 38
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD ipc_prop_cancel
+FLOC 12 38
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 38 38
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+FLEXMODE EdgeGravityOne
+FLEX help 1 1 0 0
+
+ENDTILE
+
+ENDFORM

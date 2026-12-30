@@ -1,0 +1,24 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 45 20
+HEADER "RF×é"
+
+MESSAGE groupaddprompt 0 "RF Group %s is selected."
+POPUP <name>"""".
+
+TILE
+
+TEXT "×éÃû³Æ:"
+TLOC 1 1
+ENDTEXT
+
+FIELD groupname
+FLOC 13 1
+STRFILLIN 15 128
+POP "name"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

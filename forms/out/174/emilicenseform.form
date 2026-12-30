@@ -1,0 +1,195 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 75 8
+    HEADER "EMC许可生成器"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+    
+    GROUP "客户"
+        GLOC 1 0
+        GSIZE 37 5
+    ENDGROUP
+
+    GROUP "Target Date"
+        GLOC 40 0
+        GSIZE 35 5
+    ENDGROUP
+
+    GROUP "规则选择"
+        GLOC 1 5
+        GSIZE 74 25
+    ENDGROUP
+
+    GROUP "可用"
+        GLOC 2 9
+        GSIZE 32 20
+    ENDGROUP
+
+    GROUP "已选"
+        GLOC 42 9
+        GSIZE 32 20
+    ENDGROUP
+
+    GROUP "许可文件"
+        GLOC 1 30
+        GSIZE 74 5
+    ENDGROUP
+
+    TEXT "名称:"
+        TLOC 2 2
+        OPTIONS UNDERLINE
+        TGROUP "Customer"
+    ENDTEXT
+    
+    FIELD CustomerName
+        FLOC 7 2
+        STRFILLIN 27 27
+        FGROUP "Customer"
+    ENDFIELD   
+
+    TEXT "年"
+        TLOC 41 2
+        OPTIONS UNDERLINE
+        TGROUP ""
+    ENDTEXT
+
+    FIELD Year
+        FLOC 46 2
+        INTFILLIN 5 5
+        MIN 1970
+        MAX 9999
+        FGROUP "Target Date"
+    ENDFIELD   
+
+    TEXT "月"
+        TLOC 54 2
+        OPTIONS UNDERLINE
+        TGROUP ""
+    ENDTEXT
+
+    FIELD Month
+        FLOC 60 2
+        INTFILLIN 3 3
+        MIN 1
+        MAX 12
+        FGROUP "Target Date"
+    ENDFIELD   
+
+    TEXT "天"
+        TLOC 65 2
+        OPTIONS UNDERLINE
+        TGROUP ""
+    ENDTEXT
+
+    FIELD Day
+        FLOC 69 2
+        INTFILLIN 3 3
+        MIN 1
+        MAX 31
+        FGROUP "Target Date"
+    ENDFIELD   
+
+    TEXT "规则文件:"
+        TLOC 2 7
+        OPTIONS UNDERLINE
+        TGROUP "Rule Selection"
+    ENDTEXT
+
+    FIELD RuleFile 
+        FLOC 10 7
+        STRFILLIN 50 250
+        FGROUP "Rule Selection"
+    ENDFIELD   
+
+    FIELD RuleFileBrowse
+        FLOC 64 7
+        MENUBUTTON "..." 10 3
+        FGROUP "Rule Selection"
+    ENDFIELD         
+
+    FIELD AvailRuleList
+        FLOC 3 11
+        FGROUP "Available"
+        LIST "" 30 9
+    ENDFIELD
+
+    FIELD AddAll
+        FLOC 35 14
+        FGROUP "Rule Selection"
+        MENUBUTTON ">>>" 3 3
+    ENDFIELD
+
+    FIELD DelAll
+        FLOC 35 21
+        FGROUP "Rule Selection"
+        MENUBUTTON "<<<" 3 3
+    ENDFIELD
+
+    FIELD SelectRuleList
+        FLOC 43 11
+        FGROUP "Selected"
+        LIST "" 30 9
+    ENDFIELD
+
+    TEXT "目录:"
+        TLOC 2 32
+        OPTIONS UNDERLINE
+        TGROUP "License File"
+    ENDTEXT
+
+    FIELD LicenseFileDir 
+        FLOC 10 32
+        STRFILLIN 50 250
+        FGROUP "License File"
+    ENDFIELD   
+
+    FIELD LicenseFileDirBrowse
+        FLOC 64 32
+        MENUBUTTON "..." 10 3
+        FGROUP "License File"
+    ENDFIELD         
+
+    FIELD Done
+        FLOC 3 36
+        MENUBUTTON "完成" 10 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Generate
+        FLOC 16 36
+        MENUBUTTON "生成" 10 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD help
+        FLOC 64 36
+        MENUBUTTON "帮助" 10 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+

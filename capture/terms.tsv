@@ -1,0 +1,1215 @@
+create directory	新建目录
+current directory	当前目录
+select directory	选择目录
+project name	工程名
+directories	目录
+drives	驱动器
+create dir	新建目录
+network	网络
+list files of type	文件类型
+read only	只读
+progress	进度
+netlisting the design	正在生成网表
+updating allegro board	正在更新 Allegro 板文件
+updating schematic	正在更新原理图
+netlist files directory	网表文件目录
+export netgroup	导出网络组
+allow user defined property	允许自定义属性
+place changed components	原位放置变更的元件
+always	始终
+if same	仅匹配时
+never	从不
+board launching option	板文件打开方式
+open board in allegro pcb editor	用 Allegro PCB Editor 打开
+open board in apd	用 APD 打开
+open board in cadence sip	用 Cadence SiP 打开
+open board in orcad pcb editor	用 OrCAD PCB Editor 打开
+do not open board file	不打开板文件
+(this option will not transfer any high-speed properties to the board)	不向板文件传递高速属性。
+generate feedback files	生成反馈文件
+pcb editor board file	PCB Editor 板文件
+netlist directory	网表目录
+output file	输出文件
+view output (.swp) file	查看输出文件 (.SWP)
+back annotation	反向标注
+cfg config	CFG 设置
+configuration file	配置文件
+backup versions	备份版本数
+device/net/pin name char limit	器件/网络/引脚名称长度上限
+ignore electrical constraints	忽略电气约束
+suppress warnings	忽略以下警告
+output warnings	输出警告
+remove	移除
+please wait	请稍候
+memory used	已用内存
+system info	系统信息
+color editor	颜色编辑器
+basic colors	基本色
+custom colors	自定义颜色
+define custom colors	定义自定义颜色
+hue	色调
+sat	饱和度
+lum	亮度
+red	红
+green	绿
+blue	蓝
+add to custom colors	添加到自定义颜色
+custom template group	自定义模板组
+change directory	更改目录
+file name	文件名
+change dir	更改目录
+folder name	文件夹名
+fillin	填写
+multiple choice selection	多项选择
+new drawing	新建图纸
+project directory	工程目录
+drawing name	图纸名
+template	模板
+new padstack	新建焊盘
+directory	目录
+padstack name	焊盘名
+long message window	长消息窗口
+check the design for the following: - duplicate references - cross schematic reuse annotations - inconsistent reuse annotations	检查设计中是否有重复位号、跨原理图的复用标注和不一致的复用标注
+physical packaging	物理封装
+property combine string	组合属性字符串
+do not change the page number	不更改页码
+select schematic(s) to mark for reuse	选择标记为可复用的原理图
+function	功能
+generate reuse module	生成复用模块
+renumber design for using reuse modules	为使用复用模块重新编号
+select modules to mark for reuse	选择标记为可复用的模块
+saved file type	保存文件类型
+place netgroup	放置网络组
+existing netgroup definitions	已有网络组定义
+add netgroup	添加网络组
+modify netgroup	修改网络组
+delete netgroup	删除网络组
+import netgroup	导入网络组
+instance name	实例名
+place netgroup block	放置网络组模块
+place unnamed netgroup	放置未命名网络组
+version info	版本信息
+zoom scale	缩放比例
+custom	自定义
+location type	位置类型
+relative	相对
+place text	放置文本
+use default	使用默认值
+netgroup aware aliases	识别网络组的别名
+press ctrl + enter to start a new line	按 Ctrl + Enter 换行
+text justification	文字对齐
+user properties	用户属性
+attributes	属性
+display format	显示格式
+both if value exists	有值时显示名称和值
+value if value exists	有值时显示值
+find what	查找内容
+match case	区分大小写
+direction	方向
+up	向上
+down	向下
+find next	查找下一个
+press cancel to stop	按取消停止
+edit filled graphic	编辑填充图形
+fill style	填充样式
+line style	线型
+browse spreadsheet	浏览电子表格
+validate	验证
+edit graphic	编辑图形
+exceeded limits	超出限制
+do not prompt this message again	不再提示
+colors/print	颜色/打印
+alias	别名
+print aliases?	打印别名
+print bookmarks?	打印书签
+print buses?	打印总线
+connection square	连接方块
+print connection squares?	打印连接方块
+display property	显示属性
+print display properties?	打印显示属性
+drc marker	DRC 标记
+print drc markers?	打印 DRC 标记
+graphics	图形
+print comment graphics?	打印注释图形
+print grid?	打印网格
+print hierarchal blocks?	打印层次模块
+hier. block name	模块名称
+print hierarchal names?	打印层次名称
+print hierarchal pins?	打印层次引脚
+print hierarchal ports?	打印层次端口
+hier. port text	层次端口文本
+print hierarchal port text?	打印端口文本
+print junctions?	打印连接点
+print no-connects?	打印不连接标记
+print off-page connectors?	打印跨页连接符
+off-page cnctr text	跨页连接符文本
+print off-page connector text?	打印跨页连接符文本
+part body	元件主体
+print part bodies?	打印元件主体
+part body rectangle	元件外框
+print part body rectangle?	打印元件外框
+part reference	元件位号
+print part references?	打印元件位号
+part value	元件值
+print part values?	打印元件值
+print pins?	打印引脚
+print pin names?	打印引脚名称
+print pin numbers?	打印引脚编号
+print power objects?	打印电源对象
+power text	电源文本
+print power object text?	打印电源文本
+print comment text?	打印注释文本
+print title blocks?	打印标题栏
+title text	标题栏文本
+print title block text?	打印标题栏文本
+print wires?	打印导线
+locked object	锁定对象
+netgroup block	网络组模块
+print netgroup blocks?	打印网络组模块
+netgroup pin	网络组引脚
+print netgroup pins?	打印网络组引脚
+netgroup bus	网络组总线
+print netgroup bus?	打印网络组总线
+use defaults	恢复默认
+variant part	变体元件
+part not present	缺失元件
+print variant	打印变体
+print dni	打印 DNI
+grid display	网格显示
+schematic page grid	原理图页网格
+visible	可见
+displayed	显示
+printed	打印
+grid style	网格样式
+dots	点
+lines	线
+grid spacing	网格间距
+of pin to pin spacing	倍引脚间距
+pointer snap to grid	指针吸附网格
+part and symbol grid	元件与符号网格
+connectivity elements	连接元素
+drawing elements	绘图元素
+fine	细
+coarse	粗
+master	主网格
+pan and zoom	平移与缩放
+zoom factor	缩放倍率
+auto scroll percent	自动滚动百分比
+schematic page editor	原理图页编辑器
+part and symbol editor	元件与符号编辑器
+area select	区域选择
+intersecting	相交
+fully enclosed	完全包含
+maximum number of objects to display at high resolution while dragging	拖动时可高分辨率显示的最大对象数
+junction dot size	连接点大小
+docking	停靠
+docking place part	停靠元件放置窗
+search toolbar	搜索工具栏
+text rendering	文本渲染
+render truetype fonts with strokes	使用笔画绘制 TrueType 字体
+fill text	填充文本
+auto recovery	自动恢复
+enable auto recovery	启用自动恢复
+update every	更新间隔
+minutes	分钟
+auto reference	自动分配位号
+automatically reference placed parts	自动为放置的元件分配位号
+design level(only pcb designs)	设计级（仅 PCB 设计）
+preserve reference on copy	复制时保留位号
+intertool communication	工具间通信
+enable intertool communication	启用工具间通信
+wire drag	拖动导线
+allow component move with connectivity changes	允许移动元件时更改连接关系
+iref display property	页间引用显示属性
+refresh part on selection	选中时刷新元件
+text editor	文本编辑器
+syntax highlighting	语法高亮
+keywords	关键字
+quoted strings	引号内字符串
+identifiers	标识符
+current font setting	当前字体设置
+font name	字体名称
+point size	字号
+bold, italic etc	粗体、斜体等
+effects	效果
+underline, strikeout	下划线、删除线
+color here	颜色
+tab setting	制表符设置
+highlight keywords, comments, and quoted strings	高亮关键字、注释和带引号的字符串
+show line numbers	显示行号
+save text files on deactivate	失去焦点时保存文本文件
+auto reload text files	自动重新加载文本文件
+save text files before running tools	运行工具前保存文本文件
+spaces	空格
+edit hierarchical port	编辑层次端口
+old capture	旧版 Capture
+always show this column/row in this filter	在此过滤器中始终显示此列或行
+enter a name and click apply or ok to add a column/row to the property editor and optionally the current filter (but not the <current properties> filter)	输入名称，单击应用或确定将列或行添加到属性编辑器，也可加入当前过滤器（当前属性过滤器除外）。
+no properties will be added to selected objects until you enter a value here or in the newly created cells in the property editor spreadsheet	在此处或属性表的新单元格中输入数值后，才会将属性添加到所选对象。
+edit filter	编辑过滤器
+show undefined	显示未定义项
+always show this column even if no object has this property	即使没有对象具有此属性，也始终显示此列
+never show this column even if some objects have this property	即使部分对象具有此属性，也隐藏此列
+show this column if some objects have this property, otherwise hide it	仅在部分对象具有此属性时显示此列
+if show undefined is checked, then all properties not mentioned in the lists above that are found of objects will have columns added for them. otherwise you will not be able to see or edit these properties while using this filter	勾选后，对象中存在但未列于上方列表的属性也会显示为列。否则使用本过滤器时，无法查看或编辑这些属性。
+to change the order of the columns, select one and drag it to a new location in the property editoer	在属性编辑器中选中列并拖至新位置，可更改列顺序。
+filter name	过滤器名称
+create pspice project	创建 PSpice 工程
+create based upon an existing project	基于现有工程创建
+create a blank project	创建空白工程
+specify part filter	指定元件过滤器
+contains simulation model	包含仿真模型
+pspice model	PSpice 模型
+parameterized	参数化
+non-parameterized	非参数化
+any pspice model	任意 PSpice 模型
+smoke information	应力分析信息
+hdl model	HDL 模型
+any hdl model	任意 HDL 模型
+contains packaging information	包含封装信息
+enter undo label	输入撤销标签
+enter label	输入标签
+find user property	查找用户属性
+replace with user property	替换为用户属性
+find filter option	查找过滤选项
+title blocks	标题栏
+power/gnd	电源/地
+offpage connector	跨页连接符
+hierarchical pins	层次引脚
+flatnets	展平网络
+parts pins	元件引脚
+variant parts	变体元件
+mode	模式
+use occurrences(preferred)	使用层次实例（首选）
+use instance(preferred)	使用元件实例（首选）
+search properties	搜索属性
+fpga symbol settings	FPGA 符号设置
+create single section part	创建单单元元件
+create multi-section part	创建多单元元件
+separate symbols for power/nc pins	电源及 NC 引脚使用独立符号
+power/nc pin limit	电源/NC 引脚上限
+fpga pin settings	FPGA 引脚设置
+add power/gnd pins as invisible	将电源和地引脚设为隐藏
+rename duplicate pins	重命名重复引脚
+fpga pin swap settings	FPGA 引脚交换设置
+add pin-group to pins	为引脚添加引脚组
+based on same i/o bank	按相同 I/O Bank
+based on same i/o standard	按相同 I/O 标准
+(separate symbols based on i/o bank)	按 I/O Bank 拆分符号
+fpga export	导出 FPGA
+fpga family vendor	FPGA 系列厂商
+fpga component	FPGA 元件
+exclude power/gnd/nc pins	排除电源、地和 NC 引脚
+output settings	输出设置
+generate csv file	生成 CSV 文件
+net name v/s pin number	网络名与引脚号
+pin-name v/s pin number	引脚名与引脚号
+generate wrapper file	生成封装层文件
+file format	文件格式
+file type	文件类型
+output reserve pins	输出预留引脚
+reserve pins	预留引脚
+design rules options	设计规则选项
+check entire design	检查整个设计
+check selection	检查选中内容
+check design rules	检查设计规则
+delete existing drc markers	删除已有 DRC 标记
+create drc markers for warnings	为警告创建 DRC 标记
+preserve waived drc	保留已豁免的 DRC
+ignore drc warnings	忽略 DRC 警告
+design rules	设计规则
+run electrical rules	运行电气规则检查
+run physical rules	运行物理规则检查
+electrical rules	电气规则
+check single node nets	检查单节点网络
+check unconnected bus nets	检查未连接的总线网络
+check no driving source and pin type conflicts	检查无驱动源和引脚类型冲突
+check unconnected pins	检查未连接引脚
+check duplicate net names	检查重复网络名
+check sdt compatibility	检查 SDT 兼容性
+check off-page connector connections	检查跨页连接符的连接
+check hierarchical port connections	检查层次端口连接
+run custom drc	运行自定义 DRC
+configure custom drc	配置自定义 DRC
+report all net names	报告全部网络名
+report misleading tap connections	报告有歧义的分支连接
+report off-grid objects	报告偏离网格的对象
+report hierarchical ports and off-page connectors	报告层次端口和跨页连接符
+custom drc	自定义 DRC
+physical rules	物理规则
+check power pin visibility	检查电源引脚可见性
+check missing pin numbers	检查缺失的引脚编号
+check missing/illegal pcb footprint property	检查缺失或非法的 PCB 封装属性
+check device with zero pins	检查无引脚器件
+check normal convert view sync	检查常规与转换视图是否同步
+check power ground short	检查电源与地短路
+check incorrect pin group assignment	检查错误的引脚组分配
+check name prop consistency	检查名称属性一致性
+check high speed props syntax	检查高速属性语法
+report visible unconnected power pins	报告可见且未连接的电源引脚
+report invalid refdes	报告无效位号
+report unused part packages	报告未使用的元件封装
+report identical part references	报告重复位号
+pin defaults	引脚默认值
+modify defaults	修改默认值
+modify pin direction defaults	修改引脚方向默认值
+pin direction	引脚方向
+input	输入
+bidir	双向
+output	输出
+gnd	地
+unused	未用
+low-asserted pin-shape	低有效引脚形状
+pin-position	引脚位置
+pin-shape	引脚形状
+packaging	封装
+parts per pkg	每封装单元数
+select the library to add	选择要添加的库
+search for	查找
+path	路径
+search for part	搜索元件
+global settings	全局设置
+bidirectional	双向
+auto assign reserve pin assignments	自动分配预留引脚
+add drc to ignore	添加要忽略的 DRC
+select project type	选择工程类型
+associate project to	关联工程到
+save design	保存设计
+multi-level backup settings	多级备份设置
+backup time (in minutes)	备份间隔（分钟）
+no of backups to keep	保留备份数量
+directory for backups	备份目录
+pcb wizard	PCB 向导
+enable project simulation	启用工程仿真
+add analog or mixed-signal simulation resources	添加模拟或混合信号仿真资源
+add vhdl-based digital simulation resources	添加 VHDL 数字仿真资源
+add verilog-based digital simulation resources	添加 Verilog 数字仿真资源
+add new filter	添加过滤器
+this will become the active filter. you can then right-click on a column heading and choose filters from the pop-up menu to perform filter operations for that column	将启用此过滤器。右键单击列标题，选择“过滤器”即可设置该列的过滤方式。
+filter by	过滤条件
+browse properties	浏览属性
+don't show this dialog again unless preferred mode changes	首选模式不变时不再显示此对话框
+discard	放弃
+grid reference	网格参考
+alphabetic	字母
+numeric	数字
+ascending	升序
+descending	降序
+label font >>	标签字体 >>
+label color >>	标签颜色 >>
+border color >>	边框颜色 >>
+x margin	X 边距
+outer	外侧
+inner	内侧
+references	参考标记
+count	数量
+borders	边框
+separators	分隔符
+y margin	Y 边距
+number	编号
+scalar	标量
+pin visible	引脚可见
+label	标签
+place pin array	放置引脚阵列
+starting name	起始名称
+starting number	起始编号
+number of pins	引脚数
+increment	增量
+pin spacing	引脚间距
+pins visible	引脚可见
+new part properties	新建元件属性
+part reference prefix	位号前缀
+create convert view	创建转换视图
+multiple-part package	多单元封装
+package type	封装类型
+homogeneous	同构
+heterogeneous	异构
+part numbering	单元编号
+part aliases	元件别名
+attach implementation	关联实现
+pin number visible	引脚编号可见
+save part as	元件另存为
+part name	元件名称
+attach file	附加文件
+export entire design or library	导出整个设计或库
+contents	内容
+part and pin properties	元件和引脚属性
+flat net properties	展平网络属性
+export instance properties	导出元件实例属性
+export occurrence properties	导出层次实例属性
+export file	导出文件
+old name: %s	原名称: %s
+save part instance	保存元件实例
+update current	更新当前
+update all	更新全部
+would you like to update only the part instance being currently edited, or all part instances in the design?	仅更新当前编辑的元件实例，还是更新设计中的全部元件实例？
+alias names	别名
+place net alias	放置网络别名
+primitive	基本元件
+power pins visible	电源引脚可见
+graphic	图形
+attach schematic	关联原理图
+schematic name	原理图名称
+refdes control required	要求控制位号
+add intersheet references	添加页间引用
+delete intersheet references	删除页间引用
+update externally referenced design	更新外部引用的设计
+additionally from ini	从 INI 追加
+reset reference numbers to begin at 1 in each page	每页位号从 1 开始
+annotate as per pm page ordering	按工程管理器页序编号
+annotate as per page ordering in the title blocks	按标题栏页序编号
+include non-primitive parts	包含非基本元件
+preserve designator	保留标识符
+preserve user assigned valid references	保留用户指定的有效位号
+annotation type	编号类型
+place ieee symbol	放置 IEEE 符号
+line info	线条信息
+parent	上级
+child	下级
+sibling	同级
+scale to paper size	缩放到纸张大小
+scale to page size	缩放到页面大小
+scaling	缩放
+print offsets	打印偏移
+print quality	打印质量
+print to file	打印到文件
+copies	份数
+collate copies	逐份打印
+system default	系统默认
+print all colors in black	全部颜色打印为黑色
+center horizontally	水平居中
+center vertically	垂直居中
+print statistics	打印统计
+maximum page size for selected printer	所选打印机的最大页面尺寸
+print h	横向打印
+print v	纵向打印
+size from schematic page properties	原理图页属性中的尺寸
+size of actual printout	实际打印尺寸
+printed pages per document page	每页文档对应的打印页数
+total	合计
+include pages outside hierarchy	包含层次结构外的页面
+include referenced pages in other libraries or designs	包含其他库或设计中被引用的页面
+print option	打印选项
+inst. mode	元件实例模式
+occ. mode	层次实例模式
+(preferred)	（首选）
+design name	设计名称
+root schematic name	根原理图名称
+creation time	创建时间
+modification time	修改时间
+display invisible power pins (for documentation purposes only)	显示隐藏的电源引脚（仅用于文档）
+date format	日期格式
+design unique id	设计唯一 ID
+schematic properties	原理图属性
+page count	总页数
+page number	页码
+implementation type	实现类型
+implementation name	实现名称
+path and filename	路径和文件名
+implementation	实现
+new symbol properties	新建符号属性
+symbol type	符号类型
+pin shape	引脚形状
+place library symbol	放置库符号
+netgroup port	网络组端口
+show unnamed netgroup	显示未命名网络组
+use 0/capsym symbol to place a dc ground	用 0/CAPSYM 符号放置直流地
+check unconnected nets	检查未连接网络
+report invalid packaging	报告无效封装
+process entire design	处理整个设计
+process selection	处理选中内容
+line item definition	行项目定义
+place each part entry on a separate line	每个元件单独一行
+merge an include file with report	将附加文件合并到报告
+open in excel	用 Excel 打开
+cross reference parts	元件交叉引用
+cross reference entire design	交叉引用整个设计
+cross reference selection	交叉引用选中内容
+sorting	排序
+sort output by part value, then by reference designator	先按元件值、再按位号排序
+sort output by reference designator, then by part value	先按位号、再按元件值排序
+report the x and y coordinates of all parts	报告全部元件的 X、Y 坐标
+report unused parts in multiple part packages	报告多单元封装中未使用的单元
+save as xrf	另存为 XRF
+save as csv	另存为 CSV
+hierarchy	层次结构
+hierarchical blocks	层次模块
+nonprimitive	非基本元件
+sdt compatibility	SDT 兼容性
+part field 1	元件字段 1
+part field 2	元件字段 2
+part field 3	元件字段 3
+part field 4	元件字段 4
+part field 5	元件字段 5
+part field 6	元件字段 6
+part field 7	元件字段 7
+part field 8	元件字段 8
+property to part field mapping	属性与元件字段映射
+new part name	新元件名称
+part library	元件库
+preserve schematic part properties	保留原理图元件属性
+replace schematic part properties	替换原理图元件属性
+preserve refdes	保留位号
+existing part name	现有元件名称
+flat nets	展平网络
+replace all	全部替换
+replace with	替换为
+new %s	新建 %s
+back annotation file	反向标注文件
+erc matrix	ERC 矩阵
+restore defaults	恢复默认
+yes all	全部是
+place bookmark	放置书签
+update selected parts in the design cache?	更新设计缓存中的所选元件吗？
+you cannot undo this action! are you sure you want to remove all back annotations and occurrence properties from your design?	此操作不可撤销！确定要从设计中移除全部反向标注和层次实例属性吗？
+view drc marker	查看 DRC 标记
+update parts	更新元件
+update nets	更新网络
+use case insensitive compares	比较时忽略大小写
+convert the update property to uppercase	将更新的属性转为大写
+unconditionally update the property (normally only updated if empty)	无条件更新属性（通常仅空值时更新）
+do not change updated properties visibility	不更改已更新属性的可见性
+make the updated property visible	显示已更新的属性
+make the updated property invisible	隐藏已更新的属性
+create a report file	创建报告文件
+property update file	属性更新文件
+new alias	新建别名
+block	模块
+configure macro	配置宏
+configured macros	已配置的宏
+macro name	宏名称
+keyboard assignment	分配快捷键
+menu assignment	分配菜单
+description	说明
+begin search	开始搜索
+library path	元件库路径
+project wizard	工程向导
+what type of design are you doing?	请选择设计类型
+programmable logic project wizard	可编程逻辑工程向导
+select the programmable logic vendor and family you will target with this design	选择本设计面向的可编程逻辑厂商和产品系列。
+a vendor-specific project will be optimized for the cpld or fpga vendor and family you choose. you can change the family later by using the project properties dialog	将为所选 CPLD 或 FPGA 的厂商及产品系列优化工程。以后可在工程属性中更改产品系列。
+specify vendors compiled library path	指定厂商已编译库的路径
+learn pspice	学习 PSpice
+welcome to the express project wizards, the quickest way to lay the foundations of your design	欢迎使用快速工程向导，快速构建设计基础。
+the wizard gets you started by preparing library resources, default part and net attributes, and project options optimized for your specific design task	向导将为当前设计任务准备元件库资源、默认元件和网络属性及工程选项。
+later, you may use express project options to make custom projects for your design needs	以后可通过快速工程选项根据设计需要自定义工程。
+convert pla to vhdl	将 PLA 转为 VHDL
+pla input file	PLA 输入文件
+vhdl output file	VHDL 输出文件
+add output file to project	将输出文件添加到工程
+implementation path	实现路径
+schematic design	原理图设计
+select symbol libraries to be used in your design	选择本设计所使用的符号库
+add >>	添加 >>
+<< remove	<< 移除
+use these libraries	使用这些库
+add to project	添加到工程
+copy schematic to library	将原理图复制到库
+create new part	新建元件
+update pins on existing part in library	更新库中已有元件的引脚
+ascending order	升序
+descending order	降序
+specify the number of additional pins on part	指定元件附加引脚的数量
+retain alpha-numeric pin-numbers. device is pin grid array type package	保留字母数字混合引脚号。器件采用针栅阵列封装。
+sort pins	引脚排序
+additional pins	附加引脚
+netlist/source file type	网表/源文件类型
+netlist/source file	网表/源文件
+destination part library	目标元件库
+implementation file	实现文件
+pick symbols manually	手动选择符号
+create multi section part	创建多单元元件
+fpga setup	FPGA 设置
+select occurrence	选择层次实例
+page %1 in schematic %2 is used in multiple occurrences. please choose an occurrence below	页面 %1 在原理图 %2 中有多个实例，请在下方选择一个实例。
+no all	全部否
+"learning vhdl" tutorial not found	未找到学习 VHDL 教程
+the esperan masterclass vhdl tutorial cannot be automatically located. please enter the path to the tutorial (same path you used in the installation procedure)	无法自动定位 Esperan MasterClass VHDL 教程。请输入安装过程中使用的教程路径。
+translator	转换器
+include border	包含边框
+include title block	包含标题栏
+entire design	整个设计
+current page	当前页
+timed netlist not found	未找到时序网表
+do you wish to rebuild your design?	是否重新构建设计？
+select 'add' to manually choose an existing timed netlist	选择添加以手动指定已有时序网表。
+save converted libraries and designs	保存已转换的库和设计
+these objects are not in the current data format. saving will improve future performance. read only files cannot be saved at this time	这些对象仍是旧格式。保存可提升后续操作性能。只读文件当前无法保存。
+save all	全部保存
+do not show this box again	不再显示此窗口
+browse window out of date	浏览窗口内容已过期
+dismiss	忽略
+design has been modified, rebrowse now?	设计已更改，是否重新浏览？
+choose 'dismiss' to keep this prompt from appearing again for this browse window	选择忽略，此浏览窗口将不再出现该提示。
+schematic configuration file	原理图配置文件
+translate hierarchy	转换层次结构
+consolidate all schematic files into one design file	将全部原理图合并为一个设计文件
+convert to new project type	转换为新工程类型
+create simulation profile for root schematic only	仅为根原理图创建仿真配置
+project type	工程类型
+optimizer parameters	优化器参数
+initial value	初始值
+lower limit	下限
+upper limit	上限
+current value	当前值
+simulation with	仿真方式
+fonts	字体
+border text	边框文字
+port	端口
+title block text	标题栏文本
+title	标题
+organization name	单位名称
+organization address 1	单位地址 1
+organization address 2	单位地址 2
+organization address 3	单位地址 3
+organization address 4	单位地址 4
+document number	文档编号
+revision	修订版
+cage code	CAGE 代码
+library name	库名称
+title block name	标题栏名称
+pin-to-pin spacing	引脚间距
+width a	宽度 A
+height a	高度 A
+width b	宽度 B
+height b	高度 B
+width c	宽度 C
+height c	高度 C
+width d	宽度 D
+height d	高度 D
+width e	宽度 E
+height e	高度 E
+new page size	新页面尺寸
+border visible	显示边框
+title block visible	显示标题栏
+grid reference visible	显示网格参考
+ansi grid references	ANSI 网格参考
+would you like to associate pspice model only to the selected part instance, or all part instances of the same source package in the design?	仅将 PSpice 模型关联到所选元件实例，还是关联到设计中相同源封装的全部实例？
+find and replace	查找和替换
+object type	对象类型
+current page only	仅当前页
+net aliases	网络别名
+conversion summary	转换摘要
+old project name	旧工程名
+file details	文件详情
+update old project	更新旧工程
+this project was created using capture 9.2.3 or older version. please convert the project to the new format to use profile level variants. for more information, see help. select "retain old project" to create project in new format in a different location	此工程由 Capture 9.2.3 或更早版本创建。若要使用配置级变体，请将工程转为新格式。选择保留旧工程可在其他位置创建新格式工程。详见帮助。
+conversion	转换
+convert the project	转换工程
+retain old project	保留旧工程
+do not ask me this question again	不再询问
+specify new project location	指定新工程位置
+new project path	新工程路径
+specify the location for the converted project	指定转换后的工程位置
+undo warning!!	撤销警告！
+this action affects the complete design thus clearing the undo/redo information list. you will not be able to undo/redo any of the previous actions. do you want to continue?	此操作影响整个设计并清空撤销和重做记录，无法再撤销或重做此前的任何操作。是否继续？
+undo/redo warning!!	撤销和重做警告！
+this action will apply changes made in property editor to the design, and clear all undo/redo information. you will not be able to undo/redo any of the previous actions performed on schematic pages. do you want to apply the changes?	此操作会将属性编辑器中的更改应用到设计，并清空全部撤销和重做记录。之后无法撤销或重做此前的页面操作。是否应用更改？
+do not warn me again	不再警告
+schematic page drag selection filter	原理图页框选过滤器
+markers	标记
+offpage connectors	跨页连接符
+graphical objects	图形对象
+clear all	清除全部
+un - connected pins	未连接引脚
+reorder unnamed netgroup pins	重排未命名网络组引脚
+netgroup name	网络组名称
+copy dsn to project folder	将 DSN 复制到工程文件夹
+rename dsn to match project	将 DSN 重命名为工程名称
+copy all referred files present within project folder	复制工程文件夹内的全部引用文件
+copy all referred files present out of project folder	复制工程文件夹外的全部引用文件
+*referred files include referred projects, libraries, output files, simulation files etc	*引用文件包括引用的工程、库、输出文件、仿真文件等。
+destination directory	目标目录
+map occurrences	映射层次实例
+test bench name	测试平台名称
+enter test bench name	输入测试平台名称
+allow nonedif characters	允许非 EDIF 字符
+output pin names (instead of pin numbers)	输出引脚名而非引脚号
+do not create "external" library declaration	不创建 external 库声明
+output designator constructs	输出标识符结构
+output net properties	输出网络属性
+output part properties	输出元件属性
+output pin properties	输出引脚属性
+output buses as scalars	将总线输出为标量
+include unconnected pins	包含未连接引脚
+use net names	使用网络名称
+subckt parameters in dr spice format	子电路参数使用 DR SPICE 格式
+subckt parameters in isspice format	子电路参数使用 ISSPICE 格式
+map file	映射文件
+vhdl standard	VHDL 标准
+entity architecture header	实体结构头
+restore default	恢复默认
+signal type	信号类型
+version	版本
+run eco to layout	向 Layout 执行 ECO
+user properties are in inches	用户属性单位为英寸
+user properties are in millimeters	用户属性单位为毫米
+formatters	格式转换器
+netlist file 1	网表文件 1
+netlist file 2	网表文件 2
+use config file	使用配置文件
+netlist config file	网表配置文件
+timescale	时间尺度
+nettype	网络类型
+text case for pin/module name	引脚名与模块名的大小写
+lower case	小写
+upper case	大写
+user property for case	指定大小写的用户属性
+include power pins	包含电源引脚
+design uses old library(before unified library)	设计使用旧库（统一库之前）
+create hierarchical format netlist	生成层次式网表
+create subcircuit format netlist	生成子电路网表
+descend	进入下层
+do not descend	不进入下层
+use template	使用模板
+place drc markers for errors and warnings	为错误和警告放置 DRC 标记
+compatibilty mode (16.2 and prior releases)	兼容模式（16.2 及更早版本）
+descend (hierarchical)	进入下层（层次式）
+hierarchical pspice netlist settings	PSpice 层次式网表设置
+make .param commands global	全局应用 .PARAM 命令
+global net prefix	全局网络前缀
+sub-circuit call	子电路调用
+paramlist element definition	参数列表项定义
+sub-circuit header	子电路头
+param usage reference	参数使用引用
+sub-circuit ends	子电路结束
+save as default project settings	保存为工程默认设置
+sub-circuit patterns	子电路模式
+definition	定义
+global net	全局网络
+do not show this dialog again	不再显示此对话框
+warning message	警告信息
+styles	样式
+names	名称
+change >>	更改 >>
+save as default	保存为默认值
+load default	加载默认值
+strikeout	删除线
+underline	下划线
+preview	预览
+textcolor	文字颜色
+interior	内部
+foreground	前景
+3d-effect	三维效果
+raised	凸起
+inset	凹陷
+border	边框
+range	范围
+display settings	显示设置
+titles and gridlines	标题和网格线
+3d-buttons	立体按钮
+vertical lines	垂直线
+horizontal lines	水平线
+mark current row	标记当前行
+mark current column	标记当前列
+save settings to profile	将设置保存到配置
+page setup	页面设置
+margins	边距
+row headers	行标题
+column headers	列标题
+print frame	打印边框
+only black and white	仅黑白
+page order	页面顺序
+first rows, then columns	先行后列
+first columns, then rows	先列后行
+center on page	页面居中
+header / footer	页眉和页脚
+header/footer	页眉/页脚
+distance to frame	到边框距离
+footer	页脚
+page numbering	页码编号
+first page no	起始页码
+standard	标准
+left aligned	左对齐
+right aligned	右对齐
+wrap text	自动换行
+allow enter	允许回车
+auto size	自动大小
+control	控件
+control name	控件名称
+list choices	列表选项
+tristate	三态
+based on	基于
+base style	基础样式
+user	用户
+user attributes	用户属性
+merge cells	合并单元格
+disabled	禁用
+horizontal, when value is equal	值相同时水平合并
+vertical, when value is equal	值相同时垂直合并
+horizontal, when all cell attributes are equal	全部单元格属性相同时水平合并
+vertical, when all cell attributes are equal	全部单元格属性相同时垂直合并
+floating cells	浮动单元格
+allow cell to float other cells	允许本单元格覆盖其他单元格
+allow cell to be flooded by other cells	允许其他单元格覆盖本单元格
+note: certain cell types (e.g. comboboxes) don't allow floating cells and ignore the above settings	某些单元格类型（如组合框）不支持浮动，将忽略以上设置。
+precision	精度
+format type	格式类型
+select simulation configuration	选择仿真配置
+vendor	厂商
+family	系列
+update cds.lib	更新 cds.lib
+select file type	选择文件类型
+the file '%1' has no type associated with it. please select a type from the list below	文件 %1 未关联类型，请从下方列表中选择。
+warning	警告
+no properties	无属性
+last modified date	上次修改日期
+place on off page connectors	放在跨页连接符上
+offset relative to port	相对端口的偏移
+offset relative to port name	相对端口名称的偏移
+reset positions	重置位置
+standard (1,2,3)	标准 (1,2,3)
+abbreviated (1..3)	简写 (1..3)
+grid(1a5[zone][num])	网格 (1A5[ZONE][NUM])
+selectall	全选
+deselectall	全不选
+restoredefault	恢复默认
+position	位置
+x offset	X 偏移
+y offset	Y 偏移
+port type match matrix	端口类型匹配矩阵
+open collector	集电极开路
+passive	无源
+hiz	高阻
+open emitter	发射极开路
+printing	正在打印
+prev page	上一页
+board simulation	板级仿真
+verilog flow	Verilog 流程
+vhdl flow	VHDL 流程
+simulation flow	仿真流程
+select netgroup	选择网络组
+enter net names	输入网络名称
+pins selected	已选引脚
+add new netgroup definition	添加网络组定义
+add netgroup member	添加网络组成员
+member name	成员名称
+member type	成员类型
+select nets	选择网络
+rename netgroup member	重命名网络组成员
+descend to page	进入下层页面
+diff and merge	比较与合并
+occurrence	层次实例
+power name	电源名称
+create netgroup	创建网络组
+from design	来自设计
+import interface	导入接口
+map	映射
+unmap	取消映射
+remove test bench	移除测试平台
+choose remove to remove testbench from project	选择移除，将测试平台移出工程。
+choose delete to permanently delete testbench folder contents from disk	选择删除，将永久删除磁盘中测试平台文件夹的内容。
+apply to all	应用到全部
+paste error: page name is in use	粘贴错误，页面名称已被使用
+new name	新名称
+folders	文件夹
+library files	库文件
+output files	输出文件
+referenced projects	引用工程
+archive directory	归档目录
+create single archive file	创建单个归档文件
+browse for	浏览
+add more files >>	添加更多文件 >>
+include testbench	包含测试平台
+tip of the day	每日提示
+next tip	下一条提示
+previous tip	上一条提示
+show tips at startup	启动时显示提示
+activate	激活
+close window	关闭窗口
+open windows	打开的窗口
+workspace manager	工作区管理器
+active workspace	当前工作区
+shortcut keys	快捷键
+select a macro	选择宏
+create shortcut	创建快捷方式
+assigned shortcuts	已分配快捷键
+reset all	全部重置
+assign shortcut	分配快捷键
+press new shortcut key	按下新的快捷键
+current assignment	当前分配
+buttons	按钮
+categories	类别
+select a category, then click a button to see its description. drag the button to any toolbar	选择类别并单击按钮查看说明。可将按钮拖到任意工具栏。
+toolbars	工具栏
+toolbar name	工具栏名称
+show tooltips	显示工具提示
+cool look	扁平外观
+large buttons	大按钮
+new toolbar	新建工具栏
+customize user tools menu	自定义用户工具菜单
+menu contents	菜单内容
+menu text	菜单文字
+arguments	参数
+initial directory	初始目录
+agent characters	助手角色
+please select an agent character from the list below and click ok	从下方列表选择一个助手角色，然后单击确定。
+agent character description	助手角色说明
+chars dir	角色目录
+insert control	插入控件
+name in the script	脚本中的名称
+object	对象
+events	事件
+customize toolbox	自定义工具箱
+new scripted form	新建脚本窗体
+load scripted form	加载脚本窗体
+activex script error	ActiveX 脚本错误
+view source	查看源代码
+an error has occurred in the script	脚本运行出错
+next	下一步
+split part section input spreadsheet	元件分割输入表
+no. of sections	单元数
+part ref prefix	位号前缀
+add pins	添加引脚
+delete pins	删除引脚
+hide warnings	隐藏警告
+warnings	警告
+view warnings	查看警告
+continue	继续
+there were some warnings while saving the part. to view the warnings, click 'view warnings'. to ignore warnings and save the part, click 'continue'	保存元件时出现警告。选择查看警告可了解详情，选择继续将忽略警告并保存元件。
+new simulation	新建仿真
+root schematic	根原理图
+inherit from	继承自
+unique profile name	唯一配置名称
+there already is a profile by that name	已存在同名配置。
+please enter a different name	请输入其他名称。
+remove all	全部移除
+bias point preferences	偏置点首选项
+displayed precision	显示精度
+current	电流
+voltage	电压
+plot window templates	绘图窗口模板
+import model parameters	导入模型参数
+default value	默认值
+edit property values	编辑属性值
+extended cis linking	扩展 CIS 关联
+linking options	关联选项
+preserve symbol	保留符号
+preserve reference designator	保留位号
+part database	元件数据库
+tables	数据表
+data source	数据源
+allowed part reference prefixes	允许的位号前缀
+configuration	配置
+temp part number table tmpprts	临时料号表 TMPPRTS
+select mapping table	选择映射表
+browse data source	浏览数据源
+data sources	数据源
+explorer	资源管理器
+administrative preferences	管理首选项
+allow duplicate part numbers	允许重复料号
+transfer blank properties	传递空白属性
+assign temporary part numbers automatically	自动分配临时料号
+temporary part number prefix	临时料号前缀
+part type delimiter	元件类型分隔符
+database	数据库
+new parts	新元件
+design variants	设计变体
+part not present display value	缺失元件的显示值
+other options	其他选项
+delimiter for multi-values cell	多值单元格分隔符
+crystal reports keying preference	Crystal Reports 主键首选项
+by part reference (default)	按位号（默认）
+by part number	按料号
+auto symbol refresh checking	自动检查符号更新
+update part	更新元件
+select schematic parts	选择原理图元件
+schematic part libraries	原理图元件库
+schematic part	原理图元件
+add ->	添加 ->
+<- remove	<- 移除
+selected schematic parts	选中的原理图元件
+attach the library name	附加库名
+new database part wizard - step 2	新建数据库元件向导 - 第 2 步
+specify library in which to save the new part	指定保存新元件的库
+new database part wizard - step 1	新建数据库元件向导 - 第 1 步
+save this component in my part database	将此元件保存到我的元件数据库
+save the schematic part	保存原理图元件
+save the layout footprint	保存布局封装
+you have selected a component from the internet component assistant. this wizard will guide you through the process of saving the component	你已从在线元件助手中选择一个元件。向导将引导你保存该元件。
+choose table	选择表
+the part is not found in any of the local part libraries	在本地所有元件库中均未找到该元件。
+the footprint is not found in any of the local footprint libraries	在本地所有封装库中均未找到该封装。
+save component	保存元件
+save footprint	保存封装
+save schematic part	保存原理图元件
+please select a table to continue	请选择一个表以继续。
+new database part wizard - step 3	新建数据库元件向导 - 第 3 步
+footprint name	封装名称
+specify library in which to save the new footprint	指定保存新封装的库
+ica supplier preferences	ICA 供应商首选项
+choose from available suppliers	选择可用供应商
+selected suppliers (ordered by preference)	已选供应商（按优先顺序）
+include first	包含前
+suppliers in results	个供应商的结果
+cis configuration file	CIS 配置文件
+standard bill of materials	标准物料清单
+template name	模板名称
+report properties	报告属性
+select properties	选择属性
+output format	输出格式
+delete user property	删除用户属性
+keyed	作为键
+allow saving title block properties	允许保存标题栏属性
+list relational data fields	列出关联数据字段
+part reference options	元件位号选项
+standard- separate line per part	标准 - 每个元件单独一行
+compressed	压缩
+list separator	列表分隔符
+exclude prefixes	排除前缀
+output mechanical part data	输出机械零件数据
+mechanical parts only	仅机械零件
+both mechanical parts and assemblies	机械零件及装配体
+relational data displayed	显示关联数据
+horizontal output	水平输出
+max rows	最大行数
+export bom report to excel	将 BOM 导出到 Excel
+merge bom reports	合并 BOM 报告
+variant "not stuffed" qty 0 displayed	变体未装配元件显示数量 0
+new database part	新建数据库元件
+submit to database	提交到数据库
+link part	关联元件
+table	表
+save part to	元件保存到
+footprint	封装
+part reference associations	位号关联
+part type property contents	元件类型属性内容
+applicable part reference prefixes	适用位号前缀
+link database part - update symbol	关联数据库元件 - 更新符号
+part on the page and the database part has same 'source package' property	页面元件与数据库元件具有相同的源封装属性。
+the part schematic graphical representation and visible property locations on the page will be replaced. please check for connectivity	将替换页面上的元件图形及可见属性位置。请检查连接关系。
+cancel sort	取消排序
+what would you like to do?	请选择操作
+cancel fetch and sort existing parts	停止获取并排序现有元件
+do not sort and fetch all parts	不排序并获取全部元件
+fetch all parts and sort	获取全部元件并排序
+crystal reports bill of materials	Crystal Reports 物料清单
+crystal reports template	Crystal Reports 模板
+print options	打印选项
+edit variants	编辑变体
+active variant	当前变体
+variant report	变体报告
+merge variant reports	合并变体报告
+display core design properties	显示基础设计属性
+variant comparison on part number	按料号比较变体
+edit variant name	编辑变体名称
+variant name	变体名称
+select footprints	选择封装
+configured libraries	已配置的库
+selected footprints	选中的封装
+unhide columns	取消隐藏列
+select columns to unhide	选择需要恢复显示的列
+select a design variant	选择设计变体
+core design and variants	基础设计及变体
+configure part property display	配置元件属性显示
+available part properties	可用元件属性
+selected part properties	选中元件属性
+add part(s)	添加元件
+edit sub-groups	编辑子组
+crystal report viewer	Crystal 报表查看器
+occurrence level settings	层次实例级设置
+link to selected occurrences only	仅关联所选层次实例
+link all occurrences	关联全部层次实例
+select a part	选择元件
+the selected part is from multi-part package	选中元件属于多单元封装，
+which contains more than one part in the	该封装包含多个
+package. please select a part below	单元。请在下方选择一个单元。
+relational database	关系数据库
+set relational data	设置关联数据
+remove part(s)	移除元件
+export variant list	导出变体列表
+output file (variants.lst) path	输出文件 (variants.lst) 路径
+config file (variant.cfg) path	配置文件 (variant.cfg) 路径
+link from schematic	从原理图关联
+selected part(s) contain(s) variant part(s). refer session log for details	选中元件含有变体元件，详情见会话日志。
+database configuration wizard	数据库配置向导
+click the next button to start	单击下一步开始。
+database configuration : step 1	数据库配置 - 第 1 步
+select the data source	选择数据源
+database configuration : step 2	数据库配置 - 第 2 步
+select tables	选择表
+database configuration : step 3	数据库配置 - 第 3 步
+select table property name	选择表属性名称
+assign part_number and value to table property name	将 PART_NUMBER 和 VALUE 分配给表属性名
+database configuration : step 6	数据库配置 - 第 6 步
+select properties to be transferred to design	选择要传递到设计的属性
+database configuration : step 8	数据库配置 - 第 8 步
+assign ica properties to table property names	将 ICA 属性分配给表属性名
+database configuration : step 7	数据库配置 - 第 7 步
+select ica properties	选择 ICA 属性
+ica properties	ICA 属性
+no ica properties	无 ICA 属性
+database configuration : step 10	数据库配置 - 第 10 步
+select the browsable properties	选择可浏览的属性
+browsable properties	可浏览属性
+database configuration : step 11	数据库配置 - 第 11 步
+set property visibility	设置属性可见性
+database configuration : step 12	数据库配置 - 第 12 步
+select keyed properties	选择作为键的属性
+keyed properties	键属性
+database configuration : step 4	数据库配置 - 第 4 步
+assign part_type and schematic_part to table property name	将 PART_TYPE 和 SCHEMATIC_PART 分配给表属性名
+database configuration : step 5	数据库配置 - 第 5 步
+assign orcad layout pcb_footprint and pspice_model to table property name	将 OrCAD Layout 的 PCB_FOOTPRINT 和 PSPICE_MODEL 分配给表属性名
+database configuration : step 9	数据库配置 - 第 9 步
+assign activepart_id to table property name	将 ACTIVEPART_ID 分配给表属性名
+generate testbench	生成测试平台
+test bench path	测试平台路径
+simulation	仿真
+specify batch file	指定批处理文件
+use interactive	使用交互方式
+model compilation	模型编译
+library extensions	库扩展名
+compile location	编译位置
+compile at source	在源文件位置编译
+compile	编译
+synthesis	综合
+interactive mode	交互模式
+create new synplify project	新建 Synplify 工程
+synthesis options	综合选项
+batch mode	批处理模式
+simulation progress	仿真进度
+simulation is in progress. please wait	正在仿真，请稍候
+enter edif netlist location	输入 EDIF 网表位置
+edif netlist	EDIF 网表
+batch file	批处理文件
+hdl var file	HDL 变量文件
+log directory	日志目录
+flow options	流程选项
+elaborate	展开设计
+simulate	仿真
+command options	命令选项
+sim vision launch	启动 SimVision
+start sim vision	启动 SimVision
+enter interactive mode	进入交互模式
+design instance	设计实例
+stimulus file	激励文件
+details	详情
+time scale	时间尺度
+model libraries	模型库
+add a new row	添加一行
+compile at source location	在源文件位置编译
+place route settings	布局布线设置
+build netlist path	构建网表路径
+sdf file path	SDF 文件路径
+ncvhdl library compilation manager	NCVHDL 库编译管理器
+reference tips	参考提示
+cmd file	命令文件
+cmd path	命令路径
+run display in session log	在会话日志中显示运行信息
+match group	等长组
+target net name	目标网络名
+target pin pair	目标引脚对
+nets attached	关联网络
+create pin pairs	创建引脚对
+first pin	第一个引脚
+second pin	第二个引脚
+netname	网络名称
+diff pair name	差分对名称
+selections	选中内容
+modify	修改
+auto setup	自动设置
+differential pair automatic setup	差分对自动设置
+all nets	全部网络
++ filter	正端过滤
+- filter	负端过滤

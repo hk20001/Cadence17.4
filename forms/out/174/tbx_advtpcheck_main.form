@@ -1,0 +1,160 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT  76 65
+HEADER "高级测试点检查"
+POPUP <ruleset_popup> "默认" "DEFAULT".
+POPUP <report_popup> "测试点" "testpoint_details", "元件高度" "component_details", "元件间距" "component_spacings".
+POPUP <run_drc_popup> "Testpoint to Component" "drc_tp2comp", "Testpoint to Testpoint" "drc_tp2tp", "两者" "drc_both", "清除标记"  "drc_clear_markers", "清除全部"  "drc_clear_all".
+POPUP <comp_boundary_popup>  "DFA_Bound" "DFA_BOUND", "Place_Bound" "PLACE_BOUND".
+POPUP <settings_popup> "保存" "save", "加载" "load".
+TILE
+
+GROUP "Testpoint to Component Check"
+GLOC 1 1
+GSIZE 37 24
+ENDGROUP
+TEXT "模式"
+FLOC 3 3
+ENDTEXT
+FIELD  tp2compFixedSpacingMode
+FLOC 5 5
+CHECKLIST "固定间距" "tp2comp"
+ENDFIELD
+FIELD tp2compFixedSpacingValue
+FLOC 23 5
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+FIELD  tp2compUseRulesetMode
+FLOC 5 7
+CHECKLIST "使用规则集" "tp2comp"
+ENDFIELD
+FIELD tp2compUseRulesetName
+FLOC  23 7
+ENUMSET 11 
+POP "ruleset_popup"
+ENDFIELD
+FIELD  tp2compMatchRulesetMode
+FLOC 5 9
+CHECKLIST "Match ruleset by size" "tp2comp"
+ENDFIELD
+TEXT "选项"
+FLOC 3 12
+ENDTEXT
+TEXT "元件边界"
+FLOC 5 14
+ENDTEXT
+FIELD tp2compUseBoundary 
+FLOC  23 14
+ENUMSET 11 
+POP "comp_boundary_popup"
+ENDFIELD
+TEXT "Ignore Designators"
+FLOC 5 16
+ENDTEXT
+FIELD tp2compIgnoreDesignators
+FLOC 23 16
+STRFILLIN 12 16
+ENDFIELD
+FIELD  tp2compDeriveHeightSymbolNDevice
+FLOC 5 18
+CHECKLIST "Derive height from symbol and device"
+ENDFIELD
+FIELD  tp2compCheckTestpointCenter
+FLOC 5 20
+CHECKLIST "检查测试点中心"
+ENDFIELD
+FIELD  tp2compGenerateRestrictionAreas
+FLOC 5 22 
+CHECKLIST "Generate restriction areas"
+ENDFIELD
+
+GROUP "Testpoint to Testpoint Check"
+GLOC 39 1
+GSIZE 37 16 
+ENDGROUP
+TEXT "模式"
+FLOC 41 3
+ENDTEXT
+FIELD  tp2tpFixedSpacingMode
+FLOC 42 5
+CHECKLIST "固定间距" "tp2tp"
+ENDFIELD
+FIELD tp2tpFixedSpacingValue 
+FLOC 61 5
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+TEXT ""
+TLOC 75 5
+ENDTEXT
+FIELD  tp2tpUseRulesetMode
+FLOC 42 7
+CHECKLIST "使用规则集" "tp2tp"
+ENDFIELD
+FIELD tp2tpUseRulesetName
+FLOC  61 7
+ENUMSET 11 
+POP "ruleset_popup"
+ENDFIELD
+FIELD  tp2tpMatchRulesetMode
+FLOC 42 9
+CHECKLIST "Match ruleset by size" "tp2tp"
+ENDFIELD
+TEXT "选项"
+FLOC 41 12
+ENDTEXT
+FIELD  tp2tpCheckTestpointCenter
+FLOC 42 14
+CHECKLIST "检查测试点中心"
+ENDFIELD
+
+GROUP "设置"
+GLOC 39 17
+GSIZE 37 8 
+ENDGROUP
+FIELD edit_ruleset
+FLOC 42 19 
+MENUBUTTON "规则" 10 2
+ENDFIELD
+FIELD report
+FLOC 54 19
+MENUBUTTON "报告" 10 2
+POP "report_popup"
+ENDFIELD
+FIELD display_control 
+FLOC  66 19 
+MENUBUTTON "显示" 10 2
+ENDFIELD
+
+TEXT ""
+TLOC 1 24
+ENDTEXT
+
+FIELD done
+FLOC 3 26
+MENUBUTTON "确定" 12 2
+ENDFIELD
+FIELD run_drc
+FLOC  20 26 
+MENUBUTTON "DRC" 15 2
+POP "run_drc_popup"
+ENDFIELD
+FIELD settings
+FLOC 40 26
+MENUBUTTON "设置" 15 2
+POP "settings_popup"
+ENDFIELD
+FIELD ptb_help
+FLOC 60 26
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 74 26
+MENUBUTTON "取消" 12 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

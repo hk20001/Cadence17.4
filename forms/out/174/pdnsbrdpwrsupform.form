@@ -1,0 +1,213 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2010                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 110 40
+    HEADER "External Power Supplier Management"
+
+    ACTIVEFIELD "Done"
+    DEFAULT Done
+
+    TILE
+
+    FIELD Done
+        FLOC 1 35
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 12 35
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+    FIELD Apply
+        FLOC 78 35
+        MENUBUTTON "应用" 10 3
+    ENDFIELD
+
+    FIELD Reset
+        FLOC 89 35
+        MENUBUTTON "重置" 10 3
+    ENDFIELD
+
+    FIELD Help
+        FLOC 100 35
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+
+    GROUP "Power Supplier List:"
+        GLOC 1 0
+        GSIZE 23 34
+    ENDGROUP
+
+    FIELD PwrSupNameList
+        FLOC 2 2
+        LIST "" 21 15
+    ENDFIELD
+
+    FIELD PwrSupNameAdd
+        FLOC 2 31
+        MENUBUTTON "添加" 10 3
+    ENDFIELD
+
+    FIELD PwrSupNameRemove
+        FLOC 13 31
+        MENUBUTTON "移除" 10 3
+    ENDFIELD
+
+    TEXT "Power Supplier Model:"
+        TLOC 25 1
+    ENDTEXT
+
+    POPUP <PwrSupModelPop>"""".
+    FIELD PwrSupModel
+        FLOC 42 1
+        ENUMSET 35
+        POP "PwrSupModelPop"
+    ENDTEXT
+
+    POPUP <PTMFPopup>"加载...""PTMFLoad","编辑...""PTMFEdit".
+    FIELD PwrSupModelPTMF
+      FLOC 80 1
+      MENUBUTTON "PTMF" 10 3
+      POP "PTMFPopup"
+    ENDFIELD
+
+    TABSET "one"
+    FLOC 25 3
+    TSSIZE 85 31
+
+    TAB "Supplier ==> Board"
+
+    POPUP <SupplierNetPopup>"""".
+    FIELD SupplierNet
+        TLOC 1 0
+        STRFILLIN 16 256
+        POP "SupplierNetPopup"
+    ENDTEXT
+
+    POPUP <SupplierCompPopup>"""".
+    FIELD SupplierComp
+        TLOC 22 0
+        STRFILLIN 11 256
+        POP "SupplierCompPopup"
+    ENDTEXT
+
+    POPUP <ConnectCompPopup>"""".
+    FIELD ConnectComp
+        TLOC 44 0
+        STRFILLIN 11 256
+        POP "ConnectCompPopup"
+    ENDTEXT
+
+    POPUP <ConnectNetPopup>"""".
+    FIELD ConnectNet
+        TLOC 60 0
+        STRFILLIN 15 256
+        POP "ConnectNetPopup"
+    ENDTEXT
+
+    POPUP <ConnGridPinPopup>"""".
+    POPUP <ConnGridHeadPopup>"""".
+    GRID ConnGrid
+    FLOC 1 2
+    FSIZE 82 26
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "ConnGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+
+    ENDTAB
+
+    TAB "元件端口"
+    POPUP <PortCompPopup>"""".
+    FIELD PortComp
+        TLOC 1 0
+        STRFILLIN 10 256
+        POP "PortCompPopup"
+    ENDTEXT
+
+    FIELD PortPowerPin
+        TLOC 16 0
+        STRFILLIN 8 256
+    ENDTEXT
+
+    POPUP <PortPowerNetPopup>"""".
+    FIELD PortPowerNet
+        TLOC 26 0
+        STRFILLIN 5 256
+        POP "PortPowerNetPopup"
+    ENDTEXT
+
+    FIELD PortGroundPin
+        TLOC 36 0
+        STRFILLIN 8 256
+    ENDTEXT
+
+    POPUP <PortGroundNetPopup>"""".
+    FIELD PortGroundNet
+        TLOC 46 0
+        STRFILLIN 5 256
+        POP "PortGroundNetPopup"
+    ENDTEXT
+
+    POPUP <PortVRMPopup>"""".
+    FIELD PortVRM
+        TLOC 56 0
+        STRFILLIN 10 256
+        POP "PortVRMPopup"
+    ENDTEXT
+
+    POPUP <PortPlotPopup>"*""*","是""Yes","否""No".
+    FIELD PortPlot
+        TLOC 71 0
+        STRFILLIN 7 256
+        POP "PortPlotPopup"
+    ENDTEXT
+        
+    POPUP <PortGridVRMPopup>"""".
+    POPUP <PortGridGroundPopup>"""".
+    POPUP <PortGridHeadPopup>"""".
+    GRID PortGrid
+    FLOC 1 2
+    FSIZE 82 26
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "PortGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+
+    ENDTAB
+    ENDTABSET
+    ENDTILE
+ENDFORM
+

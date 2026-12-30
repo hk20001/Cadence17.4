@@ -1,0 +1,184 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "极坐标网格布线"
+POPUP <class_name_popup>  "1" "1", "2" "2".
+POPUP <subclass_name_popup>  "1" "1", "2" "2".
+POPUP <angular_mode_popup>     "直线" "straight_line", "Small arc" "small_arc", "Big arc" "big_arc".
+POPUP <radial_mode_popup>    "直线" "straight_line", "Arc smart" "arc_smart", "Arc clockw" "arc_clockwise", "Arc count clockw" "arc_counter_clockwise".
+POPUP <diagonal_mode_popup>  "直线" "straight_line", "径向首个" "radial_first", "角度首个" "angular_first".
+POPUP <lock_mode_popup>   "直线" "line", "圆弧" "arc".
+POPUP <lock_angle_popup>   "关闭"  "0", "45" "45", "90" "90".
+POPUP <corner_mode_popup>  "最小"  "min", "固定" "fixed".
+POPUP <via_name_popup>  "via1"  "via1", "via2" "via2".
+POPUP <style_popup>  "图形线"  "lines", "点" "dots".
+TILE
+
+TEXT "常规"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+
+FIELD class_name
+FLOC 6 4
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "class_name_popup"
+ENDFIELD
+FIELD subcolor
+FLOC 3 6
+COLOR 2 1
+ENDFIELD
+FIELD subclass_name
+FLOC 6 6
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "subclass_name_popup"
+ENDFIELD
+TEXT "线宽"
+FLOC 3 9
+ENDTEXT
+
+FIELD line_width
+FLOC  10 9
+REALFILLIN 5 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "Add connect options (etch only)"
+FLOC 3 12
+ENDTEXT
+
+FIELD snap_connect_point
+FLOC 6 14
+CHECKLIST "吸附连接点"
+ENDFIELD
+
+TEXT "过孔"
+FLOC 6 16
+ENDTEXT
+
+FIELD via_name
+FLOC 9 16
+ENUMSET 13
+POP "via_name_popup"
+ENDFIELD
+
+TEXT "吸附选项"
+TLOC 1 20
+OPTIONS bold
+ENDTEXT
+
+FIELD snap_coarse_grid
+FLOC 3 22
+CHECKLIST "粗略"
+ENDFIELD
+FIELD toggle_coarse_grid
+FLOC 11 22
+MENUBUTTON "显示" 5 2
+ENDFIELD
+FIELD coarse_style
+FLOC 19 22
+ENUMSET 5
+POP "style_popup"
+ENDFIELD
+
+FIELD snap_fine_grid
+FLOC 3 24
+CHECKLIST "精细"
+ENDFIELD
+FIELD toggle_fine_grid
+FLOC 11 24
+MENUBUTTON "显示" 5 2
+ENDFIELD
+FIELD fine_style
+FLOC 19 24
+ENUMSET 5
+POP "style_popup"
+ENDFIELD
+
+FIELD snap_system_grid
+FLOC 3 26
+CHECKLIST "系统"
+ENDFIELD
+FIELD toggle_system_grid
+FLOC 11 26
+MENUBUTTON "显示" 5 2
+ENDFIELD
+
+TEXT "样式"
+TLOC 1 30
+OPTIONS bold
+ENDTEXT
+
+FIELD follow_contour
+FLOC 3 32
+CHECKLIST "Follow polar contour" "rs"  
+ENDFIELD
+
+TEXT "角度"
+FLOC 6 34
+ENDTEXT
+FIELD angular_mode
+FLOC 12 34
+ENUMSET 9
+POP "angular_mode_popup"
+ENDFIELD
+
+TEXT "径向"
+FLOC 6 36
+ENDTEXT
+FIELD radial_mode
+FLOC 12 36
+ENUMSET 9
+POP "radial_mode_popup"
+ENDFIELD
+
+TEXT "对角"
+FLOC 6 39
+ENDTEXT
+FIELD diagonal_mode
+FLOC 12 39
+ENUMSET 9
+POP "diagonal_mode_popup"
+ENDFIELD
+
+FIELD regular_style
+FLOC 3 42
+CHECKLIST "常规" "rs"  
+ENDFIELD
+
+TEXT "方向锁定"
+FLOC 6 44
+ENDTEXT
+FIELD lock_mode
+FLOC 12 44
+ENUMSET 4
+POP "lock_mode_popup"
+ENDFIELD
+FIELD lock_angle
+FLOC 19 44
+ENUMSET 4
+POP "lock_angle_popup"
+ENDFIELD
+
+TEXT
+FLOC 6 46
+INFO corner_label 7
+ENDTEXT
+FIELD corner_size
+FLOC  12 46
+REALFILLIN 4 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+FIELD corner_mode
+FLOC 19 46
+ENUMSET 4
+POP "corner_mode_popup"
+ENDFIELD
+
+ENDTILE
+ENDFORM

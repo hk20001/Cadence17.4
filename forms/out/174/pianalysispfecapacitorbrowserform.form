@@ -1,0 +1,73 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2013                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 180 60
+    HEADER "Power Feasibility Editor - Capacitor Browser"
+
+    ACTIVEFIELD SchematicComponents
+    DEFAULT OK
+
+    TILE
+
+    GROUP "电容元件库" "DecapInfoList"
+        GLOC 1 0
+        GSIZE 178 50
+    ENDGROUP
+
+    GRID DecapBrowserGrid 
+    FLOC 2 2
+    FSIZE 176 45
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 4 
+        OPTIONS 3D MULTI
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+
+    FIELD SchematicComponents
+        FLOC 2 47
+        MENUBUTTON "原理图元件..." 20 3
+    ENDFIELD
+
+    FIELD PhysicalDevices
+        FLOC 23 47
+        MENUBUTTON "物理器件..." 20 3
+    ENDFIELD
+
+     FIELD OK
+        FLOC 157 47
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+    
+    FIELD Cancel
+        FLOC 168 47
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+    
+    #FLEXMODE EdgeGravity
+   
+
+   ENDTILE
+ENDFORM
+

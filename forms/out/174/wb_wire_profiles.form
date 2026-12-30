@@ -1,0 +1,188 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 100 52
+HEADER "线配置编辑器"
+
+TILE
+
+POPUP <profile_popup>     """".
+POPUP <material_popup>    """".
+POPUP <dir_popup>         "Forward Bond""FORWARD", "Reverse Bond""REVERSE".
+POPUP <edit_popup>        "插入""INSERT", "移除""REMOVE".
+POPUP <libs_popup>        "浏览...""BROWSE".
+
+GROUP " Profiles in Use / Available "
+GLOC 1 1
+GSIZE 98 7
+ENDGROUP
+
+TEXT "当前配置: "
+TLOC 3 3
+ENDTEXT
+
+FIELD active_profile
+FLOC 16 3
+ENUMSET 39
+POP "profile_popup"
+ENDFIELD
+
+FIELD add_profile
+FLOC 59 3
+MENUBUTTON "添加" 9 2
+ENDFIELD
+
+FIELD copy_profile
+FLOC 69 3
+MENUBUTTON "复制" 9 2
+ENDFIELD
+
+FIELD del_profile
+FLOC 79 3
+MENUBUTTON "删除" 9 2
+ENDFIELD
+
+FIELD rename_profile
+FLOC 89 3
+MENUBUTTON "重命名" 9 2
+ENDFIELD
+
+TEXT "主项定义: "
+TLOC 3 5
+ENDTEXT
+
+FIELD tech_file
+FLOC 16 5
+ENUMSET 39
+POP "libs_popup"
+ENDFIELD
+
+FIELD tech_save
+FLOC 59 5
+MENUBUTTON "保存..." 12 2
+ENDFIELD
+
+FIELD purge
+FLOC 73 5
+MENUBUTTON "清理未用项配置" 25 2
+ENDFIELD
+
+GROUP " 定义 "
+GLOC 1 8
+GSIZE 98 36
+ENDGROUP
+
+TEXT "方向:"
+TLOC 3 10
+ENDTEXT
+FIELD direction
+FLOC 11 10
+ENUMSET 12
+POP "dir_popup"
+ENDFIELD
+
+TEXT "材料:"
+TLOC 29 10
+ENDTEXT
+FIELD material
+FLOC 36 10
+ENUMSET 12
+POP "material_popup"
+ENDFIELD
+
+TEXT "直径:"
+TLOC 53 10
+ENDTEXT
+FIELD diameter
+FLOC 61 10
+STRFILLIN 12 255
+ENDFIELD
+
+FIELD refresh_profile
+FLOC 79 10
+MENUBUTTON "Refresh from Master" 18 2
+ENDFIELD
+
+GRID grid
+FLOC 3 12
+FSIZE 0 0
+OPTIONS HLINES VLINES CONTENTSIZE STRETCHLAST
+POP "edit_popup"
+GHEAD SIDE
+OPTIONS 3D
+HEADSIZE 10
+POP "edit_popup"
+ENDGHEAD
+GHEAD TOP
+OPTIONS 3D
+HEADSIZE 2
+POP "edit_popup"
+ENDGHEAD
+ENDGRID
+
+GROUP " 示例 "
+GLOC 1 45
+GSIZE 98 20
+ENDGROUP
+
+TEXT "Sample Start Height:"
+TLOC 3 47
+ENDTEXT
+FIELD drawing_height
+FLOC 18 47
+STRFILLIN 15 25
+ENDFIELD
+
+TEXT "Sample Length:"
+TLOC 3 49
+ENDTEXT
+FIELD drawing_length
+FLOC 18 49
+STRFILLIN 15 25
+ENDFIELD
+
+FIELD drawing_top_view
+FLOC 3 51
+CHECKLIST "顶视图"
+ENDFIELD
+
+TEXT "Profile Certified By:"
+TLOC 55 49
+INFO vendor_certified 20
+ENDTEXT
+
+FIELD vendor
+THUMBNAIL "wbProfileKNSLogo.bmp"
+FLOC 70 48
+FSIZE 27 4
+OPTIONS stretch
+ENDFIELD
+
+FIELD drawing
+THUMBNAIL
+FLOC 3 53
+FSIZE 94 11
+ENDFIELD
+
+FIELD done
+FLOC 1 66
+MENUBUTTON "确定" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 12 66
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD apply
+FLOC 25 66
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 90 66
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

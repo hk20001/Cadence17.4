@@ -1,0 +1,38 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "重命名焊盘栈"
+
+TILE
+
+POPUP <pad_name_popup> "" "".
+
+TEXT "现有焊盘栈:"
+TLOC 1 1
+ENDTEXT
+
+FIELD old_pad_name
+FLOC 2 3
+ENUMSET 0
+POP "pad_name_popup"
+ENDFIELD
+
+TEXT "新名称:"
+TLOC 1 5
+ENDTEXT
+
+FIELD new_pad_name
+FLOC 2 7
+STRFILLIN 0 35
+ENDFIELD
+
+FIELD rename
+FLOC 1 10
+MENUBUTTON "重命名焊盘栈" 25 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

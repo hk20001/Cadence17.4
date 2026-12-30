@@ -1,0 +1,101 @@
+# PTB 2 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT  82 65
+HEADER "Trace Teardrop"
+POPUP <run_popup>    "DRC检查" "drc_check", "生成走线圆角" "generate_fillets" .
+POPUP <clear_popup>  "清除标记" "clear_markers", "Delete all Fillets" "delete_fillets" .
+TILE
+GROUP "参数"
+GLOC 1 1
+GSIZE 37 10
+ENDGROUP
+TEXT "最小宽度(A)"
+TLOC 3 2
+ENDTEXT
+FIELD "min_width"
+FLOC 23 2
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+TEXT "重叠(B)"
+TLOC 3 5
+ENDTEXT
+FIELD "mask_overlap"
+FLOC 23 5
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+FIELD create_standard_teardrops
+FLOC 3 8
+CHECKLIST "创建标准泪滴" 
+ENDFIELD
+GROUP "状态"
+GLOC 1 11
+GSIZE 37 10
+ENDGROUP
+TEXT "泪滴"
+TLOC 14 12
+ENDTEXT
+TEXT "DRC"
+TLOC 24 12
+ENDTEXT
+TEXT "顶部"
+TLOC 3 14
+ENDTEXT
+TEXT
+FLOC 14 14
+INFO teardrop_count_top 5
+ENDTEXT
+TEXT
+HELPTIP <body>Numbers only apply to DRC which do not satisfy min width/overlap settings.</body>
+FLOC 24 14
+INFO drc_count_top 5
+ENDTEXT
+TEXT "底部"
+TLOC 3 16
+ENDTEXT
+TEXT
+FLOC 14 16
+INFO teardrop_count_bottom 5
+ENDTEXT
+TEXT
+HELPTIP <body>Numbers only apply to DRC which do not satisfy min width/overlap settings.</body>
+FLOC 24 16
+INFO drc_count_bottom 5
+ENDTEXT
+GROUP "示意图"
+GLOC 39 1
+GSIZE 39 20
+ENDGROUP
+FIELD info_image
+THUMBNAIL tbx_teardrop
+FLOC 40 2
+FSIZE 37 19
+ENDFIELD
+FIELD done
+FLOC  3 26 
+MENUBUTTON "关闭" 10 2
+ENDFIELD
+FIELD run
+FLOC  18 26 
+MENUBUTTON "运行" 10 2
+ENDFIELD
+FIELD clear
+FLOC  33 26 
+MENUBUTTON "清除" 10 2
+POP clear_popup
+ENDFIELD
+FIELD cancel
+FLOC  48 26
+MENUBUTTON "取消" 10 2
+ENDFIELD
+FIELD ptb_help
+FLOC  63 26
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

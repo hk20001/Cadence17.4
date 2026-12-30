@@ -1,0 +1,110 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 41 65
+HEADER "测试准备同步"
+POPUP <tag_type_popup> "位号"  "refdes".
+POPUP <probe_format_popup> "使用位号"  "use_refdes", "位号前缀"  "refdes_prefix",  "位号后缀"  "refdes_suffix".
+POPUP <probe_side_popup>   "符号侧面"   "symbol_side",  "Match testprep param"  "match_testprep_param" .
+POPUP <sync_mode_popup>   "默认" "default", "强制" "force".
+TILE
+GROUP "标签元件"
+GLOC 1 1
+GSIZE 38 7
+ENDGROUP
+TEXT "属性"
+TLOC 4 3
+ENDTEXT
+FIELD tag_mhelp
+FLOC 36 3
+MENUBUTTON "?" 3 2
+ENDFIELD
+FIELD tag_type
+FLOC  18 3
+STRFILLIN 16 31
+POP tag_type_popup 
+ENDFIELD
+TEXT "值"
+TLOC 4 5
+ENDTEXT
+FIELD tag_value
+FLOC  18 5
+STRFILLIN 16 31
+ENDFIELD
+
+GROUP "探针编号"
+GLOC 1 8
+GSIZE 38 8
+ENDGROUP
+TEXT "格式"
+TLOC 4 10
+ENDTEXT
+FIELD probe_format
+FLOC  18 10
+ENUMSET 16
+POP probe_format_popup 
+ENDFIELD
+FIELD probe_format_mhelp
+FLOC 36 10
+MENUBUTTON "?" 3 2
+ENDFIELD
+TEXT "Prefix/Suffix"
+TLOC 4 12
+ENDTEXT
+FIELD probe_format_ext
+FLOC  18 12
+STRFILLIN 16 31
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 16
+GSIZE 38 14
+ENDGROUP
+TEXT "模式"
+TLOC 4 18
+ENDTEXT
+FIELD sync_mode
+FLOC  18 18
+ENUMSET 16
+POP sync_mode_popup 
+ENDFIELD
+FIELD sync_mode_mhelp
+FLOC 36 18
+MENUBUTTON "?" 3 2 
+ENDFIELD
+FIELD tht_use_symbol_side
+FLOC 4 21
+CHECKLIST "THT use symbol side" 
+ENDFIELD
+FIELD tht_use_symbol_mhelp
+FLOC 36 21
+MENUBUTTON "?" 3 2 
+ENDFIELD
+FIELD delete_other_testpoints 
+FLOC 4 24
+CHECKLIST "Delete all other testpoints" 
+ENDFIELD
+TEXT "测试准备"
+TLOC 4 27
+ENDTEXT
+FIELD testprep_param
+FLOC 18 27 
+MENUBUTTON "参数..." 18 2
+ENDFIELD
+
+FIELD done
+FLOC 2 33
+MENUBUTTON "确定" 10 2
+ENDFIELD
+FIELD run
+FLOC 14 33
+MENUBUTTON "运行" 12 2
+ENDFIELD
+FIELD ptb_help
+FLOC 30 33
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

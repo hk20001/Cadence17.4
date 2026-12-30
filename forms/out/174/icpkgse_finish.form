@@ -1,0 +1,81 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 45 36
+HEADER "ICPKGSE Final Verification"
+
+TILE
+
+TEXT "The component and symbol information has been updated as per your changes. Verify the results in the main window. If they are not to your satisfaction, use the Back button to make further changes." 
+TLOC 2 2
+FSIZE 41 6
+ENDTEXT
+
+TEXT "When finished, it is recommended that you run some cleanup commands on your design as shown below. You may turn off any of these checks if you do not want them performed."
+TLOC 2 8
+FSIZE 41 8
+ENDTEXT
+
+TEXT "To see the log file for your editing session up to this point, press the View Log button."
+TLOC 2 15
+FSIZE 41 4
+ENDTEXT
+
+GROUP "清理选项"
+GLOC 2 19
+GSIZE 42 14
+ENDGROUP
+
+FIELD show_rats
+FLOC  4 22
+CHECKLIST "Display all rats after exiting"
+ENDFIELD
+
+FIELD batch_drc
+FLOC  4 24
+CHECKLIST "运行批量 DRC检查"
+ENDFIELD
+
+FIELD derive_conn
+FLOC  4 26
+CHECKLIST "运行推导连接关系"
+ENDFIELD
+
+FIELD purge_nets
+FLOC  4 28
+CHECKLIST "运行清理未用项网络"
+ENDFIELD
+
+FIELD purge_drivers
+FLOC  4 30
+CHECKLIST "Run purge unplaced drivers"
+ENDFIELD
+
+FIELD view_log
+FLOC 2 36
+MENUBUTTON "查看日志" 10 3
+ENDFIELD
+
+FIELD back
+FLOC 2 39
+MENUBUTTON "<上步" 10 3
+ENDFIELD
+
+FIELD done
+FLOC 13 39
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 34 39
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 34 36
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

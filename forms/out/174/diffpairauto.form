@@ -1,0 +1,66 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 34 20
+HEADER "自动差分对生成器"
+
+DEFAULT generate
+
+TILE
+TEXT "DiffPair name prefix (optional):"
+TLOC 2 3
+ENDTEXT
+
+FIELD prefix
+FLOC 24 3
+STRFILLIN 7 7
+ENDFIELD
+
+GROUP "Net name suffix for"
+FLOC 2 5
+FSIZE 35 7
+ENDGROUP
+
+TEXT "+ polarity:"
+TLOC 8 7
+ENDTEXT
+
+FIELD net1
+FLOC 20 7
+STRFILLIN 7 5
+ENDFIELD
+
+TEXT "- polarity:"
+TLOC 8 9
+ENDTEXT
+
+FIELD net2
+FLOC 20 9
+STRFILLIN 7 5
+ENDFIELD
+
+TEXT "Use of bus bit syntax <n> is handled when forming diffpairs. For example, nets of two busses DATA_P<n> and DATA_N<n> can be formed into a diffpair with a name DP_DATAn by prefix=DP, + polarity=_P and - polarity=_N where <n> is the bit number."
+TLOC 2 13
+FSIZE 35 23
+#OPTIONS border
+ENDTEXT
+
+
+FIELD generate
+FLOC 2 34
+MENUBUTTON "生成" 12 3
+ENDFIELD
+
+FIELD cancel
+FLOC 16 34
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 26 34
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

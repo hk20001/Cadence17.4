@@ -1,0 +1,75 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 63 32
+    HEADER "EMC Power/GND Planes"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+
+    POPUP <PowerGndPlaneList> "地""GROUND","电源""POWER","其他""OTHER"
+    
+    GROUP ""
+        GLOC 1 0
+        GSIZE 62 28
+    ENDGROUP
+
+    GRID PowerGndPlaneGrid
+    FLOC 2 2
+    FSIZE 60 26
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD    
+    ENDGRID 
+
+    FIELD Done
+        FLOC 3 29
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Cancel
+        FLOC 21 29
+        MENUBUTTON "取消" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 45 29
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+
+
+

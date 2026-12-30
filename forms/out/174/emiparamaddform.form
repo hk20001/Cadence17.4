@@ -1,0 +1,92 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 75 8
+    HEADER "EMC添加规则参数"
+
+    ACTIVEFIELD "Add"  
+    DEFAULT Add       
+
+    TILE   
+
+    POPUP <NewParamTypeList>"字符串""String","字符串列表""String List","数字""Numeric","数字列表""Numeric List".
+
+    
+    GROUP "新增规则参数"
+        GLOC 1 0
+        GSIZE 74 11
+    ENDGROUP
+    
+    TEXT "参数名称"
+        TLOC 2 2
+        TGROUP "New Rule Parameter"
+    ENDTEXT
+    
+    FIELD ParameterName
+        FLOC 2 4
+        STRFILLIN 48 128
+        FGROUP "New Rule Parameter"
+    ENDFIELD   
+
+    TEXT "参数类型"
+        TLOC 54 2
+        TGROUP "New Rule Parameter"
+    ENDTEXT
+    
+    FIELD ParameterType
+        FLOC 54 4
+        ENUMSET 15 
+        FGROUP "New Rule Parameter"
+        POP "NewParamTypeList"
+    ENDFIELD   
+
+    TEXT "参数值"
+        TLOC 2 6
+        TGROUP "New Rule Parameter"
+    ENDTEXT
+    
+    FIELD ParameterValue
+        FLOC 2 8
+        STRFILLIN 70 256
+        FGROUP "New Rule Parameter"
+    ENDFIELD   
+
+    FIELD Add
+        FLOC 3 12
+        MENUBUTTON "添加" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Cancel
+        FLOC 21 12
+        MENUBUTTON "取消" 15 3
+        FGROUP ""
+    ENDFIELD        
+
+    FIELD Help
+        FLOC 59 12
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM

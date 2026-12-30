@@ -1,0 +1,241 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 54 40
+HEADER "Via (Semi Circular Pad)"
+
+POPUP <rotate>"0""0.000","45""45.000","90""90.000".
+POPUP <bsclass>"dummy""dummy".
+POPUP <esclass>"dummy""dummy".
+
+TILE
+
+GROUP "层定义"
+GLOC 1 0
+GSIZE 26 11
+ENDGROUP
+
+TEXT "起始层:"
+TLOC 2 2
+TGROUP "Layer Definition"
+ENDTEXT
+
+FIELD bLayer
+FLOC 2 4
+FGROUP "Layer Definition"
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "bsclass"
+ENDFIELD
+
+FIELD blayervar
+FLOC 23 4
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "结束层:"
+TLOC 2 6
+TGROUP "Layer Definition"
+ENDTEXT
+
+FIELD eLayer
+FLOC 2 8
+FGROUP "Layer Definition"
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "esclass"
+ENDFIELD
+
+FIELD elayervar
+FLOC 23 8
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "引脚逻辑"
+GLOC 1 11
+GSIZE 26 11
+ENDGROUP
+
+TEXT "引脚1网络:"
+TLOC 2 13
+TGROUP "Pin Logics"
+ENDTEXT
+
+TEXT
+TLOC 2 15
+TGROUP "Pin Logics"
+INFO pin1netname 19
+ENDTEXT
+
+FIELD pin1netname_list
+FLOC 23 15
+FGROUP "Pin Logics"
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "引脚2网络:"
+TLOC 2 17
+TGROUP "Pin Logics"
+ENDTEXT
+
+TEXT
+TLOC 2 19
+TGROUP "Pin Logics"
+INFO pin2netname 19
+ENDTEXT
+
+FIELD pin2netname_list
+FLOC 23 19
+FGROUP "Pin Logics"
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "示意图"
+GLOC 28 0
+GSIZE 26 22
+ENDGROUP
+
+FIELD graphic
+THUMBNAIL rfpcbviascp.bmp
+FLOC 29 3
+FSIZE 24 17
+ENDFIELD
+
+GROUP "顶层焊盘尺寸"
+GLOC 1 22
+GSIZE 26 7
+ENDGROUP
+
+TEXT "焊盘直径(D1):"
+TLOC 2 24
+TGROUP "Pad Dimensions"
+ENDTEXT
+
+FIELD dpad1var
+FLOC 16 24
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD Dpad1
+FLOC 2 26
+FGROUP "Pad Dimensions"
+REALFILLIN 10 128
+DECIMAL 4
+ENDFIELD
+
+TEXT "微米"
+TLOC 14 26
+TGROUP "Pad Dimensions"
+INFO Dpad1units
+ENDTEXT
+
+GROUP "底层焊盘尺寸"
+GLOC 28 22
+GSIZE 26 7
+ENDGROUP
+
+TEXT "焊盘直径(D2):"
+TLOC 29 24
+TGROUP "Pad Dimensions"
+ENDTEXT
+
+FIELD dpad2var
+FLOC 43 24
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD Dpad2
+FLOC 29 26
+FGROUP "Pad Dimensions"
+REALFILLIN 10 128
+DECIMAL 4
+ENDFIELD
+
+TEXT "微米"
+TLOC 41 26
+TGROUP "Pad Dimensions"
+INFO Dpad2units
+ENDTEXT
+
+GROUP "钻孔直径"
+GLOC 1 29
+GSIZE 26 5
+ENDGROUP
+
+TEXT "D:"
+TLOC 2 31
+TGROUP "Drill Hole Diameter"
+ENDTEXT
+
+FIELD Dhole
+FLOC 4 31
+FGROUP "Drill Hole Diameter"
+REALFILLIN 8 128
+DECIMAL 4
+ENDFIELD
+
+TEXT "微米"
+TLOC 14 31
+TGROUP "Drill Hole Diameter"
+INFO Dholeunits
+ENDTEXT
+
+FIELD dholevar
+FLOC 23 31
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "焊盘角度"
+GLOC 28 29
+GSIZE 26 5
+ENDGROUP
+
+TEXT "角度:"
+TLOC 29 31
+ENDTEXT
+
+FIELD sangle
+FLOC 35 31
+REALFILLIN 7 128
+DECIMAL 4
+ENDFIELD
+
+TEXT "度"
+TLOC 44 31
+INFO angleunits
+ENDTEXT
+
+FIELD danglevar
+FLOC 50 31
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD newtrace
+FLOC 1 35
+CHECKLIST "新走线"
+ENDFIELD
+
+TEXT "锁定旋转:"
+TLOC 29 35
+ENDTEXT
+
+FIELD angle
+FLOC 41 35
+REALFILLIN 8 8
+POP "rotate"
+DECIMAL 3
+ENDFIELD
+
+FIELD Done
+FLOC 1 38
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 45 38
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

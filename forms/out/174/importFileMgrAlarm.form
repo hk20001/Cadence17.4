@@ -1,0 +1,65 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 60 40
+HEADER "Import File Alarm "
+
+TILE
+
+TEXT "New CAD Data Available:" alarm_note_label
+TLOC 1 1
+ENDTEXT
+
+FIELD alarm_note
+FLOC 1 3
+STRFILLIN 40 1024
+FSIZE 58 16
+ENDFIELD
+
+TEXT "Reminder time interval: " alarm_hour_label
+TLOC 1 20
+ENDTEXT
+
+TEXT "分钟" alarm_hour_unit
+TLOC 29 20
+ENDTEXT
+
+FIELD alarm_interval_hours
+FLOC 17 20
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD alarm_reminder 
+FLOC 1 24
+MENUBUTTON "Remind Later" 12 3
+ENDFIELD
+
+FIELD alarm_disable 
+FLOC 14 24
+MENUBUTTON "Disable Alarm" 12 3
+ENDFIELD
+
+FIELD alarm_launch 
+FLOC 27 24
+MENUBUTTON "启动管理器" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 50 24
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+FLEXMODE edgegravity
+FLEX alarm_note        0   0   1 1
+FLEX alarm_note_label 0   0   0 0
+FLEX alarm_hour_label 0   1   0 0
+FLEX alarm_hour_unit  0   1   0 0
+FLEX alarm_reminder  0   1   0 0
+FLEX alarm_disable   0   1   0 0
+FLEX alarm_launch    0   1   0 0
+
+
+ENDTILE
+
+ENDFORM
+

@@ -1,0 +1,65 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 46 35
+HEADER "后处理"
+POPUP <tree_popup>      "信息" "show_info","编辑任务" "edit_task", "插入任务" "insert_task", "追加任务" "append_task","删除任务" "delete_task", "设置..."  "app_setup" .
+POPUP <job_name_popup>  "默认" "default", "2" "2".
+
+TILE
+TEXT "作业:"
+TLOC 2 1
+ENDTEXT
+FIELD job_name
+FLOC 9 1
+ENUMSET 12
+POP "job_name_popup"
+ENDFIELD
+FIELD add_new_job
+FLOC 25 1
+MENUBUTTON "添加新增" 8  2
+ENDFIELD
+FIELD delete_job
+FLOC 35 1
+MENUBUTTON "删除" 8  2
+ENDFIELD
+FIELD job_tree
+FLOC 2 4
+TREEVIEW  0 0
+POP "tree_popup"
+ENDFIELD
+TEXT ""
+TLOC 2 38
+ENDTEXT
+FIELD all_on
+FLOC 4 40
+MENUBUTTON "全选" 8  2
+ENDFIELD
+FIELD all_off
+FLOC 14 40
+MENUBUTTON "全不选" 8  2
+ENDFIELD
+FIELD save_config
+FLOC 24 40
+MENUBUTTON "保存" 8  2
+ENDFIELD
+FIELD load_config
+FLOC 34 40
+MENUBUTTON "加载" 8  2
+ENDFIELD
+
+FIELD run
+FLOC 4 44
+MENUBUTTON "运行" 10  2
+ENDFIELD
+FIELD done
+FLOC 19 44
+MENUBUTTON "关闭" 10  2
+ENDFIELD
+FIELD ptb_help
+FLOC 34  44
+MENUBUTTON "帮助" 10  2
+ENDFIELD
+ENDTILE
+ENDFORM

@@ -1,0 +1,339 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 73 30
+HEADER "分析波形生成器"
+
+
+POPUP <RefStimPOP>"脉冲""Pulse".
+
+POPUP <CasePOP>"case1""case1".
+
+POPUP <StimPOP>"脉冲""Pulse","上升""Rise","下降""Fall","Rise/Fall""RiseFall",\
+"InvPulse""InvPulse".
+
+POPUP <NetSelectionPOP> "All Selected Nets" "All Selected Nets", "仅高亮网络" "Highlighted Net Only".
+
+POPUP <DriverSelectionPOP> "Fastest Driver Each Net" "Fastest Driver Each Net", "Hilighted Driver Only" "Hilighted Driver Only", "All Xnet Drivers" "All Xnet Drivers".
+
+POPUP <NetNeighborSelectionPOP> "All Neighbors Simultaneously" "All Neighbors Simultaneously", "Fastest Neighbor" "Fastest Neighbor", "All TWGroups" "All TWGroups".
+
+POPUP <DriverNeighborSelectionPOP> "Fastest Driver Each Neighbor" "Fastest Driver Each Neighbor".
+
+POPUP <OddEvenPOP>"奇数""Odd","偶数""Even","奇/偶""Odd/Even".
+
+
+
+
+
+TILE
+
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 72 34
+
+TAB "反射"
+
+GROUP ""
+GLOC 2 2
+GSIZE 69 5
+ENDGROUP
+
+TEXT "激励:"
+TLOC 4 4
+ENDTEXT
+
+FIELD ReflectionStimulus
+FLOC 27 4
+ENUMSET 25
+POP "RefStimPOP"
+#FGROUP "Primary Net"
+ENDFIELD
+
+FIELD AssignStimulus
+FLOC 57 4
+MENUBUTTON "分配..." 10 3
+ENDFIELD
+
+GROUP "快/典型/慢模式"
+GLOC 2 8
+GSIZE 69 4
+ENDGROUP
+
+FIELD ReflectionFast
+FLOC 3 10
+CHECKLIST "快速"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD ReflectionTypical
+FLOC 16 10
+CHECKLIST "典型"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD ReflectionSlow
+FLOC 29 10
+CHECKLIST "慢速"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD ReflectionFastSlow
+FLOC 42 10
+CHECKLIST "快/慢"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD ReflectionSlowFast
+FLOC 55 10
+CHECKLIST "慢/快"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+GROUP "主网络"
+GLOC 2 13
+GSIZE 69 8
+ENDGROUP
+
+
+TEXT "网络选择:"
+TLOC 3 15
+TGROUP "Primary Net"
+ENDTEXT
+
+FIELD ReflectionNetSelection
+FLOC 27 15
+ENUMSET 25
+POP "NetSelectionPOP"
+FGROUP "Primary Net"
+ENDFIELD
+
+
+
+TEXT "驱动器选择:"
+TLOC 3 18
+TGROUP "Primary Net"
+ENDTEXT
+
+
+FIELD ReflectionDriverSelection
+FLOC 27 18
+ENUMSET 25
+POP "DriverSelectionPOP"
+FGROUP "Primary Net"
+ENDFIELD
+
+
+
+FIELD ReflectionSaveCircuits
+FLOC 3 22
+CHECKLIST "保存电路文件"
+ENDFIELD
+
+FIELD ReflectionCreateWaveForms
+FLOC 26 24
+MENUBUTTON "创建波形" 20 3
+ENDFIELD
+
+
+ENDTAB
+
+TAB "串扰"
+
+TEXT "激励:"
+TLOC 2 5
+ENDTEXT
+
+TEXT "网络选择:"
+TLOC 2 14
+TGROUP "Victim"
+ENDTEXT
+
+TEXT "驱动器选择:"
+TLOC 2 16
+TGROUP "Victim"
+ENDTEXT
+
+TEXT "切换模式:"
+TLOC 2 20
+TGROUP "Aggressor"
+ENDTEXT
+
+TEXT "网络选择:"
+TLOC 2 22
+TGROUP "Aggressor"
+ENDTEXT
+
+TEXT "驱动器选择:"
+TLOC 2 24
+TGROUP "Aggressor"
+ENDTEXT
+
+GROUP "工况选择" "CrosstalkCaseSelection"
+GLOC 1 0
+GSIZE 69 4
+ENDGROUP
+
+TEXT
+TLOC 2 2
+INFO CrosstalkCurrentCaseLabel 14
+TGROUP "CrossTalkCaseSelection"
+ENDTEXT
+
+FIELD CrosstalkCurrentCase
+FLOC 16 2
+ENUMSET 50 
+POP "CasePOP"
+FGROUP "CrossTalkCaseSelection"
+ENDFIELD
+
+FIELD CrosstalkStimulus
+FLOC 26 5
+ENUMSET 25
+POP "StimPOP"
+FGROUP "Victim"
+ENDFIELD
+
+FIELD CrosstalkNetSelection
+FLOC 26 14
+ENUMSET 25
+POP "NetSelectionPOP"
+FGROUP "Victim"
+ENDFIELD
+
+FIELD CrosstalkDriverSelection
+FLOC 26 16
+ENUMSET 25
+POP "DriverSelectionPOP"
+FGROUP "Victim"
+ENDFIELD
+
+FIELD CrosstalkNeighborNetSelection
+FLOC 26 22
+ENUMSET 35
+POP "NetNeighborSelectionPOP"
+FGROUP "Aggressor"
+ENDFIELD
+
+FIELD CrosstalkNeighborDriverSelection
+FLOC 26 24
+ENUMSET 35
+POP "DriverNeighborSelectionPOP"
+FGROUP "Aggressor"
+ENDFIELD
+
+FIELD CrosstalkFast
+FLOC 2 10
+CHECKLIST "快速"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD CrosstalkTypical
+FLOC 15 10
+CHECKLIST "典型"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD CrosstalkSlow
+FLOC 28 10
+CHECKLIST "慢速"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD CrosstalkFastSlow
+FLOC 41 10
+CHECKLIST "快/慢"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD CrosstalkSlowFast
+FLOC 54 10
+CHECKLIST "慢/快"
+FGROUP "Fast/Typical/Slow Mode"
+ENDFIELD
+
+FIELD CrosstalkOddEven
+FLOC 26 20
+ENUMSET 12
+POP "OddEvenPOP"
+FGROUP "Aggressor"
+ENDFIELD
+
+FIELD CrosstalkSaveCircuits
+FLOC 2 27
+CHECKLIST "保存电路文件"
+ENDFIELD
+
+FIELD CrosstalkTimingWindows
+FLOC 25 27
+CHECKLIST "使用时序窗口"
+ENDFIELD
+
+FIELD CrosstalkCreateWaveForms
+FLOC 26 29
+MENUBUTTON "创建波形" 20 3
+ENDFIELD
+
+GROUP ""
+GLOC 1 3
+GSIZE 69 5
+ENDGROUP
+
+GROUP "快/典型/慢模式"
+GLOC 1 8
+GSIZE 69 4
+ENDGROUP
+
+GROUP "受扰网络"
+GLOC 1 12
+GSIZE 69 6
+ENDGROUP
+
+GROUP "干扰源"
+GLOC 1 18
+GSIZE 69 8
+ENDGROUP
+
+ENDTAB
+ENDTABSET
+
+FIELD Simulations
+FLOC 2 36
+LIST "" 70 7
+OPTIONS multiselect
+ENDFIELD
+
+FIELD ViewWaveForm
+FLOC 10 51
+MENUBUTTON "View Selected Waveform(s)" 20 3
+ENDFIELD
+
+FIELD ViewAllWaveForm
+FLOC 40 51
+MENUBUTTON "View All Waveforms" 20 3
+ENDFIELD
+
+FIELD OK
+FLOC 3 55
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 19 55
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD SimulationPrefs
+FLOC 35 55
+MENUBUTTON "首选项..." 20 3
+ENDFIELD
+
+FIELD help
+FLOC 62 55
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

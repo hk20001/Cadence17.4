@@ -1,0 +1,85 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 34 13
+HEADER "Anti Tamper Mesh PCB"
+POPUP <etch_layer_popup> "1"  "1", "2" "2".
+POPUP <origin_popup> "左下"  "lower_left",  "右下"  "lower_right", "左上"  "upper_left", "右上"  "upper_right".
+TILE
+GROUP "参数"
+GLOC 1 1 
+GSIZE 33  30
+ENDGROUP
+TEXT "层"
+FLOC 5 3
+ENDTEXT
+FIELD etch_layer
+FLOC 18 3
+ENUMSET 13
+POP etch_layer_popup
+ENDFIELD
+TEXT "信号"
+FLOC 5 5
+ENDTEXT
+FIELD  signal_cnt
+FLOC 18 5
+INTFILLIN 11 5
+MIN 0
+ENDFIELD
+TEXT "线宽"
+FLOC 5 7
+ENDTEXT
+FIELD line_width
+HELPTIP <body>Specifes line width for trace mesh.</body>
+FLOC 18 7
+REALFILLIN 11 9
+MIN 0.0
+ENDFIELD
+TEXT "线间隙"
+FLOC 5 9
+ENDTEXT
+FIELD line_gap
+HELPTIP <body>Specifes gap between the trace segments in the mesh.</body>
+FLOC 18 9
+REALFILLIN 11 9
+MIN 0.0
+ENDFIELD
+TEXT "净距"
+FLOC 5 11
+ENDTEXT
+FIELD etch_clearance
+HELPTIP <body>Parameter will be used by command RMB - Clear by etch to disable
+HELPTIP cells in order to avoid spacing DRC to surrounding etch objects. Clearance 
+HELPTIP will be added to all etch objects. Overlapping cells will be disabled/cleared accordingly.</body>
+FLOC 18 11
+REALFILLIN 11 9
+MIN 0.0
+ENDFIELD
+TEXT "原点"
+FLOC 5 13
+ENDTEXT
+FIELD origin
+FLOC 18 13
+ENUMSET 13
+POP origin_popup
+ENDFIELD
+TEXT "随机性"
+FLOC 5 15
+ENDTEXT
+FIELD  random_percent
+FLOC 18 15
+INTFILLIN 11 5
+MIN 0
+MAX 100
+ENDFIELD
+TEXT "%"
+FLOC 29 15
+ENDTEXT
+FIELD calculate_mesh
+FLOC  17 20 
+MENUBUTTON "计算网格" 18 2
+ENDFIELD
+ENDTILE
+ENDFORM

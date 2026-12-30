@@ -1,0 +1,189 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 59 43
+HEADER "S-Parameter Generation"
+
+POPUP <FreqSweepTypePOP>"placeholder""0".
+
+TILE
+
+TEXT "起始频率"
+TLOC 3 1 
+ENDTEXT
+
+FIELD SPFDStartFreq
+FLOC 35 1 
+STRFILLIN 20 20
+ENDFIELD
+
+TEXT "结束频率"
+TLOC 3 3
+ENDTEXT
+
+FIELD SPFDEndFreq
+FLOC 35 3
+STRFILLIN 20 20
+ENDFIELD
+
+TEXT "频率点数量"
+TLOC 3 5
+ENDTEXT
+
+FIELD SPFDFreqPointsNo
+FLOC 35 5
+STRFILLIN 20 20
+ENDFIELD
+
+TEXT "Step Size"
+TLOC 3 7
+ENDTEXT
+
+FIELD SPFDStepSize
+FLOC 35 7
+STRFILLIN 20 20
+ENDFIELD
+
+TEXT "频率扫描类型"
+TLOC 3 9
+ENDTEXT
+
+FIELD SPFDFreqSweepType
+FLOC 35 9
+STRFILLIN 17 20
+POP "FreqSweepTypePOP"
+ENDFIELD
+
+TEXT "参考阻抗"
+TLOC 3 11
+ENDTEXT
+
+FIELD SParamRefImp
+FLOC 35 11
+STRFILLIN 20 20
+ENDFIELD
+
+FIELD EnforceCausality
+FLOC 3 13
+CHECKLIST "Enforce Causality"
+ENDFIELD
+
+FIELD PackageDevice
+FLOC 3 15
+CHECKLIST "Include Package Models into S-Parameter Model"
+ENDFIELD
+
+GROUP "Set S-Parameter Ports" 
+GLOC 3 17
+GSIZE 55 19
+ENDGROUP
+
+TEXT "Note: IOCells without ports will be open-circuited."
+GLOC 5 19
+ENDTEXT
+
+TEXT "      Non-zero Voltage Sources without ports will "
+GLOC 5 20
+ENDTEXT
+
+TEXT "      be short-circuited. Diodes must have ports." 
+GLOC 5 21
+ENDTEXT
+
+TEXT "      It is strongly recommended to add ports to " 
+GLOC 5 22
+ENDTEXT
+
+TEXT "      these elements."
+GLOC 5 23
+ENDTEXT
+
+FIELD AutoIOCell 
+FLOC 5 25
+MENUBUTTON "添加" 7 3
+ENDFIELD
+
+TEXT "Set Port for Each IOCell"
+GLOC 13 25
+ENDTEXT
+
+FIELD AutoVoltage
+FLOC 5 27
+MENUBUTTON "添加" 7 3
+ENDFIELD
+
+TEXT "Set Port for Each Non-zero Voltage Source"
+GLOC 13 27
+ENDTEXT
+
+FIELD AutoDiode
+FLOC 5 29
+MENUBUTTON "添加" 7 3
+ENDFIELD
+
+TEXT "Set Port for Each Diode"
+GLOC 13 29
+ENDTEXT
+
+FIELD AutoNode
+FLOC 5 31
+MENUBUTTON "添加" 7 3
+ENDFIELD
+
+TEXT "Set Port for Each Node"
+GLOC 13 31
+ENDTEXT
+
+FIELD EditPort
+FLOC 23 33
+MENUBUTTON "编辑端口" 15 3
+ENDFIELD
+
+TEXT "模型:"
+TLOC 3 37
+ENDTEXT
+
+FIELD SpModel
+FLOC 9 37
+STRFILLIN 33 100
+ENDFIELD
+
+FIELD SPSubstitute
+FLOC 3 40
+CHECKLIST "Substitute With the Generated S-Parameter."
+ENDFIELD
+
+TEXT 
+TLOC 6 42
+INFO SaveBackupTopText 28 
+ENDTEXT
+
+FIELD SaveBackupTop
+FLOC 36 42
+STRFILLIN 19 50 
+ENDFIELD
+
+FIELD Close 
+FLOC 3 45
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD Generate
+FLOC 18 45
+MENUBUTTON "生成" 9 3
+ENDFIELD
+
+FIELD Restore
+FLOC 33 45
+MENUBUTTON "还原" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 49 45
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+ 

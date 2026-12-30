@@ -1,0 +1,129 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 66 23
+HEADER "测量表达式编辑器: "
+
+POPUP <exprPOP>"<无>""none".
+POPUP <mxTypePopup>"""".
+POPUP <mxConstraintsPopup> "<无>""<none>", "最小值""minimum", "最大值""maximum", "Min:Max""min:max", "Target:Tolerance""target:tolerance".
+
+TILE
+TEXT "表达式名称:"
+TLOC 1 1
+ENDTEXT
+
+TEXT "说明:"
+TLOC 1 3
+ENDTEXT
+
+FIELD exprname
+FLOC 18 1
+STRFILLIN 46 256
+ENDFIELD
+
+FIELD description
+FLOC 18 3
+STRFILLIN 46 256
+ENDFIELD
+
+TEXT "约束:"
+TLOC 1 5
+ENDTEXT
+
+FIELD constraints
+FLOC 18 5
+ENUMSET 18 
+POP "mxConstraintsPopup"
+ENDFIELD
+
+TEXT  
+TLOC 1 7
+INFO type 6
+ENDTEXT
+
+FIELD mxType
+FLOC 18 7
+ENUMSET 29
+POP "mxTypePopup"
+ENDFIELD
+
+TEXT
+TLOC 51 7
+INFO mxUnitsText 6
+ENDTEXT
+
+TEXT
+TLOC 58 7
+INFO mxUnits 20
+ENDTEXT
+
+TEXT 
+TLOC 1 9
+INFO mxMinMaxTarget 12
+ENDTEXT
+
+FIELD mxMinMaxTargetField
+FLOC 18 9
+STRFILLIN 12 12
+ENDFIELD
+
+TEXT 
+TLOC 33 9
+INFO mxMaxTolerance 12
+ENDTEXT
+
+FIELD mxMaxToleranceField 
+FLOC 43 9
+STRFILLIN 12 12
+ENDFIELD
+
+FIELD expression
+FLOC 1 12
+TREEVIEW 65 15
+POP "exprPOP"
+ENDFIELD
+
+FIELD check
+FLOC 2 42
+MENUBUTTON "检查" 15 3
+ENDFIELD
+
+FIELD addoperand
+FLOC 18 42
+MENUBUTTON "Add Operand" 15 3
+ENDFIELD
+
+FIELD clear
+FLOC 34 42
+MENUBUTTON "清除项目" 15 3
+ENDFIELD
+
+FIELD undo
+FLOC 50 42
+MENUBUTTON "撤销" 7 3
+ENDFIELD
+
+FIELD redo
+FLOC 58 42
+MENUBUTTON "重做" 7 3
+ENDFIELD
+
+FIELD done
+FLOC 2 45
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 45
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 55 45
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

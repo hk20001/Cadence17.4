@@ -1,0 +1,246 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT  61 48
+HEADER "Design Compare Main Panel"
+POPUP <global_compare_popup> "全部" "lines_and_shapes",  "仅图形线"  "lines_only",  "仅铜皮" "shapes_only" .
+POPUP <global_show_popup> "全部" "all_layers_on",  "All V1,V2,Diff" "all_compare_layers_on",  "All V1" "all_v1_layers_on",  "All V2" "all_v2_layers_on",  "All Diff" "all_diff_layers_on",  "All V1R" "all_v1r_layers_on",  "All V2R" "all_v2r_layers_on",  "All Com" "all_com_layers_on" , "DRC"  "drc_on"  .
+POPUP <global_hide_popup> "全部" "all_layers_off", "All V1,V2,Diff" "all_compare_layers_off", "All V1" "all_v1_layers_off", "All V2" "all_v2_layers_off", "All Diff" "all_diff_layers_off", "All V1R" "all_v1r_layers_off", "All V2R" "all_v2r_layers_off", "All Com" "all_com_layers_off", "DRC"  "drc_off" .
+POPUP <clear_popup>       "规则检查标记" "clear_drc", "差异" "clear_differences", "IPC数据" "clear_ipc".
+POPUP <check_region_popup>      "全部"   "all", "设计外框" "outline_extents", "选择窗口" "select_window".
+POPUP <layer_grid_popup>  " " " " .
+TILE
+
+GROUP "Layer Features"
+GLOC 1 1
+GSIZE 60 35
+ENDGROUP
+GRID layer_grid
+FLOC 2 3
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "layer_grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+GROUP "设计"
+GLOC 1 37
+GSIZE 20 23 
+ENDGROUP
+FIELD global_compare 
+HELPTIP <body>Pressing the button will start the Compare process for all film records.</body>
+FLOC  4 39
+MENUBUTTON "比较" 15  2
+POP global_compare_popup
+ENDFIELD
+FIELD run_tolerance_check 
+HELPTIP <body>Use this button to start a tolerance check of data on DIFF layer which canl help to reduce small artifacts.  
+HELPTIP Pressing the button will process all film records previously compared.<br>
+HELPTIP <b>Note</b>: The tolerance check is only available when the <i>Create new database</i> checkbox was enabled during design selection.</body>
+FLOC  4 42
+MENUBUTTON "容差检查" 15  2
+ENDFIELD
+FIELD  create_drc 
+FLOC  4 45
+MENUBUTTON "创建DRC" 15  2
+ENDFIELD
+FIELD global_show 
+FLOC 4 48
+MENUBUTTON "显示" 15 2
+POP global_show_popup
+ENDFIELD
+FIELD global_hide
+FLOC 4 51
+MENUBUTTON "隐藏" 15 2
+POP global_hide_popup
+ENDFIELD
+
+GROUP "Display Control (selected only)"
+GLOC 22 37
+GSIZE 39 12
+ENDGROUP
+FIELD  on_off_v1 
+HELPTIP <body>Toggles V1 visibility:<br>
+HELPTIP showing original design data of first design.</body>
+FLOC  24 39
+MENUBUTTON "V1" 6  2
+ENDFIELD
+FIELD  on_off_v1r 
+HELPTIP <body>Toggles V1R visibility,<br>
+HELPTIP showing remaining data of first design after subtracting common data with second design.<br>
+HELPTIP Result of boolean operation: <b>V1 ANDNOT (V1 AND V2)</b></body>
+FLOC  34 39
+MENUBUTTON "V1R" 6  2
+ENDFIELD
+FIELD color_v1
+FLOC 43 39
+COLOR 2 2
+ENDFIELD
+FIELD  raise_v1 
+HELPTIP <body>Changes V1 layer to active layer, raising visibility</body>
+FLOC  49 39
+MENUBUTTON "升高" 6 2
+ENDFIELD
+FIELD display_control_mini_help
+FLOC 57 39
+MENUBUTTON "?" 3 2
+ENDFIELD
+FIELD  on_off_v2 
+HELPTIP <body>Toggles V2 visibility,<br>
+HELPTIP showing original data of second design.</body>
+FLOC  24 42
+MENUBUTTON "V2" 6  2
+ENDFIELD
+FIELD  on_off_v2r 
+HELPTIP <body>Toggles V2R visibility,<br>
+HELPTIP showing remaining data of second design after subtracting common data with first design.<br>
+HELPTIP Result of boolean operation: <b>V2 ANDNOT (V1 AND V2)</b></body>
+FLOC  34 42
+MENUBUTTON "V2R" 6  2
+ENDFIELD
+FIELD color_v2
+FLOC 43 42
+COLOR 2 2
+ENDFIELD
+FIELD  raise_v2 
+HELPTIP <body>Changes V2 layer to active layer, raising visibility</body>
+FLOC  49 42
+MENUBUTTON "升高" 6  2
+ENDFIELD
+FIELD  on_off_diff
+HELPTIP <body>Toggles DIFF visibility,<br>
+HELPTIP showing result of boolean operation: <b>V1 XOR V2</b></body>
+FLOC  24 45
+MENUBUTTON "差分" 6 2
+ENDFIELD
+FIELD  on_off_comm
+HELPTIP <body>Toggles COM visibility,<br>
+HELPTIP showing result of boolean operation: <b>V1 AND V2</b></body>
+FLOC  34 45
+MENUBUTTON "Com" 6 2
+ENDFIELD
+FIELD color_diff
+FLOC 43 45
+COLOR 2 2 
+ENDFIELD
+FIELD  raise_diff
+HELPTIP <body>Changes Diff layer to active layer, raising visibility</body>
+FLOC  49 45
+MENUBUTTON "升高" 6 2
+ENDFIELD
+
+GROUP "其他"
+GLOC 22 49 
+GSIZE 39 11
+ENDGROUP
+FIELD create_detailed_output
+HELPTIP <body>Enabling this checkbox will create additional output V1R, V2R and COM.<br>
+HELPTIP See tooltip help from buttons above. Checkbox has to be enabled before starting the compare process.</body>
+FLOC 24 50
+CHECKLIST "Create detailed graphical output"
+ENDFIELD
+FIELD detailed_output_mini_help
+FLOC 53 50
+MENUBUTTON "?" 3 2
+ENDFIELD
+FIELD merge_differences
+HELPTIP <body>If enabled DIFF data from tiles will be merged.</body>
+FLOC 24 52
+CHECKLIST "Merge differences from tiles"
+ENDFIELD
+
+TEXT "区域:"
+TLOC 24 54
+ENDTEXT
+FIELD check_region
+HELPTIP <body>Specifies region to be processed:<br>
+HELPTIP <i>All</i>: Complete film<br>
+HELPTIP <i>Design outline</i>: Limits region to design outline extents<br> 
+HELPTIP <i>Select window</i>: Drag a window to define an area.</body> 
+FLOC 32 54
+ENUMSET 11
+POP check_region_popup
+ENDFIELD
+TEXT "裕量"
+TLOC 46 54
+ENDTEXT
+FIELD margin 
+HELPTIP <body>Specifes margin to be added to bounding box of design outline.</body>
+FLOC 53 54
+REALFILLIN 5 10
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+
+# FIELD check_outline_area_only
+# FLOC 24 54
+# CHECKLIST "Limit Check to outline extents only"
+# ENDFIELD
+
+TEXT "容差检查:"
+TLOC 24 56
+ENDTEXT
+TEXT "最小光圈"
+TLOC 32 56
+ENDTEXT
+FIELD min_ap 
+HELPTIP <body>Specifies min aperture size for tolerance check for shape data on DIFF layer. May help to reduce small artifacts.</body>
+FLOC 38 56
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+TEXT "最小区域"
+TLOC 46 56
+ENDTEXT
+FIELD min_area 
+HELPTIP <body>Specifies min area size for tolerance check for shape data on DIFF layer. May help to reduce small artifacts.</body>
+FLOC 53 56
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+
+GROUP "设计信息"
+GLOC 1 60
+GSIZE 60 6
+ENDGROUP
+TEXT "V1:"
+TLOC 2 62
+ENDTEXT
+TEXT
+FLOC 5 62
+INFO first_dsn 25
+ENDFIELD
+TEXT "V2:"
+TLOC 32 62
+ENDTEXT
+TEXT
+FLOC 35 62
+INFO second_dsn 25
+ENDFIELD
+
+FIELD done
+FLOC 5  68
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+FIELD clear 
+FLOC 25  68
+MENUBUTTON "清除全部" 15 2
+POP clear_popup
+ENDFIELD
+FIELD ptb_help
+FLOC 45 68
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

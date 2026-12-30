@@ -1,0 +1,395 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 72 45
+HEADER "信号模型分配"
+
+POPUP <ProgBufferPopup>"placeholder""0".
+
+POPUP <DeviceTypeFilterPopup>"placeholder""0".
+
+POPUP <DeviceRefdesFilterPopup>"placeholder""0".
+
+POPUP <DeviceClassFilterPopup>"IC""0","分立器件""1","IO""2","其他""3","*""4".
+
+POPUP <AssignedModelPopup>"No Model""No Model","元件库设置""Library Setting".
+
+ACTIVEFIELD "OK"
+
+TILE
+
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 70 57
+
+TAB "器件"
+
+TEXT "信号模型"
+TLOC 33 1
+ENDTEXT
+
+TEXT "器件类型 值/位号"
+TLOC 2 1
+ENDTEXT
+
+FIELD DeviceRefdesTree
+FLOC 1 4
+TREEVIEW 0 0
+ENDFIELD
+
+GROUP "显示过滤器"
+GLOC 1 23
+GSIZE 67 8
+ENDGROUP
+
+TEXT "器件类型:"
+TLOC 2 25
+FSIZE 17 2
+ENDTEXT
+
+FIELD DeviceTypeFilter
+FLOC 18 25
+STRFILLIN 21 128
+POP "DeviceTypeFilterPopup"
+ENDFIELD
+
+TEXT "器件类:"
+TLOC 42 25
+FSIZE 17 2
+ENDTEXT
+
+FIELD DeviceClassFilter
+TLOC 58 25
+ENUMSET 9
+POP "DeviceClassFilterPopup"
+ENDFIELD
+
+TEXT "Refdes:
+TLOC 2 28
+ENDTEXT
+
+FIELD DeviceRefdesFilter
+FLOC 18 28
+STRFILLIN 21 128
+POP "DeviceRefdesFilterPopup"
+ENDFIELD
+
+GROUP "分配模型"
+GLOC 1 31
+GSIZE 67 23
+ENDGROUP
+
+TEXT "模型:"
+TLOC 2 33
+ENDTEXT
+
+FIELD SignalModelComp
+FLOC 15 33
+STRFILLIN 21 128
+POP "AssignedModelPopup"
+ENDFIELD
+
+FIELD AutoSetup
+FLOC 47 33
+MENUBUTTON "自动设置" 20 3
+ENDFIELD
+
+FIELD CreateModelDevices
+FLOC 2 36
+MENUBUTTON "创建模型..." 20 3
+ENDFIELD
+
+FIELD FindModelDevices
+FLOC 25 36
+MENUBUTTON "查找模型..." 20 3
+ENDFIELD
+
+FIELD EditModelDevices
+FLOC 47 36
+MENUBUTTON "编辑模型..." 20 3
+ENDFIELD
+
+GROUP "分配映射文件"
+GLOC 3 38
+GSIZE 62 12
+ENDGROUP
+
+FIELD SaveMapFileByDevice
+FLOC 8 41
+MENUBUTTON "Save By Device..." 20 3
+ENDFIELD
+
+FIELD LoadMapFileByDevice
+FLOC 40 41
+MENUBUTTON "Load By Device..." 20 3
+ENDFIELD
+
+FIELD SaveMapFileByRefdes
+FLOC 8 44
+MENUBUTTON "Save By Refdes..." 20 3
+ENDFIELD
+
+FIELD LoadMapFileByRefdes
+FLOC 40 44
+MENUBUTTON "Load By Refdes..." 20 3
+ENDFIELD
+
+FIELD MapFileSaveOption
+FLOC 8 47
+CHECKLIST "Include ORIGINAL Model Path in Map File"
+ENDFIELD
+
+FIELD ClearAll
+FLOC 18 51
+MENUBUTTON "Clear All Model Assignments" 32 3
+ENDFIELD
+
+ENDTAB
+
+TAB "键合线"
+
+TEXT "信号模型:"
+TLOC 1 23
+ENDTEXT
+
+TEXT "裸片焊盘"
+TLOC 1 1
+ENDTEXT
+
+TEXT "封装引脚"
+TLOC 10 1
+ENDTEXT
+
+TEXT "网络"
+TLOC 19 1
+ENDTEXT
+
+TEXT "信号模型"
+TLOC 48 1
+ENDTEXT
+
+FIELD SignalModelCline
+FLOC 16 23
+STRFILLIN 16 32
+POP "AssignedModelPopup"
+ENDFIELD
+
+FIELD BondWiresList
+FLOC 1 4
+LIST "" 0 0
+ENDFIELD
+
+FIELD FindModelBondWires
+FLOC 25 26
+MENUBUTTON "查找模型..." 20 3
+ENDFIELD
+
+FIELD EditModelBondWires
+FLOC 48 26
+MENUBUTTON "编辑模型..." 20 3
+ENDFIELD
+
+GROUP "信号模型分配选项"
+GLOC 1 30
+GSIZE 67 7
+ENDGROUP
+
+FIELD PickAssignMode
+FLOC 6 32
+CHECKLIST "Assign current Signal Model to BondWire picks"
+FGROUP "Signal Model Assignment Options"
+ENDFIELD
+
+TEXT "Assign current Signal Model to all BondWires"
+TLOC 9 34
+TGROUP "Signal Model Assignment Options"
+ENDTEXT
+
+FIELD AllModelAssign
+FLOC 2 34 
+MENUBUTTON "全部" 6 3
+FGROUP "Signal Model Assignment Options"
+ENDFIELD
+
+ENDTAB
+
+TAB "RefDesPins"
+
+TEXT "器件类筛选:"
+TLOC 1 23
+ENDTEXT
+
+FIELD PinDeviceClassFilter
+FLOC 22 23
+ENUMSET 9
+POP "DeviceClassFilterPopup"
+ENDFIELD
+
+TEXT "信号模型:"
+TLOC 1 26
+ENDTEXT
+
+TEXT "信号模型"
+TLOC 44 1
+ENDTEXT
+
+TEXT "位号"
+TLOC 2 1
+ENDTEXT
+
+TEXT
+TLOC 58 26
+INFO ProgBufferCount 4
+ENDTEXT
+
+FIELD RefdesPinTree
+FLOC 1 4
+TREEVIEW 0 0
+ENDFIELD
+
+FIELD SignalModelRefdes
+FLOC 16 26
+STRFILLIN 16 32
+POP "AssignedModelPopup"
+ENDFIELD
+
+FIELD ProgBufferModel
+FLOC 38 26
+MENUBUTTON "Prog.Buffers" 20 3
+POP "ProgBufferPopup"
+ENDFIELD
+
+FIELD CreateModelRefdesPins
+FLOC 1 29
+MENUBUTTON "创建模型..." 20 3
+ENDFIELD
+
+FIELD FindModelRefdesPins
+FLOC 25 29
+MENUBUTTON "查找模型..." 20 3
+ENDFIELD
+
+FIELD EditModelRefdesPins
+FLOC 48 29
+MENUBUTTON "编辑模型..." 20 3
+ENDFIELD
+
+FIELD DisplayAllPins
+FLOC 1 32
+CHECKLIST "Display All Pins" PinsDisplay
+ENDFIELD
+
+FIELD DisplayIbisBuffersOnly
+FLOC 25 32
+CHECKLIST "Display IBIS Buffers Only" PinsDisplay
+ENDFIELD
+
+ENDTAB
+
+TAB "连接器"
+
+TEXT "连接器模型"
+TLOC 33 1
+ENDTEXT
+
+TEXT "器件类型 值/位号"
+TLOC 2 1
+ENDTEXT
+
+FIELD ConnectorRefdesTree
+FLOC 1 4
+TREEVIEW 0 0
+ENDFIELD
+
+GROUP "显示过滤器"
+GLOC 1 23
+GSIZE 67 9
+ENDGROUP
+
+TEXT "器件类型:"
+TLOC 2 26
+ENDTEXT
+
+FIELD ConnectorTypeFilter
+FLOC 15 26
+STRFILLIN 21 128
+POP "DeviceTypeFilterPopup"
+ENDFIELD
+
+TEXT "器件类:"
+TLOC 42 26
+ENDTEXT
+
+FIELD ConnectorClassFilter
+TLOC 55 26
+ENUMSET 9
+POP "DeviceClassFilterPopup"
+ENDFIELD
+
+TEXT "Refdes:
+TLOC 2 29
+ENDTEXT
+
+FIELD ConnectorRefdesFilter
+FLOC 15 29
+STRFILLIN 21 128
+POP "DeviceRefdesFilterPopup"
+ENDFIELD
+
+GROUP "分配模型"
+GLOC 1 33
+GSIZE 67 12
+ENDGROUP
+
+TEXT "模型:"
+TLOC 2 36
+ENDTEXT
+
+FIELD ConnectorModelComp
+FLOC 15 36
+STRFILLIN 21 128
+POP "AssignedModelPopup"
+ENDFIELD
+
+FIELD FindConnectorModels
+FLOC 15 39
+MENUBUTTON "查找模型..." 20 3
+ENDFIELD
+
+FIELD EditConnectorModels
+FLOC 47 39
+MENUBUTTON "编辑模型..." 20 3
+ENDFIELD
+
+FIELD ClearAllConnector
+FLOC 15 42
+MENUBUTTON "Clear All Connector Model Assignments" 32 3
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD OK
+FLOC 3 59
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 18 59
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD Preferences
+FLOC 32 59
+MENUBUTTON "首选项..." 20 3
+ENDFIELD
+
+FIELD help
+FLOC 59 59
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

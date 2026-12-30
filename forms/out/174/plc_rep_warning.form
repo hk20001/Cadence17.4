@@ -1,0 +1,53 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 33 17
+HEADER "放置复制警告"
+
+
+ACTIVEFIELD "OK"
+
+TILE
+
+GROUP "警告" 
+GLOC 1 1
+GSIZE 27 13
+ENDGROUP
+
+TEXT "Cannot assign selected components to the new replicate module because components are already assigned to modules. "
+FLOC 2 3
+ENDTEXT
+
+TEXT "Components cannot be added to more than one module. "
+FLOC 2 5
+ENDTEXT
+
+
+FIELD Continue
+FLOC 2 7
+CHECKLIST "Add components to the new replicate module and remove from the currently assigned modules."  "action"
+ENDFIELD
+
+TEXT "The currently assigned modules will be removed from the design."
+FLOC 3 9
+ENDTEXT
+
+FIELD Exclude
+FLOC 2 11
+CHECKLIST "Do not add components to the new replicate module."  "action"
+ENDFIELD
+
+
+FIELD Ok
+FLOC 11 15
+MENUBUTTON "确定" 6 3
+ENDFIELD
+
+FIELD cancel
+FLOC 15 15
+MENUBUTTON "取消" 6 3
+ENDFIELD
+ 
+ENDTILE
+
+ENDFORM

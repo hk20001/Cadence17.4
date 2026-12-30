@@ -1,0 +1,190 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 40 80
+HEADER "ECAD/MCAD"
+
+# next 3 lines are needed by idx_in/idx_out part of form
+POPUP <right_mouse> "默认""Default".
+POPUP <select_popup> "全选""Select All".
+
+# not used anymore
+#MESSAGE idxin_filter_ready 0 "Ready."
+
+TILE
+
+#--------------------------
+FIELD setup
+FLOC 2 1
+MENUBUTTON "设置" 9 3
+ENDFIELD
+#--------------------------
+GROUP "协作" "grp_collaboration"
+GLOC 1 5
+GSIZE 38 9
+ENDGROUP
+
+FIELD push_updates
+FLOC 2 8
+MENUBUTTON "推挤更新" 12 3
+ENDFIELD
+
+FIELD response_color
+FLOC 15 8
+COLOR 2 1 
+ENDFIELD
+
+TEXT " ..."
+TLOC 17 8
+INFO response_staus 16
+ENDTEXT
+#-------
+FIELD pull_updates
+FLOC 2 11
+MENUBUTTON "Pull  Updates" 12 3
+ENDFIELD
+
+FIELD new_data_color
+FLOC 	15 11
+COLOR 2 1 
+ENDFIELD
+
+TEXT " ..."
+TLOC 17 11
+INFO new_data_staus 16
+ENDTEXT
+#--------------------------
+GROUP "信息" "grp_info"
+GLOC 1 16
+GSIZE 38 8
+ENDGROUP
+
+TEXT "已建立基线: "
+TLOC 2 19
+INFO baselined_info 16
+ENDTEXT
+
+TEXT ""
+TLOC 2 21
+INFO file_location_info 32
+ENDTEXT
+
+# Below are the fields for idx_in
+
+GRID idxin_filter_grid
+FLOC 1 0
+FSIZE 0 18
+OPTIONS HLINES VLINES USERSIZE
+POP "right_mouse"
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+TEXT "MCAD全局注释:" idxin_filter_mcad_label
+TLOC 1 19
+FSIZE 30 2
+ENDTEXT
+
+FIELD idxin_filter_mcad_comment
+FLOC 1 21
+STRFILLIN 40 10240
+FSIZE 37 3
+ENDFIELD
+
+TEXT "添加全局注释:" idxin_filter_note_label
+TLOC 1 25
+FSIZE 30 2
+ENDTEXT
+
+FIELD idxin_filter_note
+FLOC 1 27
+STRFILLIN 40 10240
+FSIZE 37 3
+ENDFIELD
+
+FIELD idxin_filter_import_all
+FLOC 1 31
+CHECKLIST "全选"
+ENDFIELD
+
+FIELD idxin_filter_zp_zoom
+FLOC 14 31
+CHECKLIST "Roam and Zoom"
+ENDFIELD
+
+FIELD idxin_filter_ok
+FLOC 1 33
+MENUBUTTON "应用" 8 3
+ENDFIELD
+
+FIELD idxin_filter_cancel
+FLOC 14 33
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+# Below are the fields for idx_out
+#----------
+GRID idxout_incrfilter_grid
+FLOC 1 0
+FSIZE 0 24
+OPTIONS HLINES VLINES USERSIZE
+POP "right_mouse"
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+#----------
+
+TEXT "添加全局注释:" idxout_incrfilter_note_label
+TLOC 1 25
+FSIZE 30 2
+ENDTEXT
+
+FIELD idxout_incrfilter_note
+FLOC 1 27
+STRFILLIN 40 10240
+FSIZE 37 3
+ENDFIELD
+
+FIELD idxout_incrfilter_select_all
+FLOC 1 31
+CHECKLIST "全选"
+ENDFIELD
+
+#FIELD idxout_incrfilter_zp_zoom
+#FLOC 14 31
+#CHECKLIST "Roam and Zoom"
+#ENDFIELD
+
+FIELD idxout_incrfilter_ok
+FLOC 1 33
+MENUBUTTON "应用" 8 3
+ENDFIELD
+
+FIELD idxout_incrfilter_cancel
+FLOC 14 33
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+# junk field that needs to be there for paint issues
+TEXT ""
+TLOC 1 36
+INFO file_location_info 1
+ENDTEXT
+
+
+FLEXMODE edgegravity
+FLEX idxin_filter_grid    0   0   1 1
+FLEX idxin_filter_note    0   1   1 1
+FLEX idxin_response_file_name 0   1   1 1
+
+ENDTILE
+
+ENDFORM

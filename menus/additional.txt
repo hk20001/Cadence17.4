@@ -1,0 +1,293 @@
+3-d modeling|三维建模
+3d model|三维模型
+about ic packaging|关于 IC 封装
+accurate|精确
+acute angle cover|锐角补偿
+add design to system|将设计添加到系统
+add ruler|添加标尺
+add wirebond|添加键合线
+add/edit guide paths|添加或编辑引导路径
+add/edit non-standard|添加或编辑非标准对象
+advanced fillets|高级圆角
+advanced highlight|高级高亮
+advanced metal fill|高级金属填充
+advanced package router|高级封装布线器
+advanced shape degassing|高级铜皮排气孔
+advanced wlp|高级晶圆级封装
+aif|AIF 接口
+arc with radius|指定半径圆弧
+assembly rules checker|装配规则检查器
+assign multiple nets|分配多个网络
+assign net|分配网络
+assign wirebond|分配键合线
+audit|审核
+auto assign net|自动分配网络
+auto assign pin use|自动分配引脚用途
+auto create net|自动创建网络
+auto wirebond|自动引线键合
+auto-generate lvs labels|自动生成 LVS 标签
+back annotate decaps from optimizepi|从 OptimizePI 反标去耦电容
+batch|批处理
+batch layer compare|批量比较图层
+bga|球栅阵列
+bga escape generator|BGA 扇出生成器
+bga generator|BGA 生成器
+bga text-in wizard|BGA 文本导入向导
+bga text-out wizard|BGA 文本导出向导
+blank rat lines|隐藏飞线
+blank rats all|隐藏所有飞线
+blind/buried via definitions|盲埋孔定义
+board level component|板级元件
+bond finger text|键合指文本
+bond to leadframe|键合至引线框架
+bond wire doc batch update|批量更新键合线文档
+bond wire doc prep|准备键合线文档
+bond wire documentation|键合线文档
+bond wire text import|导入键合线文本
+brd|电路板文件
+broadbandspice|宽带 SPICE
+bus setup|总线设置
+bus simulate|总线仿真
+c-ring generator|C 环生成器
+cdl netlist for lvs|用于 LVS 的 CDL 网表
+cdl netlist out|导出 CDL 网表
+change symbol owner|更改符号所属对象
+chips connectivity|芯片与连接关系
+co-design die|协同设计裸片
+component compare|元件比较
+component height|元件高度
+component keepin|元件允许放置区
+component keepout|元件禁放区
+compose from geometry|从几何图形合成
+compose line|合成线段
+compose symbol from geometry|从几何图形合成符号
+conductor length report|导体长度报告
+create bond finger soldermask|创建键合指阻焊层
+create groups|创建分组
+create list of nets|创建网络列表
+create lumped models|创建集总参数模型
+create net|创建网络
+create package edge connector|创建封装边缘连接器
+create plating bar|创建电镀条
+create route|创建走线
+create short|创建短接
+cross-hatch void fill|网格填充空洞
+customization|自定义
+d.i.e. format|D.I.E. 格式
+daisy chain|菊花链
+dc analysis|直流分析
+dc analysis interactive mode|直流分析交互模式
+dc violation marker|直流违规标记
+dc violation markers|直流违规标记
+de-highlight by pick|点选取消高亮
+deassign net|取消网络分配
+decap place|放置去耦电容
+decap placement replication|复制去耦电容布局
+def (die pins only)|DEF（仅裸片引脚）
+define net priority|定义网络优先级
+define short|定义短接
+define terminators|定义端接器件
+define variants|定义变体
+delete all rulers|删除所有标尺
+delete package edge connector|删除封装边缘连接器
+delete plating bar|删除电镀条
+derive assignment|推导分配关系
+design communities|设计社区
+design flow|设计流程
+design state|设计状态
+design summary report|设计汇总报告
+design sync|设计同步
+die abstract check|裸片抽象视图检查
+die abstract compare|裸片抽象视图比较
+die abstract file|裸片抽象视图文件
+die generator|裸片生成器
+die properties|裸片属性
+die stack editor|裸片堆叠编辑器
+die stack viewer|裸片堆叠查看器
+die text-in wizard|裸片文本导入向导
+die text-out wizard|裸片文本导出向导
+difference walker|逐项查看差异
+dimension/draft|尺寸标注与制图
+display pin text|显示引脚文本
+edit nets|编辑网络
+edit parts list|编辑零件清单
+edit pin order|编辑引脚顺序
+edit pin type|编辑引脚类型
+edit rf components|编辑射频元件
+edit terminators|编辑端接器件
+editor|编辑器
+electrical performance assessment|电气性能评估
+emcontrol user guide|EMControl 用户指南
+erc - trace imp/cpl/ref check|电气规则检查：走线阻抗、耦合与参考层
+etch back|回蚀
+export chips connectivity|导出芯片与连接关系
+extraction|提取
+feasibility die|可行性分析裸片
+fix component location|固定元件位置
+flip chip die escape generator|倒装裸片扇出生成器
+flip chip routing layer estimation|倒装芯片布线层估算
+gds verification|GDS 验证
+graphic edit|图形编辑
+highlight by pick|点选高亮
+highlight/de-highlight|高亮或取消高亮
+ic packaging forum|IC 封装论坛
+ic packaging help|IC 封装帮助
+identify diff pairs|识别差分对
+import design configuration|导入设计配置
+import external drcs|导入外部 DRC
+import gds structures|导入 GDS 结构
+import pvs drcs|导入 PVS 规则检查结果
+integrity 3d-ic|Integrity 三维集成电路
+interactive editor|交互式编辑器
+interactive layer compare|交互式图层比较
+interface|接口
+interposer|中介层
+layer compare|图层比较
+lef libraries|LEF 库
+lef pin parameters|LEF 引脚参数
+manuals|手册
+map|映射
+mcm|多芯片模块
+metal fill|金属填充
+model integrity|模型完整性
+multi shape param update|批量更新铜皮参数
+mwo layout|MWO 版图
+na2|NA2 格式
+net delay report|网络延迟报告
+netlist spreadsheet|网表电子表格
+netlist with properties|带属性的网表
+netlist-in wizard|网表导入向导
+non-standard fillets|非标准圆角
+notes|注释
+off-grid degassing holes|偏离网格的排气孔
+offset via generator|偏移过孔生成器
+openaccess (die pins only)|OpenAccess（仅裸片引脚）
+optimize|优化
+package design integrity|封装设计完整性
+package model|封装模型
+package overlay file for ic|IC 封装叠加文件
+package report|封装报告
+package terminators|封装端接器件
+pad degassing|焊盘排气孔
+padstack compliance report|焊盘堆叠合规报告
+padstack plating parameters|焊盘堆叠电镀参数
+part boundary|零件边界
+part height|零件高度
+part keepin|零件允许放置区
+part keepout|零件禁放区
+parts list|零件清单
+paste resistor|粘贴电阻
+physical design compare|物理设计比较
+pin renumbering|引脚重新编号
+pin type|引脚类型
+place component|放置元件
+place decaps from optimizepi|按 OptimizePI 结果放置去耦电容
+place rf shape|放置射频图形
+place/route|布局布线
+placement area|放置区域
+planner|规划器
+plating bar check|电镀条检查
+plating layer assign|分配电镀层
+pnc interface|PNC 接口
+pop package|层叠封装
+power delivery|供电
+power delivery generator|供电网络生成器
+power feasibility editor|电源可行性编辑器
+power integrity (legacy)|电源完整性（旧版）
+power/ground ring generator|电源环与地环生成器
+product notes|产品说明
+properties reference|属性参考
+purge unplaced components|清除未放置元件
+purge unused nets|清除未使用网络
+push connectivity|推送连接关系
+pvs|PVS 验证
+pvs drc|PVS 设计规则检查
+pvs lvs|PVS 版图与原理图一致性检查
+pvs metal fill|PVS 金属填充
+pvs stacked die report|PVS 堆叠裸片报告
+pwr/gnd ring wizard|电源环与地环向导
+radial router|径向布线器
+rail generator|电源轨生成器
+rail via generator|电源轨过孔生成器
+re-align bond pads|重新对齐键合焊盘
+re-place pcells|重新放置参数化单元
+reference geometries|参考几何图形
+refresh existing|刷新现有项
+rename net|重命名网络
+replace si temporary|替换信号完整性临时对象
+replace via with via structure|用过孔结构替换过孔
+report bom|物料清单报告
+report components|元件报告
+report drcs|设计规则检查报告
+report nets|网络报告
+report parallelism|平行度报告
+report physical netlist|物理网表报告
+rf layout|射频布局
+rf module|射频模块
+rf route|射频布线
+room assignment|布局区域分配
+route by pick|点选布线
+route feasibility|布线可行性
+route radial|径向布线
+routing layer assign|布线层分配
+run solver|运行求解器
+save design to 16.01|保存设计为 16.01 版
+set package type|设置封装类型
+setup net mapping|设置网络映射
+shape space auto fix|自动修复铜皮间距
+shape via shorting|铜皮过孔短接
+shape width auto fix|自动修复铜皮宽度
+shape zigzag|铜皮锯齿
+shift wirebond|平移键合线
+show rat lines|显示飞线
+show rats all|显示所有飞线
+si layout|信号完整性布局
+si/pi analysis|信号与电源完整性分析
+silicon package router|硅封装布线器
+simulation and analysis reference|仿真与分析参考
+solver|求解器
+sorted by bond finger|按键合指排序
+sorted by die pin|按裸片引脚排序
+sorted by netname|按网络名排序
+sorted by package pin|按封装引脚排序
+spacer|垫片
+spd2 / na2|SPD2 与 NA2 格式
+specctra|SPECCTRA 布线器
+spider router|蜘蛛网布线器
+spread clines|拉开走线间距
+src - si metrics check|信号规则检查：信号完整性指标
+stacked via report|堆叠过孔报告
+standard die|标准裸片
+standard package|标准封装
+stream|版图数据流
+stream out|导出版图数据流
+swap pins|交换引脚
+swap wirebond|交换键合线
+symbol edit|符号编辑
+system|系统
+system view|系统视图
+template|模板
+text sizes|文字大小
+tiv text in|导入 TIV 文本
+tiv text out|导出 TIV 文本
+topology editor|拓扑编辑器
+trace impedance/coupling check|走线阻抗与耦合检查
+unlock wirebond|解除键合线锁定
+update child pop package|更新子层叠封装
+update co-design parent|更新协同设计父级
+update feasibility die|更新可行性分析裸片
+update instances|更新实例
+update pop parent|更新层叠封装父级
+update reference design|更新参考设计
+uprev|升级版本
+user guide|用户指南
+verilog netlist for lvs|用于 LVS 的 Verilog 网表
+verilog netlist out|导出 Verilog 网表
+view results|查看结果
+wafer probe report|晶圆探针测试报告
+widen clines|加宽走线
+wire bond die escape generator|引线键合裸片扇出生成器
+wire bond olp|引线键合 OLP
+wire bond via estimation|引线键合过孔估算
+xtractim|XtractIM 模型提取
+zrouter|Z 布线器

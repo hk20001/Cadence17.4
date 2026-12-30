@@ -1,0 +1,205 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+VARIABLE
+PORT 95 22
+HEADER "PCB 层叠设置 (Layout Cross Section)"
+
+
+POPUP <edit_pop>"显示""0","插入""1","删除""2".
+
+POPUP <etch_pop>"铜""COPPER","镀铜箔""PLATED_COPPER_FOIL".
+
+    #ifdef APD || ALLEGRO_MCM || SIP
+POPUP <layer_pop>"导体层""CONDUCTOR","跨接层""CROSSOVER","介质层""DIELECTRIC",\
+"平面层""PLANE","键合线""BONDING_WIRE",\
+"光波导层""OPTICAL_WAVE","导热胶涂层""THERMAL_GLUE".
+    #else
+POPUP <layer_pop>"导体层""CONDUCTOR","跨接层""CROSSOVER","介质层""DIELECTRIC",\
+"平面层""PLANE","键合线""BONDING_WIRE","微线层""MICROWIRE","多线层""MULTIWIRE",\
+"光波导层""OPTICAL_WAVE","导热胶涂层""THERMAL_GLUE".
+    #endif
+
+POPUP <film_pop>"正片""0","负片""1".
+
+MESSAGE THICK_NOT_SUM 1 "PCB thickness does not equal sum of layers."
+MESSAGE THICKNESS_REMOVED 1 "BOARD_THICKNESS property removed."
+    #ifdef APD || ALLEGRO_MCM || SIP
+MESSAGE ADD_SUBC 1 "Use 'Conductor Subclass Name' to add/delete a conductor subclass." 
+    #else
+MESSAGE ADD_SUBC 1 "Use 'Etch Subclass Name' to add/delete an etch subclass." 
+    #endif
+MESSAGE READ_ONLY_MASTER 1 "Not editable with exported partitions."
+MESSAGE READ_ONLY_DPF 1 "Not editable within design partition."
+
+
+TILE HEADER_TILE
+TPANEL 0
+TEXT "板厚："
+TLOC 1 0
+ENDTEXT
+
+TEXT "光绘 DRC"
+TLOC 78 1
+ENDTEXT
+
+TEXT "编辑"
+TLOC 1 3
+ENDTEXT
+
+TEXT "材料"
+TLOC 6 3
+ENDTEXT
+
+TEXT "层类型"
+TLOC 33 3
+ENDTEXT
+
+    #ifdef APD || ALLEGRO_MCM || SIP
+TEXT "导体子类名"
+    #else
+TEXT "导电层名称"
+    #endif
+TLOC 56 3
+ENDTEXT
+
+TEXT "光绘极性"
+TLOC 78 3
+ENDTEXT
+
+FIELD thickness
+FLOC 21 0
+STRFILLIN 18 18
+ENDFIELD
+
+FIELD sum_thickness
+FLOC 43 0
+MENUBUTTON "求和" 5 2
+ENDFIELD
+
+ENDTILE
+
+TILE SECTION_TILE
+TPANEL 1
+FIELD edit
+FLOC 1 0
+MENUBUTTON "" 4 2
+POP "edit_pop"
+ENDFIELD
+
+FIELD etch_material
+FLOC 6 0
+STRFILLIN 19 19
+POP "etch_pop"
+ENDFIELD
+
+FIELD layer_type
+FLOC 33 0
+ENUMSET 21
+POP "layer_pop"
+ENDFIELD
+
+FIELD etch_subc_name
+FLOC 56 0
+STRFILLIN 18 18
+ENDFIELD
+
+FIELD film_type
+FLOC 78 0
+ENUMSET 10
+POP "film_pop"
+ENDFIELD
+
+ENDTILE
+
+TILE StdTile
+TPANEL 2
+FIELD done
+FLOC 1 1
+MENUBUTTON "完成" 9 3
+ENDFIELD
+{
+FIELD reset
+FLOC 11 1
+MENUBUTTON "重置" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 21 1
+MENUBUTTON "取消" 9 3
+ENDFIELD
+}
+FIELD help
+FLOC 31 1
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+TILE TITLE_TILE
+TPANEL 2
+TEXT
+TLOC 1 0
+INFO title_name 128
+ENDTEXT
+
+ENDTILE
+
+TILE DIELECTRIC_TILE
+TPANEL 2
+TEXT "相对介电常数："
+TLOC 1 0
+ENDTEXT
+
+TEXT "厚度："
+TLOC 1 2
+ENDTEXT
+
+TEXT "电导率："
+TLOC 46 0
+ENDTEXT
+
+FIELD dielectric_const
+FLOC 22 0
+STRFILLIN 20 20
+ENDFIELD
+
+FIELD dielectric_thick
+FLOC 22 2
+STRFILLIN 20 20
+ENDFIELD
+
+FIELD dielectric_el_con
+FLOC 71 0
+STRFILLIN 20 20
+ENDFIELD
+
+ENDTILE
+
+TILE ETCH_TILE
+TPANEL 2
+TEXT "厚度："
+TLOC 1 2
+ENDTEXT
+
+TEXT "电导率："
+TLOC 36 0
+ENDTEXT
+
+FIELD shield
+FLOC 1 0
+CHECKLIST "屏蔽层"
+ENDFIELD
+
+FIELD etch_thickness
+FLOC 12 2
+STRFILLIN 20 20
+ENDFIELD
+
+FIELD etch_el_con
+FLOC 61 0
+STRFILLIN 20 20
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

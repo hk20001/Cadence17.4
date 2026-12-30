@@ -1,0 +1,52 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 37 6
+HEADER "推导连接关系"
+
+MESSAGE NOTHING_SELECTED 0 "Make a selection first"
+
+TILE
+FIELD lines
+FLOC 1 1
+CHECKLIST "Convert lines to connect lines"
+ENDFIELD
+
+FIELD keepclines
+FLOC 3 3
+CHECKLIST "Keep connect lines if no connection"
+ENDFIELD
+
+FIELD figures
+FLOC 1 5
+CHECKLIST "Convert figure stackups to vias"
+ENDFIELD
+
+FIELD pins
+FLOC 1 7
+CHECKLIST "转换引脚"
+ENDFIELD
+
+FIELD window
+FLOC 1 10
+CHECKLIST "仅可见窗口"
+ENDFIELD
+
+FIELD done
+FLOC 1 13
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD close
+FLOC 12 13
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 26 13
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

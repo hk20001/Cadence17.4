@@ -1,0 +1,791 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 52 54
+#ifdef CHIPIO
+HEADER "裸片凸点生成器"
+#else
+HEADER "裸片生成器"
+#endif
+
+POPUP <PINNUMPOPUP>"""".
+POPUP <PADPOPUP>"""".
+POPUP <LAYERPOPUP>"""".
+POPUP <PINSTARTPOPUP>"""".
+POPUP <TEXTBLOCKPOPUP>"""".
+
+TILE
+
+TABSET "tab"
+FLOC 0 0 
+TSSIZE 52 50
+
+
+
+# Tab 1.
+# General Information
+# Symbol Name, Ref Des, Origin, and Dimensions.
+# In Die Gen, also includes the chip type and orientation.
+# Tab 1.
+
+
+
+TAB "常规信息" General_Information
+
+GROUP "标识符"
+GLOC 4 0
+GSIZE 46 13
+ENDGROUP
+
+TEXT "名称:"
+TLOC 8 3
+ENDTEXT
+
+FIELD package_name
+FLOC 21 3
+STRFILLIN 22 255
+ENDFIELD
+
+TEXT "位号:"
+TLOC 8 6
+ENDTEXT
+
+FIELD package_refDes
+FLOC 21 6
+STRFILLIN 22 128
+ENDFIELD
+
+TEXT "DFA器件类:"
+TLOC 8 9
+ENDTEXT
+
+FIELD package_dfaDev
+FLOC 21 9
+STRFILLIN 22 128
+ENDFIELD
+
+GROUP "原点"
+GLOC 4 13
+GSIZE 46 10
+ENDGROUP
+
+TEXT "X坐标:"
+TLOC 8 16
+ENDTEXT
+
+FIELD package_xcoord
+FLOC 19 16
+STRFILLIN 12 128
+ENDFIELD
+
+TEXT "Y坐标:"
+TLOC 8 19
+ENDTEXT
+
+FIELD package_ycoord
+FLOC 19 19
+STRFILLIN 12 128
+ENDFIELD
+
+#ifndef CHIPIO
+
+GROUP "放置"
+GLOC 4 23
+GSIZE 46 6
+ENDGROUP
+
+FIELD package_mirror
+FLOC 8 26
+CHECKLIST "镜像已放置符号"
+ENDFIELD
+
+GROUP "裸片贴装"
+GLOC 4 29
+GSIZE 46 13
+ENDGROUP
+
+FIELD package_wirebond
+FLOC 8 32
+CHECKLIST "引线键合" "IC type"
+ENDFIELD
+
+FIELD package_flipchip
+FLOC 8 34
+CHECKLIST "倒装芯片" "IC type"
+ENDFIELD
+
+FIELD package_chipup
+FLOC 8 37
+CHECKLIST "芯片朝上" "Chip Orientation"
+ENDFIELD
+
+FIELD package_chipdown
+FLOC 8 39
+CHECKLIST "芯片朝下" "Chip Orientation"
+ENDFIELD
+
+FIELD package_type_graphic
+THUMBNAIL dgwirebond.bmp
+FLOC 30 33
+FSIZE 13 7
+ENDFIELD
+
+SPACER
+FLOC 58 53
+FSIZE 1 1
+ENDSPACER
+
+#endif
+
+ENDTAB
+
+
+
+# Tab 2.
+# Pin Arrangement
+# Matrix type, grid size, stagger settings, pin pitch.
+# Tab 2.
+
+TAB "引脚排列" Pin_Arrangement
+
+TEXT "固定"
+TLOC 2 1
+INFO size_fix 4
+ENDFIELD
+
+FIELD package_size_fixed
+FLOC 2 3
+CHECKLIST ""
+ENDFIELD
+
+TEXT "固定"
+TLOC 2 33
+INFO pitch_fix 4
+ENDFIELD
+
+FIELD package_pitch_fixed
+FLOC 2 35
+CHECKLIST ""
+ENDFIELD
+
+TEXT "固定"
+TLOC 2 40
+INFO edge_fix 4
+ENDFIELD
+
+FIELD package_edge_fixed
+FLOC 2 42
+CHECKLIST ""
+ENDFIELD
+
+GROUP "尺寸"
+GLOC 6 0
+GSIZE 43 9
+ENDGROUP
+
+TEXT "宽度:"
+TLOC 9 2
+ENDTEXT
+
+FIELD package_width
+FLOC 20 2
+STRFILLIN 22 128
+ENDFIELD
+
+TEXT "高度:"
+TLOC 9 4
+ENDTEXT
+
+FIELD package_height
+FLOC 20 4
+STRFILLIN 22 128
+ENDFIELD
+
+TEXT "区域:"
+TLOC 9 6
+ENDTEXT
+
+FIELD package_area
+FLOC 20 6
+STRFILLIN 22 128
+ENDFIELD
+
+FIELD pin_arangmnt_graphic
+THUMBNAIL dgperimunstagnocorenocorner.bmp
+FLOC 29 18
+FSIZE 17 11
+ENDFIELD
+
+GROUP "排列"
+GLOC 6 9
+GSIZE 43 21
+ENDGROUP
+
+TEXT "列:"
+TLOC 8 11
+ENDTEXT
+
+FIELD pin_number_x
+FLOC 16 11
+INTFILLIN 3 3
+ENDFIELD
+
+TEXT "行:"
+TLOC 22 11
+ENDTEXT
+
+FIELD pin_number_y
+FLOC 28 11
+INTFILLIN 4 4
+ENDFIELD
+
+TEXT "="
+TLOC 34 11
+ENDTEXT
+
+TEXT "引脚"
+TLOC 44 11
+ENDTEXT
+
+TEXT ""
+TLOC 37 11
+INFO pin_total 8
+ENDTEXT
+
+FIELD pin_full_matrix
+FLOC 8 14
+CHECKLIST "完整矩阵" "pin_arrangement"
+ENDFIELD
+
+FIELD pin_full_stagger
+FLOC 11 16
+CHECKLIST "交错完整"
+ENDFIELD
+
+FIELD pin_perimeter_matrix
+FLOC 8 18
+CHECKLIST "Perimeter matrix" "pin_arrangement"
+ENDFIELD
+
+TEXT "外部环:"
+TLOC 11 20
+ENDTEXT
+
+FIELD pin_perimeter_rows
+FLOC 23 20
+INTFILLIN 2 3
+ENDFIELD
+
+FIELD pin_perimeter_stagger
+FLOC 11 22
+CHECKLIST "交错外部"
+ENDFIELD
+
+TEXT "芯层列:"
+TLOC 11 24
+ENDTEXT
+
+FIELD pin_core_columns
+FLOC 23 24
+INTFILLIN 2 3
+ENDFIELD
+
+TEXT "核心行数:"
+TLOC 11 26
+ENDTEXT
+
+FIELD pin_core_rows
+FLOC 23 26
+INTFILLIN 2 3
+ENDFIELD
+
+FIELD pin_core_stagger
+FLOC 11 28
+CHECKLIST "交错芯层"
+ENDFIELD
+
+GROUP "引脚间距"
+GLOC 6 30
+GSIZE 43 17
+ENDGROUP
+
+GROUP "引脚间距"
+GLOC 7 32
+GSIZE 41 7
+ENDGROUP
+
+TEXT "水平:"
+TLOC 9 33
+ENDTEXT
+
+FIELD hor_pin_pitch
+FLOC 17 33
+STRFILLIN 13 128
+ENDFIELD
+
+TEXT "芯层间距:"
+TLOC 31 34
+ENDTEXT
+
+FIELD hor_core_multiplier
+FLOC 42 34
+INTFILLIN 2 1
+ENDFIELD
+
+TEXT "垂直:"
+TLOC 9 36
+ENDTEXT
+
+FIELD ver_pin_pitch
+FLOC 17 36
+STRFILLIN 13 128
+ENDFIELD
+
+TEXT "芯层间距:"
+TLOC 31 36
+ENDTEXT
+
+FIELD ver_core_multiplier
+FLOC 42 36
+INTFILLIN 2 1
+ENDFIELD
+
+GROUP "边缘间距"
+GLOC 7 39
+GSIZE 25 7
+ENDGROUP
+
+TEXT "Dx:"
+TLOC 9 41
+ENDTEXT
+
+FIELD hor_edge_spacing
+FLOC 17 41
+STRFILLIN 13 128
+ENDFIELD
+
+TEXT "Dy:"
+TLOC 9 43
+ENDTEXT
+
+FIELD ver_edge_spacing
+FLOC 17 43
+STRFILLIN 13 128
+ENDFIELD
+
+FIELD pin_spacing
+THUMBNAIL genspacing.bmp
+FLOC 33 40
+FSIZE 14 6
+ENDFIELD
+
+ENDTAB
+
+# Tab 3.
+# Pin Use Ratio
+# Information about the ratio of power:ground:signal pins in the perimeter
+# or full matrix (as chosen on the previous page).
+# Tab 3.
+
+
+
+TAB "Pin Use Ratios" Pin_Use_Ratio
+
+TEXT "The pin use ratio is used to set the percentage of total perimeter/full-matrix pins (as specified on the previous page) that should be reserved for power and ground."
+TLOC 5 0
+FSIZE 41 5
+ENDTEXT
+
+TEXT "If you selected a perimeter matrix with core area, all core pins are reserved for power and ground."
+TLOC 5 5
+FSIZE 41 5
+ENDTEXT
+
+GROUP "Power : Ground : Signal Distribution"
+GLOC 5 8
+GSIZE 41 16
+ENDGROUP
+
+TEXT "电源:"
+TLOC 8 11
+ENDTEXT
+ 
+FIELD power_ratio
+FLOC 19 11
+INTSLIDEBAR 5 5
+MIN 0
+MAX 1000
+ENDFIELD
+
+TEXT ""
+TLOC 33 11
+INFO num_power_pins 10
+ENDTEXT
+
+TEXT "地:"
+TLOC 8 14
+ENDTEXT
+
+FIELD ground_ratio
+FLOC 19 14
+INTSLIDEBAR 5 5
+MIN 0
+MAX 1000
+ENDFIELD
+
+TEXT ""
+TLOC 33 14
+INFO num_ground_pins 10
+ENDTEXT
+
+TEXT "信号:"
+TLOC 8 17
+ENDTEXT
+ 
+FIELD signal_ratio
+FLOC 19 17
+INTSLIDEBAR 5 5
+MIN 1
+MAX 1000
+ENDFIELD
+
+TEXT ""
+TLOC 33 17
+INFO num_signal_pins 10
+ENDTEXT
+
+TEXT "总计"
+TLOC 8 20
+ENDTEXT
+
+TEXT ""
+TLOC 19 20
+INFO total_ratio 5
+ENDTEXT
+
+TEXT ""
+TLOC 33 20
+INFO num_total_pins 10
+ENDTEXT
+
+TEXT "The ratio you specify will be turned into a repeating pattern of pin uses. This pattern will start from the top left and proceed around the pin pattern in a clockwise spiral."
+TLOC 5 26
+FSIZE 41 7
+ENDTEXT
+
+TEXT "Because of this, if the ratio of pins you specify does not evenly divide into the total number of pins, the pin counts appearing above may be off by a small amount."
+TLOC 5 32
+FSIZE 41 5
+ENDTEXT
+
+TEXT "If power/ground nets are already established in this design, the generator will assist you by assigning all the power and ground pins to these nets."
+TLOC 5 37
+FSIZE 41 5
+ENDTEXT
+
+ENDTAB
+
+
+
+# Tab 4/5.
+# Padstack Information
+# Load/Create, size, layer, etc.
+# As Tab 4, it is either the single padstack for full matrix or the
+# padstack for outer rows in a perimeter matrix. As tab 5 it is the 
+# padstack for the core in a perimeter matrix (if core exists).
+# Tab 4/5.
+
+
+
+TAB "焊盘栈信息" Padstack_Information
+
+TEXT """"
+TLOC 15 0
+INFO padstack_edit 20
+ENDTEXT
+
+
+GROUP "方法"
+GLOC 5 1
+GSIZE 41 20
+ENDGROUP
+
+FIELD padstack_tab_graphic
+THUMBNAIL padstack.bmp
+FLOC 35 0
+FSIZE 12 12
+ENDFIELD
+
+FIELD pad_create
+FLOC 8 3
+CHECKLIST "新建" "pad_method"
+ENDFIELD
+
+FIELD pad_load_database
+FLOC 8 6
+CHECKLIST "可选焊盘栈" "pad_method"
+FSIZE 18 1
+ENDFIELD
+
+FIELD pad_database
+FLOC 11 8
+ENUMSET 20
+POP "PADPOPUP"
+ENDFIELD
+
+FIELD pad_load_disk
+FLOC 8 12
+CHECKLIST "从磁盘加载" "pad_method"
+ENDFIELD
+
+FIELD pad_file_name
+FLOC 11 15
+STRFILLIN 20 512
+ENDFIELD
+
+FIELD pad_file_button
+FLOC 33 15
+MENUBUTTON "浏览..." 6 3
+ENDFIELD
+
+GROUP "规格"
+GLOC 5 21
+GSIZE 41 19
+ENDGROUP
+
+TEXT "名称:"
+TLOC 8 23
+ENDTEXT
+
+FIELD pad_name
+FLOC 13 23
+STRFILLIN 24 255
+ENDFIELD
+
+TEXT "层:"
+TLOC 8 26
+ENDTEXT
+
+FIELD pad_Layer
+FLOC 13 26
+ENUMSET 24
+POP "LAYERPOPUP"
+ENDFIELD
+
+GROUP "铜皮"
+GLOC 6 29
+GSIZE 15 9
+ENDGROUP
+
+FIELD pad_circle
+FLOC 8 30
+CHECKLIST "圆" "pad_type"
+ENDFIELD
+
+FIELD pad_rect
+FLOC 8 32
+CHECKLIST "矩形" "pad_type"
+ENDFIELD
+
+FIELD pad_oct
+FLOC 8 34
+CHECKLIST "八边形" "pad_type"
+ENDFIELD
+
+GROUP "尺寸"
+GLOC 23 29
+GSIZE 22 9
+ENDGROUP
+
+TEXT "宽度:"
+TLOC 25 30
+ENDTEXT
+
+FIELD pad_width
+FLOC 31 30
+STRFILLIN 11 128
+ENDFIELD
+
+TEXT "高度:"
+TLOC 25 33
+ENDTEXT
+
+FIELD pad_height
+FLOC 31 33
+STRFILLIN 11 128
+ENDFIELD
+
+SPACER
+FLOC 46 41
+FSIZE 1 1
+ENDSPACER
+
+ENDTAB
+
+
+
+# Tab 6.
+# Pin Number Information
+# Labelling scheme, start position, padding, JEDEC conventions, etc.
+# Also include which sides -- if any -- pin numbers should be 
+# displayed on.
+# Tab 6.
+
+
+
+TAB "引脚编号" Pin_Numbering
+
+FIELD pin_number_graphic
+THUMBNAIL dgnumcwtopleft.bmp
+FLOC 15 0
+FSIZE 22 10
+ENDFIELD
+
+GROUP "引脚编号"
+GLOC 5 10
+GSIZE 41 17
+ENDGROUP
+
+TEXT "排序:"
+TLOC 8 13
+ENDTEXT
+
+FIELD pin_label_scheme
+FLOC 16 13
+ENUMSET 20
+POP "PINNUMPOPUP"
+ENDFIELD
+
+TEXT "起点:"
+TLOC 8 15
+ENDTEXT
+
+FIELD pin_label_start
+FLOC 16 15
+ENUMSET 20
+POP "PINSTARTPOPUP"
+ENDFIELD
+
+FIELD pin_letter_first
+FLOC 8 18
+CHECKLIST "编号时字母在前"
+ENDFIELD
+
+FIELD pin_jedec
+FLOC 8 20
+CHECKLIST "JEDEC 标准"
+ENDFIELD
+
+FIELD pin_alpha_pad
+TLOC 8 22 
+CHECKLIST "焊盘字母以 A 补齐"
+ENDFIELD
+
+FIELD pin_number_pad
+TLOC 8 24
+CHECKLIST "焊盘编号补零"
+ENDFIELD
+
+GROUP "显示设置"
+GLOC 5 27
+GSIZE 41 15
+ENDGROUP
+
+FIELD pin_number_display
+TLOC 8 29
+CHECKLIST "显示引脚编号"
+ENDFIELD
+
+FIELD pin_number_left
+TLOC 13 31
+CHECKLIST "左侧"
+ENDFIELD
+
+FIELD pin_number_right
+TLOC 13 33
+CHECKLIST "右侧"
+ENDFIELD
+
+FIELD pin_number_top
+TLOC 23 31
+CHECKLIST "顶部"
+ENDFIELD
+
+FIELD pin_number_bottom
+TLOC 23 33
+CHECKLIST "底部"
+ENDFIELD
+
+TEXT "文字大小:"
+TLOC 8 36
+ENDTEXT
+
+FIELD pin_text_block
+FLOC 13 36
+ENUMSET 15
+POP "TEXTBLOCKPOPUP"
+ENDFIELD
+
+TEXT "Distance from symbol edge:"
+TLOC 8 39
+ENDTEXT
+
+FIELD pin_text_edge_spacing
+FLOC 23 39
+STRFILLIN 12 128
+ENDFIELD
+
+SPACER
+FLOC 49 46
+FSIZE 1 1
+ENDSPACER
+
+
+ENDTAB
+
+
+
+# Tab 7.
+# Preview Tab
+# This tab will be presented now that all information is gathered.
+# User will be notified that generation is complete, at which point
+# s/he may view the results in the window and hit either finish
+# or go back and make changes.
+# Tab 7.
+
+
+
+TAB "预览" Preview
+
+TEXT "The requested Die has been previewed in the main window. Verify that it meets all requirements."
+TLOC 5 12
+FSIZE 42 10
+ENDTEXT
+
+TEXT "To make changes to the Die, press the Back button."
+TLOC 9 17
+FSIZE 33 10
+ENDTEXT
+
+TEXT "To instantiate the Die into the design and exit the wizard, press the Finish button."
+TLOC 9 20
+FSIZE 33 10
+ENDTEXT
+
+TEXT "To exit the wizard without creating a Die, press the Cancel button."
+TLOC 9 23
+FSIZE 33 10
+ENDTEXT
+
+
+
+ENDTAB
+
+ENDTABSET
+
+ENDTILE
+
+ENDFORM
+
+
+

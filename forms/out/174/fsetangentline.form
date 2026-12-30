@@ -1,0 +1,82 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 20
+HEADER "Tangent Line/Arc"
+
+POPUP <class>"类""class".
+POPUP <subclass>"子类""subclass".
+
+TILE
+
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class
+FLOC 5 4
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 7
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD mousepick
+FLOC 1 11
+CHECKLIST "Pick tangent point by mouse" "OPModes"
+ENDFIELD
+
+FIELD endpoint
+FLOC 1 13
+CHECKLIST "Use end point as tangent point" "OPModes"
+ENDFIELD
+
+TEXT "相切圆弧半径:"
+TLOC 1 16
+ENDTEXT
+
+FIELD radius
+FLOC 3 18
+REALFILLIN 11 128
+ENDFIELD
+
+TEXT "Tangent line/arc length:"
+TLOC 1 20
+ENDTEXT
+
+FIELD length
+FLOC 3 22
+REALFILLIN 11 128
+ENDFIELD
+
+FIELD uselength
+FLOC 1 24
+CHECKLIST "使用指定长度"
+ENDFIELD
+
+FIELD isClockwise
+FLOC 1 27
+CHECKLIST "顺时针"
+ENDFIELD
+
+FIELD isReverse
+FLOC 1 29
+CHECKLIST "Reverse direction"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

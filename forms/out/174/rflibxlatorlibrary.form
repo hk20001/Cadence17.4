@@ -1,0 +1,80 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 68 60
+HEADER "SMT Library Translator - Library"
+
+POPUP <PART_TYPE> "电阻""Resistor", "电容""Capacitor", "电感""Inductor", "二极管""Diode", "三极管""Triode", "SMT IC""SMT IC".
+
+TILE
+
+	GROUP "元件库列表"
+		FLOC 2 0
+		FSIZE 33 23
+	ENDGROUP
+	
+	FIELD ComponentNameList
+        FLOC 5 3
+        LIST ""  28 10
+        OPTIONS alphanumsort
+    ENDFIELD
+    
+    GROUP "元件类型"
+    	FLOC 38 0
+    	FSIZE 25 23
+    ENDGROUP
+    
+	FIELD Resistor
+		FLOC 42 3
+		CHECKLIST Resistor 1
+	ENDFIELD
+	
+	FIELD Capacitor
+		FLOC 42 6
+		CHECKLIST Capacitor 1
+	ENDFIELD
+	
+	FIELD Inductor
+		FLOC 42 9
+		CHECKLIST Inductor 1
+	ENDFIELD
+
+	FIELD Diode
+		FLOC 42 12
+		CHECKLIST Diode 1
+	ENDFIELD
+	
+	FIELD Triode
+		FLOC 42 15
+		CHECKLIST Triode 1
+	ENDFIELD
+	
+	FIELD SMT_IC
+		FLOC 42 18
+		CHECKLIST "SMT IC" 1
+	ENDFIELD
+	
+
+	FIELD BACK
+		FLOC 3 25
+		MENUBUTTON "<上步" 9 3
+	ENDFIELD
+	
+	FIELD NEXT
+		FLOC 18 25
+		MENUBUTTON "下步>" 9 3
+	ENDFIELD
+	
+	FIELD Cancel
+		FLOC 35 25
+		MENUBUTTON "取消" 9 3
+	ENDFIELD
+	
+	FIELD HELP
+		FLOC 50 25
+		MENUBUTTON "帮助" 9 3
+	ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,168 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/thieving_msm.form /main/4 2005-03-29T16:31:02-05 fxf $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "工艺补铜"          
+
+POPUP <THIEVINGSTYLEPOP>"圆""0","矩形""1","直线""2","横向六边形""3","纵向六边形""4".
+POPUP <THIEVINGOUTLINEPOP>"铜皮""0","矩形""1".
+
+
+TILE
+
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class
+FLOC 5 3
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 5
+COLOR 2 1
+ENDFIELD
+
+FIELD subclass
+FLOC 5 5
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "方向锁定:"
+TLOC 1 8
+ENDTEXT
+
+FIELD lock_mode
+FLOC 9 8
+ENUMSET 6
+POP "lockmode"
+ENDFIELD
+
+FIELD lock_direction
+FLOC 18 8
+ENUMSET 6
+POP "linelock"
+ENDFIELD
+
+TEXT "工艺补铜样式:"
+TLOC 1 11
+ENDTEXT
+
+FIELD thieving_style
+FLOC 15 11
+ENUMSET 9 
+POP "THIEVINGSTYLEPOP"
+ENDFIELD
+
+TEXT "工艺补铜轮廓:"
+TLOC 1 13
+ENDTEXT
+
+FIELD thieving_outline
+FLOC 15 13
+ENUMSET 9
+POP "THIEVINGOUTLINEPOP"
+ENDFIELD
+
+TEXT "尺寸X:"
+TLOC 1 15
+ENDTEXT
+
+FIELD size_x
+FLOC 15 15
+STRFILLIN 15 15 
+ENDFIELD
+
+TEXT "尺寸Y:"
+TLOC 1 17
+ENDTEXT
+
+FIELD size_y
+FLOC 15 17
+STRFILLIN 15 15
+ENDFIELD
+
+TEXT "净距:"
+TLOC 1 19
+ENDTEXT
+
+FIELD clearance
+FLOC 15 19
+STRFILLIN 15 15
+ENDFIELD
+
+TEXT "X 间距:"
+TLOC 1 21
+ENDTEXT
+
+FIELD spacing_x
+FLOC 15 21
+STRFILLIN 15 15
+ENDFIELD
+
+TEXT "Y 间距:"
+TLOC 1 23
+ENDTEXT
+
+FIELD spacing_y
+FLOC 15 23
+STRFILLIN 15 15
+ENDFIELD
+
+TEXT "Packed spacing:"
+TLOC 1 25
+ENDTEXT
+
+FIELD hexagon_spacing
+FLOC 15 25
+STRFILLIN 15 15 
+ENDFIELD
+
+TEXT "(hexagon)"
+TLOC 26 25
+ENDTEXT
+
+FIELD border
+FLOC 1 27
+CHECKLIST "边框宽度:"
+ENDFIELD
+
+FIELD border_width
+FLOC 15 27
+STRFILLIN 15 15
+ENDFIELD
+
+FIELD staggered_pattern
+FLOC 1 29
+CHECKLIST "交错图案"
+ENDFIELD
+
+FIELD clip_rki
+FLOC 1 31
+CHECKLIST "裁到允许布线区"
+ENDFIELD
+
+FIELD all_etch_layers
+FLOC 1 33
+CHECKLIST "所有导体层"
+ENDFIELD
+
+FIELD all_soldermask_layers
+FLOC 1 35
+CHECKLIST "所有阻焊层"
+ENDFIELD
+
+FIELD offset_layers
+FLOC 1 37
+CHECKLIST "偏移图层"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

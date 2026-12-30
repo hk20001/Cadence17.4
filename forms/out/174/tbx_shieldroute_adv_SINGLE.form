@@ -1,0 +1,265 @@
+# PTB 4  GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 80 48
+HEADER "屏蔽布线高级设置"
+POPUP <side_style>   "动态铜皮" "Dynamic Shape","静态铜皮" "Static Shape","布线禁止区" "Route Keepout", "走线" "Cline".
+POPUP <adv_side_gap_popup>     "NA" "NA".
+POPUP <tandem_style> "动态铜皮" "Dynamic Shape","静态铜皮" "Static Shape","布线禁止区" "Route Keepout".
+POPUP <adv_tandem_gap_popup>   "NA" "NA".
+POPUP <adv_via_align_popup>   "轮廓跟随" "contour", "向内" "inwards", "向外" "outwards", "向内交错" "stagger_in", "向外交错" "stagger_out", "双向交错" "stagger_both".
+TILE
+
+TEXT "侧面屏蔽"
+TLOC 2 1
+OPTIONS bold
+ENDTEXT
+FIELD adv_enable_side_shield
+FLOC 3 3
+CHECKLIST "创建侧面屏蔽"
+ENDFIELD
+FIELD adv_side_style
+FLOC 14 3
+ENUMSET 10
+POP "side_style"
+ENDFIELD
+TEXT "宽度"
+TLOC 4 6
+ENDTEXT
+FIELD adv_side_width
+FLOC  8 6
+REALFILLIN 5 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "间隙"
+TLOC 14 6
+ENDTEXT
+FIELD adv_side_gap
+FLOC  18 6 
+STRFILLIN 7 20
+POP adv_side_gap_popup
+ENDFIELD
+
+TEXT "全局"
+TLOC 30 1
+OPTIONS bold
+ENDTEXT
+TEXT "网络名"
+TLOC 31 3
+ENDTEXT
+FIELD adv_shape_net
+FLOC 39 3
+STRFILLIN 17 255
+ENDFIELD
+FIELD adv_browse_net
+FLOC 56 3
+MENUBUTTON "..." 5 3
+ENDFIELD
+FIELD adv_via_enable_drc
+FLOC 31 6
+CHECKLIST "启用 DRC"
+ENDFIELD
+FIELD adv_via_drc_same_net
+FLOC 45 6
+CHECKLIST "包含同网络"
+ENDFIELD
+FIELD adv_via_enable_drc_mini_help
+FLOC 61 6
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+TEXT "串联屏蔽"
+TLOC 2 10
+OPTIONS bold
+ENDTEXT
+GRID grid
+FLOC 2 13
+FSIZE 50 16
+OPTIONS HLINES VLINES USERSIZE
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+SPACER 
+FLOC 74 13
+FSIZE 0 1 
+ENDSPACER
+
+TEXT "过孔图案"
+TLOC 2 29
+OPTIONS bold
+ENDTEXT
+
+TEXT "名称"
+TLOC 3 31
+ENDTEXT
+# FIELD adv_ring_list
+# FLOC 3 33 
+# LIST "" 12 5
+# ENDFIELD
+TEXT "|"
+TLOC 17 36
+ENDTEXT
+
+FIELD adv_add_ring 
+FLOC 3 45
+MENUBUTTON "添加" 3 2
+ENDFIELD
+FIELD adv_delete_ring
+FLOC 10 45
+MENUBUTTON "删除" 3 2
+ENDFIELD
+
+TEXT "焊盘栈"
+TLOC 19 31
+ENDTEXT
+# FIELD adv_via_list
+# FLOC 19 33 
+# LIST "" 16 5
+# ENDFIELD
+TEXT "|"
+TLOC 37 36
+ENDTEXT
+
+FIELD adv_add_via_to_list
+FLOC 19 45 
+MENUBUTTON "添加" 2 2
+ENDFIELD
+FIELD adv_delete_via_from_list
+FLOC 26 45 
+MENUBUTTON "删除" 2 2
+ENDFIELD
+
+# FIELD adv_via_move_up 
+# FLOC 39 33 
+# MENUBUTTON "Up" 3 2
+# ENDFIELD
+# FIELD adv_via_move_down
+# FLOC 39 36
+# MENUBUTTON "Down" 3 2
+# ENDFIELD
+TEXT "参数"
+TLOC 43 31
+ENDTEXT
+TEXT "环偏移"
+TLOC 43 33
+ENDTEXT
+FIELD adv_ring_offset
+FLOC  55 33
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "过孔间距"
+TLOC 43 35
+ENDTEXT
+FIELD adv_via_gap
+FLOC  55 35
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "初始偏移"
+TLOC 43 37
+ENDTEXT
+FIELD adv_via_initial_offset
+FLOC  55 37
+REALFILLIN 12 20
+ENDFIELD
+FIELD adv_via_initial_offset_mini_help
+FLOC 70 37 
+MENUBUTTON "?" 3 3
+ENDFIELD
+TEXT "过孔堆叠偏移"
+TLOC 43 39
+ENDTEXT
+FIELD adv_via_stack_offset
+FLOC  55 39
+STRFILLIN 12 50
+ENDFIELD
+FIELD adv_via_stack_offset_mini_help
+FLOC 70 39
+MENUBUTTON "?" 3 3
+ENDFIELD
+TEXT "对齐"
+TLOC 43 41
+ENDTEXT
+FIELD adv_via_align
+FLOC  55 41 
+ENUMSET 11
+POP "adv_via_align_popup"
+ENDFIELD
+FIELD adv_via_align_mini_help
+FLOC 70 41
+MENUBUTTON "?" 3 3
+ENDFIELD
+TEXT "角度"
+TLOC 43 43
+ENDTEXT
+FIELD adv_via_align_angle
+FLOC  55 43
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+MAX 180.0
+ENDFIELD
+FIELD adv_via_align_angle_mini_help
+FLOC 70 43
+MENUBUTTON "?" 3 3
+ENDFIELD
+TEXT "共享窗口"
+TLOC 43 45
+ENDTEXT
+FIELD adv_via_share_window
+FLOC  55 45
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+FIELD adv_via_share_mini_help
+FLOC 70 45
+MENUBUTTON "?" 3 3
+ENDFIELD
+
+
+# SPACER 
+# FLOC 1 47
+# FSIZE 1 0 
+# ENDSPACER
+
+FIELD adv_done
+FLOC 3 49
+MENUBUTTON "确定" 11 3
+ENDFIELD
+FIELD adv_cancel
+FLOC 17 49
+MENUBUTTON "取消" 11 3
+ENDFIELD
+FIELD adv_save_settings
+FLOC 31 49
+MENUBUTTON "保存设置" 11 3
+ENDFIELD
+FIELD adv_load_settings
+FLOC 45 49
+MENUBUTTON "加载设置" 11 3
+ENDFIELD
+FIELD ptb_help
+FLOC 59 49
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+# FLEXMODE FIXEDSIZE
+# FLEXMODE EdgeGravity
+# FLEX adv_ring_list 0   0 0.5 1
+# FLEX adv_via_list  0.5 0 0.5 1
+ENDTILE
+ENDFORM
+

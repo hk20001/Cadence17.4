@@ -1,0 +1,347 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/dynshape_msm.form /main/10 11-Mar-03.11:26:14 rez $
+#
+# Ministatus form for add/edit dynamic shapes 
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+#FORM autogreytext
+FORM
+FIXED
+PORT 29 14
+HEADER "动态铜皮"
+
+#shape prototype
+POPUP <dynshapefill>"空腔""4","动态铜皮""3","动态网格铜""5","静态实心铜""0","静态网格铜""2","未填充""1".
+POPUP <dynshapefill_sym>"静态实心铜""0","静态网格铜""2","未填充""1".
+
+POPUP <dynfillchg>"转动态铜皮""3","转静态实心铜""0".
+POPUP <netwvolt>"""0".
+POPUP <region>"""0".
+POPUP <rko>"""0".
+POPUP <shapegrid>"无""none","当前子类网格""layer_grid".
+POPUP <dyns_lockmode>"直线""0","45度线""1","正交线""2","圆弧""3".
+#POPUP <dyns_lockmode>"Line""0","Line 45""1","Line Orthogonal""2".
+#POPUP <dyns_corner>"Chamfer""1","Tangent arc""2","Off""3".
+#POPUP <dynsegalockmode>"Off""1","Radius""2","Angle""3".
+POPUP <shape_corner>"无""0","倒角""1","圆角""2".
+
+POPUP <blank_popup>"""".
+
+TILE
+
+TPANEL 1
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class
+FLOC 5 3
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 5
+#INFO_ONLY
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 5
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+#OPTIONS prettyprint
+POP "subclass"
+ENDFIELD
+
+GROUP "铜皮填充"
+GLOC 1 7
+GSIZE 32 7
+ENDGROUP
+
+TEXT "类型:"
+TLOC 3 9
+ENDTEXT
+
+FIELD dyns_fill_type
+FLOC 8 9
+ENUMSET 16
+POP "dynshapefill"
+ENDFIELD
+
+FIELD dyns_fill_type1
+FLOC 8 9
+ENUMSET 16
+POP "dynfillchg"
+ENDFIELD
+
+FIELD dyns_defer_fill
+FLOC 2 11
+CHECKLIST "延迟动态填充"
+ENDFIELD
+
+TEXT "指定名称:"
+TLOC 1 14
+INFO assign_label_name 18
+ENDTEXT
+
+FIELD dyns_netname
+FLOC 10 16
+STRFILLIN 16 255
+POP "netwvolt"
+ENDFIELD
+
+FIELD dyns_netname_list
+FLOC 25 16
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD dyns_regionname
+FLOC 10 16
+STRFILLIN 16 255
+POP "region"
+ENDFIELD
+
+FIELD dyns_region_list
+FLOC 25 16
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD dyns_rkoname
+FLOC 10 16
+STRFILLIN 16 255
+POP "rko"
+ENDFIELD
+
+FIELD dyns_rko_list
+FLOC 25 16
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "铜皮网格:"
+TLOC 1 18
+ENDTEXT
+
+FIELD dyns_grid
+FLOC 10 18
+STRFILLIN 16 23
+POP "shapegrid"
+ENDFIELD
+
+GROUP "线段类型"
+GLOC 1 20
+GSIZE 32 9
+INFO seg_type_group
+ENDGROUP
+
+TEXT "类型:"
+TLOC 2 22
+INFO seg_type 16
+ENDTEXT
+
+FIELD dyns_lock_mode
+FLOC 12 22
+ENUMSET 12
+POP "dyns_lockmode"
+ENDFIELD
+
+TEXT "角度:"
+TLOC 2 24
+INFO arc_angle 7
+ENDTEXT
+
+FIELD dyns_angle
+FLOC 12 24
+REALFILLIN 13 13
+DECIMAL 6
+ENDFIELD
+
+TEXT "圆弧半径:"
+TLOC 2 26
+INFO arc_radius 11
+ENDTEXT
+
+FIELD dyns_radius
+FLOC 12 26
+REALFILLIN 13 13
+MIN 0	
+DECIMAL 6
+ENDFIELD
+
+GROUP "创建圆形铜皮"
+GLOC 1 21
+GSIZE 32 15
+INFO cir_center_group
+ENDGROUP
+
+FIELD cir_draw
+FLOC 3 23
+CHECKLIST "绘制圆形" "cir_click"
+ENDFIELD
+
+FIELD cir_place
+FLOC 3 25
+CHECKLIST "放置圆形" "cir_click"
+ENDFIELD
+
+FIELD cir_specify
+FLOC 3 27
+CHECKLIST "圆心/半径" "cir_click"
+ENDFIELD
+
+FIELD cir_create
+FLOC 22 27
+MENUBUTTON "创建" 8 3
+ENDFIELD
+
+TEXT "半径:"
+TLOC 3 30
+INFO cir_radius_label
+ENDTEXT
+
+FIELD cir_radius
+FLOC 10 30
+REALFILLIN 9 12
+DECIMAL 6
+ENDFIELD
+
+TEXT
+TLOC 22 30
+INFO cir_rad_units 8
+ENDTEXT
+
+TEXT "中心 X:"
+TLOC 3 33
+INFO cir_x_label
+ENDTEXT
+
+FIELD cir_x_coord
+FLOC 10 33
+REALFILLIN 9 12
+DECIMAL 6
+ENDFIELD
+
+TEXT "Y:"
+TLOC 20 33
+INFO cir_y_label
+ENDTEXT
+
+FIELD cir_y_coord
+FLOC 22 33
+REALFILLIN 9 12
+DECIMAL 6
+ENDFIELD
+
+GROUP "创建铜皮"
+GLOC 1 20
+GSIZE 32 11
+INFO rec_creation_group
+ENDGROUP
+
+FIELD two_click
+FLOC 2 22
+CHECKLIST "绘制矩形" "click"
+ENDFIELD
+
+FIELD one_click
+FLOC 2 24
+CHECKLIST "放置矩形" "click"
+ENDFIELD
+
+TEXT "宽度(W):"
+TLOC 6 26
+INFO rec_width_label
+ENDTEXT
+
+FIELD rec_width
+FLOC 20 26
+REALFILLIN 12 12 
+DECIMAL 6
+ENDFIELD
+
+TEXT "高度(H):"
+TLOC 6 28
+INFO rec_height_label
+ENDTEXT
+
+FIELD rec_height
+FLOC 20 28
+REALFILLIN 12 12 
+DECIMAL 6
+ENDFIELD
+
+GROUP "拐角"
+GLOC 1 31
+GSIZE 32 22
+INFO rec_corners_group
+ENDGROUP
+
+FIELD rec_corner_type
+FLOC 2 33
+CHECKLIST "正交" "corners"
+ENDFIELD
+
+FIELD rec_corner_type_ch
+FLOC 14 33
+CHECKLIST "倒角" "corners"
+ENDFIELD
+
+FIELD rec_corner_type_rd
+FLOC 24 33
+CHECKLIST "圆形" "corners"
+ENDFIELD
+
+FIELD rec_drawing
+THUMBNAIL
+FLOC 4 35
+FSIZE 25 9
+ENDFIELD
+
+FIELD expl_size
+FLOC 2 44
+CHECKLIST "指定长度" "corner"
+ENDFIELD
+
+FIELD trim_size
+FLOC 6 46
+CHECKLIST "修剪(T):" "size"
+ENDFIELD
+
+FIELD chamfer_size
+FLOC 6 48
+CHECKLIST "倒角(C):" "size"
+ENDFIELD
+
+FIELD rec_corner_trim
+FLOC 20 46
+REALFILLIN 12 12
+REALMIN 0.000001
+REALMAX 999999.9999
+DECIMAL 6
+ENDFIELD
+
+FIELD rec_corner_chamfer
+FLOC 20 48
+REALFILLIN 12 12
+REALMIN 0.000001
+REALMAX 999999.9999
+DECIMAL 6
+ENDFIELD
+
+FIELD auto_size
+FLOC 2 50
+CHECKLIST "% of Short Edge" "corner"
+ENDFIELD
+
+FIELD rec_corner_percent
+FLOC 20 50
+REALFILLIN 9 9
+REALMIN 0.00
+REALMAX 100.00
+DECIMAL 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

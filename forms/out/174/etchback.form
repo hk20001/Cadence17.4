@@ -1,0 +1,183 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 33 9
+HEADER "Etch-Back"
+
+POPUP <linelock>"关闭""OFF","45""45","90""90".
+POPUP <masking>"Maximum Removal""MAX","正方形端点""SQUARE".
+POPUP <condlyr>"""".
+POPUP <masklyr>"""".
+
+TILE
+
+TEXT "导体层:"
+TLOC 2 0
+ENDTEXT
+FIELD conductorLyr
+FLOC 11 0
+ENUMSET 22
+POP "condlyr"
+ENDFIELD
+
+TEXT "掩膜:"
+TLOC 2 2
+ENDTEXT
+FIELD maskLyr
+FLOC 11 2
+STRFILLIN 22 20
+POP "masklyr"
+ENDFIELD
+FIELD maskLyrAlt
+FLOC 11 2
+STRFILLIN 22 20
+ENDFIELD
+
+FIELD etchback_graphic
+THUMBNAIL etchback.bmp
+FLOC 1 4
+FSIZE 32 8
+ENDFIELD
+
+GROUP "Etch-back Mode"
+GLOC 1 12
+GSIZE 32 7
+ENDGROUP
+
+FIELD addShort
+FLOC 2 14
+FGROUP "Options"
+CHECKLIST "添加走线" "ebmGroup"
+ENDFIELD
+
+FIELD addMask
+FLOC 16 14
+FGROUP "Options"
+CHECKLIST "添加掩膜" "ebmGroup"
+ENDFIELD
+
+FIELD deleteEtchBack
+FLOC 2 16
+FGROUP "Options"
+CHECKLIST "Delete etch-back objects" "ebmGroup"
+ENDFIELD
+
+GROUP "走线参数"
+GLOC 1 19
+GSIZE 32 13
+ENDGROUP
+
+TEXT "方向锁定:"
+TLOC 2 21
+ENDTEXT
+FIELD lineLock
+FLOC 16 21
+ENUMSET 14
+POP "linelock"
+ENDFIELD
+
+TEXT "线宽:"
+TLOC 2 23
+ENDTEXT
+FIELD clineWidth
+FLOC 16 23
+STRFILLIN 14 32
+ENDFIELD
+
+FIELD anyAngleObjSnap
+FLOC 2 25
+CHECKLIST "Allow any-angle pin escape"
+ENDFIELD
+
+FIELD noVoid
+FLOC 2 27
+CHECKLIST "Do not void shapes around traces"
+ENDFIELD
+
+FIELD autoMask
+FLOC 2 29
+CHECKLIST "Auto create mask using settings below"
+ENDFIELD
+
+GROUP "掩膜参数"
+GLOC 1 32
+GSIZE 32 19
+ENDGROUP
+
+TEXT "样式:"
+TLOC 2 34
+ENDTEXT
+FIELD maskStyle
+FLOC 16 34
+ENUMSET 14
+POP "masking"
+ENDFIELD
+
+TEXT "线净距:"
+TLOC 2 36
+ENDTEXT
+FIELD clineClear
+FLOC 16 36
+STRFILLIN 14 32
+ENDFIELD
+
+TEXT "天线效应长度:"
+TLOC 2 38
+ENDTEXT
+FIELD maskClear
+FLOC 16 38
+STRFILLIN 14 32
+ENDFIELD
+
+TEXT "最小掩膜净距:"
+TLOC 2 40
+ENDTEXT
+FIELD minMaskClear
+FLOC 16 40
+STRFILLIN 14 32
+ENDFIELD
+
+TEXT "最大掩膜宽度:"
+TLOC 2 42
+ENDTEXT
+FIELD maxWidth
+FLOC 16 42
+STRFILLIN 14 32
+ENDFIELD
+
+TEXT "最小掩膜宽度:"
+TLOC 2 44
+ENDTEXT
+FIELD minWidth
+FLOC 16 44
+STRFILLIN 14 32
+ENDFIELD
+
+FIELD maskPlating
+FLOC 2 46
+CHECKLIST "Allow masking of plating traces"
+ENDFIELD
+
+FIELD maskViolations
+FLOC 2 48
+MENUBUTTON "Check for mask violations" 30 2
+ENDFIELD
+
+FIELD done
+FLOC 1 52
+MENUBUTTON "完成" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 11 52
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 24 52
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

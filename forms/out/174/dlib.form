@@ -1,0 +1,113 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 43 10
+HEADER "导出元件库"
+
+
+MESSAGE nexec 1 "First, you must choose an element."
+MESSAGE nerror 3 "A problem occurred, check logfile (using Viewlog)."
+MESSAGE ndone 0 "Libraries created."
+MESSAGE ndemo 1 "Cannot run in demo mode."
+
+ACTIVEFIELD "mechanical"
+
+TILE
+
+GROUP "选择元素:"
+GLOC 1 1
+GSIZE 23 17
+ENDGROUP
+
+FIELD all
+FLOC 2 3
+MENUBUTTON "全选" 6 2
+ENDFIELD
+
+FIELD none
+FLOC 9 3
+MENUBUTTON "全不选" 6 2
+ENDFIELD
+
+FIELD mechanical
+FLOC 3 6
+CHECKLIST "机械符号"
+ENDFIELD
+
+FIELD package
+FLOC 3 8
+    #ifdef APD || SIP
+CHECKLIST "元件符号"
+    #else
+CHECKLIST "封装符号"
+    #endif
+ENDFIELD
+
+FIELD format
+FLOC 3 10
+CHECKLIST "格式符号"
+ENDFIELD
+
+FIELD shape
+FLOC 3 12
+CHECKLIST "Shape and flash symbols"
+ENDFIELD
+
+FIELD device
+FLOC 3 14
+CHECKLIST "器件文件"
+ENDFIELD
+
+FIELD pad
+FLOC 3 16
+CHECKLIST "焊盘栈"
+ENDFIELD
+
+FIELD nodepend
+FLOC 3 19
+CHECKLIST "No library dependencies"
+ENDFIELD
+
+FIELD compress_etch
+FLOC 3 21
+CHECKLIST "Purge unused cross-section layers"
+ENDFIELD
+
+
+TEXT "导出目录:"
+TLOC 1 23
+ENDTEXT
+
+FIELD destination
+FLOC 1 25
+STRFILLIN 33 256
+ENDFIELD
+
+FIELD browse_export
+FLOC 36 25
+MENUBUTTON "..." 4 2
+ENDFIELD
+
+FIELD execute
+FLOC 31 2
+MENUBUTTON "导出" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 31 5
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 31 8
+MENUBUTTON "查看日志" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 31 12
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

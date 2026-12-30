@@ -1,0 +1,71 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/downrev.form /main/14 2011-01-20T09:21:28-05 mbeau $
+# Minor Revision Downrev
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+HEADER "另存为旧版设计"
+
+
+PORT 50 45
+
+TILE
+
+FIELD save2
+TLOC 2 3
+CHECKLIST "Save design to 17.2" "SEL_1"
+ENDFIELD
+
+FIELD save3
+TLOC 2 5
+CHECKLIST "Save design to 17.4 RTM" "SEL_1"
+ENDFIELD
+
+FIELD save4
+TLOC 2 7
+CHECKLIST "Save design to 17.4 S007 (QIR1)" "SEL_1"
+ENDFIELD
+
+FIELD save5
+TLOC 2 9
+CHECKLIST "Save design to 17.4 S013 (QIR2)" "SEL_1"
+ENDFIELD
+
+FIELD save6
+TLOC 2 11
+CHECKLIST "Save design to 17.4 S019 (QIR3)" "SEL_1"
+ENDFIELD
+
+GROUP "设计版本状态" 
+FLOC 2 13
+FSIZE 45 42
+ENDGROUP
+
+TEXT ""
+INFO info
+FLOC 3 14
+FSIZE 43 40
+ENDFIELD
+
+FIELD save
+FLOC 3 56
+MENUBUTTON "保存..." 9 4
+ENDFIELD
+
+FIELD close
+FLOC 15 56
+MENUBUTTON "关闭" 9 4
+ENDFIELD
+
+FIELD viewlog
+FLOC 27 56 
+MENUBUTTON "查看日志" 9 4
+ENDFIELD
+
+FIELD help
+FLOC 39 56
+MENUBUTTON "帮助" 9 4
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

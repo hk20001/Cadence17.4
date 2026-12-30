@@ -1,0 +1,86 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 32 60
+HEADER "焊盘叠层查找器"
+POPUP <pad_type_popup> "引脚" "pins","过孔" "vias","叠孔" "stacked_vias".
+POPUP <drill_size_popup> "*" "*","2" "2","3" "3".
+POPUP <group_name_popup> "1" "1","2" "2".
+
+TILE
+GROUP "筛选"
+GLOC 1 1
+GSIZE 31 31
+ENDGROUP
+TEXT "对象:"
+FLOC 3 3
+ENDTEXT
+FIELD pad_type
+FLOC 10 3
+ENUMSET 17
+POP "pad_type_popup"
+ENDFIELD
+TEXT "图案:"
+FLOC 3 6
+ENDTEXT
+FIELD name_pattern
+FLOC 10 6
+STRFILLIN 17 255
+ENDFIELD
+TEXT "钻孔尺寸"
+FLOC 3 9
+ENDTEXT
+FIELD drill_size
+FLOC 10 9
+ENUMSET 17
+POP "drill_size_popup"
+ENDFIELD
+FIELD padstack_list
+FLOC 3 12
+LIST "" 0 0
+OPTIONS multiselect
+ENDFIELD
+
+GROUP "模式"
+GLOC 1 32
+GSIZE 31 10
+ENDGROUP
+FIELD highlight_mode
+FLOC 3 34
+CHECKLIST "高亮" "dc" 
+ENDFIELD
+TEXT "颜色"
+FLOC 5 36
+ENDTEXT
+FIELD highlight_color
+FLOC 12 36
+COLOR 3 1
+ENDFIELD
+FIELD clear_colors
+FLOC 22 36
+MENUBUTTON "清除" 8 2
+ENDFIELD
+FIELD report_only_mode
+FLOC 3 39
+CHECKLIST "仅报告" "dc" 
+ENDFIELD
+FIELD done
+FLOC 2 43
+MENUBUTTON "关闭" 8 2
+ENDFIELD
+FIELD run
+FLOC 13 43
+MENUBUTTON "应用" 8 2
+ENDFIELD
+FIELD ptb_help
+FLOC 23 43
+MENUBUTTON "帮助" 8 2
+ENDFIELD
+FIELD cancel
+FLOC 23 43
+MENUBUTTON "取消" 8 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

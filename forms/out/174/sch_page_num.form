@@ -1,0 +1,60 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM AUTOGREYTEXT
+FIXED
+PORT 40 14
+HEADER "原理图页面编号"
+
+
+TILE
+
+TEXT "Select page number(s) for placement:"
+FLOC 2 1
+ENDTEXT
+
+FIELD view_tree
+FLOC 2 3
+TREEVIEW  28 13
+ENDFIELD
+
+FIELD done
+FLOC 32 4
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 32 7
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD reset
+FLOC 32 10
+MENUBUTTON "重置" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 32 14
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+# QP by sch page num
+FIELD place_sch_rel_pos
+FLOC 2 29
+CHECKLIST "原理图类型布局"
+ENDFIELD
+
+TEXT "缩放系数"
+TLOC 6 31
+ENDTEXT
+
+FIELD sch_scaling_factor
+FLOC 18 31
+REALFILLIN 4 31
+ENDFIELD
+
+FLEXMODE edgegravityone
+FLEX view_tree 0 0 1 1
+
+ENDTILE
+
+ENDFORM
+

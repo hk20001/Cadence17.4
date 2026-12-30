@@ -1,0 +1,121 @@
+{
+  "ABOUTBOX": [
+    "About product name here",
+    "product",
+    "option",
+    "unreleased",
+    "Please Wait...",
+    "Memory Used:",
+    "System Info...",
+    "OK"
+  ],
+  "CDSCOLOR": [
+    "Color Editor",
+    "&Basic Colors:",
+    "&Custom Colors:",
+    "&Define Custom Colors...",
+    "OK",
+    "Cancel",
+    "&Help",
+    "Color| ",
+    "S&olid",
+    "&o",
+    "&Hue:",
+    "&Sat:",
+    "&Lum:",
+    "&Red:",
+    "&Green:",
+    "&Blue:",
+    "&Add to Custom Colors",
+    "Custom Template Group"
+  ],
+  "CDSFILE2000": [
+    "Change Directory"
+  ],
+  "CDSFILE95": [
+    "Change Directory"
+  ],
+  "CDSFILE95QV": [
+    "Change Directory"
+  ],
+  "CDSOPENDIR": [
+    "Open",
+    "&Directories:",
+    "Dri&ves:",
+    "OK",
+    "Cancel",
+    "&Help",
+    "&Read Only",
+    "Net&work...",
+    "File &Name:",
+    "List Files of &Type:"
+  ],
+  "CDSOPENFILEORD": [
+    "Open",
+    "File &Name:",
+    "&Directories:",
+    "List Files of &Type:",
+    "Dri&ves:",
+    "OK",
+    "Cancel",
+    "&Help",
+    "&Read Only",
+    "Net&work...",
+    "&Change Dir"
+  ],
+  "IDD_CDNDIRDIALOG": [
+    "Folder &name:",
+    "OK"
+  ],
+  "MNFILLIN": [
+    "Fillin",
+    "OK",
+    "Cancel"
+  ],
+  "MNMULTICHOICE": [
+    "Multiple Choice Selection",
+    "OK",
+    "Cancel"
+  ],
+  "MNNEW": [
+    "New Drawing",
+    "Project Directory:",
+    "./",
+    "Drawing &Name:",
+    "Drawing &Type:",
+    "&Browse...",
+    "&Template...",
+    "OK",
+    "Cancel",
+    "&Help"
+  ],
+  "MNNEWPAD": [
+    "New Padstack",
+    "&Directory:",
+    "./",
+    "Padstack &Name:",
+    "&Browse...",
+    "&Template...",
+    "OK",
+    "Cancel",
+    "&Help"
+  ],
+  "MNTEXT": [
+    "Long Message Window"
+  ],
+  "1537": [
+    "Open",
+    "&Directories:",
+    "List Files of &Type:",
+    "Dri&ves:",
+    "OK",
+    "Cancel",
+    "&Help",
+    "&Read Only",
+    "Net&work...",
+    "&Change Dir"
+  ],
+  "6499": [],
+  "6500": [],
+  "6501": []
+}

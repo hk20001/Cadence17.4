@@ -1,0 +1,138 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 65
+HEADER "Barcode Generator QR-Code"
+POPUP <class_popup> "1" "1","2" "2".
+POPUP <subclass_popup> "1" "1","2" "2".
+POPUP <version_popup> "1 (21 x 21)" "1","2 (25 x 25)" "2".
+POPUP <ecc_level_popup>  "L" "L","M" "M","Q" "Q","H" "H".
+TILE
+GROUP "常规"
+GLOC 1 1
+GSIZE 49 17 
+ENDGROUP
+FIELD text_by_form
+FLOC 3 3
+CHECKLIST "输入文字手动放置" "data" 
+ENDFIELD
+FIELD text_value
+FLOC 6 5
+STRFILLIN 43 255
+ENDFIELD
+FIELD text_by_file
+FLOC 3 8
+CHECKLIST "Read from file" "data" 
+ENDFIELD
+FIELD text_file_path
+FLOC 6 10
+STRFILLIN 39 1024
+ENDFIELD
+FIELD browse_file
+FLOC 46 10
+MENUBUTTON "..." 3 2
+ENDFIELD
+TEXT "类/子类"
+TLOC 3 12
+ENDTEXT
+FIELD class_name
+FLOC 6 14
+ENUMSET 17
+POP "class_popup"
+ENDFIELD
+TEXT "/"
+TLOC 25 14
+ENDTEXT
+FIELD subclass_name
+FLOC 27 14
+ENUMSET 17
+POP "subclass_popup"
+ENDFIELD
+
+GROUP "编码"
+GLOC 1 19
+GSIZE 49 5
+ENDGROUP
+TEXT "版本"
+TLOC 3 20 
+ENDTEXT
+FIELD version
+FLOC 10 20
+ENUMSET 14
+POP "version_popup"
+ENDFIELD
+TEXT "Ecc level"
+TLOC 29 20
+ENDTEXT
+FIELD ecc_level
+FLOC 39 20
+ENUMSET 4
+POP "ecc_level_popup"
+ENDFIELD
+
+GROUP "图纸选项"
+GLOC 1 25
+GSIZE 49 7
+ENDGROUP
+TEXT "单位尺寸"
+TLOC 3 27
+ENDTEXT
+FIELD unit_size
+FLOC 11 27
+REALFILLIN 6 32
+ENDFIELD
+TEXT "裕量"
+FLOC 3 29
+ENDTEXT
+FIELD margin
+FLOC 11 29
+REALFILLIN 6 32
+ENDFIELD
+FIELD invert_structure
+FLOC 25 27
+CHECKLIST "反转结构"
+ENDFIELD
+FIELD merge_shapes
+FLOC 25 29
+CHECKLIST "合并铜皮"
+ENDFIELD
+
+GROUP "信息"
+GLOC 1 33
+GSIZE 49 7
+ENDGROUP
+TEXT "容量:"
+TLOC 3 34
+ENDTEXT
+TEXT
+FLOC 12 34
+INFO capacity_info 35 
+ENDTEXT
+TEXT "文字状态:"
+TLOC 3 37
+ENDTEXT
+TEXT
+FLOC 12 37
+INFO text_info 35
+ENDTEXT
+
+FIELD done
+FLOC 3 41
+MENUBUTTON "确定" 9 2
+ENDFIELD
+FIELD status
+FLOC 14 41
+MENUBUTTON "状态" 11 2
+ENDFIELD
+FIELD place
+FLOC 28 41
+MENUBUTTON "放置" 11 2
+ENDFIELD
+FIELD ptb_help
+FLOC 39 41
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

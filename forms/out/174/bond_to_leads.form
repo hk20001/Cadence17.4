@@ -1,0 +1,64 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "Bond to Leads"
+
+POPUP <PROFILES_POPUP> "" "".
+
+TILE
+
+TEXT "封装类型:"
+TLOC 1 1
+ENDTEXT
+TEXT "默认"
+FLOC 12 1
+INFO package_type 30
+OPTIONS bold
+ENDFIELD
+
+TEXT "配置:"
+TLOC 1 5
+ENDTEXT
+FIELD profile
+FLOC 9 5
+ENUMSET 20
+POP "PROFILES_POPUP"
+ENDFIELD
+
+TEXT "0 tack locations defined for profile"
+TLOC 9 7
+INFO leads_defined 30
+ENDTEXT
+
+FIELD generate_fingers
+FLOC 1 10
+CHECKLIST "Generate tack points on leads"
+ENDFIELD
+
+TEXT "偏移:"
+TLOC 3 12
+ENDTEXT
+FIELD finger_offsets
+FLOC 9 12
+STRFILLIN 20 1024
+ENDFIELD
+
+FIELD delete_fingers
+FLOC 1 14
+CHECKLIST "Delete unused tack points after bonding"
+ENDFIELD
+
+FIELD fix_fingers
+FLOC 1 16
+CHECKLIST "Add FIXED property to tack points"
+ENDFIELD
+
+FIELD create_wires
+FLOC 1 19
+MENUBUTTON "生成键合线" 20 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

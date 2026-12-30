@@ -1,0 +1,43 @@
+Line lock:	方向锁定
+Route offset:	布线偏移
+Miter:	倒角
+Line width:	线宽
+Bubble:	避让
+Shove vias:	推挤过孔
+Gridless	无网格
+Clip dangling clines	剪除悬空走线
+Smooth:	平滑
+Snap to connect point	吸附连接点
+Replace etch	替换走线
+Auto-blank other rats	隐藏其他飞线
+Optimize in channel	通道内优化
+Clearance View(use Ctrl-Tab to toggle)	间隙视图(Ctrl-Tab)
+Clearance View (use Ctrl-Tab to toggle)	间隙视图(Ctrl-Tab)
+No available via	无可用过孔
+Null Net	无网络
+Min Corner Size:	最小倒角
+Min Arc Radius:	最小弧半径
+Vertex Action:	顶点操作
+Move	移动
+Enhanced Arc Support	增强圆弧支持
+Auto Join (hold Ctrl to toggle)	自动连接(按Ctrl切换)
+Extend Selection (hold Shift to toggle)	扩展选择(按Shift切换)
+Allow DRCs	允许违规
+Style	样式
+Accordion	手风琴形
+Trombone	长号形
+Sawtooth	锯齿形
+Centered	居中
+Gap:	间距
+Corners:	拐角
+Assign net name:	指定网络名
+Current grid	当前网格
+Line 45	45度线
+Line Orthogonal	正交线
+1x width	1倍线宽
+1x space	1倍间距
+Spacing	间距
+Slide	滑移
+Clip	剪除
+Max 45 len:	最大45度长度
+Alt	备用

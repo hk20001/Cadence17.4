@@ -1,0 +1,89 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "轮廓跟随放置"
+POPUP <rotation_type_popup>   "1" "1", "2" "2".
+POPUP <angle_popup>   "0"  "0", "45" "45", "90" "90", "135" "135", "180" "180", "225" "225", "270" "270", "315" "315".
+POPUP <object_pick_popup>   "原点" "origin", "居中" "center".
+TILE
+
+GROUP "选项"
+GLOC 1  1
+GSIZE 33  15
+ENDGROUP
+FIELD snap_marker
+FLOC 5 3
+CHECKLIST "Snap to markers"
+ENDFIELD
+TEXT "模式"
+FLOC 5 6
+ENDTEXT
+TEXT
+FLOC 18 6
+INFO mode_info 20
+ENDTEXT
+TEXT "旋转类型"
+FLOC 5 8
+ENDTEXT
+FIELD rotation_type
+FLOC 18 8
+ENUMSET 12
+POP rotation_type_popup
+ENDFIELD
+TEXT "角度"
+FLOC 5 10
+ENDTEXT
+FIELD angle
+FLOC 18 10
+STRFILLIN 12 10
+POP angle_popup
+ENDFIELD
+TEXT "对象选取"
+FLOC 5 12
+ENDTEXT
+FIELD object_pick
+FLOC 18 12
+ENUMSET 12
+POP object_pick_popup
+ENDFIELD
+
+GROUP "自定义标记"
+GLOC 1 17
+GSIZE 33  9
+ENDGROUP
+TEXT "间距"
+FLOC 5 19
+ENDTEXT
+FIELD spacing
+FLOC 18 19
+REALFILLIN 11 20
+MIN 0.0
+ENDFIELD
+TEXT "数量"
+FLOC 5 21
+ENDTEXT
+FIELD quantity
+FLOC 18 21
+INTFILLIN 11 20
+MIN 1
+ENDFIELD
+FIELD quantity_decr
+FLOC 30 21
+MENUBUTTON "-" 2 2
+ENDFIELD
+FIELD quantity_incr
+FLOC 32 21
+MENUBUTTON "+" 2 2
+ENDFIELD
+TEXT "标记大小"
+FLOC 5 23
+ENDTEXT
+FIELD marker_size
+FLOC 18 23
+REALFILLIN 11 20
+MIN 0.0
+ENDFIELD
+ENDTILE
+ENDFORM

@@ -1,0 +1,349 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 77 64
+HEADER "Compose Symbol From Geometry"
+
+
+POPUP <pin_class>"类""class".
+POPUP <pin_subclass>"子类""subclass".
+POPUP <pinname_class>"类""class".
+POPUP <pinname_subclass>"子类""subclass".
+POPUP <SYMBOL_TYPE_POPUP>"" "".
+POPUP <outline_class>"类""class".
+POPUP <outline_subclass>"子类""subclass".
+POPUP <design_name_class>"类""class".
+POPUP <design_name_subclass>"子类""subclass".
+POPUP <pin_number_class>"类""class".
+POPUP <pin_number_subclass>"子类""subclass".
+POPUP <net_class>"类""class".
+POPUP <net_subclass>"子类""subclass".
+POPUP <design_name>"""".
+POPUP <PADPOPUP>"""".
+POPUP <primary_name>"""".
+POPUP <secondary_name>"""".
+POPUP <PINUSE_POPUP>"""".
+POPUP <HEADER_POPUP>"""".
+POPUP <ROTATION_POPUP> "" "".
+
+TILE
+GROUP "符号"
+GLOC 1 0
+GSIZE 36 20
+ENDGROUP
+
+TEXT "符号类型"
+TLOC 2 2
+ENDTEXT
+
+FIELD symbol_type_list
+FLOC 19 2
+ENUMSET 14
+OPTIONS prettyprint ownerdrawn
+POP "SYMBOL_TYPE_POPUP"
+ENDFIELD
+
+TEXT "轮廓类"
+TLOC 2 4
+ENDTEXT
+
+FIELD outline_class
+FLOC 2 6
+ENUMSET 16
+OPTIONS prettyprint ownerdrawn
+POP "outline_class"
+ENDFIELD
+
+TEXT "轮廓子类"
+TLOC 19 4
+ENDTEXT
+
+FIELD outline_subclass
+FLOC 19 6
+ENUMSET 14
+OPTIONS prettyprint ownerdrawn
+POP "outline_subclass"
+ENDFIELD
+
+
+TEXT "Width(X)"
+TLOC 2 9
+ENDTEXT
+
+TEXT ""
+TLOC 10 9
+INFO outlineWidth 10
+ENDTEXT
+
+
+TEXT "Height(Y)"
+TLOC 19 9
+ENDTEXT
+
+TEXT ""
+TLOC 27 9
+INFO outlineHeight 7
+ENDTEXT
+
+TEXT "符号名类"
+TLOC 2 12
+ENDTEXT
+
+FIELD design_name_class
+FLOC 2 14
+ENUMSET 16
+OPTIONS prettyprint ownerdrawn
+POP "design_name_class"
+ENDFIELD
+
+TEXT "符号名子类"
+TLOC 19 12
+ENDTEXT
+
+FIELD design_name_subclass
+FLOC 19 14
+ENUMSET 13
+OPTIONS prettyprint ownerdrawn
+POP "design_name_subclass"
+ENDFIELD
+
+TEXT "符号名"
+TLOC 2 17
+ENDTEXT
+
+FIELD design_name
+FLOC 19 17
+ENUMSET 13
+OPTIONS prettyprint ownerdrawn
+POP "design_name"
+ENDFIELD
+
+GROUP " Geometry From "
+GLOC 1 20
+GSIZE 36 9
+ENDGROUP
+
+FIELD is_def
+FLOC 2 22
+CHECKLIST "定义" "adv_option"
+ENDFIELD
+
+FIELD is_inst
+FLOC 2  24
+CHECKLIST "Placed in Package" "adv_option"
+ENDFIELD
+
+
+TEXT "旋转:"
+TLOC 19 24
+ENDTEXT
+
+FIELD inst_rotation
+FLOC 19 26
+ENUMSET 10
+POP "ROTATION_POPUP"
+ENDFIELD
+
+FIELD inst_flipped
+FLOC 19 22
+CHECKLIST "已翻转"
+ENDFIELD
+
+GROUP " 符号引脚 "
+GLOC 38 0
+GSIZE 38 29
+ENDGROUP
+
+TEXT "引脚几何形状类"
+TLOC 39 2
+ENDTEXT
+
+FIELD pin_class
+FLOC 39 4
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "pin_class"
+ENDFIELD
+
+TEXT "引脚几何形状子类"
+TLOC 58 2
+ENDTEXT
+
+FIELD pin_subclass
+FLOC 58 4
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "pin_subclass"
+ENDFIELD
+
+TEXT "引脚名类"
+TLOC 39 7
+ENDTEXT
+
+FIELD pinname_class
+FLOC 39 9
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "pinname_class"
+ENDFIELD
+
+TEXT "引脚名子类"
+TLOC 58 7
+ENDTEXT
+
+FIELD pinname_subclass
+FLOC 58 9
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "pinname_subclass"
+ENDFIELD
+
+GROUP "分隔符"
+GLOC 39 11
+GSIZE 36 3
+ENDGROUP
+
+FIELD del_colon
+FLOC 40 12
+CHECKLIST "冒号" "delimiter"
+ENDFIELD
+
+FIELD del_semicolon
+FLOC 47 12
+CHECKLIST "分号" "delimiter"
+ENDFIELD
+
+
+FIELD del_other
+FLOC 58 12
+CHECKLIST "其他" "delimiter"
+ENDFIELD
+
+FIELD del_text
+FLOC 65 12
+STRFILLIN 1 1
+ENDFIELD
+
+FIELD del_none
+FLOC 68 12
+CHECKLIST "无" "delimiter"
+ENDFIELD
+
+GROUP ""
+GLOC 39 14
+GSIZE 18 12
+ENDGROUP
+
+FIELD import_pin_numbers
+FLOC 40  15
+CHECKLIST "导入引脚编号"
+ENDFIELD
+
+TEXT "引脚编号类"
+TLOC 40 17
+ENDTEXT
+
+FIELD number_class
+FLOC 40 19
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "pin_number_class"
+ENDFIELD
+
+TEXT "引脚编号子类"
+TLOC 40 21
+ENDTEXT
+
+FIELD number_subclass
+FLOC 40 23
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "pin_number_subclass"
+ENDFIELD
+
+GROUP ""
+GLOC 58 14
+GSIZE 17 12
+ENDGROUP
+
+FIELD import_nets
+FLOC 59  15
+CHECKLIST "导入网络"
+ENDFIELD
+
+TEXT "网络名类"
+TLOC 59 17
+ENDTEXT
+
+FIELD net_class
+FLOC 59 19
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "net_class"
+ENDFIELD
+
+TEXT "网络名子类"
+TLOC 59 21
+ENDTEXT
+
+FIELD net_subclass
+FLOC 59 23
+ENUMSET 15
+OPTIONS prettyprint ownerdrawn
+POP "net_subclass"
+ENDFIELD
+
+FIELD find_pins
+FLOC 53 26
+MENUBUTTON "查找引脚" 12 2
+FGROUP ""
+ENDFIELD
+
+
+GROUP "引脚列表"
+GLOC 1 30
+GSIZE 75 26
+ENDGROUP
+
+GRID pinsGrid
+FLOC 2 32
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "HEADER_POPUP"
+ENDGHEAD
+
+GHEAD SIDE
+OPTIONS 3D NUMBER 
+HEADSIZE 3
+ENDGHEAD
+
+POP "PINUSE_POPUP"
+ENDGRID
+
+FIELD remove_geometry
+FLOC 1 57
+CHECKLIST "Remove Geometry From Design"
+ENDFIELD
+
+FIELD help
+FLOC 69 61
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+FIELD close
+FLOC 15 61
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD run
+FLOC 1 61
+MENUBUTTON "创建封装符号..." 13 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

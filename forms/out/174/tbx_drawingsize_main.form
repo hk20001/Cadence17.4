@@ -1,0 +1,55 @@
+# PTB 3 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 54 18
+HEADER "修改绘图尺寸"
+POPUP <mode_popup> "展开" "expand","收缩" "contract","最小图幅边界" "min_extents","拖动窗口" "drag_window".
+POPUP <side_popup> "All sides" "all","北" "north","东" "east","南" "south","西" "west".
+TILE
+
+TEXT "模式"
+FLOC 2 2
+ENDTEXT
+FIELD mode
+FLOC  12 2
+ENUMSET 15
+POP "mode_popup"
+ENDFIELD
+TEXT
+FLOC 2 5
+INFO offset_name 5
+ENDTEXT
+FIELD offset
+FLOC 12 5
+REALFILLIN 15 15
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+TEXT "板面"
+TLOC 2 8
+ENDTEXT
+FIELD side
+FLOC  12 8
+ENUMSET 15
+POP "side_popup"
+ENDFIELD
+TEXT ""
+TLOC 1 11
+ENDTEXT
+
+FIELD done
+FLOC 2 13
+MENUBUTTON "关闭" 8 2
+ENDFIELD
+FIELD apply
+FLOC 12 13
+MENUBUTTON "应用" 10 2
+ENDFIELD
+FIELD ptb_help
+FLOC 24 13
+MENUBUTTON "帮助" 8 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,169 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 18
+HEADER "创建盲埋孔"
+DEFAULT execute
+
+POPUP <START>" "" ".
+POPUP <END>" "" ".
+
+MESSAGE nexist 0 "Input pad name."
+MESSAGE nerror 0 "A problem occurred - check the bbvia logfile."
+MESSAGE ndone 0 "bbvia is complete."
+MESSAGE ndemo 0 "Cannot Run in Demo Mode."
+
+TILE
+TEXT "选择起始层:"
+TLOC 29 3
+ENDTEXT
+
+TEXT "选择结束层:"
+TLOC 29 6
+ENDTEXT
+
+FIELD padstack_name
+FLOC 2 3
+STRFILLIN 18 255
+ENDFIELD
+
+FIELD bbvia_list
+FLOC 22 3
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+FIELD start_layer
+FLOC 42 3
+ENUMSET 14
+POP "START"
+OPTIONS prettyprint
+ENDFIELD
+
+FIELD prefix
+FLOC 2 6
+CHECKLIST "添加前缀"
+ENDFIELD
+
+FIELD prefix_val
+FLOC 14 6
+STRFILLIN 10 255
+ENDFIELD
+
+FIELD end_layer
+FLOC 42 6
+ENUMSET 14
+POP "END"
+OPTIONS prettyprint
+ENDFIELD
+
+FIELD ext_layers
+FLOC 35 12
+CHECKLIST "仅使用外层"
+ENDFIELD
+
+FIELD all_layers
+FLOC 2 12
+CHECKLIST "使用所有层" "Layers"
+ENDFIELD
+
+FIELD wire_bond_layers
+FLOC 35 14
+CHECKLIST "使用引线键合图层"
+ENDFIELD
+
+FIELD adj_layers
+FLOC 2 14
+CHECKLIST "仅使用相邻层" "Layers"
+ENDFIELD
+
+FIELD top_pad
+FLOC 35 16
+CHECKLIST "使用顶部焊盘"
+ENDFIELD
+
+FIELD uvia
+FLOC 35 18
+CHECKLIST "生成微孔"
+ENDFIELD
+
+FIELD num_layers
+FLOC 2 16
+CHECKLIST "设置层数" "Layers"
+ENDFIELD
+
+FIELD layers_val
+FLOC 22 16
+INTFILLIN 2 50
+ENDFIELD
+
+TEXT "可用"
+TLOC 8 23
+ENDTEXT
+
+FIELD available_rules
+FLOC 3 25
+LIST "" 20 6
+ENDFIELD
+
+TEXT "已选"
+TLOC 42 23
+ENDTEXT
+
+FIELD selected_rules
+FLOC 36 25
+LIST "" 20 6
+ENDFIELD
+
+FIELD execute
+FLOC 2 37
+MENUBUTTON "生成" 12 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 16 37
+MENUBUTTON "查看日志" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 27 37
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 50 37
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+FIELD select_all
+FLOC 25 26
+MENUBUTTON "全部 >>" 8 2
+ENDFIELD
+
+FIELD deselect_all
+FLOC 25 30
+MENUBUTTON "<< 全部" 8 2
+ENDFIELD
+
+GROUP "图层"
+GLOC 1 10
+GSIZE 58 11
+ENDGROUP
+
+GROUP "规则集合"
+GLOC 1 21	
+GSIZE 58 15
+ENDGROUP
+
+GROUP "输入焊盘名称"
+GLOC 1 1
+GSIZE 26 8
+ENDGROUP
+
+
+ENDTILE
+
+ENDFORM
+
+
+
+

@@ -1,0 +1,64 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "MirrorRDL"
+
+TILE
+
+POPUP <subclass_popup> "" "".
+POPUP <viapad_popup> "" "".
+
+TEXT "源层:"
+TLOC 1 1
+ENDTEXT
+FIELD source_layer
+FLOC 3 3
+ENUMSET 21
+POP "subclass_popup"
+ENDFIELD
+
+TEXT "目标层:"
+TLOC 1 5
+ENDTEXT
+FIELD dest_layer
+FLOC 3 7
+ENUMSET 21
+POP "subclass_popup"
+ENDFIELD
+
+FIELD delete_existing
+FLOC 3 9
+CHECKLIST "删除现有对象"
+ENDFIELD
+
+FIELD copy_clines
+FLOC 1 12
+CHECKLIST "复制走线"
+ENDFIELD
+
+FIELD copy_shapes
+FLOC 1 14
+CHECKLIST "复制铜皮"
+ENDFIELD
+
+FIELD copy_vias
+FLOC 1 16
+CHECKLIST "复制过孔"
+ENDFIELD
+
+FIELD via_padstack
+FLOC 3 18
+ENUMSET 21
+POP "viapad_popup"
+ENDFIELD
+
+FIELD replicate_layer
+FLOC 1 21
+MENUBUTTON "复制RDL" 26 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

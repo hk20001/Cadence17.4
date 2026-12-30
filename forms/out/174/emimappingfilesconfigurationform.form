@@ -1,0 +1,125 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 100 50
+    HEADER "EMC映射文件配置"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+    
+    GROUP "映射文件"
+        GLOC 1 0
+        GSIZE 99 22
+    ENDGROUP
+
+    TEXT "Env Dir List"
+        TLOC 2 2
+        TGROUP ""
+    ENDTEXT
+
+    FIELD EnvDirAdd
+        FLOC 27 2
+        FGROUP "Mapping Files"
+        MENUBUTTON "添加" 10 3
+    ENDFIELD
+
+    FIELD EnvDirDel
+        FLOC 38 2
+        FGROUP "Mapping Files"
+        MENUBUTTON "删除" 10 3
+    ENDFIELD
+
+    FIELD EnvFileDirList
+        FLOC 2 4
+        FGROUP "Mapping Files"
+        LIST "" 47 8
+    ENDFIELD
+
+    TEXT "Available Env File List"
+        TLOC 51 2
+        TGROUP "Mapping Files"
+    ENDTEXT
+
+    FIELD EnvAvailFileList
+        FLOC 51 4
+        FGROUP "Mapping Files"
+        LIST "" 20 8
+    ENDFIELD
+
+    FIELD EnvAvailToSelectAddAll
+        FLOC 72 8
+        FGROUP "Mapping Files"
+        MENUBUTTON "全部 →" 6 3
+    ENDFIELD
+
+    FIELD EnvSelectToAvailDelAll
+        FLOC 72 12
+        FGROUP "Mapping Files"
+        MENUBUTTON "← 全部" 6 3
+    ENDFIELD
+
+    TEXT "Selected Env File List"
+        TLOC 79 2
+        TGROUP "Mapping Files"
+    ENDTEXT
+
+    FIELD EnvFileSelectList
+        FLOC 79 4
+        FGROUP "Mapping Files"
+        LIST "" 20 8
+    ENDFIELD
+
+    TEXT "已选目录"
+        TLOC 2 19
+        TGROUP "Mapping Files"
+    ENDTEXT
+
+    TEXT 
+        TLOC 15 19
+        INFO EnvDir 256
+    ENDTEXT
+
+    FIELD Done
+        FLOC 3 23
+        MENUBUTTON "完成" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Cancel
+        FLOC 21 23
+        MENUBUTTON "取消" 15 3
+        FGROUP ""
+    ENDFIELD        
+
+    FIELD Help
+        FLOC 80 23
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+
+
+

@@ -1,0 +1,170 @@
+# $Header: $
+#
+# auto_connect.form - This is the ministatus form for the "auto_connect" cmd.
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext {fixed_font}
+FIXED
+PORT 29 36
+
+POPUP <route_context_popup>"倒装芯片""0","引线键合""1".
+#,"RDL""2","General""3".
+POPUP <viastack_method_popup>"螺旋""0","交错""1","阶梯""2".
+
+HEADER "自动连接选项"
+
+TILE AUTO_CONNECT
+
+GRID aiac_layer_usage_grid
+FLOC 1 1
+
+FSIZE 30 15
+OPTIONS HLINES VLINES USERSIZE
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD aiac_one_layer_only
+FLOC 1 18
+CHECKLIST ""
+ENDFIELD
+
+TEXT "仅限单层"
+TLOC 4 18
+ENDTEXT
+
+#ifndef APR_SIP_MINI
+FIELD aiac_ripup_existing
+FLOC 1 20
+CHECKLIST ""
+ENDFIELD
+
+TEXT "拆除已有走线布线"
+TLOC 4 20
+ENDTEXT
+#endif
+
+#ifdef APR_SIP_MINI
+TEXT "布线环境:" aiac_route_context_label
+TLOC 1 23
+ENDTEXT
+
+FIELD aiac_route_context
+FLOC 15 23
+ENUMSET 8
+POP route_context_popup
+ENDFIELD
+
+GROUP "过孔堆叠方式:" aiac_viastack_method_label
+FLOC 1 25
+FSIZE 30 10
+ENDFIELD
+
+TEXT "裸片" aiac_die_viastack_method_label
+TLOC 6 28
+ENDTEXT
+
+FIELD aiac_die_viastack_method
+FLOC 15 28
+ENUMSET 8
+POP viastack_method_popup
+ENDFIELD
+
+TEXT "BGA" aiac_bga_viastack_method_label
+TLOC 6 30
+ENDTEXT
+
+FIELD aiac_bga_viastack_method
+FLOC 15 30
+ENUMSET 8
+POP viastack_method_popup
+ENDFIELD
+
+TEXT "布线" aiac_route_viastack_method_label
+TLOC 6 32
+ENDTEXT
+
+FIELD aiac_route_viastack_method
+FLOC 15 32
+ENUMSET 8
+POP viastack_method_popup
+ENDFIELD
+
+TEXT "拆除已有走线" aiac_ripup_existing_label
+TLOC 4 36
+ENDTEXT
+
+FIELD aiac_ripup_existing
+FLOC 1 36
+CHECKLIST ""
+ENDFIELD
+
+TEXT "允许非标准角度走线" aiac_allow_off_angle_label
+TLOC 4 38
+ENDTEXT
+
+FIELD aiac_allow_off_angle
+FLOC 1 38
+CHECKLIST ""
+ENDFIELD
+
+TEXT "允许扇出以外的布线过孔" aiac_allow_routing_vias_label
+TLOC 4 40
+ENDTEXT
+
+FIELD aiac_allow_routing_vias
+FLOC 1 40
+CHECKLIST ""
+ENDFIELD
+
+TEXT "允许在分立器件下布线" aiac_allow_routing_under_label
+TLOC 4 42
+ENDTEXT
+
+FIELD aiac_allow_routing_under
+FLOC 1 42
+CHECKLIST ""
+ENDFIELD
+
+TEXT "布设电源网络" aiac_route_voltage_net_label
+TLOC 4 44
+ENDTEXT
+
+FIELD aiac_route_voltage_net
+FLOC 1 44
+CHECKLIST ""
+ENDFIELD
+
+TEXT "尽量多用焊球过孔" aiac_maximize_ball_vias_label
+TLOC 4 46
+ENDTEXT
+
+FIELD aiac_maximize_ball_vias
+FLOC 1 46
+CHECKLIST ""
+ENDFIELD
+
+TEXT "电源/地核心过孔数" aiac_core_via_count_label
+TLOC 4 48
+ENDTEXT
+
+FIELD aiac_core_via_count
+FLOC 21 48
+INTFILLIN 4 3
+MIN 1
+MAX 2
+ENDFIELD
+
+FIELD aiac_more_options
+FLOC 4 51
+MENUBUTTON "更多选项..." 17 3
+ENDFIELD
+#endif
+
+ENDTILE
+
+ENDFORM

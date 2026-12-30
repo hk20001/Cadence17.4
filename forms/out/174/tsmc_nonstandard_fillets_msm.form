@@ -1,0 +1,70 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 20 40
+
+HEADER "Non-Standard Fillets"
+
+POPUP <stylePopup> "Fillet Tip""TIP" , "走线边缘""EDGE".
+POPUP <algPopup>   "最小长度""OLD" , "计算值""NEW".
+POPUP <padPopup>   "相邻""DIEL"  , "金属""METAL"     ,"钻孔""DRILL".
+
+TILE
+
+FIELD selected_update
+FLOC 1 1
+MENUBUTTON "更新已选" 10 2
+ENDFIELD
+
+FIELD batch_update
+FLOC 13 1
+MENUBUTTON "全部更新" 10 2
+ENDFIELD
+
+FIELD allow_drcs
+FLOC 1 4
+CHECKLIST "允许 DRC 违规"
+ENDFIELD
+
+FIELD missing_drcs
+FLOC 1 6
+CHECKLIST "Add DRC markers for missing fillets"
+ENDFIELD
+
+TEXT "配置:"
+TLOC 1 10
+ENDTEXT
+
+FIELD techfile_mode
+FLOC 10 10
+CHECKLIST "工艺文件" "mode"
+ENDFIELD
+
+FIELD custom_mode
+FLOC 20 10
+CHECKLIST "自定义" "mode"
+ENDFIELD
+
+FIELD display_advanced
+FLOC 1 12
+CHECKLIST "显示高级参数"
+ENDFIELD
+
+GRID layer_grid
+FLOC 1 14
+FSIZE 40 40
+OPTIONS VLINES HLINES USERSIZE STRETCHLAST
+GHEAD TOP 
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+TEXT ""
+FLOC 1 14
+FSIZE 40 0
+INFO techfile_contents
+ENDFIELD
+
+ENDTILE
+ENDFORM

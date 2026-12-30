@@ -1,0 +1,48 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/swapcomp_msm.form /main/1 08-Jun-01.10:48:43 fxf $
+# Options for swap component command
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "元件交换"
+
+TILE 
+
+TPANEL 1
+TEXT "元件1:"
+TLOC 1 2
+ENDTEXT
+
+FIELD comp1
+FLOC 9 2
+STRFILLIN 20 200
+ENDFIELD
+
+FIELD comp1Browse
+FLOC 30 2
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+TEXT "元件2:"
+TLOC 1 4
+ENDTEXT
+
+FIELD comp2
+FLOC 9 4
+STRFILLIN 20 200
+ENDFIELD
+
+FIELD comp2Browse
+FLOC 30 4
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+FIELD compMaintainRotate
+FLOC 1 6
+CHECKLIST "保持符号旋转"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

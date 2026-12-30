@@ -1,0 +1,121 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 35 13
+HEADER "铜皮布尔运算"
+POPUP <shape_mode_popup> "仅边界" "boundary_only", "边界和挖空"  "boundary_and_voids", "仅自动铜皮" "auto_shapes_only", "自动铜皮和挖空" "auto_shapes_and_voids" .
+TILE
+
+GROUP "操作" 
+GLOC 1 1
+GSIZE 32 10
+ENDGROUP
+FIELD or_operation
+FLOC 3 2
+CHECKLIST "并集（或）" "sop"
+ENDFIELD
+FIELD and_operation
+FLOC 3 4
+CHECKLIST "交集（与）" "sop"
+ENDFIELD
+FIELD andnot_operation
+FLOC 3 6
+CHECKLIST "差集（与非）" "sop"
+ENDFIELD
+FIELD xor_operation
+FLOC 3 8
+CHECKLIST "对称差集（异或）" "sop"
+ENDFIELD
+
+
+GROUP "首个对象" 
+GLOC 1 12
+GSIZE 32 6
+ENDGROUP
+TEXT "模式"
+FLOC 3  13
+ENDTEXT
+FIELD shape_mode_first
+HELPTIP <body>When selecting <b>dynamic shapes</b>, you can specify to use shape boundary as basis for operation, or to use generated auto shapes instead.<br>
+HELPTIP For both options you may further decide to include or exclude voids.<br>
+HELPTIP Note: In case of <b>static shapes</b> and shapes on non-conductor layers, auto shapes selection has no effect.</body>
+FLOC 15 13
+ENUMSET 16
+POP "shape_mode_popup"
+ENDFIELD
+TEXT "扩展/收缩"
+FLOC 3  15
+ENDTEXT
+FIELD oversize_first
+FLOC 15 15
+REALFILLIN 7 10
+DECIMAL 3
+ENDFIELD
+
+GROUP "第二对象" 
+GLOC 1 19
+GSIZE 32 6
+ENDGROUP
+TEXT "模式"
+FLOC 3  20
+ENDTEXT
+FIELD shape_mode_second
+HELPTIP <body>When selecting <b>dynamic shapes</b>, you can specify to use shape boundary as basis for operation, or to use generated auto shapes instead.<br>
+HELPTIP For both options you may further decide to include or exclude voids.<br>
+HELPTIP Note: In case of <b>static shapes</b>, shapes on non-conductor layers and other objects (such as pads, lines and text),<br>auto shapes selection has no effect.</body>
+FLOC 15 20
+ENUMSET 16
+POP "shape_mode_popup"
+ENDFIELD
+TEXT "扩展/收缩"
+FLOC 3  22
+ENDTEXT
+FIELD oversize_second
+FLOC 15 22
+REALFILLIN 7 10
+DECIMAL 3
+ENDFIELD
+
+GROUP "结果" 
+GLOC 1 26
+GSIZE 32 17
+ENDGROUP
+FIELD retain_net
+HELPTIP <body>If checked the net name of the first selected shape will be applied to result of operation.</body>
+FLOC 3 27
+CHECKLIST "保留网络"
+ENDFIELD
+FIELD break_poly
+HELPTIP <body>Useful on non-voidable subclasses, e.g. keepout.</body>
+FLOC 3 29
+CHECKLIST "沿挖空分割铜皮"
+ENDFIELD
+FIELD copy_result
+FLOC 3 32
+CHECKLIST "复制到类/子类"
+ENDFIELD
+FIELD class
+FLOC 5 35
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+FIELD subcolor
+FLOC 3 37
+COLOR 2 1
+ENDFIELD
+FIELD subclass
+FLOC 5 37
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD toggle_destination_layer
+FLOC 5 40
+MENUBUTTON "切换图层" 19 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

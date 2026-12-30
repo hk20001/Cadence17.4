@@ -1,0 +1,45 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "铜皮转走线"
+
+TILE
+
+POPUP <subclass_popup> "" "".
+
+FIELD remove
+FLOC 1 1
+CHECKLIST "移除已转换的铜皮"
+ENDFIELD
+
+FIELD merge
+FLOC 1 3
+CHECKLIST "转换前合并铜皮"
+ENDFIELD
+
+FIELD merge_same_layer
+FLOC 3 5
+CHECKLIST "仅限同层铜皮"
+ENDFIELD
+
+FIELD end_caps
+FLOC 1 7
+CHECKLIST "线段扣除端头长度"
+ENDFIELD
+
+FIELD user_layer
+FLOC 1 9
+CHECKLIST "在铜皮层创建走线"
+ENDFIELD
+
+FIELD dest_layer
+FLOC 3 11
+ENUMSET 21
+POP "subclass_popup"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

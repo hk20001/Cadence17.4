@@ -1,0 +1,127 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+FLEXMODE StandButtons
+PORT 65 20
+
+HEADER "硅设计配置导入"
+POPUP <insert_layer_popup> """".
+POPUP <start_layer_popup> """".
+POPUP <end_layer_popup>   """".
+
+MESSAGE nofile          3 "File '%s' does not exist. Please re-enter."
+MESSAGE illegalValue    3 "Default value must be greater than 0.  Please re-enter."
+MESSAGE designInitMsg   0 "Default value will be set to the new drawing default value in constraint manager."
+MESSAGE designUpdateMsg 0 "Default value will not be set.  Only rules will be overriden."
+MESSAGE importError     3 "Import file with error because it is not an InFO Tech File. Select an InFO Tech File."
+
+TILE
+
+TEXT "工艺文件:"
+TLOC 1 1
+ENDTEXT
+FIELD tech_file
+FLOC 11 1
+STRFILLIN 0 4096
+ENDFIELD
+FIELD tech_file_browse
+FLOC 50 1
+MENUBUTTON "..." 4 2
+ENDFIELD
+
+GROUP " 导入类型 "
+GLOC 1 3
+GSIZE 52 18
+ENDGROUP
+
+FIELD design_init
+FLOC 3 4
+CHECKLIST "设计初始化" "import_type"
+ENDFIELD
+
+FIELD replace_all
+FLOC 5 6
+CHECKLIST "Replace All" "init_mode"
+ENDFIELD
+
+FIELD insert_above
+FLOC 15 6
+CHECKLIST "上方" "init_mode"
+ENDFIELD
+
+FIELD insert_below
+FLOC 25 6
+CHECKLIST "下方" "init_mode"
+ENDFIELD
+
+FIELD insert_layer
+FLOC 13 8
+ENUMSET 0 
+POP "insert_layer_popup"
+ENDFIELD
+
+TEXT "Default Value:"
+TLOC 5 10
+ENDTEXT
+FIELD default_value
+FLOC 13 10
+STRFILLIN 0 128
+ENDFIELD
+
+FIELD design_update
+FLOC 3 12
+CHECKLIST "增量更新" "import_type"
+ENDFIELD
+
+TEXT "顶层:"
+TLOC 5 14
+INFO start_layer_label 8
+ENDTEXT
+FIELD start_layer
+FLOC 13 14
+ENUMSET 0 
+POP "start_layer_popup"
+ENDFIELD
+
+TEXT "底层:"
+TLOC 5 16
+INFO end_layer_label 8
+ENDTEXT
+FIELD end_layer
+FLOC 13 16
+ENUMSET 0
+POP "end_layer_popup"
+ENDFIELD
+
+FIELD create_padstacks
+FLOC 3 18
+CHECKLIST "Create default via padstacks from techfile rules"
+ENDFIELD 
+
+GROUP " Data for Import "
+GLOC 1 23
+GSIZE 52 24
+ENDGROUP
+
+FIELD import_sections
+FLOC 3 25
+TREEVIEW 0 0
+ENDFIELD
+
+FIELD import
+FLOC 1 52
+MENUBUTTON "导入" 9 2
+ENDFIELD
+
+FIELD close
+FLOC 11 52
+MENUBUTTON "关闭" 9 2
+ENDFIELD 
+
+FIELD help
+FLOC 44 52
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

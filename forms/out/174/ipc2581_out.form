@@ -1,0 +1,179 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 42
+HEADER "IPC2581 Export"
+
+POPUP <ATTRPOP> "添加属性""1".
+POPUP <unitList>"毫米""Millimeter","微米""Micron","英寸""Inch".
+POPUP <revision>"IPC2581-C""1.04","IPC2581-B""1.03","IPC2581-A""1.02","IPC2581-1""1.01".
+POPUP <orientation>"LOWER_LEFT""LOWER_LEFT","UPPER_LEFT""UPPER_LEFT","左侧""LEFT","UPPER_CENTER""UPPER_CENTER","LEFT_CENTER""LEFT_CENTER","其他""OTHER".
+POPUP <funcModeList>"""".
+POPUP <levelList>"1""1","2""2","3""3".
+
+MESSAGE nerror 3 "A problem occurred, check the logfile."
+MESSAGE nwarn  2 "IPC2581 file generated with warnings."
+MESSAGE ndone  0 "IPC2581 output completed."
+MESSAGE norec  2 "No function name selected."
+MESSAGE nofile 2 "No output file name entered."
+
+TILE 
+
+TABSET "tab_selector"
+FLOC 2 1
+TSSIZE 58 54
+
+#-----------------------
+TAB "IPC2581 Export"
+
+
+ACTIVEFIELD "fileName"
+TEXT "输出文件名:"
+TLOC 2 1
+ENDTEXT
+
+FIELD fileName
+FLOC 14 1
+STRFILLIN 38 256
+ENDFIELD
+
+FIELD browse
+FLOC 54 1
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+TEXT "IPC2581 version:"
+TLOC 2 3
+ENDTEXT
+
+FIELD ipc2581_version
+FLOC 14 3
+ENUMSET 10
+POP "revision"
+ENDFIELD
+
+TEXT "输出单位:"
+TLOC 31 3
+ENDTEXT
+
+FIELD unit
+FLOC 40 3
+STRFILLIN 8 10
+POP "unitList"
+ENDFIELD
+
+TEXT "Global package pin one orientation:"
+TLOC 2 5
+ENDTEXT
+
+FIELD pin1_orient
+FLOC 22 5
+ENUMSET 14
+POP "orientation"
+ENDFIELD
+
+#-----------------------
+
+GROUP "File Segmentations and Function Apportionment" "grp_func"
+GLOC 1 8
+GSIZE 55 40
+ENDGROUP
+
+TEXT "Functional Mode:"
+TLOC 3 11
+ENDTEXT
+
+FIELD func_mode
+FLOC 15 11
+STRFILLIN 12 12
+POP "funcModeList"
+ENDFIELD
+
+
+TEXT "功能级别:"
+TLOC 33 11
+INFO level_label 16
+ENDTEXT
+
+FIELD level
+FLOC 43 11
+STRFILLIN 7 7
+POP "levelList"
+ENDFIELD
+
+
+FIELD ipc2581Tree
+FLOC 3 14
+# Allow tree to fill the space, rather than give specific size.
+TREEVIEW 0 0
+ENDFIELD
+
+FIELD ipc2581_mapping 
+FLOC 3 45
+MENUBUTTON "层映射编辑..." 20 2
+ENDFIELD
+
+FIELD artwork
+FLOC 23 45
+MENUBUTTON "Film Creation ..." 20 2
+ENDFIELD
+
+#-- other options --
+
+FIELD text_vector
+FLOC 3 49
+CHECKLIST "Vector text"
+ENDFIELD
+
+FIELD zip_file
+FLOC 15 49
+CHECKLIST "Compress output file(.zip)"
+ENDFIELD
+
+ENDTAB
+
+#-----------------------
+TAB "导出属性"
+
+FIELD attrTree
+FLOC 2 2
+# Allow tree to fill the space, rather than give specific size.
+TREEVIEW 0 0
+POP "ATTRPOP"
+ENDFIELD
+
+GROUP "可选属性" "grp_attr"
+GLOC 1 0
+GSIZE 55 45
+ENDGROUP
+
+ENDTAB
+
+ENDTABSET
+
+#-----------------------
+
+FIELD export
+FLOC 3 56
+MENUBUTTON "导出" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 15 56
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 27 56
+MENUBUTTON "查看日志" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 40 56
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,200 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 54 40
+HEADER "VIA2 (Cylindrical Via Hole in Microstrip)"
+
+POPUP <rotate>"0""0.000","45""45.000","90""90.000".
+POPUP <bsclass>"dummy""dummy".
+POPUP <esclass>"dummy""dummy".
+POPUP <padtypes>"完整正方形""FULL SQUARE","Half Square""HALF SQUARE","完整圆形""FULL CIRCULAR","Half Circular""HALF CIRCULAR".
+
+TILE
+
+GROUP "层定义"
+GLOC 1 0
+GSIZE 26 11
+ENDGROUP
+
+TEXT "起始层:"
+TLOC 2 2
+TGROUP "Layer Definition"
+ENDTEXT
+
+FIELD bLayer
+FLOC 2 4
+FGROUP "Layer Definition"
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "bsclass"
+ENDFIELD
+
+FIELD blayervar
+FLOC 23 4
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "结束层:"
+TLOC 2 6
+TGROUP "Layer Definition"
+ENDTEXT
+
+FIELD eLayer
+FLOC 2 8
+FGROUP "Layer Definition"
+ENUMSET 18
+OPTIONS prettyprint ownerdrawn
+POP "esclass"
+ENDFIELD
+
+FIELD elayervar
+FLOC 23 8
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "引脚逻辑"
+GLOC 1 11
+GSIZE 26 11
+ENDGROUP
+
+TEXT "引脚1网络:"
+TLOC 2 13
+TGROUP "Pin Logics"
+ENDTEXT
+
+TEXT
+TLOC 2 15
+TGROUP "Pin Logics"
+INFO pin1netname 19
+ENDTEXT
+
+FIELD pin1netname_list
+FLOC 23 15
+FGROUP "Pin Logics"
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "引脚2网络:"
+TLOC 2 17
+TGROUP "Pin Logics"
+ENDTEXT
+
+TEXT
+TLOC 2 19
+TGROUP "Pin Logics"
+INFO pin2netname 19
+ENDTEXT
+
+FIELD pin2netname_list
+FLOC 23 19
+FGROUP "Pin Logics"
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "焊盘类型:"
+TLOC 28 1
+ENDTEXT
+
+FIELD padtype
+FLOC 39 1
+ENUMSET 12
+POP "padtypes"
+ENDFIELD
+
+GROUP "示意图"
+GLOC 28 3
+GSIZE 26 19
+ENDGROUP
+
+FIELD graphic
+THUMBNAIL
+FLOC 29 6
+FSIZE 24 15
+ENDFIELD
+
+GROUP "焊盘标注"
+GLOC 1 22
+GSIZE 26 7
+ENDGROUP
+
+TEXT "焊盘直径(W):"
+TLOC 2 24
+TGROUP "Pad Dimensions"
+ENDTEXT
+
+FIELD dpadvar
+FLOC 16 24
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD Dpad
+FLOC 2 26
+FGROUP "Pad Dimensions"
+REALFILLIN 10 128
+DECIMAL 4
+ENDFIELD
+
+TEXT "微米"
+TLOC 14 26
+TGROUP "Pad Dimensions"
+INFO Dpadunits
+ENDTEXT
+
+GROUP "钻孔直径"
+GLOC 28 22
+GSIZE 26 7
+ENDGROUP
+
+TEXT "D:"
+TLOC 29 26
+TGROUP "Drill Hole Diameter"
+ENDTEXT
+
+FIELD Dhole
+FLOC 32 26
+FGROUP "Drill Hole Diameter"
+REALFILLIN 8 128
+DECIMAL 4
+ENDFIELD
+
+TEXT "微米"
+TLOC 43 26
+TGROUP "Drill Hole Diameter"
+INFO Dholeunits
+ENDTEXT
+
+FIELD dholevar
+FLOC 48 26
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD newtrace
+FLOC 1 30
+CHECKLIST "新走线"
+ENDFIELD
+
+TEXT "锁定旋转:"
+TLOC 29 30
+ENDTEXT
+
+FIELD angle
+FLOC 41 30
+REALFILLIN 8 8
+POP "rotate"
+DECIMAL 3
+ENDFIELD
+
+FIELD Done
+FLOC 1 34
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 45 34
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

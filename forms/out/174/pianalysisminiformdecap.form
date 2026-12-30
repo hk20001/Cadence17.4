@@ -1,0 +1,221 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2013                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 29 14
+    HEADER "Decap placement"
+
+    TILE
+    TEXT "当前类与子类:"
+        TLOC 1 0
+    ENDTEXT
+
+    FIELD class
+        FLOC 5 2
+        ENUMSET 23
+        OPTIONS prettyprint
+        POP "class"
+    ENDFIELD
+
+    FIELD subcolor
+        FLOC 1 4
+        COLOR 2 1
+        OPTIONS colorchooser
+    ENDFIELD
+
+    FIELD subclass
+        FLOC 5 4
+        ENUMSET 23
+        OPTIONS prettyprint ownerdrawn
+        POP "subclass"
+    ENDFIELD
+
+    TEXT "IC:"
+        TLOC 1 7
+    ENDTEXT
+    
+    POPUP <ICComponentPopup>"""".
+    FIELD ICComponent
+        FLOC 11 7
+        ENUMSET 17
+        POP "ICComponentPopup"
+    ENDFIELD
+    
+    TEXT "电源网络:"
+        TLOC 1 9
+    ENDTEXT
+    
+    POPUP <VoltageRailsPopup>"""".
+    FIELD VoltageRails
+        FLOC 11 9
+        ENUMSET 17
+        POP "VoltageRailsPopup"
+    ENDFIELD
+    
+    TEXT "地网络:"
+        TLOC 1 11
+    ENDTEXT
+    
+    TEXT
+        TLOC 11 11
+        INFO GndNet 13
+    ENDTEXT
+    
+    TEXT "    " "SameLayerColor"
+        TLOC 1 13
+    ENDTEXT
+    
+    TEXT "同一层:" "SameLayer"
+        TLOC 4 13
+    ENDTEXT
+    
+    TEXT 
+        TLOC 16 13
+        INFO SameSetbackDis 13
+    ENDTEXT
+    
+    TEXT "    " "OppositeLayerColor"
+        TLOC 1 15
+    ENDTEXT
+    
+    TEXT "相对侧层:"
+        TLOC 4 15
+    ENDTEXT
+    
+    TEXT 
+        TLOC 16 15
+        INFO OppositeSetbackDis 13
+    ENDTEXT
+    
+    TEXT "    " "UnderneathColor"
+        TLOC 1 17
+    ENDTEXT
+    
+    TEXT "Under"
+        TLOC 4 17
+    ENDTEXT
+    
+    TEXT "料号:"
+        TLOC 1 19
+    ENDTEXT
+    
+    POPUP <PartNoPopup>"""".
+    FIELD PartNoInfo
+        FLOC 11 19
+        ENUMSET 17
+        POP "PartNoPopup"
+    ENDFIELD
+    
+    TEXT "封装:"
+        TLOC 1 21
+    ENDTEXT
+    
+    TEXT
+        TLOC 11 21
+        INFO PackageName 13
+    ENDTEXT
+    
+    FIELD DecapInfoTree
+        FLOC 1 23
+        TREEVIEW 30 10
+    ENDFIELD
+    
+    GROUP "去耦电容" "DecapInfo"
+        GLOC 1 43
+        GSIZE 30 7
+    ENDGROUP
+
+    TEXT "旋转:" "RotationTitle"
+        TLOC 2 45
+    ENDTEXT
+    
+    POPUP <RotationList>"0""0.000","45""45.000","90""90.000","135""135.000","180""180.000","225""225.000","270""270.000","315""315.000".
+    FIELD Rotation
+        FLOC 12 45
+        REALFILLIN 11 50
+        POP "RotationList"
+        DECIMAL 3
+    ENDFIELD
+
+    FIELD Mirror
+        FLOC 2 47
+        CHECKLIST ""
+    ENDFIELD
+    
+    TEXT "镜像"
+        FLOC 5 47
+    ENDFIELD
+    
+    GROUP "有效半径" "EffectiveRadius"
+        GLOC 1 50
+        GSIZE 30 11
+    ENDGROUP
+    
+    TEXT "Decap Effectiveness Factor:"
+        TLOC 2 52
+    ENDTEXT
+    
+    FIELD TotalVoltage
+        FLOC 22 52
+        STRFILLIN 7 64
+    ENDFIELD
+    
+#    TEXT "Threshold:"
+#        TLOC 2 54
+#    ENDTEXT
+    
+#    FIELD Threshold
+#        FLOC 14 54
+#        STRFILLIN 12 64
+#    ENDFIELD
+    
+    TEXT "有效半径:"
+        TLOC 2 54
+    ENDTEXT
+
+    TEXT
+        TLOC 14 54
+        INFO EffectRadius 13
+    ENDTEXT
+    
+    TEXT "低频率:"
+        TLOC 2 56
+    ENDTEXT
+
+    TEXT
+        TLOC 14 56
+        INFO LowFrequency 13
+    ENDTEXT
+    
+    TEXT "高频率:"
+        TLOC 2 58
+    ENDTEXT
+
+    TEXT
+        TLOC 14 58
+        INFO HighFrequency 13
+    ENDTEXT
+   
+#    FIELD DRCCheck
+#        FLOC 1 54
+#        MENUBUTTON "Update DRC" 14 3
+#    ENDFIELD
+    
+    ENDTILE
+ENDFORM

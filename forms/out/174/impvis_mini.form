@@ -1,0 +1,70 @@
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 13
+HEADER "阻抗 DRC 视图"
+
+TILE
+
+GROUP "显示控制" drc_display_group
+GLOC 1 0
+GSIZE 28 15
+ENDFIELD
+
+TEXT "颜色:" drc_colors
+TLOC 2 2
+ENDTEXT
+
+TEXT "低于约束值" drc_short_color_text
+TLOC 7 4
+ENDTEXT
+
+FIELD drc_short_color_chooser
+FLOC 3 4
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "满足约束值" drc_good_color_text
+TLOC 7 7
+ENDTEXT
+
+FIELD drc_good_color_chooser
+FLOC 3 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "高于约束值" drc_long_color_text
+TLOC 7 10
+ENDTEXT
+
+FIELD drc_long_color_chooser
+FLOC 3 10
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "调暗未选网络" dim_unsel_nets_text
+TLOC 7 13
+ENDTEXT
+
+FIELD dim_unsel_nets
+FLOC 3 13
+CHECKLIST
+ENDFIELD
+
+FIELD drc_add_selection
+FLOC 2 16
+MENUBUTTON "修改选择" 25 3
+ENDFIELD
+
+FIELD drc_clear_selection
+FLOC 2 19
+MENUBUTTON "清除选择" 25 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

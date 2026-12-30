@@ -1,0 +1,196 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 92 45
+    HEADER "EMC New Predicate"
+
+    ACTIVEFIELD "EmiDone"  
+    DEFAULT EmiDone
+
+    TILE   
+    
+    POPUP <NewPredicateErlDirList> """"   
+    POPUP <NewPredicateEnvDirList> """"   
+    POPUP <NewPredicateErlFileList> """"
+    POPUP <NewPredicateReturnTypeList>"设计""design","元件""component","引脚""pin","过孔""via","网络""net","drc""drc","值""value","多边形""polygon","铜皮""shape".
+       
+    GROUP "Predicates Defined"
+        GLOC 1 0
+        GSIZE 91 19
+    ENDGROUP
+
+    GROUP "Predicate Definition"
+        GLOC 1 19
+        GSIZE 91 14
+    ENDGROUP
+
+    GROUP "ENV Definition"
+        GLOC 1 33
+        GSIZE 91 5
+    ENDGROUP
+
+    TEXT "Environment Dir: "
+        TLOC 3 2
+    ENDTEXT
+
+    FIELD NewPredicatecurrErlDirName
+        FLOC 18 2
+        STRFILLIN 51 100
+        POP "NewPredicateErlDirList"
+        FGROUP " " 
+    ENDFIELD
+
+    FIELD NewPredicatecurrErlDirNameBrowse
+        FLOC 75 2
+        MENUBUTTON "..." 15 3
+        FGROUP " " 
+    ENDFIELD
+    
+    TEXT "Environment File: "
+        TLOC 3 5
+    ENDTEXT
+
+    FIELD NewPredicatecurrErlFileName
+        FLOC 18 5
+        STRFILLIN 51 100
+        POP "NewPredicateErlFileList"
+        FGROUP " " 
+    ENDFIELD
+
+    FIELD NewPredicatecurrErlFileNameBrowse
+        FLOC 75 5
+        MENUBUTTON "..." 15 3
+        FGROUP " " 
+    ENDFIELD
+
+    FIELD NewPredicateTreeList
+        FLOC 3 8
+        TREEVIEW  87 5
+        FGROUP " " 
+    ENDFIELD
+    
+    TEXT "Predicate Name:"
+        TLOC 3 21
+        FGROUP "Predicate Definition" 
+    ENDTEXT
+ 
+    FIELD NewPredicatePredicateName
+        FLOC 18 21
+        STRFILLIN 54 100
+        FGROUP "Predicate Definition"
+    ENDFIELD
+
+    TEXT "SKILL功能名称:"
+        TLOC 3 24
+        FGROUP "Predicate Definition"
+    ENDTEXT
+
+    FIELD NewPredicateSkillFunctionName
+        FLOC 18 24
+        STRFILLIN 54 100
+        FGROUP "Predicate Definition"
+    ENDFIELD
+
+    TEXT "Arguments Type List :"
+        TLOC 3 27
+    ENDTEXT
+
+    FIELD NewPredicateArgsPassed
+        FLOC 18 27
+        STRFILLIN 54 150 
+        FGROUP "Predicate Definition"
+    ENDFIELD
+
+    TEXT "返回类型:"
+        TLOC 3 30
+    ENDTEXT  
+
+    FIELD NewPredicateReturnType
+        FLOC 18 30
+        ENUMSET 23
+        POP "NewPredicateReturnTypeList"
+    ENDFIELD 
+
+    FIELD NewPredicateApply
+        FLOC 75 21
+        MENUBUTTON "保存" 15 3
+    ENDFIELD
+
+    FIELD NewPredicateDeletePredicate
+        FLOC 75 24
+        MENUBUTTON "删除 " 15 3
+    ENDFIELD
+
+    FIELD NewPredicateClear
+        FLOC 75 27
+        MENUBUTTON "清除" 15 3
+        FGROUP "Predicate Definition"
+    ENDFIELD
+
+    FIELD NewPredicateSkillLoad
+        FLOC 75 30
+        MENUBUTTON "SKILL文件" 15 3
+    ENDFIELD
+
+    TEXT "ENV Dir:"
+        TLOC 3 35
+        TGROUP "" 
+    ENDTEXT
+ 
+    FIELD NewPredicateCurrEnvDirName
+        FLOC 18 35
+        STRFILLIN 51 100
+        POP "NewPredicateEnvDirList"
+        FGROUP """
+    ENDFIELD
+
+    FIELD NewPredicateCurrEnvDirNameBrowse
+        FLOC 75 35
+        MENUBUTTON "..." 15 3
+    ENDFIELD
+        
+    FIELD EmiDone
+        FLOC 3 39
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+#    FIELD Cancel
+#        FLOC 21 39
+#        MENUBUTTON "Cancel" 15 3
+#        FGROUP ""
+#    ENDFIELD        
+
+    FIELD NewPredicateCompile
+        FLOC 21 39
+        MENUBUTTON "编译" 15 3
+    ENDFIELD
+
+    FIELD Help
+        FLOC 75 39
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+
+

@@ -1,0 +1,232 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 68 32
+HEADER "Altium Schematic to DE HDL Translator"
+POPUP <frame_size_popup> "自定义" "custom","A-SIZE" "a","B-SIZE" "b","C-SIZE" "c","D-SIZE" "d","E-SIZE" "e","字母" "letter","Legal" "legal","Tabloid" "tabloid","A4-SIZE" "a4","A3-SIZE" "a3","A2-SIZE" "a2","A1-SIZE" "a1","A0-SIZE" "a0".
+POPUP <license_popup> "Concept_HDL_studio" "Concept_HDL_studio","Allegro_performance" "Allegro_performance".
+
+TILE
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 67 26
+TAB "流程"
+
+GROUP "流程控制"
+FLOC 1 1
+FSIZE 22 15
+ENDGROUP
+
+FIELD flow_graphic
+THUMBNAIL
+FLOC 1 3
+FSIZE 5 10
+ENDFIELD
+
+FIELD load_SchDoc
+FLOC 8 3
+MENUBUTTON "Load Altium" 14 2
+ENDFIELD
+
+FIELD project_setup
+FLOC 8 5
+MENUBUTTON "工程设置" 14 2
+ENDFIELD
+
+FIELD create_symbols
+FLOC 8 7
+MENUBUTTON "符号" 14 2
+ENDFIELD
+
+FIELD create_sch
+FLOC 8 9
+MENUBUTTON "原理图" 14 2
+ENDFIELD
+
+GROUP "树视图"
+FLOC 24 1
+FSIZE 41 15
+ENDGROUP
+
+FIELD tree
+FLOC 25 2
+TREEVIEW 39 10
+ENDFIELD
+
+GROUP "Symbol Representation"
+FLOC 1 16
+FSIZE 64 10
+ENDGROUP
+
+FIELD simple_sym_pin
+FLOC 3 18
+CHECKLIST "简单符号引脚"
+ENDFIELD
+
+FIELD simple_sym_graphic
+FLOC 3 20
+CHECKLIST "Simple Symbol Graphic"
+ENDFIELD
+
+FIELD use_reference
+FLOC 3 22
+CHECKLIST "Instantiate from Reference File"
+ENDFIELD
+
+TEXT "Frame Size:"
+TLOC 42 18
+ENDTEXT
+
+FIELD frame_size
+FLOC 52 18
+ENUMSET 9
+POP "frame_size_popup"
+ENDFIELD
+
+TEXT "许可"
+TLOC 42 20
+ENDTEXT
+
+FIELD license
+FLOC 52 20
+ENUMSET 9
+POP "license_popup"
+ENDFIELD
+
+FIELD create_reference
+FLOC 48 22
+MENUBUTTON "创建参考文件" 14 2
+ENDFIELD
+
+ENDTAB
+
+TAB "文件"
+
+GROUP "Select Altium SCH Files"
+FLOC 1 1
+FSIZE 64 10
+ENDGROUP
+
+FIELD SchDoc_l
+FLOC 2 4
+STRFILLIN 40 200
+ENDFIELD
+
+FIELD SchDoc
+FLOC 46 4
+MENUBUTTON "SchDoc File" 18 2
+ENDFIELD
+
+FIELD SchDocDir_l
+FLOC 2 6
+STRFILLIN 40 200
+ENDFIELD
+
+FIELD SchDocDir
+FLOC 46 6
+MENUBUTTON "SchDoc Dir" 18 2
+ENDFIELD
+
+FIELD prjpcb_l
+FLOC 2 8
+STRFILLIN 40 200
+ENDFIELD
+
+FIELD prjpcb
+FLOC 46 8
+MENUBUTTON "PrjPCB" 18 2
+ENDFIELD
+
+GROUP "工程设置"
+FLOC 1 11
+FSIZE 64 13
+ENDGROUP
+
+FIELD source_projloc_l
+FLOC 2 14
+STRFILLIN 40 200
+ENDFIELD
+
+FIELD source_projloc
+FLOC 46 14
+MENUBUTTON "源工程" 18 2
+ENDFIELD
+
+FIELD projloc_l
+FLOC 2 16
+STRFILLIN 40 200
+ENDFIELD
+
+FIELD projloc
+FLOC 46 16
+MENUBUTTON "工程位置" 18 2
+ENDFIELD
+
+FIELD reference_l
+FLOC 2 18
+STRFILLIN 40 200
+ENDFIELD
+
+FIELD reference
+FLOC 46 18
+MENUBUTTON "参考文件" 18 2
+ENDFIELD
+
+TEXT "库:"
+TLOC 46 21
+ENDTEXT
+
+FIELD libname_l
+FLOC 50 21
+STRFILLIN 12 200
+ENDFIELD
+
+TEXT "工程:"
+TLOC 2 21
+ENDTEXT
+
+FIELD projname_l
+FLOC 8 21
+STRFILLIN 12 200
+ENDFIELD
+
+TEXT "设计:"
+TLOC 24 21
+ENDTEXT
+
+FIELD designname_l
+FLOC 30 21
+STRFILLIN 12 200
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD done
+FLOC 1 28
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+
+FIELD report
+FLOC 15 28
+MENUBUTTON "查看日志" 12 2
+ENDFIELD
+
+FIELD my_help
+FLOC 53 28
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+
+FIELD verbose
+FLOC 46 28
+CHECKLIST ""
+ENDFIELD
+
+TEXT "详细"
+TLOC 39 28
+ENDTEXT
+
+ENDTILE
+ENDFORM

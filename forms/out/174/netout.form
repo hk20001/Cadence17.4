@@ -1,0 +1,127 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 59 24
+HEADER "导出逻辑/网表 (Export Logic/Netlist)"
+
+MESSAGE BAF_TOO_LONG 0 "Current Design limit is %d characters, with directory."
+MESSAGE MUST_BE_DIR 0 "Destination is a directory for Cadence design entry"
+
+TILE
+
+TABSET "tab"
+FLOC 1 1
+TSSIZE 45 22
+
+TAB "Cadence" cadence
+
+GROUP "逻辑类型"
+GLOC 1 0
+GSIZE 42 8
+ENDGROUP
+
+FIELD format_hdl
+FLOC 2 2
+CHECKLIST "从 Design Entry HDL 或 System Capture 导入" "BAFORMATGROUP"
+ENDFIELD
+
+FIELD format_capture
+FLOC 2 4
+CHECKLIST "原理图输入 CIS" "BAFORMATGROUP"
+ENDFIELD
+
+FIELD format_valid
+FLOC 2 6
+CHECKLIST "SCALD" "BAFORMATGROUP"
+ENDFIELD
+
+FIELD export_ecset
+FLOC 1 10
+CHECKLIST "使用约束管理流程导出"
+ENDFIELD
+
+TEXT "数据库来源："
+TLOC 1 14
+ENDTEXT
+
+TEXT 
+TLOC 16 14
+INFO current_state 35
+ENDTEXT
+
+TEXT "导出目录："
+TLOC 1 17
+ENDTEXT
+
+FIELD destination
+FLOC 1 19
+STRFILLIN 37 256
+ENDFIELD
+
+FIELD browse_export
+FLOC 40 19
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+SPACER
+FLOC 1 21
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB "其他" other
+
+TEXT "对比设计："
+TLOC 1 0
+ENDTEXT
+
+FIELD old_drawing
+FLOC 1 2
+STRFILLIN 36 512
+ENDFIELD
+
+FIELD browse_comparison
+FLOC 39 2
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+FIELD include_spares
+FLOC 1 5
+CHECKLIST "包含备用 TF- 功能"
+ENDFIELD
+
+# Vertical spacer (expands vertically) to keep fields above at top of tab.
+SPACER
+FLOC 1 7
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+ENDTABSET
+
+FIELD Export
+FLOC 47 3
+MENUBUTTON "导出" 11 2
+OPTIONS multiline
+ENDFIELD
+
+FIELD close
+FLOC 47 6
+MENUBUTTON "确定" 11 2
+ENDFIELD
+
+FIELD cancel
+FLOC 47 9
+MENUBUTTON "取消" 11 2
+ENDFIELD
+
+FIELD help
+FLOC 47 21
+MENUBUTTON "帮助" 11 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

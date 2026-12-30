@@ -1,0 +1,104 @@
+# PTB 5 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT  100 40
+HEADER "掩膜生成器"
+POPUP <pin_source_popup>  "忽略"  "ignore", "阻焊"  "soldermask", "锡膏层" "pastemask", "布线" "etch".
+POPUP <via_source_popup>  "忽略"  "ignore", "阻焊"  "soldermask", "锡膏层" "pastemask", "布线" "etch","钻孔" "drill".
+POPUP <variant_popup>     "忽略"  "ignore", "Exclude DNI" "exclude_dni".
+POPUP <mask_layer_popup>  "1" "1", "2" "2".
+POPUP <grid_rmb_popup>    "1" "1", "2" "2" .
+POPUP <clean_popup>       "Delete all data" "delete_data", "Purge all layers" "purge_all" .
+TILE
+
+GRID grid
+FLOC 2 4
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE  CONTENTSIZE  STRETCHLAST
+POP "grid_rmb_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+GROUP "装配变体"
+GLOC 1 30
+GSIZE 60 10
+ENDGROUP
+TEXT "File:
+FLOC 2 32
+ENDTEXT
+FIELD variant_file
+FLOC 8 32
+STRFILLIN 0 250
+ENDFIELD
+TEXT ""
+TLOC  54 32
+ENDTEXT
+FIELD variant_file_browse
+FLOC 55 32
+MENUBUTTON "..." 9 2
+ENDFIELD
+
+GROUP "显示控制"
+GLOC 62 30
+GSIZE 28 10
+ENDGROUP
+TEXT "掩膜"
+FLOC 64 32
+ENDTEXT
+FIELD mask_layer
+FLOC 71 32 
+ENUMSET 15
+POP mask_layer_popup
+ENDFIELD
+FIELD layer_color
+FLOC 87 32
+COLOR 2 2
+ENDFIELD
+TEXT ""
+FLOC 64 34
+ENDTEXT
+FIELD toggle_display
+FLOC 71 34
+MENUBUTTON "切换" 12 2
+ENDFIELD
+TEXT "全局"
+FLOC 64 36
+ENDTEXT
+FIELD all_off
+FLOC 71 36
+MENUBUTTON "Mask off" 12 2
+ENDFIELD
+
+FIELD done
+FLOC 5 42
+MENUBUTTON "确定" 10 2
+ENDFIELD
+FIELD run
+FLOC 23 42
+MENUBUTTON "生成" 15 2
+ENDFIELD
+FIELD clean
+FLOC 45 42
+MENUBUTTON "清理" 15 2
+POP "clean_popup"
+ENDFIELD
+FIELD ptb_help
+FLOC 65 42
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+FIELD cancel
+FLOC 75 42
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

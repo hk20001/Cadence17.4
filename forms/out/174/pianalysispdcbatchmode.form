@@ -1,0 +1,96 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2015                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 101 12
+    HEADER "直流分析批处理模式"
+
+    ACTIVEFIELD Done
+    DEFAULT Done
+
+    TILE
+    
+    GROUP "" "WorkspaceFileInformation"
+        GLOC 1 0
+        GSIZE 100 8
+    ENDGROUP
+    
+    TEXT "工作区文件:"
+        TLOC 2 2
+    ENDTEXT
+    
+    FIELD WorkspaceFile
+        FLOC 14 2
+        STRFILLIN 68 280
+    ENDFIELD
+    
+    FIELD Browse
+       FLOC 84 2
+       MENUBUTTON "..." 3 3
+    ENDFIELD
+
+	FIELD BtnTip
+       FLOC 87 2
+       MENUBUTTON "Workspace Info" 12 3
+    ENDFIELD
+
+	FIELD DRCMarker
+        FLOC 2 5
+        CHECKLIST "Mark DRC after Simulation"
+    ENDFIELD
+
+	FIELD NetsFromPDCWorkspace
+        FLOC 24 5
+        CHECKLIST "Translate Nets Enabled in Workspace Only"
+    ENDFIELD
+    
+    FIELD BtnAdvanced
+        FLOC 87 5
+        MENUBUTTON "高级..." 12 3
+    ENDFIELD
+    
+    FIELD Done
+        FLOC 1 9
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 12 9
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+    
+    FIELD Apply
+        FLOC 80 9
+        MENUBUTTON "应用" 10 3
+    ENDFIELD
+    
+#    FIELD ReportLoad
+#        FLOC 78 9
+#        MENUBUTTON "Load Report..." 12 3
+#    ENDFIELD
+
+    FIELD Help
+        FLOC 91 9
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+    
+#    FLEXMODE EdgeGravity
+   
+    ENDTILE
+ENDFORM

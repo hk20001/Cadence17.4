@@ -1,0 +1,130 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 48 25
+HEADER "SVG Export"
+POPUP <profile_popup> "1" "1","2" "2".
+POPUP <mode_popup> "当前图纸" "current_drawing", "选择元件库符号" "select_library_symbol", "选择元件库" "select_library".
+TILE
+
+GROUP "常规"
+GLOC 1 1
+GSIZE 46 25
+ENDGROUP
+TEXT "模式"
+TLOC 3 3
+ENDTEXT
+FIELD mode
+HELPTIP <body>Three modes are supported:<br> 
+HELPTIP  <i>Current drawing</i>: Export from current layout<br>  
+HELPTIP  <i>Symbol library</i>: Select a library to process<br>  
+HELPTIP  <i>Symbol library symbol</i>: Select a single symbol dra file</body>  
+FLOC  6 6
+ENUMSET 25 
+POP mode_popup 
+ENDFIELD
+FIELD library_path
+FLOC 6 9
+STRFILLIN 32 1024
+ENDFIELD
+FIELD browse_library
+FLOC 40 9
+MENUBUTTON "..." 3  2
+ENDFIELD
+
+FIELD  generate_html_report
+HELPTIP <body>If enabled, an HTML report containing the image and attributes will be generated for the selected libraay.  
+HELPTIP If disabled each symbol will be saved in its own SVG file without attributes.</body>  
+FLOC 6 12
+CHECKLIST "Generate HTML report"
+ENDFIELD
+FIELD portable_html 
+HELPTIP <body>If enabled, all data will be written into one HTML file (inline SVG).</body> 
+FLOC 9 14
+CHECKLIST "Portable (Standalone)"
+ENDFIELD
+FIELD  split_html_report
+HELPTIP <body>If enabled, a separate HTML report (symbol and  attributes) will be generated for each symbol.</body> 
+FLOC 9 16
+CHECKLIST "Split report per symbol"
+ENDFIELD
+FIELD export_csv_attributes
+HELPTIP <body>If enabled, symbol attributes are exported to csv file.</body> 
+FLOC 6 19
+CHECKLIST "Export attributes to csv"
+ENDFIELD
+TEXT "导出目录"
+TLOC 3 21
+ENDTEXT
+FIELD export_directory
+FLOC 6 23
+STRFILLIN 32 1024
+ENDFIELD
+FIELD browse_export_directory
+FLOC 40 23
+MENUBUTTON "..." 3  2
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 27
+GSIZE 46 13 
+ENDGROUP
+TEXT "配置"
+TLOC 3 29
+ENDTEXT
+FIELD profile
+HELPTIP <body>Select a color style profile to be applied. Default profiles can be found in share/pcb/toolbox/config/svgexport. 
+HELPTIP  When using <b>Current Visibility</b> it is recommended  
+HELPTIP  to narrow down visibility only to layers containing data.</body>
+FLOC  17 29
+ENUMSET 15 
+POP profile_popup 
+ENDFIELD
+FIELD  non_vectorized_text
+HELPTIP <body>If enabled true type fonts will be used for texts, making the SVG searchable. Otherwise texts will be decomposed to line segments.</body>
+FLOC 3 31
+CHECKLIST "非矢量文字"
+ENDFIELD
+FIELD center_labels
+HELPTIP <body>Center option only applies to component labels (REFDES, VALUE, TOLERANCE...) and PkgGeo/PIN_NUMBER subclasses. 
+HELPTIP Reading direction will be adjusted based on symbol roation and  symbol definition extents.</body>
+FLOC 25 31
+CHECKLIST "中心标签"
+ENDFIELD
+FIELD  preserve_zoom_level
+FLOC 3 33
+CHECKLIST "保留缩放比例"
+HELPTIP <body>Limits output to screen contents.</body> 
+ENDFIELD
+FIELD preserve_custom_colors
+HELPTIP <body>Use this option to preseve object custom color assignments.</body> 
+FLOC 25 33
+CHECKLIST "保留对象自定义颜色"
+ENDFIELD
+FIELD preserve_flip_state
+HELPTIP <body>If design is in flip state, the output visually flips the design in the y axis.</body> 
+FLOC 3 35
+CHECKLIST "保留翻转状态"
+ENDFIELD
+
+# SPACER
+# FLOC 1 34
+# FSIZE 1 0
+# ENDSPACER
+
+FIELD export
+FLOC 5 38
+MENUBUTTON "导出" 10  2
+ENDFIELD
+FIELD done
+FLOC 20 38
+MENUBUTTON "关闭" 10  2
+ENDFIELD
+FIELD ptb_help
+FLOC 34  38
+MENUBUTTON "帮助" 10  2
+ENDFIELD
+ENDTILE
+ENDFORM

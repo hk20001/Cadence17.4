@@ -1,0 +1,296 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+####################################################################################
+#  File:  emimainform.form    ------ EMI  Main Form                                #
+#  Description:                                                                    #
+#       Main Form for EMI/EMC Rule Checker; This is the main entry for user        #
+#       interface. When the appropriate menu item is selected from Allegro or      #
+#       SpectraQuest, this form will be created and displayed with associated      #
+#       menu file.                                                                 #
+#  History                                                                         #
+#    09/10/2002       Initial Version        by Frank Zhou                         #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 97 50
+    HEADER "EMC主窗口"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+
+    FIELD Done
+        FLOC 3 41
+        MENUBUTTON "退出" 15 2
+        FGROUP ""
+    ENDFIELD    
+
+    FIELD ManualProperty
+        FLOC 42 41
+        MENUBUTTON "手动属性" 15 2
+        FGROUP ""
+    ENDFIELD
+
+    FIELD ResetDesign
+        FLOC 58 41
+        MENUBUTTON "重置设计" 15 2
+        FGROUP ""
+    ENDFIELD    
+
+   FIELD Help
+       FLOC 82 41
+       MENUBUTTON "帮助" 15 2
+       FGROUP ""
+   ENDFIELD    
+
+    TABSET "one"
+    FLOC 1 0
+    TSSIZE 96 40
+
+    TAB "规则浏览器"
+
+    GROUP "Rule Pool"
+        GLOC 1 0
+        GSIZE 93 19
+    ENDGROUP
+
+    GROUP "规则参数"
+        GLOC 1 20
+        GSIZE 93 19
+    ENDGROUP    
+    
+    FIELD RuleBrowseTreeList
+        FLOC 2 2
+        FGROUP "Rule Pool"
+        TREEVIEW  91 7
+    ENDFIELD
+
+    FIELD SelectAll
+        FLOC 3 16
+        FGROUP "Rule Pool"
+        MENUBUTTON "全选" 15 2
+    ENDFIELD   
+
+    FIELD DeselectAll
+        FLOC 20 16
+        FGROUP "Rule Pool"
+        MENUBUTTON "全不选" 15 2
+    ENDFIELD    
+
+    FIELD Audit
+        FLOC 57 16
+        FGROUP ""
+        MENUBUTTON "审核" 15 2
+    ENDFIELD   
+
+    FIELD Execute
+        FLOC 75 16
+        FGROUP ""
+        MENUBUTTON "执行" 15 2
+    ENDFIELD   
+
+    TEXT "规则已选: "
+        TLOC 2 21
+    ENDTEXT
+
+    TEXT 
+        TLOC 19 21
+        INFO RuleBrowseSelected 40
+    ENDTEXT
+
+    FIELD RuleHelp
+        FLOC 78 21
+        FGROUP ""
+        MENUBUTTON "规则帮助" 15 2
+    ENDFIELD   
+    
+    GRID RuleBrowseGrid
+    FLOC 2 23
+    FSIZE 91 12
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+
+    FIELD RuleBrowseLoadDefault
+        FLOC 2 36
+        MENUBUTTON "加载默认" 15 2
+    ENDFIELD
+
+    FIELD RuleBrowseMakeDefault
+        FLOC 20 36
+        MENUBUTTON "Make Default" 15 2
+    ENDFIELD   
+
+    FIELD RuleBrowseLoadGlobal
+        FLOC 78 36
+        MENUBUTTON "全局" 15 2
+    ENDFIELD 
+
+    ENDTAB
+
+    TAB "设置"    
+
+    GROUP "Scope of Check"
+        GLOC 1 0
+        GSIZE 93 8
+    ENDGROUP
+
+    GROUP "配置"
+        GLOC 1 9
+        GSIZE 36 6
+    ENDGROUP
+    
+    GROUP "报告"
+        GLOC 1 19
+        GSIZE 93 8
+    ENDGROUP
+
+    FIELD CompleteDesign
+        FLOC 3 2
+        FGROUP "Scope of Check"
+        CHECKLIST "完整设计" "CompleteDesign"
+    ENDFIELD
+
+    FIELD GeometryWindow
+        FLOC 23 2
+        FGROUP "Scope of Check"
+        CHECKLIST "几何窗口" "GeometryWindow"
+    ENDFIELD
+
+    FIELD LoadFromDesign
+        FLOC 62 2
+        FGROUP "Scope of Check"
+        MENUBUTTON "Load  <-- Design" 15 2
+    ENDFIELD
+    
+    FIELD SaveToDesign
+        FLOC 78 2
+        FGROUP "Scope of Check"
+        MENUBUTTON "Save -->  Design" 15 2
+    ENDFIELD
+
+    FIELD ScopeOfCheck
+        FLOC 3 5
+        FGROUP "Scope of Check"
+        STRFILLIN 57 100
+    ENDFIELD
+
+    FIELD ChangeWindow
+        FLOC 62 5
+        FGROUP "Scope of Check"
+        MENUBUTTON "更改窗口" 15 2
+    ENDFIELD
+
+    FIELD ShowWindow
+        FLOC 78 5
+        FGROUP "Scope of Check"
+        MENUBUTTON "显示窗口" 15 2
+    ENDFIELD
+    
+    FIELD HideWindow
+        FLOC 78 5
+        FGROUP "Scope of Check"
+        MENUBUTTON "隐藏窗口" 15 2
+    ENDFIELD
+
+    FIELD SystemConfigure
+        FLOC 3 12
+        FGROUP "Configure"
+        MENUBUTTON "系统" 15 2
+    ENDFIELD
+
+    FIELD DesignConfigure
+        FLOC 20 12
+        FGROUP "Configure"
+        MENUBUTTON "设计" 15 2
+    ENDFIELD
+    
+    FIELD TagMsg
+        FLOC 2 22
+        FGROUP "Report"
+        MENUBUTTON "标签报告" 15 2
+    ENDFIELD
+
+    FIELD AuditMsg
+        FLOC 25 22
+        FGROUP "Report"
+        MENUBUTTON "审核报告" 15 2
+    ENDFIELD
+
+    FIELD CheckMsg
+        FLOC 48 22
+        FGROUP "Report"
+        MENUBUTTON "检查报告" 15 2
+    ENDFIELD
+
+    FIELD Marker
+        FLOC 71 22
+        FGROUP "Report"
+        MENUBUTTON "标记报告" 15 2
+    ENDFIELD
+
+    ENDTAB
+
+    TAB "开发"
+
+    GROUP ""
+        GLOC 15 2
+        GSIZE 25 12
+    ENDGROUP
+
+    FIELD NewPredicate
+        FLOC 20 5
+        MENUBUTTON "New Predicate" 15 2
+        FGROUP "New"
+    ENDFIELD
+
+    FIELD NewGlobal
+        FLOC 20 8
+        MENUBUTTON "新增全局" 15 2
+        FGROUP "New"
+    ENDFIELD
+
+    FIELD NewRule
+        FLOC 20 11
+        MENUBUTTON "新增规则" 15 2
+        FGROUP "New"
+    ENDFIELD
+
+
+    ENDTAB
+
+    ENDTABSET
+
+    ENDTILE
+
+ENDFORM
+
+

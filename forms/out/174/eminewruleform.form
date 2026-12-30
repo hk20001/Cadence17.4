@@ -1,0 +1,252 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 97 50
+    HEADER "EMC新增规则"
+
+    ACTIVEFIELD "Cancel"  
+    DEFAULT Cancel       
+
+    TILE   
+    
+    TEXT "Compiled File Directory:"
+        TLOC 2 42
+        OPTIONS underline
+    ENDTEXT
+
+    POPUP <NewRuleRleDirList> " "" ".
+    FIELD NewRuleRleDirectory
+        FLOC 20 42
+        STRFILLIN 52 100
+        POP "NewRuleRleDirList"
+    ENDFIELD
+
+    FIELD NewRuleRleDirBrowse
+        FLOC 78 42
+        MENUBUTTON "..." 15 3
+    ENDFIELD   
+
+    FIELD Done
+        FLOC 3 45
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 78 45
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+
+    TABSET "one"
+    FLOC 1 0
+    TSSIZE 96 41
+
+    TAB "规则"
+
+    GROUP ""
+        GLOC 1 0
+        GSIZE 93 19
+    ENDGROUP
+
+    GROUP ""
+        GLOC 1 18
+        GSIZE 93 20
+    ENDGROUP
+
+    POPUP <NewRuleDirList> """".
+    POPUP <NewRuleFileList> """".
+    POPUP <NewRuleParamFileList> """".
+    POPUP <NewRuleParamListType> "字符串""String","字符串列表""String List","数字""Numeric","数字列表""Numeric List".
+
+    TEXT "源目录:"
+        TLOC 2 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NewRuleDirName
+        FLOC 14 2
+        STRFILLIN 57 100
+        POP "NewRuleDirList"
+    ENDFIELD
+
+    FIELD NewRuleDirNameBrowse
+        FLOC 77 2
+        MENUBUTTON "..." 15 3
+    ENDFIELD   
+ 
+    TEXT "源文件:"
+        TLOC 2 5
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NewRuleFileName
+        FLOC 14 5
+        STRFILLIN 57 100
+        POP "NewRuleFileList"
+    ENDFIELD
+
+    FIELD NewRuleFileNameBrowse
+        FLOC 77 5
+        MENUBUTTON "..." 15 3
+    ENDFIELD   
+
+    TEXT "规则定义:"
+        TLOC 2 7
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NewRuleTreeList
+        FLOC 14 7
+        TREEVIEW  78 5
+    ENDFIELD
+
+    FIELD NewRuleRefresh
+        FLOC 2 10
+        MENUBUTTON "刷新" 10 3
+    ENDFIELD
+
+    TEXT "规则已选:"
+        TLOC 2 17
+        OPTIONS underline
+    ENDTEXT
+
+    TEXT 
+        TLOC 14 17
+        INFO NewRuleSelected 65
+    ENDTEXT
+
+    FIELD RuleHelp
+        FLOC 77 17
+        MENUBUTTON "规则帮助" 15 3
+    ENDFIELD
+
+    TEXT "参数文件"
+        TLOC 2 20
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NewRuleParameterFileName
+        FLOC 14 20
+        ENUMSET 73
+        POP "NewRuleParamFileList"
+    ENDFIELD
+
+    GRID NewRuleParameterGrid
+    FLOC 2 22
+    FSIZE 91 13
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID 
+
+    FIELD NewRuleAdd
+        FLOC 3 35
+        MENUBUTTON "添加" 15 3
+    ENDFIELD
+
+    FIELD NewRuleDelete
+        FLOC 21 35 
+        MENUBUTTON "删除" 15 3
+    ENDFIELD
+
+    FIELD NewRuleEditRule
+        FLOC 39 35
+        MENUBUTTON "编辑源文件" 15 3
+    ENDFIELD
+
+    FIELD NewRuleCompile
+        FLOC 57 35
+        MENUBUTTON "编译" 15 3
+    ENDFIELD
+
+    FIELD NewRuleGlobal
+        FLOC 75 35
+        MENUBUTTON "全局" 15 3
+    ENDFIELD
+   
+    ENDTAB
+
+    TAB "审核"
+
+    GROUP ""
+        GLOC 1 1
+        GSIZE 93 37
+    ENDGROUP
+
+    TEXT "源文件:"
+        TLOC 2 4
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NewAuditFileName
+        FLOC 17 4
+        STRFILLIN 73 100
+    ENDFIELD
+
+    TEXT "规则定义:"
+        TLOC 2 7
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NewAuditTreeList
+        FLOC 17 7
+        TREEVIEW  75 12
+    ENDFIELD
+
+    FIELD NewAuditRuleRefresh
+        FLOC 2 10
+        MENUBUTTON "刷新" 10 3
+    ENDFIELD
+
+    TEXT "规则已选:"
+        TLOC 2 32
+        OPTIONS underline
+    ENDTEXT
+
+    TEXT 
+        TLOC 17 32
+        INFO NewAuditRuleSelected 42
+    ENDTEXT
+
+    FIELD NewAuditCompile
+        FLOC 45 35
+        MENUBUTTON "编译" 15 3
+    ENDFIELD
+
+    FIELD NewAuditEdit
+        FLOC 27 35
+        MENUBUTTON "编辑源文件" 15 3
+    ENDFIELD
+
+    ENDTAB
+    
+    ENDTABSET
+    ENDTILE    
+ ENDFORM
+

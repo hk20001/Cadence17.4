@@ -1,0 +1,136 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 100 1
+HEADER "DXF缩小编辑层转换文件"
+
+POPUP <allLayers>""""
+POPUP <subClassFilters>"格式""1","封装""2","机械""3","过孔""4".
+POPUP <classFilters>"格式""1","封装""2","机械""3","过孔""4".
+
+TILE
+
+
+FIELD SelectAll
+FLOC 2 2
+CHECKLIST "全选"
+ENDFIELD
+
+TEXT "类筛选:"
+TLOC 13 2
+ENDTEXT
+
+FIELD ClassFilter
+FLOC 22 2
+ENUMSET 7
+POP "classFilters"
+STRFILLIN 17 20
+ENDFIELD
+
+TEXT "子类筛选:"
+TLOC 42 2
+ENDTEXT
+
+FIELD SubClassFilter
+FLOC 54 2
+ENUMSET 7
+POP "subClassFilters"
+STRFILLIN 31 48
+ENDFIELD
+
+GRID DxfOutGrid
+
+FLOC 2 5
+FSIZE 98 18
+OPTIONS HLINES VLINES
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+GROUP "映射已选项目"
+GLOC 2 23
+GSIZE 98 12
+ENDGROUP
+
+FIELD UseDefaultLayerNames
+FLOC 4 26
+CHECKLIST "Use layer names generated from class and subclass names"
+ENDFIELD
+
+FIELD UseSubclassNameOnly
+FLOC 50 26
+CHECKLIST "仅层子类名称"
+ENDFIELD
+
+TEXT "层:"
+TLOC 4 29
+TGROUP "Map selected items"
+ENDTEXT
+
+FIELD LayerEnum
+FLOC 9 29
+ENUMSET 45
+FGROUP "Map selected items"
+POP "allLayers"
+ENDFIELD
+
+FIELD Map
+FLOC 9 32
+MENUBUTTON "映射" 10 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD UnMap
+FLOC 24 32
+MENUBUTTON "取消映射" 10 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD NewLayer
+FLOC 43 32
+MENUBUTTON "新增DXF层" 13 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD ShowSelectLayers
+FLOC 75 26
+MENUBUTTON "显示已选图层" 10 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD ShowOriginalLayers
+FLOC 75 29
+MENUBUTTON "还原层可见性" 10 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD ExternalCopperLayers
+FLOC 2 36
+CHECKLIST "Include external copper layers (pads, traces, shapes)"
+ENDFIELD
+
+FIELD Done
+FLOC 2 39
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 15 39
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD Help
+FLOC 84 39
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+FLEXMODE EdgeGravityOne
+FLEX DxfOutGrid 0 0 1 1
+
+ENDTILE
+
+ENDFORM

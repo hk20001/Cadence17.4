@@ -1,0 +1,87 @@
+[
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\Capture.exe",
+    "status": "NotSigned",
+    "sha256": "8F860FBF7EB40B4BF7B34DE43A0D80167B9F6BAF0C66E4785A4D409F2E6BC76B"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orCapArchive.dll",
+    "status": "NotSigned",
+    "sha256": "E89AF1D39926FEAB4323444C80B9442E425ABEAF27FC6CB41ED5FD86F8CF0EFB"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orDbWizard.dll",
+    "status": "NotSigned",
+    "sha256": "EE764555B12DFFF54A96B2BA3076C8E722D778512DB6C0932820B2BC068CE419"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orddlinkx.dll",
+    "status": "NotSigned",
+    "sha256": "A32071C32036B573A701B2FD46ACDB7022E0B2B12B220F6BD5A5E710E995A8F6"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orlayoutreuse.ocx",
+    "status": "NotSigned",
+    "sha256": "1882700E734202BB482FE28730F8769D4791FF37B6FA5D61F2FC061ACAC4262A"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\ornetlist.dll",
+    "status": "NotSigned",
+    "sha256": "57CA34B730F5A9B6C81DFBAB7BC5C83BE431A792BE984DDAEB2ADBC304B70FDC"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orpicflow.dll",
+    "status": "NotSigned",
+    "sha256": "2826B8145DF195FBC7468A0532809255639D2AAD2A4733B14239984C5667B07D"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orpiPspice.dll",
+    "status": "NotSigned",
+    "sha256": "FBBD0496D73420F15D3524561F83F1E0BA347680BB9953DF61FAFB19C100DFDF"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orpxllite.ocx",
+    "status": "NotSigned",
+    "sha256": "CD58BA1190B555430898D9B19C3599EA8DFB8DCB3A1A7EC47BD0FABEC8FBF3B4"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orsigFlow.dll",
+    "status": "NotSigned",
+    "sha256": "EC7F1DAEBBFD7DAE70FBDC27881AC324C60CDF31C24407FCB989A019D58384F4"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orSplitPart.dll",
+    "status": "NotSigned",
+    "sha256": "A5264FAB460F183F89A620C0690DD7F1C9A175E3106AA60EEB6FED3DA8CA59D1"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orssctl.dll",
+    "status": "NotSigned",
+    "sha256": "013C9A094C195600F7F33D63E8659ADEAEF62D6C5036B3C7FA0B8F8EAEED086D"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\capture\\orTrueReuse.ocx",
+    "status": "NotSigned",
+    "sha256": "F1162BB4ACBFB8AE17E08BAC905086F0B8D073C40BBCCF53C8BF561EE3CE8833"
+  },
+  {
+    "path": "C:\\Cadence\\SPB_16.6\\tools\\pcb\\bin\\pad_designer.exe",
+    "status": "NotSigned",
+    "sha256": "DF20FDE71856AA04AD654CC71B5CFD983CD7302AFD5950649BBBF1FF71E41DCC"
+  },
+  {
+    "path": "E:\\cadence17.4\\SPB_17.4\\tools\\bin\\orpxllite64.ocx",
+    "status": "NotSigned",
+    "sha256": "009122F6E2CE803565F32309B1D541911AE82D4D823173307776F0400FA14BD7"
+  },
+  {
+    "path": "E:\\cadence17.4\\SPB_17.4\\tools\\bin\\orlayoutreuse64.ocx",
+    "status": "NotSigned",
+    "sha256": "C992564BE70427F96484411E901DCBA552CC78B87D2B9C43C326A15185494F6E"
+  },
+  {
+    "path": "E:\\cadence17.4\\SPB_17.4\\tools\\bin\\orTrueReuse64.ocx",
+    "status": "NotSigned",
+    "sha256": "488C82C45DE05F2B97E13EDFFEE96106E69BCF14AAD548EE3813ED56D2CCB87A"
+  }
+]

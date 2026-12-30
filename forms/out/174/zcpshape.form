@@ -1,0 +1,78 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 20
+HEADER "状态栏"
+
+POPUP <class_list>"""".
+POPUP <subclass_list>"""".
+
+TILE 
+
+GROUP "铜皮选项"
+GLOC 1 8
+GSIZE 25 18
+ENDGROUP
+
+TEXT "复制到类/子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class_name
+FLOC 3 4
+ENUMSET 20
+POP "class_list"
+ENDFIELD
+
+FIELD subclass_name
+FLOC 3 6
+STRFILLIN 20 40
+POP "subclass_list"
+ENDFIELD
+
+FIELD dynamic_shape
+FLOC 2 10
+CHECKLIST "创建动态铜皮" 
+ENDFIELD
+
+TEXT "复制:"
+TLOC 2 12
+ENDTEXT
+
+FIELD copy_void
+FLOC 7 13
+CHECKLIST "挖空" 
+ENDFIELD
+
+FIELD copy_netname
+FLOC 7 15
+CHECKLIST "网络名"
+ENDFIELD
+
+TEXT "尺寸:"
+TLOC 2 17
+ENDTEXT
+
+FIELD contract
+FLOC 7 18
+CHECKLIST "收缩" "ExpandOrContract"
+ENDFIELD
+
+FIELD expand
+FLOC 7 20
+CHECKLIST "展开" "ExpandOrContract"
+ENDFIELD
+
+TEXT "偏移:"
+TLOC 3 22
+ENDTEXT
+
+FIELD offset
+FLOC 9 22
+REALFILLIN 12 12
+REALMIN 0.0
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

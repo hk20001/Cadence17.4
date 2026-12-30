@@ -1,0 +1,152 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/prfedit.form /main/13 2008-02-13T20:28:03-05 amiles $ 
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM nodefaultbutton 
+FIXED
+
+#ifndef ALLEGRO_NO_QT
+    PORT 162 140
+    FLEXMODE FIXEDSIZE
+#else
+    PORT 97 111
+#endif
+
+HEADER "用户首选项编辑器"
+
+POPUP <myPOP>"<无>""none".
+
+MESSAGE PRF_NOT_FOUND 1 "Preference not found."
+
+TILE
+
+TEXT "首选项" preference
+TLOC 28 3
+OPTIONS bold
+ENDFIELD
+
+TEXT "值" value
+TLOC 54 3
+OPTIONS bold
+ENDFIELD
+
+TEXT "有效" effective
+TLOC 75 3
+OPTIONS bold
+ENDTEXT
+
+TEXT "收藏" favorite
+TLOC 84 3
+OPTIONS bold
+ENDTEXT
+
+TEXT "CPM" cpm_title
+TLOC 92 3
+OPTIONS bold
+ENDTEXT
+
+GROUP "类别" categories
+FLOC 1 1
+FSIZE 25 43
+ENDFIELD
+
+FIELD treelist
+FLOC 2 3
+#ifndef ALLEGRO_NO_QT
+TREEVIEW 0 0
+#else
+TREEVIEW 22 16
+#endif
+ENDFIELD
+
+TEXT "Search for preference:"
+FLOC 2 36
+ENDFIELD
+
+FIELD searchf
+FLOC 2 38
+STRFILLIN 14 32
+ENDFIELD
+
+FIELD ssearchf
+FLOC 18 38
+MENUBUTTON "搜索" 7 2
+ENDFIELD
+
+FIELD inc_summary
+FLOC 2 40
+CHECKLIST " Include summary in search"
+ENDFIELD
+
+FIELD prev_prfs
+FLOC 28 39
+MENUBUTTON "上一个" 7 2
+ENDFIELD
+
+FIELD next_prfs
+FLOC 87 39
+MENUBUTTON "  下步  " 7 2
+ENDFIELD
+
+TEXT
+FLOC 28 5
+INFO startf 10
+ENDFIELD
+
+TEXT
+FLOC 28 36
+INFO endf 10
+ENDFIELD
+
+GROUP "类别内容" contents
+FLOC 27 1
+FSIZE 70 43
+ENDFIELD
+
+TEXT 
+FLOC 44 17
+INFO expand 50
+ENDFIELD
+
+GROUP "摘要说明"
+FLOC 1 46 
+FSIZE 96 9
+ENDFIELD
+
+TEXT
+FLOC 3 48
+INFO infohelp 1
+FSIZE 90 7
+ENDFIELD
+
+FIELD done
+FLOC 2 56
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD cancel
+FLOC 17 56
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD apply
+FLOC 32 56
+MENUBUTTON "应用" 10 2
+ENDFIELD
+
+FIELD listf
+FLOC 57 56
+MENUBUTTON "List All" 10 2
+ENDFIELD
+
+FIELD info
+FLOC 72 56
+MENUBUTTON "信息..." 10 2
+ENDFIELD
+
+FIELD help
+FLOC 87 56
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,119 @@
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+#VARIABLE
+PORT 26 10
+HEADER " "
+
+TILE StdTile
+
+GROUP "视图颜色"
+GLOC 1 0
+GSIZE 24 8
+ENDGROUP
+
+FIELD pvi_color_invalid
+FLOC 2 2
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "失败"
+TLOC 5 2
+ENDTEXT
+
+FIELD pvi_color_valid
+FLOC 2 4
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "Pass"
+TLOC 5 4
+ENDTEXT
+
+FIELD pvi_color_xnet_rat
+FLOC 2 6
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "Xnet Rat"
+TLOC 5 6
+ENDTEXT
+
+FIELD viewlog
+FLOC 2 9
+MENUBUTTON "查看日志" 10 2
+ENDFIELD
+
+#FIELD dynamic_log
+#FLOC 3 11
+#CHECKLIST "Dynamic Log"
+#ENDFIELD
+
+FIELD log_design
+FLOC 3 11
+CHECKLIST "设计" "viewlog_option"
+ENDFIELD
+
+#FIELD log_current_view_only
+#FLOC 3 13
+#CHECKLIST "Log Current View Only"
+#ENDFIELD
+
+FIELD log_current_view_only
+FLOC 3 13
+CHECKLIST "当前视图" "viewlog_option"
+ENDFIELD
+
+FIELD all_on
+FLOC 1 16
+MENUBUTTON "全选" 6 2
+ENDFIELD
+
+FIELD all_off
+FLOC 7 16
+MENUBUTTON "全不选" 6 2
+ENDFIELD
+
+FIELD xnet_vision
+FLOC 1 18
+CHECKLIST "扩展网络"
+ENDFIELD
+
+FIELD xnet_vision_help
+FLOC 22 18
+MENUBUTTON "?" 2 2
+ENDFIELD
+
+FIELD ratsnest_vision
+FLOC 1 20
+CHECKLIST "飞线时序"
+ENDFIELD
+
+FIELD ratsnest_vision_help
+FLOC 22 20
+MENUBUTTON "?" 2 2
+ENDFIELD
+
+FIELD assoc_comp_vision
+FLOC 1 22
+CHECKLIST "Associated Comp"
+ENDFIELD
+
+FIELD assoc_comp_vision_help
+FLOC 22 22
+MENUBUTTON "?" 2 2
+ENDFIELD
+
+TEXT ""
+TLOC 6 50
+INFO dummy_label 6
+ENDTEXT
+
+ENDTILE
+
+ENDFORM
+

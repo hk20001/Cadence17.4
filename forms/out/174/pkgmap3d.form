@@ -1,0 +1,488 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 90 50
+HEADER "Device/Package STEP Mapping"
+
+MESSAGE ILLEGAL_DB_VALUE 1 "Illegal value"
+MESSAGE VALUE_MUST_BE_GE_ZERO 1 "Value cannot be negative"
+
+POPUP <VIEW_NAME_POPUP>"正面""Front", "返回""Back","右侧""Right","左侧""Left","顶部""Top","底部""Bottom","正面左侧""Front Left", "正面右侧""Front Right", "背面右侧""Back Right", "背面左侧""Back Left".
+
+POPUP <TRANSPARENT_POPUP>"无""None","符号""Symbol","STEP""STEP","两者""Both".
+
+MESSAGE 3dmap_ready 0 "Ready."
+MESSAGE 3dmap_none_pkg 0 "No package selected."
+MESSAGE 3dmap_none_stp 0 "No step model selected."
+MESSAGE 3dmap_apply 0 "Use the Apply button to save changes."
+
+TILE
+
+
+TEXT "模式:"
+TLOC 2 1
+ENDTEXT
+
+FIELD mode_part
+FLOC 7 1
+CHECKLIST "器件" "mode_group"
+ENDFIELD
+
+FIELD mode_pkg
+FLOC 16 1
+CHECKLIST "封装" "mode_group"
+ENDFIELD
+
+FIELD mode_info
+FLOC 28 1
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+#--------------------
+GROUP "可用器件" g1
+FLOC 1 3
+FSIZE 32 16
+ENDGROUP
+
+TEXT "器件过滤:"
+TLOC 2 5
+INFO partfilterLabel 16
+ENDTEXT
+
+FIELD namefilter_part
+FLOC 11 5
+STRFILLIN 13 255
+ENDFIELD
+
+FIELD unmapped_part
+FLOC 2 7
+CHECKLIST "器件缺失STEP模型"
+ENDFIELD
+
+FIELD partlist
+FLOC 2 9
+LIST "" 30 5
+#ifdef STEP_MAP_SORT_NO_CASE
+OPTIONS alphanumsort ignorecase
+#else
+OPTIONS alphanumsort
+#endif
+ENDFIELD
+
+#----------------
+
+GROUP "可用封装" g2
+FLOC 1 19
+FSIZE 32 20
+ENDGROUP
+
+TEXT "名称过滤:"
+TLOC 2 21
+INFO pkgNamefilterLabel 16
+ENDTEXT
+
+FIELD namefilter_pkg
+FLOC 10 21
+STRFILLIN 13 255
+ENDFIELD
+
+FIELD unmapped_pkg
+FLOC 2 23
+CHECKLIST "符号缺失STEP模型"
+ENDFIELD
+
+FIELD pkglist
+FLOC 2 25
+LIST "" 30 5
+#ifdef STEP_MAP_SORT_NO_CASE
+OPTIONS alphanumsort ignorecase
+#else
+OPTIONS alphanumsort
+#endif
+ENDFIELD
+
+TEXT "Map Status: No"
+TLOC 2 34
+INFO pkg_map_status_label 29
+ENDTEXT
+
+FIELD add_mechanical
+FLOC 2 36
+MENUBUTTON "Add Mech..." 5 2
+ENDFIELD
+
+FIELD del_mechanical
+FLOC 20 36
+MENUBUTTON "Delete Mech..." 5 2
+ENDFIELD
+
+#--------------------
+
+GROUP "可用STEP模型" g3
+FLOC 1 39
+FSIZE 32 17
+ENDGROUP
+
+TEXT "名称过滤:"
+TLOC 2 41
+INFO stpNamefilterLabel 16
+ENDTEXT
+
+FIELD namefilter_stp
+FLOC 10 41
+STRFILLIN 13 255
+ENDFIELD
+
+FIELD folder_step
+FLOC 26 41
+MENUBUTTON "路径" 6 2
+ENDFIELD
+
+FIELD stplist
+FLOC 2 44
+LIST "" 30 5
+#ifdef STEP_MAP_SORT_NO_CASE
+OPTIONS alphanumsort ignorecase
+#else
+OPTIONS alphanumsort
+#endif
+ENDFIELD
+
+FIELD show_step_origin
+FLOC 2 54
+CHECKLIST "Display origin of STEP model"
+ENDFIELD
+
+#--------------------
+
+GROUP "Primary/Secondary STEP Model" g4
+FLOC 34 40
+FSIZE 58 6
+ENDGROUP
+
+FIELD del_pri_step
+FLOC 35 41
+MENUBUTTON "删除" 7 2
+ENDFIELD
+
+FIELD pri_step
+FLOC 43 41
+CHECKLIST "主模型:" "step_group"
+ENDFIELD
+
+TEXT ""
+TLOC 59 41
+INFO pri_map_info 31
+ENDTEXT
+
+FIELD del_alt_step
+FLOC 35 43
+MENUBUTTON "删除" 7 2
+ENDFIELD
+
+FIELD alt_step
+FLOC 43 43
+CHECKLIST "次要模型:" "step_group"
+ENDFIELD
+
+TEXT ""
+TLOC 59 43
+INFO alt_map_info 31
+ENDTEXT
+
+#--------------------
+
+GROUP "映射STEP模型" g5
+FLOC 34 46
+FSIZE 58 7
+ENDGROUP
+
+TEXT "旋转X:"
+TLOC 35 47
+ENDTEXT
+
+FIELD rotation_x
+FLOC 43 47
+STRFILLIN 8 255
+ENDFIELD
+
+TEXT "Y:"
+TLOC 54 47
+ENDTEXT
+
+FIELD rotation_y
+FLOC 56 47
+STRFILLIN 8 255
+ENDFIELD
+
+TEXT "Z:"
+TLOC 67 47
+ENDTEXT
+
+FIELD rotation_z
+FLOC 69 47
+STRFILLIN 8 255
+ENDFIELD
+
+TEXT "(Degrees)"
+TLOC 80 47
+INFO degree_unit_info 16
+ENDTEXT
+
+#---
+
+TEXT "X 偏移:"
+TLOC 35 49
+ENDTEXT
+
+FIELD offset_x
+FLOC 43 49
+STRFILLIN 8 255
+ENDFIELD
+
+TEXT "Y:"
+TLOC 54 49
+ENDTEXT
+
+FIELD offset_y
+FLOC 56 49
+STRFILLIN 8 255
+ENDFIELD
+
+TEXT "Z:"
+TLOC 67 49
+ENDTEXT
+
+FIELD offset_z
+FLOC 69 49
+STRFILLIN 8 255
+ENDFIELD
+
+TEXT "(Mils)"
+TLOC 80 49
+INFO length_unit_info 16
+ENDTEXT
+
+#---
+
+FIELD undo
+FLOC 88 47
+MENUBUTTON "" 3 2
+BITMAP stepUndo.bmp
+ENDFIELD
+
+FIELD xform_info
+FLOC 88 49
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+#-------------------
+
+FIELD view_area
+THUMBNAIL
+FLOC 34 1
+FSIZE 58 36
+ENDFIELD
+
+TEXT "视图:"
+TLOC 35 38
+INFO ViewLabel 16
+ENDTEXT
+
+FIELD view_orientation
+FLOC 39 38
+ENUMSET 8
+POP "VIEW_NAME_POPUP"
+ENDFIELD
+
+TEXT "透明:"
+TLOC 48 38
+INFO TransparentLabel 16
+ENDTEXT
+
+FIELD view_transparent
+FLOC 57 38
+ENUMSET 7
+POP "TRANSPARENT_POPUP"
+ENDFIELD
+
+FIELD overlay
+FLOC 66 38
+CHECKLIST "叠加"
+ENDFIELD
+
+FIELD hide_board
+FLOC 73 38
+CHECKLIST "隐藏板"
+ENDFIELD
+
+
+FIELD use_step_color
+FLOC 83 38
+CHECKLIST "STEP颜色"
+ENDFIELD
+
+FIELD color_assign
+FLOC 89 38
+COLOR 2 2
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD color_code
+FLOC 91 38
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+
+#-------------------
+
+TEXT "Arrow key increment:"
+TLOC 35 54
+ENDTEXT
+
+FIELD increment
+FLOC 50 54
+STRFILLIN 7 255
+ENDFIELD
+
+TEXT "(Mils)"
+TLOC 59 54
+INFO increment_unit 16
+ENDTEXT
+
+FIELD arrow_left
+FLOC 68 54
+MENUBUTTON "" 3 2
+BITMAP stepLeft.bmp
+ENDFIELD
+
+FIELD arrow_right
+FLOC 72 54
+MENUBUTTON "" 3 2
+BITMAP stepRight.bmp
+ENDFIELD
+
+FIELD arrow_up
+FLOC 76 54
+MENUBUTTON "" 3 2
+BITMAP stepUp.bmp
+ENDFIELD
+
+FIELD arrow_down
+FLOC 80 54
+MENUBUTTON "" 3 2
+BITMAP stepDown.bmp
+ENDFIELD
+
+FIELD mouse_wheel
+FLOC 84 54
+MENUBUTTON "?" 3 2
+BITMAP stepMouse.bmp
+ENDFIELD
+
+FIELD arrow_info
+FLOC 88 54
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+#-------------------
+
+FIELD report
+FLOC 2 57
+MENUBUTTON "报告" 8 2
+ENDFIELD
+
+FIELD save_current
+FLOC 11 57
+MENUBUTTON "保存" 8 2
+ENDFIELD
+
+#FIELD delete_current
+#FLOC 18 57
+#MENUBUTTON "Delete" 8 2
+#ENDFIELD
+
+FIELD done
+FLOC 20 57
+MENUBUTTON "关闭" 8 2
+ENDFIELD
+
+FIELD browse_load
+FLOC 44 57
+MENUBUTTON "导入..." 8 2
+ENDFIELD
+
+FIELD browse_saveas
+FLOC 53 57
+MENUBUTTON "导出..." 8 2
+ENDFIELD
+
+FIELD purge
+FLOC 62 57
+MENUBUTTON "清理" 8 2
+ENDFIELD
+
+FIELD help
+FLOC 80 57
+MENUBUTTON "帮助" 8 2
+ENDFIELD
+
+#--------------------
+
+FLEXMODE edgegravityone
+FLEX map_info  			0 0 0 0
+
+FLEX g1 			     0 0 0.00 0.33
+FLEX partfilterLabel 	     0 0 0 0
+FLEX namefilter_part 		0 0 0 0
+FLEX partlist 			0 0 0 1
+#unmapped_part
+
+FLEX g2 				0 0.33 0 0.33
+FLEX pkgNamefilterLabel 	0 0 0 0
+FLEX namefilter_pkg 		0 0 0 0
+FLEX pkglist 			0 0 0 1
+FLEX pkg_map_status_label  0 1 0 0
+FLEX del_mechanical		0 1 0 0
+FLEX add_mechanical		0 1 0 0
+
+FLEX g3 				0 0.66 0 0.33
+FLEX stpNamefilterLabel 0 0 0 0
+FLEX namefilter_stp 	0 0 0 0
+FLEX folder_step 		0 0 0 0
+FLEX stplist 			0 0 0 1
+FLEX show_step_origin	0 1 0 1
+
+FLEX g4 				0 1 0 0
+FLEX pri_step			0 1 0 0
+FLEX del_pri_step		0 1 0 0
+FLEX alt_step			0 1 0 0
+FLEX del_alt_step		0 1 0 0
+FLEX pri_map_info 		0 1 0 0
+FLEX alt_map_info 		0 1 0 0
+
+FLEX g5 				0 1 0 0
+
+FLEX view_area        	0 0 1 1
+FLEX view_orientation 	0 1 0 0
+FLEX view_transparent 	0 1 0 0
+FLEX overlay          	0 1 0 0
+FLEX hide_board       	0 1 0 0
+FLEX use_step_color   	0 1 0 0
+FLEX color_code       	0 1 0 0
+FLEX color_assign       0 1 0 0
+FLEX TransparentLabel 	0 1 0 0
+FLEX ViewLabel        	0 1 0 0
+
+FLEX arrow_left        	0 1 0 0
+FLEX arrow_right 		0 1 0 0
+FLEX arrow_up        	0 1 0 0
+FLEX arrow_down	        0 1 0 0
+FLEX mouse_wheel		0 1 0 0
+FLEX arrow_info			0 1 0 0
+
+
+ENDTILE
+
+ENDFORM
+

@@ -1,0 +1,221 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 93 32
+HEADER "封装叠层"
+
+POPUP <type_pop>"封装""package","板""board","切口""cutout","填充""filling",\
+"空腔""cavity","涂层""coating","引脚""pins","无""none".
+
+POPUP <position_pop>"上方""above","下方""below","同一""same".
+
+POPUP <subclass_pop>"*""*".
+
+POPUP <ref_pop>"*""*".
+
+POPUP <dieSidePopup>"向上""up","向下""down","*""*".
+
+
+TILE
+TEXT "Class/Subclass Name"
+TLOC 5 13
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "类型"
+TLOC 26 13
+ENDTEXT
+
+TEXT "厚度"
+TLOC 33 13
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "材料"
+TLOC 45 13
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "Pos/Reference Subclass"
+TLOC 61 13
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "子类"
+TLOC 3 37
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "类型"
+TLOC 3 40
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "厚度"
+TLOC 3 43
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "材料"
+TLOC 36 43
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "位置"
+TLOC 3 46
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "参考子类"
+TLOC 36 46
+TGROUP "Subclasses Description"
+ENDTEXT
+
+TEXT "裸片位置"
+TLOC 3 53
+TGROUP "Die Location"
+ENDTEXT
+
+TEXT "板面"
+TLOC 55 53
+TGROUP "Die Location"
+ENDTEXT
+
+FIELD setupWizard
+FLOC 4 4
+FGROUP "Setup"
+MENUBUTTON "3D Setup Wizard" 20 6
+ENDFIELD
+
+FIELD setupTemplate
+FLOC 32 4
+FGROUP "Setup"
+MENUBUTTON "Setup From Template" 21 6
+ENDFIELD
+
+FIELD setupRemove
+FLOC 62 4
+FGROUP "Setup"
+MENUBUTTON "移除3D设置" 21 6
+ENDFIELD
+
+FIELD classList
+FLOC 4 15
+FGROUP "Subclasses Description"
+LIST "" 84 10
+ENDFIELD
+
+FIELD subclass
+FLOC 14 37
+FGROUP "Subclasses Description"
+STRFILLIN 32 64
+POP "subclass_pop"
+ENDFIELD
+
+FIELD insert
+FLOC 71 37
+FGROUP "Subclasses Description"
+MENUBUTTON "插入子类" 17 3
+ENDFIELD
+
+FIELD userType
+FLOC 14 40
+FGROUP "Subclasses Description"
+ENUMSET 15
+POP "type_pop"
+ENDFIELD
+
+FIELD remove
+FLOC 71 40
+FGROUP "Subclasses Description"
+MENUBUTTON "移除子类" 17 3
+ENDFIELD
+
+FIELD thickness
+FLOC 14 43
+FGROUP "Subclasses Description"
+STRFILLIN 15 20
+ENDFIELD
+
+FIELD material
+FLOC 58 43
+FGROUP "Subclasses Description"
+STRFILLIN 20 40
+ENDFIELD
+
+FIELD position
+FLOC 14 46
+FGROUP "Subclasses Description"
+ENUMSET 15
+POP "position_pop"
+ENDFIELD
+
+FIELD ref
+FLOC 58 46
+FGROUP "Subclasses Description"
+ENUMSET 28
+POP "ref_pop"
+ENDFIELD
+
+FIELD dieClass
+FLOC 19 53
+FGROUP "Die Location"
+STRFILLIN 28 128
+POP "ref_pop"
+ENDFIELD
+
+FIELD dieSide
+FLOC 62 53
+FGROUP "Die Location"
+ENUMSET 6
+POP "dieSidePopup"
+ENDFIELD
+
+FIELD done
+FLOC 2 59
+MENUBUTTON "完成" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 59
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD readXSection
+FLOC 24 59
+MENUBUTTON "读取叠层..." 19 3
+ENDFIELD
+
+FIELD saveXSection
+FLOC 45 59
+MENUBUTTON "保存叠层..." 19 3
+ENDFIELD
+
+FIELD report
+FLOC 66 59
+MENUBUTTON "报告" 9 3
+ENDFIELD
+
+FIELD Help
+FLOC 82 59
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "设置"
+GLOC 2 1
+GSIZE 89 8
+ENDGROUP
+
+GROUP "子层说明"
+GLOC 2 10
+GSIZE 88 39
+ENDGROUP
+
+GROUP "裸片位置"
+GLOC 2 50
+GSIZE 89 6
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

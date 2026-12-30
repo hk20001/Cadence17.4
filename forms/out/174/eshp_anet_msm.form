@@ -1,0 +1,38 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/eshp_anet_msm.form shuy$
+#
+# Assign shape(s) to net command
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "Assign shapes to net"
+
+POPUP <name_list> """0".
+
+TILE
+
+GROUP "分配网络"
+GLOC 1 1
+GSIZE 32 8
+ENDGROUP
+
+TEXT "指定网络名:"
+TLOC 4 3
+ENDTEXT
+
+FIELD netname
+FLOC 4 5
+STRFILLIN 17 255
+POP "name_list"
+ENDFIELD
+
+FIELD netname_list
+FLOC 27 5
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

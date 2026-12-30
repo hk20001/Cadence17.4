@@ -1,0 +1,22 @@
+# $Header: /net/wicked/pcs/data/cuiforms/apdn_mini.form,v 1.2 1902/01/04 15:05:34 fxf Exp $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 20
+HEADER "状态栏"
+
+TILE
+
+FIELD ripup 
+FLOC 1 10
+CHECKLIST "允许移除走线"
+ENDFIELD
+
+FIELD propagate
+FLOC 1 12
+CHECKLIST "同步到相连对象"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

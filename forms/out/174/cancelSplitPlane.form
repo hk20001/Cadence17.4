@@ -1,0 +1,27 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 80 10
+HEADER "分割平面取消"
+
+ACTIVEFIELD "OK"
+
+TILE
+
+TEXT "Press OK to auto assign nets to the remaining shapes. CANCEL would assign Dummy Nets to remaining shapes."
+TLOC 3 1
+ENDTEXT
+
+FIELD ok
+FLOC 27 4
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 42 4
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

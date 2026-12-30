@@ -1,0 +1,736 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 83 52
+HEADER "Dimensioning Parameters"
+
+#
+#   'General' tab popups ...
+#
+
+POPUP <DT_UNITSPOP>"英寸""2","Mils""1","米""6","厘米""4",\
+"毫米""3","微米""5".
+
+# 
+#   'Dimension Lines' tab popups ...
+#
+
+POPUP <DL_TERM1POP>"箭头""0","项目符号""1","斜杠""2","无""3".
+
+POPUP <DL_ARROWTYPEPOP>"3点""0","4点""1","打开""2".
+
+POPUP <DL_ODDDIMPOP>"Horiz/Vert""0","Odd Axis""3".
+
+#
+#   'Extension Lines' tab popups ...
+#
+
+POPUP <EL_SUPPRESSPOP>"无""0","Top/Left""1","Bottom/Right""2","两者""3".
+
+#
+#   'Balloons' tab popups ...
+#
+
+POPUP <dim_bllntypepop>"圆""100","正方形""101","三角形""102","长圆形""103","矩形""104","Square/Circle""105".
+
+#
+#   'Text' tab popups ...
+#
+
+POPUP <TX_NAMESPOP>"""".
+
+
+TILE
+
+TABSET "DimensioningParametersTABS"
+FLOC 1 1
+TSSIZE 82 36
+
+TAB "常规"
+
+TEXT "单位:"
+TLOC 2 13
+ENDTEXT
+
+FIELD ansi_standard
+FLOC 2 4
+CHECKLIST "ANSI" "STANDARDS_GROUP"
+ENDFIELD
+
+FIELD iso_standard
+FLOC 11 4
+CHECKLIST "ISO" "STANDARDS_GROUP"
+ENDFIELD
+
+FIELD bsi_standard
+FLOC 21 4
+CHECKLIST "BSI" "STANDARDS_GROUP"
+ENDFIELD
+
+FIELD jis_standard
+FLOC 2 6
+CHECKLIST "JIS" "STANDARDS_GROUP"
+ENDFIELD
+
+FIELD afnor_standard
+FLOC 11 6
+CHECKLIST "AFNOR " "STANDARDS_GROUP"
+ENDFIELD
+
+FIELD din_standard
+FLOC 21 6
+CHECKLIST "DIN" "STANDARDS_GROUP"
+ENDFIELD
+
+FIELD unit_inch
+FLOC 11 13
+CHECKLIST "英寸" "PARAMS_UNITSGROUP"
+ENDFIELD
+
+FIELD unit_metric
+FLOC 11 15
+CHECKLIST "毫米" "PARAMS_UNITSGROUP"
+ENDFIELD
+
+GROUP "Standard conformance"
+GLOC 1 1
+GSIZE 29 40
+ENDGROUP
+
+GROUP "参数编辑"
+GLOC 1 10
+GSIZE 29 8
+ENDGROUP
+
+ENDTAB
+
+# --------------------------------------------------------------
+
+TAB "文字"
+
+GROUP "主尺寸"
+GLOC 40 0
+GSIZE 28 7
+ENDGROUP
+
+TEXT "单位:"
+TLOC 44 2
+ENDTEXT
+
+TEXT "小数位数:"
+TLOC 44 4
+INFO INSTANCE_TEXT_13 15
+ENDTEXT
+
+TEXT "直径符号位置:"
+TLOC 5 14
+ENDTEXT
+
+TEXT "单位:"
+TLOC 44 13
+ENDTEXT
+
+TEXT "半径符号位置:"
+TLOC 5 18
+ENDTEXT
+
+TEXT "小数位数:"
+TLOC 44 15
+INFO INSTANCE_TEXT_14 15
+ENDTEXT
+
+TEXT "位置:"
+TLOC 44 18
+INFO INSTANCE_TEXT_12 15
+ENDTEXT
+
+TEXT "Special handling:"
+TLOC 5 22
+INFO INSTANCE_TEXT_10 30
+ENDTEXT
+
+TEXT "比例系数:"
+TLOC 5 30
+INFO INSTANCE_TEXT_11 30
+ENDTEXT
+
+TEXT "小数位数:"
+TLOC 44 30
+INFO INSTANCE_TEXT_15 15
+ENDTEXT
+
+FIELD units
+FLOC 52 2
+ENUMSET 12
+POP "DT_UNITSPOP"
+ENDFIELD
+
+FIELD accuracy
+FLOC 62 4
+INTSLIDEBAR 1 1
+MIN 0
+MAX 4
+ENDFIELD
+
+GROUP "通用参数"
+GLOC 1 0
+GSIZE 38 33
+ENDGROUP
+
+TEXT "文字块:"
+TLOC 5 2
+INFO INSTANCE_TEXT_09 13
+ENDTEXT
+
+FIELD text_block_text
+FLOC 16 2
+INTSLIDEBAR 2 2
+MIN 1
+MAX 64
+ENDFIELD
+
+TEXT "名称:"
+TLOC 21 2
+ENDTEXT
+
+FIELD text_block_name
+FLOC 26 2
+STRFILLIN 6 14
+POP "TX_NAMESPOP"
+ENDFIELD
+
+TEXT "Place holder:"
+TLOC 5 4
+ENDTEXT
+
+FIELD place_period
+FLOC 16 4
+CHECKLIST "周期" "DT_POINT_GROUP"
+ENDFIELD
+
+FIELD place_comma
+FLOC 24 4
+CHECKLIST "逗号" "DT_POINT_GROUP"
+ENDFIELD
+
+FIELD leading_zero
+FLOC 2 6
+CHECKLIST "Use leading zero before decimal point"
+ENDFIELD
+
+FIELD trailing_zeros
+FLOC 2 8
+CHECKLIST "Use trailing zeros after decimal point"
+ENDFIELD
+
+FIELD diameter_symbol
+FLOC 2 12
+CHECKLIST "Use diameter symbol for linear dimension"
+ENDFIELD
+
+FIELD align_text
+FLOC 2 10
+CHECKLIST "Align text with dimension line"
+ENDFIELD
+
+FIELD dual_dimensions
+FLOC 41 10
+CHECKLIST "Use dual dimensions"
+ENDFIELD
+
+FIELD diameter_leading
+FLOC 24 14
+CHECKLIST "前导" "DIAMLOCGROUP"
+ENDFIELD
+
+FIELD diameter_trailing
+FLOC 24 16
+CHECKLIST "尾随" "DIAMLOCGROUP"
+ENDFIELD
+
+FIELD second_units
+FLOC 52 13
+ENUMSET 12
+POP "DT_UNITSPOP"
+ENDFIELD
+
+FIELD radius_leading
+FLOC 24 18
+CHECKLIST "前导" "RADLOCGRP"
+ENDFIELD
+
+FIELD second_accuracy
+FLOC 62 15
+INTSLIDEBAR 1 1
+MIN 0
+MAX 4
+ENDFIELD
+
+FIELD radius_trailing
+FLOC 24 20
+CHECKLIST "尾随" "RADLOCGRP"
+ENDFIELD
+
+FIELD second_right
+FLOC 60 18
+CHECKLIST "Right of primary" "DT_DDIMLOCGROUP"
+ENDFIELD
+
+FIELD special_none
+FLOC 24 22
+CHECKLIST "无" "DTSPECGROUP"
+ENDFIELD
+
+FIELD second_below
+FLOC 60 20
+CHECKLIST "下方主" "DT_DDIMLOCGROUP"
+ENDFIELD
+
+FIELD special_reference
+FLOC 24 24
+CHECKLIST "参考" "DTSPECGROUP"
+ENDFIELD
+
+FIELD special_nts
+FLOC 24 26
+CHECKLIST "NTS" "DTSPECGROUP"
+ENDFIELD
+
+FIELD special_basic
+FLOC 24 28
+CHECKLIST "基本" "DTSPECGROUP"
+ENDFIELD
+
+FIELD scale
+FLOC 25 30
+REALFILLIN 10 10
+DECIMAL 4
+ENDFIELD
+
+FIELD atol_accuracy
+FLOC 62 30
+INTSLIDEBAR 1 1
+MIN 0
+MAX 4
+ENDFIELD
+
+GROUP "次要尺寸"
+GLOC 40 7 
+GSIZE 28 15
+ENDGROUP
+
+GROUP "Datum dimensions"
+GLOC 40 22
+GSIZE 28 6
+ENDGROUP
+
+FIELD plus_minus_values
+FLOC 41 25
+CHECKLIST "Use +/- dimension values"
+ENDFIELD
+
+GROUP "角度尺寸"
+GLOC 40 28
+GSIZE 28 5
+ENDGROUP
+
+ENDTAB
+
+# --------------------------------------------------------------
+
+TAB "图形线"
+
+GROUP "标注图形线"
+GLOC 1 1
+GSIZE 37 32
+ENDGROUP
+
+GROUP "端接"
+GLOC 2 3
+GSIZE 35 10
+ENDGROUP
+
+TEXT "引导码:"
+TLOC 6 5
+TGROUP "Terminations"
+ENDTEXT
+
+TEXT "Linear top/left:"
+TLOC 6 7
+TGROUP "Terminations"
+ENDTEXT
+
+TEXT "Linear bottom/right:"
+TLOC 6 9
+TGROUP "Terminations"
+ENDTEXT
+
+FIELD leader
+FLOC 23 5
+FGROUP "Terminations"
+ENUMSET 10
+POP "DL_TERM1POP"
+ENDFIELD
+
+FIELD linear_top
+FLOC 23 7
+FGROUP "Terminations"
+ENUMSET 10
+POP "DL_TERM1POP"
+ENDFIELD
+
+FIELD linear_bottom
+FLOC 23 9
+FGROUP "Terminations"
+ENUMSET 10
+POP "DL_TERM1POP"
+ENDFIELD
+
+FIELD fill
+FLOC 3 11
+FGROUP "Terminations"
+CHECKLIST "填充"
+ENDFIELD
+
+GROUP "箭头"
+GLOC 2 13
+GSIZE 35 10
+ENDGROUP
+
+TEXT "Head type:"
+TLOC 6 15
+TGROUP "Arrows"
+ENDTEXT
+
+TEXT "Head length:"
+TLOC 6 17
+TGROUP "Arrows"
+INFO INSTANCE_TEXT_01 30
+ENDTEXT
+
+TEXT "Head width:"
+TLOC 6 19
+TGROUP "Arrows"
+INFO INSTANCE_TEXT_02 30
+ENDTEXT
+
+FIELD arrow_type
+FLOC 23 15
+FGROUP "Arrows"
+ENUMSET 10
+POP "DL_ARROWTYPEPOP"
+ENDFIELD
+
+FIELD arrow_length
+FLOC 23 17
+FGROUP "Arrows"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD arrow_width
+FLOC 23 19
+FGROUP "Arrows"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD arrow_inside
+FLOC 3 21
+FGROUP "Arrows"
+CHECKLIST "内部扩展名图形线"
+ENDFIELD
+
+# ......
+
+TEXT "项目符号直径:"
+TLOC 5 25
+INFO INSTANCE_TEXT_04 30
+ENDTEXT
+
+TEXT "斜杠长度:"
+TLOC 5 27
+INFO INSTANCE_TEXT_03 30
+ENDTEXT
+
+TEXT "Odd angle axis:"
+TLOC 5 29
+INFO INSTANCE_TEXT_05 30
+ENDTEXT
+
+FIELD bullet_diameter
+FLOC 23 25
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD slash_length
+FLOC 23 27
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD odd_angle
+FLOC 23 29
+ENUMSET 10
+POP "DL_ODDDIMPOP"
+ENDFIELD
+
+# ......
+
+GROUP "扩展名图形线"
+GLOC 40 1
+GSIZE 42 32
+ENDGROUP
+ 
+TEXT "Line suppression:"
+TLOC 41 5
+INFO INSTANCE_TEXT_08 30
+ENDTEXT
+
+TEXT "Offset distance from element:"
+TLOC 41 7
+INFO INSTANCE_TEXT_06 30
+ENDTEXT
+
+TEXT "Distance beyond dimension line:"
+TLOC 41 9
+INFO INSTANCE_TEXT_07 30
+ENDTEXT
+
+FIELD suppress
+FLOC 71 5
+ENUMSET 10
+POP "EL_SUPPRESSPOP"
+ENDFIELD
+
+FIELD offset
+FLOC 71 7
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD extension
+FLOC 71 9
+STRFILLIN 10 10
+ENDFIELD
+
+ENDTAB
+
+# --------------------------------------------------------------
+
+TAB "气泡标注"
+
+TEXT "类型:"
+TLOC 5 4
+INFO INSTANCE_TEXT_28 30
+ENDTEXT
+
+TEXT "尺寸:"
+TLOC 5 6
+INFO INSTANCE_TEXT_16 30
+ENDTEXT
+
+TEXT "文字块:"
+TLOC 5 8
+INFO INSTANCE_TEXT_17 30
+ENDTEXT
+
+TEXT "文字块名称:"
+TLOC 5 10
+INFO INSTANCE_TEXT_29 30
+ENDTEXT
+
+TEXT "下步值:"
+TLOC 5 12
+INFO INSTANCE_TEXT_18 30
+ENDTEXT
+
+TEXT "最大字符:"
+TLOC 5 23
+INFO INSTANCE_TEXT_19 30
+ENDTEXT
+
+FIELD type
+FLOC 21 4
+ENUMSET 10
+POP "dim_bllntypepop"
+ENDFIELD
+
+FIELD size
+FLOC 21 6
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD text_block_blln
+FLOC 21 8
+INTSLIDEBAR 2 2
+MIN 1
+MAX 64
+ENDFIELD
+
+FIELD text_block_name_blln
+FLOC 21 10
+STRFILLIN 10 14
+POP "TX_NAMESPOP"
+ENDFIELD
+
+FIELD value
+FLOC 21 12
+STRFILLIN 10 12
+ENDFIELD
+
+FIELD autoincr
+FLOC 2 14
+CHECKLIST "Auto-increment value"
+ENDFIELD
+
+FIELD autosize
+FLOC 2 21
+CHECKLIST "自动尺寸"
+ENDFIELD
+
+FIELD max_character
+FLOC 21 23
+INTSLIDEBAR 2 2
+MIN 1
+MAX 12
+ENDFIELD
+
+GROUP "常规"
+GLOC 1 1
+GSIZE 35 16
+ENDGROUP
+
+GROUP "自动尺寸"
+GLOC 1 18
+GSIZE 35 8
+ENDGROUP
+
+ENDTAB
+
+# --------------------------------------------------------------
+
+TAB "公差"
+
+TEXT "类型:"
+TLOC 3 3 
+INFO INSTANCE_TEXT_20 30
+ENDTEXT
+
+TEXT "坐标容差:"
+TLOC 32 3 
+INFO INSTANCE_TEXT_21 30
+ENDTEXT
+
+TEXT "上部:"
+TLOC 60 3 
+INFO INSTANCE_TEXT_22 30
+ENDTEXT
+
+TEXT "下部:"
+TLOC 60 5 
+INFO INSTANCE_TEXT_23 30
+ENDTEXT
+
+TEXT "位置:"
+TLOC 3 7 
+INFO INSTANCE_TEXT_24 30
+ENDTEXT
+
+TEXT "角度容差:"
+TLOC 32 7 
+INFO INSTANCE_TEXT_25 30
+ENDTEXT
+
+TEXT "上部:"
+TLOC 60 7 
+INFO INSTANCE_TEXT_26 30
+ENDTEXT
+
+TEXT "下部:"
+TLOC 60 9 
+INFO INSTANCE_TEXT_27 30
+ENDTEXT
+
+FIELD use_tolerancing
+FLOC 1 1
+CHECKLIST "使用公差"
+ENDFIELD
+
+FIELD tolerance_plus_minus
+FLOC 15 3 
+CHECKLIST "Plus or minus" "DT_CTOLTYPGROUP"
+ENDFIELD
+
+FIELD upper_ctolerance
+FLOC 70 3 
+STRFILLIN 12 12
+ENDFIELD
+
+FIELD tolerance_limit
+FLOC 15 5 
+CHECKLIST "限制" "DT_CTOLTYPGROUP"
+ENDFIELD
+
+FIELD lower_ctolerance
+FLOC 70 5 
+STRFILLIN 12 12
+ENDFIELD
+
+FIELD tolerance_right
+FLOC 15 7
+CHECKLIST "Right of dimension" "DT_CTOLLOCGROUP"
+ENDFIELD
+
+FIELD upper_atolerance
+FLOC 70 7 
+REALFILLIN 12 10
+DECIMAL 4
+ENDFIELD
+
+FIELD tolerance_below
+FLOC 15 9 
+CHECKLIST "下方标注" "DT_CTOLLOCGROUP"
+ENDFIELD
+
+FIELD lower_atolerance
+FLOC 70 9 
+REALFILLIN 12 10
+DECIMAL 4
+ENDFIELD
+
+SPACER
+FLOC 1 11
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+# --------------------------------------------------------------
+
+FIELD done
+FLOC 1 40
+MENUBUTTON "完成" 9 3
+ENDFIELD
+
+FIELD apply
+FLOC 12 40
+MENUBUTTON "应用" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 23 40
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 74 40
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+TEXT
+TLOC 1 37
+INFO parameters_setting 80
+ENDTEXT
+
+ENDTABSET
+
+ENDTILE
+
+ENDFORM

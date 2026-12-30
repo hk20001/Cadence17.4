@@ -1,0 +1,404 @@
+All Above|上方全部
+All Below|下方全部
+Line Types|线型
+Minimal|最少
+Clearance View|间距视图
+Clearance Mode|间距模式
+Channel|通道
+Free Floating Via (or Ctrl)|自由放置过孔（或按 Ctrl）
+Via Structure Rotation|过孔结构旋转
+Via Structure Return Net|过孔结构回流网络
+Working Layers...|工作层...
+Route Mode|布线模式
+Route offset|布线偏移
+Change Alternate Layer|切换备用层
+Multi-Line Route...|多线布线...
+Contour...|轮廓...
+Contour Options...|轮廓选项...
+Contour Mode|轮廓模式
+Symbol Rotation Pad Entry|按封装旋转角入焊盘
+Add Jumper|添加跳线
+Line width|线宽
+Scribble mode|手绘模式
+Snake mode|蛇形模式
+Snake options|蛇形选项
+Center Single Traces in Channel|单线在通道内居中
+Switch Single Trace to other Lane|将单线移至另一通道
+Waived by line fattening|因线宽加宽而豁免
+Clines already widened|走线已加宽
+Non-circular vias|非圆形过孔
+Clines belong to symbols|封装内走线
+Net(s)|网络
+Component(s)|元件
+Function(s)|功能单元
+Drc Error(s)|DRC 错误
+Unknown Elem(s)|未知对象
+Parasitics Calculator|寄生参数计算器
+Edit Rule|编辑规则
+Report Tabs|凸片报告
+Shape parameter override properties:|铜皮参数覆盖属性:
+Refresh symbol instance|刷新封装实例
+Place replicate create|创建布局复用
+Place replicate apply|应用布局复用
+Place replicate update|更新布局复用
+Swap pins|交换引脚
+Lock|锁定
+Unlock|解锁
+Add embedded property|添加嵌入属性
+Refresh symbol...|刷新封装...
+DC Violation Marks...|直流违规标记...
+DC Violation Report...|直流违规报告...
+DC Full Report...|直流完整报告...
+DC Analysis Interactive Mode...|直流分析交互模式...
+Decap Place...|放置去耦电容...
+Decap Placement Replication...|复制去耦电容布局...
+Power Feasibility Editor...|电源可行性编辑器...
+Add component|添加元件
+Add pin|添加引脚
+Add grid|添加网格
+Convert vias to pins|过孔转引脚
+Convert pins to vias|引脚转过孔
+Pin pitch settings|引脚间距设置
+Pin numbering settings|引脚编号设置
+Renumber pins|引脚重新编号
+Trim corner|修剪拐角
+Slide segment|滑移线段
+Add notch|添加缺口
+Move segment(s)|移动线段
+Place driver|放置驱动器
+Remove/Extend segment(s)|移除或延长线段
+Add driver|添加驱动器
+Trim corners|修剪拐角
+Toggle driver visibility|切换驱动器可见性
+Copy to Layers...|复制到图层...
+Toggle RDL visibility|切换重布线层可见性
+I/O pad ring spreadsheet|I/O 焊盘环表格
+Auto-route selected net(s)|自动布线选中网络
+Change attributes|更改属性
+Add Polygon|添加多边形
+Bump/Ball attributes|凸点或焊球属性
+Add Rectangle|添加矩形
+Add Circle|添加圆形
+Sequence|顺序
+Rat Layer Control|飞线图层控制
+Refresh definition|刷新定义
+Auto Connect (Prototype)|自动连接（试验）
+Add void|添加挖空区
+Refresh co-design die|刷新协同设计裸片
+Degas Shape|铜皮排气孔
+Compare to die abstract|与裸片抽象视图比较
+Deferred Degassing|延迟生成排气孔
+Die properties|裸片属性
+Pin text settings|引脚文字设置
+Auto-I. Trunk Route|自动交互式主干布线
+Change Shape Type to Dynamic|改为动态铜皮
+Auto-I. Trim To Breakout|自动交互式修剪至扇出
+Change Shape Type to Static|改为静态铜皮
+Move symbol origin|移动封装原点
+Auto-I. Delete Breakout|自动交互式删除扇出
+CTE compensation|热膨胀系数补偿
+Auto-I. Swap Pins Closest End (Prototype)|自动交互式就近换脚（试验）
+Add keepin/keepout|添加允许区或禁止区
+Raise Shape Priority|提高铜皮优先级
+Compare component|比较元件
+Auto-I. Adjust Spacing (Prototype)|自动交互式调整间距（试验）
+Lower Shape Priority|降低铜皮优先级
+Rename component|重命名元件
+Show Bundle|显示线束
+Rename symbol|重命名封装
+Blank Bundle|隐藏线束
+Write symbol spreadsheet|导出封装表格
+Report...|报告...
+Change co-design level|更改协同设计层级
+Write device file|导出器件文件
+Split Bundle View|拆分线束视图
+Write library symbol|导出库封装
+Global Shape Parameters|全局铜皮参数
+Write die abstract|导出裸片抽象视图
+Layer Shape Parameters|图层铜皮参数
+View die internals|查看裸片内部
+Finished edits|完成编辑
+Default Double-Click|默认双击操作
+Phase|相位
+Default Drag|默认拖动操作
+Move wire bond|移动键合线
+Highlight associated nets|高亮关联网络
+Dehighlight associated nets|取消高亮关联网络
+Unplace component|取消放置元件
+Expand/Contract|扩展或收缩
+Change Arc/Circle|更改圆弧或圆
+Change Radius...|更改半径...
+Move vertex|移动顶点
+Waive DRC|豁免 DRC
+Restore DRC|恢复 DRC
+Change to layer|更改到图层
+Create Fanout...|创建扇出...
+Copy Fanout to|复制扇出到
+Room Assignment...|布局区域分配...
+Define Via Structure...|定义过孔结构...
+Edit Model...|编辑模型...
+Mark As Fanout|标为扇出
+View Topology...|查看拓扑...
+Unmark Fanout|取消扇出标记
+Signal Screening...|信号筛选...
+Resize/Respace DP|调整差分对线宽和间距
+Show Report...|显示报告...
+Add testpoint|添加测试点
+Show Waveform...|显示波形...
+Stimulus...|激励...
+Assign net|分配网络
+Display Parasitics...|显示寄生参数...
+Fix|固定
+Analysis Preferences...|分析首选项...
+Unfix|解除固定
+Multi-User Lock|多用户锁定
+Multi-User Unlock|多用户解锁
+Property edit|编辑属性
+Net Short|网络短接
+Group Schedule|分组连接顺序
+Unlock to Edit|解锁以编辑
+Lock Via Structure|锁定过孔结构
+Change Return Path Net|更改回流路径网络
+Custom Colors|自定义颜色
+Change active subclass|切换当前子层
+Restore all waived DRCs|恢复全部已豁免的 DRC
+Set as active subsystem|设为当前子系统
+Assign to subsystem|分配到子系统
+Cross Probe|交叉探查
+RF Change|射频更改
+RF Break|射频打断
+RF Snap|射频捕捉
+RF Modify connectivity|射频修改连接关系
+RF Delete|射频删除
+RF Scaled copy|射频按比例复制
+RF Grouped copy|射频分组复制
+RF Flip|射频翻转
+RF Push|射频推挤
+RF Tapered pin connect|射频渐变宽度引脚连接
+RF Chamfer|射频倒角
+RF Shape to component|射频图形转元件
+RF Component to shape...|射频元件转图形...
+RF Cline to tline conversion|射频走线转传输线
+RF Display information|射频显示信息
+RF Initialize clearance|射频初始化间距
+RF Assemble clearance|射频合并间距
+RF Disassemble clearance|射频拆分间距
+RF Delete clearance|射频删除间距
+RF Add group|射频添加组
+RF Display group|射频显示组
+RF Disband group|射频解散组
+RF Exclude group|射频排除组
+RF Setup|射频设置
+RF Quickplace|射频快速放置
+RF Autoplace|射频自动放置
+RF Add component|射频添加元件
+RF Add connect|射频添加走线
+RF IFF Export|射频导出 IFF
+RF IFF Import|射频导入 IFF
+Delete component|删除元件
+Copy component|复制元件
+Place on layer|放置到图层
+Change class/subclass|更改类别或子层
+Change Line Font...|更改线型...
+Display DRC|显示 DRC
+Text edit|编辑文字
+Change Text block to|更改文字块为
+Replace padstack|替换焊盘栈
+Add to group|添加到组
+Disband group|解散组
+Assign to region|分配到区域
+Assign to keepout group|分配到禁止区组
+IPC spec edit|编辑 IPC 规范
+Query Find|查询查找
+Add Parallel Line(s)|添加平行线
+Add Perpendicular Line(s)|添加垂线
+Add Tangent Line(s)|添加切线
+Session Name...|会话名称...
+Preferences...|首选项...
+Color Legend...|颜色图例...
+Return Path...|回流路径...
+Ignore Layer...|忽略图层...
+Power Supply...|电源...
+Padstack...|焊盘栈...
+Pin Group...|引脚组...
+Excitation...|激励...
+Show Main Form|显示主窗口
+Hide Main Form|隐藏主窗口
+Virtual VRM|虚拟稳压模块
+Virtual Noise|虚拟噪声
+Virtual Probe|虚拟探针
+Decap|去耦电容
+Port Group...|端口组...
+Show form|显示窗口
+Hide form|隐藏窗口
+Restore Default Net Group Bundling|恢复网络组默认成束方式
+Import Bundles|导入线束
+Ripup Etch|拆除走线
+Flow Edit|编辑布线流向
+Move Flow Vertex|移动流向顶点
+Insert Flow Vertex|插入流向顶点
+FSP Auto Pinswap|FSP 自动换脚
+FSP Bundle Swap|FSP 交换线束
+Blank Unselected Bundles|隐藏未选线束
+Show Bundle Router Plan|显示线束布线规划
+Blank Bundle Router Plan|隐藏线束布线规划
+Auto Wire Bond|自动引线键合
+Show Unplanned Rats|显示未规划飞线
+Auto Bond Lead Frame|自动键合引线框架
+Update Other Instances|更新其他实例
+Add Wire Bond|添加键合线
+Move Tack Point|移动固定点
+Progress of Active Planning|当前规划进度
+Change Characteristics|更改特性
+Change Profile|更改轮廓
+Heal|修复
+Edit Parameters|编辑参数
+Unplanned Bundles|未规划线束
+Assign Nets|分配网络
+Router Plan|布线规划
+Unbundled Rats|未成束飞线
+Add Guide Path|添加引导路径
+Bundled Rats|已成束飞线
+Add Flag|添加标记
+Space Evenly|等间距分布
+Blank All|全部隐藏
+Adjust Min DRC|调整最小 DRC 间距
+Center Wires|键合线居中
+Zoom to Selections|缩放至所选对象
+Redistribute Fingers|重新分布键合指
+Populate with Fingers|填充键合指
+Create Non-wired Finger|创建无键合线键合指
+Add Non-Standard Wire Bond|添加非标准键合线
+Create Best Fit Path|创建最佳拟合路径
+Create Merge Finger Shape|创建合并键合指图形
+Remove Merge Finger Shape|移除合并键合指图形
+Create Ring|创建环
+Edit Routing Stubs|编辑布线短截线
+Add Routing Channel(s)|添加布线通道
+Delete Routing Channel(s)|删除布线通道
+Wirebond Global Settings...|引线键合全局设置...
+Wire Profile Definitions...|键合线轮廓定义...
+Load All Wire Bonds in Die Stack|载入裸片堆叠内全部键合线
+Show Rats All|显示全部飞线
+Blank Rats All|隐藏全部飞线
+BGA Abstract Export|导出 BGA 抽象视图
+Assign Port|分配端口
+Assign Power|分配电源
+Swap Portgroups|交换端口组
+Show Interface Form|显示接口窗口
+Place vision|布局可视化
+Align components|对齐元件
+Swap components|交换元件
+Align modules|对齐模块
+Swap modules|交换模块
+Replace modules|替换模块
+Alternate symbol|备用封装
+Complete|完成
+Command Times|命令耗时
+Narrow select|缩小选择范围
+Select Connected Etch Objects|选择相连的布线对象
+Toggle select|切换选择
+Temp Group|临时组
+Selection set|选择集
+Clear all selections|清除全部选择
+Select by Polygon|多边形选择
+Select by Lasso|套索选择
+Select on Path|沿路径选择
+Object Browser ...|对象浏览器...
+Super filter|对象过滤器
+Customize|自定义
+Enable Single Click Execution|启用单击执行
+Display Rats of Selected Components|显示所选元件的飞线
+Disable Automatic Drag Operations|禁用自动拖动
+Enable Shape Selection through Shape Fill|允许点击填充区选择铜皮
+Reset to Defaults|恢复默认设置
+Polar:|极坐标:
+Control|控制
+Select Shape|选择铜皮
+Assign Region|分配区域
+Flip Dynamics|翻转动态预览
+Void All|全部挖空
+Skip|跳过
+Read from File|从文件读取
+Japanese Input|日文输入
+Defer Dynamic Fill|延迟动态填充
+Raise Priority|提高优先级
+Lower Priority|降低优先级
+Delete All Voids|删除全部挖空区
+Delete Island Voids|删除孤岛挖空区
+Single trace mode|单线模式
+Set Rotate Angle|设置旋转角
+Change Reference Datum|更改参考基准
+Next Pattern|下一图案
+Diagonal Up|斜向上
+Diagonal Down|斜向下
+Perpendicular|垂直
+Stagger|交错
+Diagonal Left|斜向左
+Diagonal Right|斜向右
+Out Taper|向外渐变
+In Taper|向内渐变
+New Target|新目标
+No Target|无目标
+Route from Target|从目标布线
+Snap Rat T|捕捉飞线 T 点
+Swap Pin Assignment|交换引脚分配
+Add Via Structure|添加过孔结构
+Via Pattern|过孔阵列
+Return Path Vias (Prototype)|回流过孔（试验）
+Swap Layers|交换图层
+Route Spacing...|布线间距...
+Change Control Trace|更改控制走线
+Neck Mode|缩颈模式
+Move Display|移动视图
+Resize Display|调整视图大小
+Find Next|查找下一个
+Find Previous|查找上一个
+Add Shape|添加铜皮
+Fix All|全部固定
+Unfix All|全部解除固定
+Close Shape|闭合铜皮
+Set / Unset Default Action|设置或取消默认操作
+Add Guide|添加引导
+Perform Auto Bonding|执行自动键合
+Advanced|高级
+Pause/Resume|暂停或继续
+Left / Top|左侧或顶部
+Right / Bottom|右侧或底部
+Adjust to Min DRC|调整到最小 DRC 间距
+Accept Change|接受更改
+Reject Change|拒绝更改
+Complete Net Short|完成网络短接
+Unlock (force)|强制解锁
+Revert|还原
+System Info...|系统信息...
+Object Browser...|对象浏览器...
+Move by|按偏移移动
+Stretch Etch|拉伸走线
+Slide Etch|滑移走线
+Close|关闭
+Zoom to Selection|缩放至所选对象
+Next|下一个
+Back|上一步
+Redo|重做
+Previous|上一个
+All Off|全部关闭
+All On|全部开启
+Pins|引脚
+Vias|过孔
+Shapes|铜皮
+Clines|走线
+Cline Segs|走线段
+Nets|网络
+Comps|元件
+Symbols|封装符号
+Lines|线条
+Text|文字
+DRC errors|DRC 错误
+Other Segs|其他线段
+Groups|分组
+Bond Wires|键合线
+Figures|图形
+Rat Ts|飞线 T 点
+Cap Fits|电容位置
+Quick Utilities|快捷工具

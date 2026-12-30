@@ -1,0 +1,356 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 90 54
+HEADER "封装版本管理器"
+
+TILE
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 89 24
+
+TAB "封装"
+
+GROUP "Package Symbols on board"
+FLOC 1 1
+FSIZE 26 20
+ENDGROUP
+
+FIELD bd_package_symbols
+FLOC 2 3
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+GROUP "可用符号版本"
+FLOC  28 1
+FSIZE 60 20
+ENDGROUP
+
+TEXT "更新可用"
+INFO  available_text 16
+FLOC 29 3
+ENDTEXT
+
+FIELD new_packages
+FLOC 29 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+TEXT "To Be"
+INFO  to_be_text 16
+FLOC 62 3
+ENDTEXT
+
+FIELD packages_to_update
+FLOC 61 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+FIELD add_package
+FLOC 56 7
+MENUBUTTON ">" 4 2
+ENDFIELD
+
+FIELD remove_package
+FLOC 56 10
+MENUBUTTON "<" 4 2
+ENDFIELD
+
+FIELD add_all_package
+FLOC 56 13
+MENUBUTTON ">>" 4 2
+ENDFIELD
+
+FIELD remove_all_package
+FLOC 56 16
+MENUBUTTON "<<" 4 2
+ENDFIELD
+
+FIELD auto_move_pkg
+FLOC 48 3
+CHECKLIST "自动移动"
+ENDFIELD
+ENDTAB
+
+
+TAB "机械"
+
+GROUP "Mechanical Symbols on board"
+FLOC 1 1
+FSIZE 26 20
+ENDGROUP
+
+FIELD bd_mech_symbols
+FLOC 2 3
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+GROUP "可用符号版本"
+FLOC  28 1
+FSIZE 60 20
+ENDGROUP
+
+TEXT "更新可用"
+INFO  available_text 16
+FLOC 29 3
+ENDTEXT
+
+FIELD new_mech
+FLOC 29 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+TEXT "To Be"
+INFO  to_be_text 16
+FLOC 62 3
+ENDTEXT
+
+FIELD mech_to_update
+FLOC 61 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+FIELD add_mech
+FLOC 56 7
+MENUBUTTON ">" 4 2
+ENDFIELD
+
+FIELD remove_mech
+FLOC 56 10
+MENUBUTTON "<" 4 2
+ENDFIELD
+
+FIELD add_all_mech
+FLOC 56 13
+MENUBUTTON ">>" 4 2
+ENDFIELD
+
+FIELD remove_all_mech
+FLOC 56 16
+MENUBUTTON "<<" 4 2
+ENDFIELD
+
+FIELD auto_move_mech
+FLOC 48 3
+CHECKLIST "自动移动"
+ENDFIELD
+ENDTAB
+
+TAB "模块"
+
+GROUP "Modules on board"
+FLOC 1 1
+FSIZE 26 20
+ENDGROUP
+
+FIELD bd_modl_symbols
+FLOC 2 3
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+GROUP "可用模块版本"
+FLOC  28 1
+FSIZE 60 20
+ENDGROUP
+
+TEXT "更新可用"
+INFO  available_text 16
+FLOC 29 3
+ENDTEXT
+
+FIELD new_modl
+FLOC 29 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+TEXT "To Be"
+INFO  to_be_text 16
+FLOC 62 3
+ENDTEXT
+
+FIELD modl_to_update
+FLOC 61 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+FIELD add_modl
+FLOC 56 7
+MENUBUTTON ">" 4 2
+ENDFIELD
+
+FIELD remove_modlh
+FLOC 56 10
+MENUBUTTON "<" 4 2
+ENDFIELD
+
+FIELD add_all_modl
+FLOC 56 13
+MENUBUTTON ">>" 4 2
+ENDFIELD
+
+FIELD remove_all_modl
+FLOC 56 16
+MENUBUTTON "<<" 4 2
+ENDFIELD
+
+FIELD auto_move_modl
+FLOC 48 3
+CHECKLIST "自动移动"
+ENDFIELD
+ENDTAB
+
+TAB "其他符号"
+
+GROUP "Other Symbols on board"
+FLOC 1 1
+FSIZE 26 20
+ENDGROUP
+
+FIELD bd_other_symbols
+FLOC 2 3
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+GROUP "可用其他符号版本"
+FLOC  28 1
+FSIZE 60 20
+ENDGROUP
+
+TEXT "更新可用"
+INFO  available_text 16
+FLOC 29 3
+ENDTEXT
+
+FIELD new_other
+FLOC 29 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+TEXT "To Be"
+INFO  to_be_text 16
+FLOC 62 3
+ENDTEXT
+
+FIELD other_to_update
+FLOC 61 5
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+FIELD add_other
+FLOC 56 7
+MENUBUTTON ">" 4 2
+ENDFIELD
+
+FIELD remove_other
+FLOC 56 10
+MENUBUTTON "<" 4 2
+ENDFIELD
+
+FIELD add_all_other
+FLOC 56 13
+MENUBUTTON ">>" 4 2
+ENDFIELD
+
+FIELD remove_all_other
+FLOC 56 16
+MENUBUTTON "<<" 4 2
+ENDFIELD
+
+FIELD auto_move_other
+FLOC 48 3
+CHECKLIST "自动移动"
+ENDFIELD
+
+ENDTAB
+ENDTABSET
+
+GROUP "刷新封装选项"
+FLOC  2 25
+FSIZE 87 10
+ENDGROUP
+
+FIELD update_pads
+FLOC 40 27
+CHECKLIST "Update symbol padstacks from library (affects all symbols)"
+ENDFIELD
+
+FIELD update_pad_shapes
+FLOC 40 29
+CHECKLIST "Update Symbol Pad Shapes and Flashes"
+ENDFIELD
+
+
+FIELD preserve_padstack_names
+FLOC 40 31
+CHECKLIST "Keep design padstack names for symbol pins"
+ENDFIELD
+
+FIELD reset_sym_text
+FLOC 4 27
+CHECKLIST "Reset symbol text location and size"
+ENDFIELD
+
+FIELD ignore_fixed
+FLOC 4 29
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD reset_pin_escapes
+FLOC 4 31
+CHECKLIST "Reset pin escapes (fanouts)"
+ENDFIELD
+
+FIELD ripup_etch
+FLOC 4 33
+CHECKLIST "移除走线"
+ENDFIELD
+
+FIELD reset_drill_data
+FLOC 40 33
+CHECKLIST "重置自定义钻孔数据"
+ENDFIELD
+
+
+
+
+
+
+
+GROUP "信息"
+FLOC  2 36
+FSIZE 87 13
+ENDGROUP
+
+FIELD info_text
+FLOC 3 38
+LIST "" 0 0
+ENDTEXT
+
+FIELD update_symbols
+FLOC 3 50
+MENUBUTTON "运行更新" 16 2
+ENDFIELD
+
+FIELD close
+FLOC 77 50
+
+MENUBUTTON "关闭" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

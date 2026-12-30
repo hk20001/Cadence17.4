@@ -1,0 +1,129 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 38 35
+
+HEADER "Symbol Update from Spreadsheet"
+
+POPUP <worksheet_pop> "" "".
+POPUP <data_popup> "" "".
+
+TILE
+
+TEXT "文件名:"
+TLOC 1 2
+ENDTEXT
+FIELD report_name
+FLOC 13 2
+STRFILLIN 18 128
+ENDFIELD
+FIELD report_browse
+FLOC 33 2
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT "文件类型:"
+TLOC 1 4
+ENDTEXT
+FIELD xml_input
+FLOC 13 4
+CHECKLIST "XML" "file_type"
+ENDFIELD
+FIELD txt_input
+FLOC 21 4
+CHECKLIST "TXT" "file_type"
+ENDFIELD
+FIELD csv_input
+FLOC 29 4
+CHECKLIST "CSV" "file_type"
+ENDFIELD
+
+TEXT "工作表:"
+TLOC 1 6
+ENDTEXT
+FIELD xml_worksheet
+FLOC 13 6
+ENUMSET 22
+POP "worksheet_pop"
+ENDFIELD
+
+GRID data_grid
+FLOC 1 9
+FSIZE  36 10
+OPTIONS VLINES HLINES USERSIZE
+ENDGRID
+
+TEXT "分隔符:"
+TLOC 1 20
+ENDTEXT
+FIELD delimiter
+FLOC 13 20
+STRFILLIN 23 128
+ENDFIELD
+
+FIELD has_data_labels
+FLOC 1 23
+CHECKLIST "Spreadsheet cells have data labels"
+ENDFIELD
+
+FIELD has_labels
+FLOC 1 25
+CHECKLIST "Spreadsheet has row and column headers"
+ENDFIELD
+
+FIELD allow_pin_changes
+FLOC 1 27
+CHECKLIST "Add/Delete pins based on cell contents"
+ENDFIELD
+
+FIELD allow_net_create
+FLOC 1 29
+CHECKLIST "Create new nets defined in spreadsheet"
+ENDFIELD
+
+FIELD allow_net_deassign
+FLOC 1 31
+CHECKLIST "Allow deassignment of pins"
+ENDFIELD
+
+FIELD assign_net_colors
+FLOC 1 33
+CHECKLIST "Assign cell colors to nets"
+ENDFIELD
+
+FIELD user_pitch
+FLOC 1 36
+CHECKLIST "Spreadsheet row/column pitch"
+ENDFIELD
+TEXT "X / Width:"
+TLOC 3 38
+ENDTEXT
+FIELD user_x_pitch
+FLOC 13 38
+STRFILLIN 23 128
+ENDFIELD
+TEXT "Y / Height:"
+TLOC 3 40
+ENDTEXT
+FIELD user_y_pitch
+FLOC 13 40
+STRFILLIN 23 128
+ENDFIELD
+
+FIELD update
+FLOC 1 43
+MENUBUTTON "更新" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 11 43
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 28 43
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

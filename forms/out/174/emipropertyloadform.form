@@ -1,0 +1,334 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 97 50
+    HEADER "加载EMC属性"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    POPUP <ptop> "升序排列""SORT_ASCENDING","降序排列""SORT_DESCENDING".
+
+    TILE   
+    
+    FIELD Done
+        FLOC 3 45
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 78 45
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+
+    GROUP "Load properties from"
+        GLOC 1 0
+        GSIZE 95 5
+    ENDGROUP
+    
+    TEXT "文件:"
+        TLOC 2 2
+        TGROUP "Load properties from"
+    ENDTEXT
+    
+    FIELD PropertyLoadFileName
+        FLOC 6 2
+        STRFILLIN 54 256
+        FGROUP "Load properties from"
+    ENDFIELD   
+
+    FIELD PropertyLoadFileNameBrowser
+        FLOC 63 2
+        FGROUP "Load properties from"
+        MENUBUTTON "..." 15 3
+    ENDFIELD
+
+     FIELD Load
+        FLOC 80 2
+        MENUBUTTON "加载" 15 3
+        FGROUP ""
+    ENDFIELD         
+
+    TABSET "one"
+    FLOC 1 6
+    TSSIZE 96 38
+
+    TAB " 元件 "
+
+    GROUP ""
+        GLOC 1 0
+        GSIZE 93 35
+    ENDGROUP
+
+    TEXT 
+        TLOC 3 2
+        INFO ComponentListNum 6
+    ENDTEXT
+
+    TEXT "名称"
+        TLOC 10 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD ComponentNameFilter
+        FLOC 17 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    TEXT "属性"
+        TLOC 38 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD ComponentPropertyFilter
+        FLOC 45 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    TEXT "值"
+        TLOC 65 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD ComponentValueFilter
+        FLOC 71 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    GRID ComponentGrid
+    FLOC 2 4
+    FSIZE 91 28
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "ptop"
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID 
+
+    FIELD ComponentSelectAll
+        FLOC 4 32
+        MENUBUTTON "全选" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD ComponentUnselectAll
+        FLOC 23 32
+        MENUBUTTON "全部取消选择" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD ComponentAttach
+        FLOC 42 32
+        MENUBUTTON "连接" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD ComponentDetach
+        FLOC 61 32
+        MENUBUTTON "分离" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    ENDTAB
+
+    TAB "    网络    "
+
+    GROUP ""
+        GLOC 1 0
+        GSIZE 93 35
+    ENDGROUP
+
+    TEXT 
+        TLOC 3 2
+        INFO NetListNum 6
+    ENDTEXT
+
+    TEXT "名称"
+        TLOC 10 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NetNameFilter
+        FLOC 17 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    TEXT "属性"
+        TLOC 38 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NetPropertyFilter
+        FLOC 45 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    TEXT "值"
+        TLOC 65 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD NetValueFilter
+        FLOC 71 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    GRID NetGrid
+    FLOC 2 4
+    FSIZE 91 28
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "ptop"
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID 
+
+    FIELD NetSelectAll
+        FLOC 4 32
+        MENUBUTTON "全选" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD NetUnselectAll
+        FLOC 23 32
+        MENUBUTTON "全部取消选择" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD NetAttach
+        FLOC 42 32
+        MENUBUTTON "连接" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD NetDetach
+        FLOC 61 32
+        MENUBUTTON "分离" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    ENDTAB
+
+    TAB "    分区   "
+
+    GROUP ""
+        GLOC 1 0
+        GSIZE 93 35
+    ENDGROUP
+
+    TEXT 
+        TLOC 3 2
+        INFO RoomListNum 6
+    ENDTEXT
+
+    TEXT "名称"
+        TLOC 10 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD RoomNameFilter
+        FLOC 17 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    TEXT "属性"
+        TLOC 38 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD RoomPropertyFilter
+        FLOC 45 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    TEXT "值"
+        TLOC 65 2
+        OPTIONS underline
+    ENDTEXT
+
+    FIELD RoomValueFilter
+        FLOC 71 2
+        STRFILLIN 15 50
+    ENDFIELD
+
+    GRID RoomGrid
+    FLOC 2 4
+    FSIZE 91 28
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "ptop"
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID 
+
+    FIELD RoomSelectAll
+        FLOC 4 32
+        MENUBUTTON "全选" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD RoomUnselectAll
+        FLOC 23 32
+        MENUBUTTON "全部取消选择" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD RoomAttach
+        FLOC 42 32
+        MENUBUTTON "连接" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD RoomDetach
+        FLOC 61 32
+        MENUBUTTON "分离" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    ENDTAB
+
+    ENDTABSET
+    
+    ENDTILE    
+ ENDFORM
+
+
+

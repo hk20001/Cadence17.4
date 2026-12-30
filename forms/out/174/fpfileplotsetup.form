@@ -1,0 +1,277 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogrey
+FIXED
+PORT 48 48
+HEADER "绘图设置"
+
+MESSAGE stipple 3 "Cannot find specified stipple file."
+
+TILE
+
+TABSET "Plot Setup"
+FLOC 1 1
+TSSIZE 47 44
+
+TAB "常规"
+
+GROUP "绘图缩放:"
+GLOC 1 0
+GSIZE 45 8
+ENDGROUP
+
+FIELD fpPlotFitToPage
+FLOC 3 1
+CHECKLIST "适合页面" "fpPlotScale"
+ENDFIELD
+
+FIELD fpPlotScaling
+FLOC 3 3
+CHECKLIST "缩放系数:" "fpPlotScale"
+ENDFIELD
+
+FIELD fpPlotScale
+FLOC 20 3
+REALFILLIN 9 4
+DECIMAL 2
+ENDFIELD
+
+TEXT "默认线条粗细:"
+TLOC 3 5
+ENDTEXT
+
+FIELD fpPlotLineWeight
+FLOC 20 5
+LONGFILLIN 9 4
+ENDFIELD
+
+TEXT "X 常规宽度"
+TLOC 31 5
+ENDTEXT
+
+GROUP "绘图方向:"
+GLOC 1 10
+GSIZE 45 6
+ENDGROUP
+
+FIELD fpPlotAutoCenter
+FLOC 3 11
+CHECKLIST "自动居中"
+ENDFIELD
+
+FIELD fpPlotMirror
+FLOC 3 13
+CHECKLIST "镜像"
+ENDFIELD
+
+GROUP "绘图方法:"
+GLOC 1 18
+#ifdef __unix
+GSIZE 45 8
+#else
+GSIZE 45 6
+#endif
+ENDGROUP
+
+FIELD fpPlotColor
+FLOC 3 19
+CHECKLIST "颜色" "fpPlotColor"
+ENDFIELD
+
+FIELD fpPlotBlackWhite
+FLOC 3 21
+CHECKLIST "黑白" "fpPlotColor"
+ENDFIELD
+
+#ifdef __unix
+
+TEXT "点阵文件（可选）:"
+TLOC 5 23
+ENDTEXT
+
+FIELD stippleFile
+FLOC 21 23
+STRFILLIN 19 1000
+ENDFIELD
+
+FIELD stippleFileBrowse
+FLOC 41 23
+MENUBUTTON "..." 4 2
+ENDFIELD
+
+#endif
+
+#ifdef __unix
+
+GROUP "绘图内容:"
+GLOC 1 28
+GSIZE 45 6
+ENDGROUP
+
+FIELD fpPlotScreenContents
+FLOC 3 29
+CHECKLIST "屏幕内容" "fpPlotContents"
+ENDFIELD
+
+FIELD fpPlotSheetContents
+FLOC 3 31
+CHECKLIST "图纸内容" "fpPlotContents"
+ENDFIELD
+
+GROUP "IPF setup:"
+GLOC 1 36
+GSIZE 45 4
+ENDGROUP
+
+FIELD fpIPFVectorText
+FLOC 3 37
+CHECKLIST "矢量化文字:"
+ENDFIELD
+
+FIELD fpIPFVectorWidth
+FLOC 20 37
+REALFILLIN 10 5
+ENDFIELD
+
+TEXT "宽度"
+TLOC 32 37
+ENDTEXT
+
+SPACER
+FLOC 3 42
+FSIZE 1 0
+ENDSPACER
+
+#else
+
+GROUP "绘图内容:"
+GLOC 1 26
+GSIZE 45 6
+ENDGROUP
+
+FIELD fpPlotScreenContents
+FLOC 3 27
+CHECKLIST "屏幕内容" "fpPlotContents"
+ENDFIELD
+
+FIELD fpPlotSheetContents
+FLOC 3 29
+CHECKLIST "图纸内容" "fpPlotContents"
+ENDFIELD
+
+GROUP "IPF setup:"
+GLOC 1 34
+GSIZE 45 4
+ENDGROUP
+
+FIELD fpIPFVectorText
+FLOC 3 35
+CHECKLIST "矢量化文字:"
+ENDFIELD
+
+FIELD fpIPFVectorWidth
+FLOC 20 35
+REALFILLIN 10 5
+ENDFIELD
+
+TEXT "宽度"
+TLOC 32 35
+ENDTEXT
+
+SPACER
+FLOC 3 40
+FSIZE 1 0
+ENDSPACER
+
+#endif
+
+ENDTAB
+
+#ifndef __unix
+
+TAB "窗口"
+
+GROUP " 非矢量文字设置 "
+GLOC 1 0
+GSIZE 45 12
+ENDGROUP
+
+FIELD fpPlotNonVectorText
+FLOC 3 2
+CHECKLIST "非矢量文字"
+ENDFIELD
+
+TEXT "字体:"
+TLOC 5 4
+ENDTEXT
+
+FIELD fpPlotNonVectorTextFont  
+FLOC 14 4
+STRFILLIN 21 32
+ENDFIELD
+
+TEXT "Font height (%):"
+TLOC 5 6
+ENDTEXT
+
+FIELD fpPlotNonVectorTextFontHeight
+FLOC 14 6
+LONGFILLIN 5 5
+ENDFIELD
+
+TEXT "Font width (%):" 
+TLOC 22 6
+ENDTEXT
+
+FIELD fpPlotNonVectorTextFontWidth 
+FLOC 30 6
+LONGFILLIN 5 5
+ENDFIELD
+
+FIELD fpViewAvailableFonts
+FLOC 5 8
+MENUBUTTON "视图可用字体" 25 2
+ENDFIELD
+
+GROUP "裕量控制:"
+GLOC 1 14
+GSIZE 45 6
+ENDGROUP
+
+TEXT "裕量宽度:"
+TLOC 3 16
+ENDTEXT 
+
+FIELD fpPlotWindowsMargins
+FLOC 14 16
+REALFILLIN 10 10
+ENDFIELD
+
+SPACER
+FLOC 1 22 
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+#endif
+
+ENDTABSET
+
+FIELD Done
+FLOC 2 46
+MENUBUTTON "完成" 10 2
+ENDFIELD
+
+FIELD Cancel
+FLOC 12 46
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 38 46
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

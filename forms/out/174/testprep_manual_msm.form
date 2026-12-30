@@ -1,0 +1,60 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "测试准备手动"   
+
+TILE
+
+TEXT "测试准备手动"     
+TLOC 1 1
+ENDTEXT
+
+GROUP "模式:"
+GLOC 1 3
+GSIZE 27 13
+ENDGROUP
+
+FIELD add_mode
+FLOC 2 5
+CHECKLIST "添加" "TP_MODE"
+ENDFIELD
+
+FIELD add_s_h_mode
+FLOC 2 7
+CHECKLIST "添加（扫描并高亮）" "TP_MODE"
+ENDFIELD
+
+FIELD delete_mode
+FLOC 2 9
+CHECKLIST "删除" "TP_MODE"
+ENDFIELD
+
+FIELD swap_mode
+FLOC 2 11
+CHECKLIST "交换" "TP_MODE"
+ENDFIELD
+
+FIELD query_mode
+FLOC 2 13
+CHECKLIST "查询" "TP_MODE"
+ENDFIELD
+
+FIELD parameters
+FLOC 1 17
+MENUBUTTON "参数..." 9 3
+ENDFIELD
+
+FIELD properties
+FLOC 14 17
+MENUBUTTON "属性..." 9 3
+ENDFIELD
+
+FIELD add_no_test
+FLOC 2 20
+CHECKLIST "Add No_Test property (scan skip)
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

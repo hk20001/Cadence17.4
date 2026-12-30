@@ -1,0 +1,267 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2012                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM AUTOGREYTEXT
+    FIXED
+    PORT 120 80
+    HEADER "XtractIM Package Modeling"
+
+    ACTIVEFIELD AvailNameList
+    DEFAULT wiz_next
+
+        POPUP <FrequencySelectionPopup> "Hz" "Hz", "MHz" "MHz", "GHz" "GHz", "THz" "THz"
+    TILE
+
+    GROUP "提取启动选项" "XIMMode"
+        GLOC 2 52
+        GSIZE 40 6
+    ENDGROUP
+
+    FIELD StandaloneMode
+        FLOC 3 54
+        CHECKLIST "GUI" "XIMLaunchMode"
+    ENDFIELD
+
+    FIELD BatchMode
+        FLOC 3 56
+        CHECKLIST "批处理" "XIMLaunchMode"
+    ENDFIELD
+
+    FIELD CheckShowXimResults
+        FLOC 15 56
+        CHECKLIST "Show results after batch run"
+    ENDFIELD
+
+    TEXT "提取频率:" "Frequency"
+        TLOC 45 55
+    ENDTEXT
+    FIELD ExtractionFreqVal
+        FLOC 62 55
+        STRFILLIN 14 32
+    ENDFIELD
+
+    FIELD ExtractionFreqCombo
+        FLOC 80 55
+        ENUMSET 10
+        POP "FrequencySelectionPopup"
+    ENDFIELD
+
+    FIELD Apply
+        FLOC 2 59
+        MENUBUTTON "应用" 10 3
+    ENDFIELD
+
+    FIELD BumpBallProfile
+        FLOC 97 59
+        MENUBUTTON "参数" 10 3
+    ENDFIELD
+
+    FIELD Preferences
+        FLOC 108 59
+        MENUBUTTON "首选项" 10 3
+    ENDFIELD
+
+    TABSET "Extraction"
+    FLOC 1 0
+    TSSIZE 120 52
+
+    TAB "网络选择" XimNetSelectionPage
+
+        GROUP "Xnets to analyze" "NetsGroup"
+            GLOC 1 0
+            GSIZE 40 5
+        ENDGROUP
+    
+        FIELD EntireXnetScope
+            FLOC 2 2
+            CHECKLIST "整个设计" "XnetScope"
+        ENDFIELD
+    
+        FIELD SelectXnetScope
+            FLOC 25 2
+            CHECKLIST "全部选中" "XnetScope"
+        ENDFIELD
+    
+        GROUP "工作区文件" "Workspace"
+            GLOC 45 0
+            GSIZE 73 5
+        ENDGROUP
+
+        TEXT "" WorkspaceFile
+            FLOC 46 2
+            FSIZE 62 5
+        ENDTEXT
+
+        FIELD SelectWksp
+            FLOC 112 2
+            MENUBUTTON "..." 5 3
+        ENDFIELD
+
+        GROUP "可选扩展网络" "AvailGroup"
+           GLOC 1 5
+            GSIZE 54 47
+        ENDGROUP
+    
+        TEXT "名称过滤:" "AvailNameFilterTitle"
+            TLOC 2 7
+        ENDTEXT
+    
+        FIELD AvailNameFilter
+            FLOC 11 7
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD AvailNameList
+            FLOC 2 10
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        GROUP "已选扩展网络" "SelectGroup"
+            GLOC 64 5
+            GSIZE 54 47
+        ENDGROUP
+    
+        TEXT "名称过滤:" "SelectNameFilterTitle"
+            TLOC 65 7
+        ENDTEXT
+    
+        FIELD SelectNameFilter
+            FLOC 74 7
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD SelectNameList
+            FLOC 65 10
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        FIELD SelectAll
+            FLOC 56 23
+            MENUBUTTON "全部 →" 7 3
+        ENDFIELD
+    
+        FIELD Select
+            FLOC 56 26
+            MENUBUTTON "  ->  " 7 3
+        ENDFIELD
+    
+        FIELD Unselect
+            FLOC 56 29
+            MENUBUTTON "  <-  " 7 3
+        ENDFIELD
+    
+        FIELD UnselectAll
+            FLOC 56 32
+            MENUBUTTON "All <-" 7 3
+        ENDFIELD
+
+    ENDTAB
+
+    TAB "Net Classification" NetClassificationPage
+
+        GROUP "电源网络" "PowerNetsGroup"
+           GLOC 1 0
+            GSIZE 54 27
+        ENDGROUP
+    
+        TEXT "名称过滤:" "PowerNetsFilterTitle"
+            TLOC 2 2
+        ENDTEXT
+    
+        FIELD PowerNetsFilter
+            FLOC 11 2
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD PowerNetsList
+            FLOC 2 5
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        GROUP "地网络" "GroundNetsGroup"
+           GLOC 1 28
+            GSIZE 54 26
+        ENDGROUP
+    
+        TEXT "名称过滤:" "GroundNetsFilterTitle"
+            TLOC 2 29
+        ENDTEXT
+    
+        FIELD GroundNetsFilter
+            FLOC 11 29
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD GroundNetsList
+            FLOC 2 32
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+        
+        GROUP "信号网络" "SignalNetsGroup"
+            GLOC 64 0
+            GSIZE 54 54
+        ENDGROUP
+    
+        TEXT "名称过滤:" "SignalNetsFilterTitle"
+            TLOC 65 2
+        ENDTEXT
+    
+        FIELD SignalNetsFilter
+            FLOC 74 2
+            STRFILLIN 41 32
+        ENDFIELD
+
+        FIELD SignalNetsList
+            FLOC 65 5
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        FIELD MovePowerToSignal
+            FLOC 56 17
+            MENUBUTTON "  ->  " 7 3
+        ENDFIELD
+    
+        FIELD MoveSignalToPower
+            FLOC 56 20
+            MENUBUTTON "  <-  " 7 3
+        ENDFIELD
+
+        FIELD MoveGroundToSignal
+            FLOC 56 37
+            MENUBUTTON "  ->  " 7 3
+        ENDFIELD
+    
+        FIELD MoveSignalToGround
+            FLOC 56 40
+            MENUBUTTON "  <-  " 7 3
+        ENDFIELD
+
+    ENDTAB
+
+    ENDTABSET
+    
+    FLEXMODE EdgeGravity
+
+    ENDTILE
+
+ENDFORM

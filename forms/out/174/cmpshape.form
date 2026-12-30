@@ -1,0 +1,110 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/cmpshape.form /main/10 02-May-02.09:08:37 pbernard $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 41 20
+HEADER "状态栏"
+
+ACTIVEFIELD "extend_trim"
+
+TILE
+ 
+GROUP "线交点"
+FLOC 0 0
+FSIZE 28 15
+ENDGROUP
+ 
+FIELD autoTolerance
+FLOC 1 2
+CHECKLIST "使用自动间隙"
+FSIZE 13 2
+ENDTEXT
+
+TEXT "最大间隙:"
+TLOC 2 4
+ENDTEXT
+
+FIELD gapTolerance
+FLOC 12 4
+REALFILLIN 12 15
+ENDFIELD
+
+FIELD cleanup_selected
+FLOC 1 6
+CHECKLIST "删除原始图形线"
+FSIZE 24 2
+ENDFIELD
+
+FIELD cleanup_unconn_lines
+FLOC 1 8
+CHECKLIST "删除未连接图形线"
+FSIZE 24 2
+ENDFIELD
+
+FIELD round_corner
+FLOC 1 10
+CHECKLIST "圆角"
+ENDFIELD
+
+TEXT "半径:"
+TLOC 2 12
+ENDTEXT
+
+FIELD radius
+FLOC 12 12
+REALFILLIN 12 15
+ENDFIELD
+
+TEXT "当前类:" 
+TLOC 1 16
+ENDTEXT 
+
+FIELD class
+FLOC 4 18
+ENUMSET 20
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+TEXT "Add shape to subclass:" 
+TLOC 1 20
+ENDTEXT 
+
+FIELD subcolor
+FLOC 1 22
+COLOR 2 2
+ENDFIELD
+ 
+FIELD subclass
+FLOC 4 22
+ENUMSET 20
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD filled
+FLOC 4 24
+CHECKLIST "填充铜皮"
+ENDFIELD
+
+TEXT "指定网络名:"
+TLOC 1 26
+ENDTEXT
+
+FIELD netname
+FLOC 4 28
+STRFILLIN 17 20
+ENDFIELD
+
+FIELD netname_list
+FLOC 22 28
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT 
+TLOC 1 30
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

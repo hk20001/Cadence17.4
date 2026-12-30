@@ -1,0 +1,50 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 20
+HEADER "网格铜填充挖空"
+
+TILE
+
+GROUP "最小挖空面积"
+GLOC 1 1
+GSIZE 27 13
+ENDGROUP
+
+FIELD hatch_area
+FLOC 3 3
+CHECKLIST "网格铜挖空面积" "min_area"
+ENDFIELD
+
+FIELD shape_area
+FLOC 3 5
+CHECKLIST "最小铜皮面积" "min_area"
+ENDFIELD
+
+FIELD user_area
+FLOC 3 7
+CHECKLIST "指定面积" "min_area"
+ENDFIELD
+
+FIELD user_value
+FLOC 5 9
+STRFILLIN 20 50
+ENDFIELD
+
+FIELD user_value_square 
+FLOC 5 11
+STRFILLIN 20 50
+ENDFIELD
+
+FIELD include_etch_objects
+FLOC 1 15
+CHECKLIST "填充连接对象周围的挖空"
+ENDFIELD 
+
+FIELD remove_only
+FLOC 1 17
+CHECKLIST "仅移除挖空填充"
+ENDFIELD
+
+ENDTILE
+ENDFORM

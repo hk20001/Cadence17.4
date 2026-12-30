@@ -1,0 +1,30 @@
+{
+  "Capture.exe": {
+    "signed": true,
+    "pages": {}
+  },
+  "orddlinkx64.dll": {
+    "signed": true,
+    "pages": {}
+  },
+  "orpicis64.dll": {
+    "signed": true,
+    "pages": {}
+  },
+  "orpiPIC64.dll": {
+    "signed": true,
+    "pages": {}
+  },
+  "orpiPspice64.dll": {
+    "signed": true,
+    "pages": {}
+  },
+  "orPrmWebCompIE64.dll": {
+    "signed": true,
+    "pages": {}
+  },
+  "orSplitPart64.dll": {
+    "signed": true,
+    "pages": {}
+  }
+}

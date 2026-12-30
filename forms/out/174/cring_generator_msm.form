@@ -1,0 +1,89 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 35 29
+
+HEADER "C-Ring Generator"
+
+POPUP <layerPopup> """".
+POPUP <netPopup> """".
+
+TILE
+
+FIELD add_crings
+FLOC 1 1
+MENUBUTTON "Generate C-Rings" 12 2
+ENDFIELD
+
+FIELD delete_crings
+FLOC 13 1
+MENUBUTTON "Remove C-Rings" 12 2
+ENDFIELD
+
+TEXT "º¸ÅÌ²Î¿¼²ã:"
+TLOC 1 5
+ENDTEXT
+
+FIELD pad_layer
+FLOC 15 5
+ENUMSET 13
+POP layerPopup
+ENDFIELD
+
+TEXT "»·²ã:"
+TLOC 1 7
+ENDTEXT
+
+FIELD ring_layer
+FLOC 15 7
+ENUMSET 13
+POP layerPopup
+ENDFIELD
+
+TEXT "»·ÍøÂç:"
+TLOC 1 9
+ENDTEXT
+
+FIELD ring_net
+FLOC 15 9
+ENUMSET 13
+POP netPopup
+ENDFIELD
+
+TEXT "¿í¶È:"
+TLOC 1 13
+ENDTEXT
+
+FIELD width
+FLOC 15 13
+STRFILLIN 15 100
+INFO width_label 10
+ENDFIELD
+
+TEXT "¼ä¾à:"
+TLOC 1 15
+INFO spacing_label 10
+ENDTEXT
+
+FIELD spacing
+FLOC 15 15
+STRFILLIN 15 100
+ENDFIELD
+
+TEXT "Tip Radius:"
+TLOC 1 17
+INFO tip_radius_label 10
+ENDTEXT
+
+FIELD tip_radius
+FLOC 15 17
+STRFILLIN 15 100
+ENDFIELD
+
+TEXT "<b>Ring will be centered on reference pad</b>"
+TLOC 1 22
+ENDTEXT
+
+ENDTILE
+ENDFORM

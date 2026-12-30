@@ -1,0 +1,139 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 136 24
+HEADER "自定义钻孔"      
+
+POPUP <figure_pop>"无"       "0",\
+                  "十字"      "4",\
+                  "正方形"     "5",\
+                  "横向六边形" "15",\
+                  "纵向六边形" "16",\
+                  "八边形"    "3",\
+                  "菱形排列"    "7",\
+                  "三角形"  "18",\
+                  "横向长圆"  "11",\
+                  "纵向长圆"  "12",\
+                  "矩形"  "6",\
+                  "圆"     "2". 
+
+POPUP <right_mouse> "Dummy""Dummy".
+
+TILE
+
+TABSET "DrillCustomizationTABS"
+FLOC 1 1
+TSSIZE 134 36
+
+TAB "钻孔/槽孔"
+
+GRID DrillGrid
+FLOC 1 1
+FSIZE 132 32
+OPTIONS HLINES VLINES USERSIZE STRETCHLAST
+POP "right_mouse"
+
+GHEAD TOP
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+GROUP "" CONTROLS
+GLOC 1 37
+GSIZE 134 7 
+ENDGROUP
+
+TEXT "总数量:"
+TLOC 110 38
+TGROUP CONTROLS
+ENDFIELD
+
+TEXT
+TLOC 120 38
+INFO total_quantity 10
+TGROUP CONTROLS
+ENDTEXT
+
+FIELD validate
+FLOC 2 38 
+MENUBUTTON "验证" 9 3
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD merge
+FLOC 12 38
+MENUBUTTON "合并" 9 3
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD reset
+FLOC 22 38 
+MENUBUTTON "恢复为设计值" 15 3
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD library
+FLOC 38 38 
+MENUBUTTON "恢复为库值" 15 3
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD auto_symbols
+FLOC 60 38
+MENUBUTTON "自动生成符号" 22 3
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD writeFile
+FLOC 85 38
+MENUBUTTON "写入报告文件" 15 3
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD csvFile
+FLOC 85 40
+CHECKLIST "CSV" "file"
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD htmlFile
+FLOC 92 40
+CHECKLIST "HTML" "file"
+FGROUP CONTROLS
+ENDFIELD
+
+FIELD done
+FLOC 2 44
+MENUBUTTON "完成" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 12 44
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 22 44
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+FIELD report
+FLOC 38 44
+MENUBUTTON "库钻孔报告" 15 3
+FGROUP CONTROLS
+ENDFIELD
+
+ENDTABSET
+
+FLEXMODE edgegravity
+FLEX DrillCustomizationTABS 0 0 1 1
+FLEX DrillGrid 0 0 1 1
+FLEX CONTROLS 0 1 1 0
+
+ENDTILE
+
+ENDFORM

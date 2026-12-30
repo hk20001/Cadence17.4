@@ -1,0 +1,99 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 60 14
+HEADER "背钻层对初始化"
+
+POPUP <layerList1>" "" ".
+POPUP <layerList2>" "" ".
+
+
+TILE
+
+ACTIVEFIELD "option_label"
+TEXT "Use either of the following methods to initialize the backdrill layer pairs:"
+TLOC 2 1
+ENDTEXT
+
+#-----------------------------------
+ACTIVEFIELD "max_toplayer_label"
+TEXT "Deepest backdrill layer from top layer:"
+TLOC 2 5
+ENDTEXT
+
+FIELD max_toplayer
+FLOC 31 5
+ENUMSET 21
+POP "layerList1"
+ENDFIELD
+
+FIELD create_top
+FLOC 56 5
+CHECKLIST ""
+ENDFIELD 
+
+ACTIVEFIELD "max_botlayer_label"
+TEXT "Deepest backdrill layer from bottom layer:"
+TLOC 2 7
+ENDTEXT
+
+FIELD max_botlayer
+FLOC 31 7
+ENUMSET 21
+POP "layerList2"
+ENDFIELD
+
+FIELD create_bot
+FLOC 56 7
+CHECKLIST ""
+ENDFIELD 
+
+FIELD create_all
+FLOC 48 9
+MENUBUTTON "创建" 11 3
+ENDFIELD
+
+GROUP "初始化"
+GLOC 1 3
+GSIZE 59 9
+ENDGROUP
+#-----------------------------------
+ACTIVEFIELD "populate_label"
+TEXT "Create layer pairs in the design based on backdrill analysis."
+TLOC 2 14
+ENDTEXT
+
+FIELD minimize_depth
+FLOC 2 16
+CHECKLIST "Minimize electrical stub length" "BD_ANALYSIS"
+ENDFIELD 
+
+FIELD minimize_pairs
+FLOC 28 16
+CHECKLIST "Minimize layer pairs" "BD_ANALYSIS"
+ENDFIELD 
+
+FIELD populate
+FLOC 48 16
+MENUBUTTON "创建" 11 3
+ENDFIELD
+
+GROUP "分析"
+GLOC 1 12
+GSIZE 59 7
+ENDGROUP
+#-----------------------------------
+FIELD cancel
+FLOC 2 20
+MENUBUTTON "关闭" 11 3
+ENDFIELD
+
+FIELD help
+FLOC 48 20
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

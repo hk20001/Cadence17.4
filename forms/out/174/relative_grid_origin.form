@@ -1,0 +1,54 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/relative_grid_origin.form /main/57 15-Dec-16.16:30:41 amiya $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 33 24
+HEADER "新网格原点"
+
+POPUP <move_relative_grid_spacing_x_pop>"默认""0".
+POPUP <move_relative_grid_spacing_y_pop>"默认""0".
+
+# relative grid
+TILE
+
+TEXT "X 间距"
+TLOC 4 2
+ENDTEXT
+
+FIELD relative_grid_spacing_x
+FLOC 17 2
+ENUMSET 6
+STRFILLIN 7 7
+# OPTIONS prettyprint dispatchsame
+POP "move_relative_grid_spacing_x_pop"
+ENDFIELD
+
+TEXT "Y 间距"
+TLOC 4 5
+ENDTEXT
+
+FIELD relative_grid_spacing_y
+FLOC 17 5
+ENUMSET 6
+STRFILLIN 7 7
+OPTIONS prettyprint dispatchsame
+POP "move_relative_grid_spacing_y_pop"
+ENDFIELD
+
+FIELD ok
+FLOC 5 9 
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 17 9 
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+TEXT ""
+TLOC 2 10
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

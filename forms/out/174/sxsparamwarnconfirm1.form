@@ -1,0 +1,48 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 70 13
+HEADER "SQ signal explorer expert"
+
+
+TILE
+
+TEXT "警告:"
+TLOC 2 1
+ENDTEXT
+
+TEXT "- Except IOCells, voltage sources and Diodes, the entire current" 
+TLOC 2 2
+ENDTEXT
+
+TEXT "  working topology will be substituted with the newly generated" 
+TLOC 2 3
+ENDTEXT
+
+TEXT "  S-Parameter model after S-Parameter generation."
+TLOC 2 4
+ENDTEXT
+
+TEXT "                   Do you want to continue?"
+TLOC 2 6
+ENDTEXT
+
+
+FIELD donotShowWarning 
+FLOC 2 8
+CHECKLIST "Do not show this message next time."
+ENDFIELD
+
+FIELD OK
+FLOC 16 12
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD Cancel 
+FLOC 42 12 
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

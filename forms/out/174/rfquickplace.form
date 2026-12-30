@@ -1,0 +1,140 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 46
+HEADER "RF快速放置"
+
+TILE
+
+GROUP "布局位置"
+FLOC 1 0
+FSIZE 29 21
+ENDGROUP
+
+FIELD placebyuser
+FLOC 2 2
+CHECKLIST "By user pick" "placeposition"
+ENDFIELD
+
+FIELD setorigin
+FLOC 16 2
+MENUBUTTON "选择原点" 10 2
+ENDFIELD
+
+TEXT "<xxxx.xxx xxxx.xxx>"
+TLOC 4 4
+INFO origin
+ENDTEXT
+
+FIELD placearoundkeepin
+FLOC 2 6
+CHECKLIST "Around package keepin" "placeposition"
+ENDFIELD
+
+GROUP "边缘"
+FLOC 2 8
+FSIZE 27 7
+ENDGROUP
+
+FIELD topedge
+FLOC 12 10
+CHECKLIST "顶部"
+ENDFIELD
+
+FIELD leftedge
+FLOC 4 11
+CHECKLIST "左侧"
+ENDFIELD
+
+FIELD rightedge
+FLOC 21 11
+CHECKLIST "右侧"
+ENDFIELD
+
+FIELD bottomedge
+FLOC 12 12
+CHECKLIST "底部"
+ENDFIELD
+
+GROUP "Board Side for Non RF Components"
+FLOC 2 15
+FSIZE 27 5
+ENDGROUP
+
+FIELD topside
+FLOC 5 17
+CHECKLIST "顶部" "sidemode"
+ENDFIELD
+
+FIELD bottomside
+FLOC 18 17
+CHECKLIST "底部" "sidemode"
+ENDFIELD
+
+GROUP "布局筛选"
+FLOC 1 21
+FSIZE 29 59
+ENDGROUP
+
+FIELD placeall
+FLOC 2 23
+CHECKLIST "Place all RF-related components" "placemode"
+ENDFIELD
+
+FIELD placebyrefdes
+FLOC 2 25
+CHECKLIST "按位号放置" "placemode"
+ENDFIELD
+
+FIELD placeic
+FLOC 5 27
+CHECKLIST "IC"
+ENDFIELD
+
+FIELD placeio
+FLOC 10 27
+CHECKLIST "IO"
+ENDFIELD
+
+FIELD placediscrete
+FLOC 15 27
+CHECKLIST "分立器件"
+ENDFIELD
+
+FIELD placerf
+FLOC 24 27
+CHECKLIST "RF"
+ENDFIELD
+
+FIELD placecomplist
+FLOC 2 29
+TREEVIEW 0 0
+ENDFIELD
+
+FIELD placemodulecomps
+FLOC 2 76
+CHECKLIST "Place components in modules"
+ENDFIELD
+
+GROUP "进度"
+FLOC 1 82
+FSIZE 29 7
+ENDGROUP
+
+TEXT "Placing RFU1..." placemsg
+TLOC 2 84
+FGROUP "Progress"
+ENDTEXT
+
+FIELD action
+FLOC 2 86
+MENUBUTTON "开始" 9 2
+ENDFIELD
+
+TEXT
+TLOC 1 90
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

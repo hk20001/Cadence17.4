@@ -1,0 +1,250 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 100 37
+HEADER "Pre-defined Wirebond Settings"
+
+TILE
+
+POPUP <groupPopup>      """".
+POPUP <libsPopup>       "浏览..." "BROWSE".
+POPUP <booleanPopup>    "开启" "1", "关闭" "0".
+POPUP <padPopup>        """".
+POPUP <patternPopup>    """".
+POPUP <bubblePopup>     """".
+POPUP <profilePopup>    """".
+POPUP <alignPopup>      """".
+POPUP <snapPopup>       """".
+POPUP <stubViaPopup>    """".
+
+
+GROUP " 组定义可用 "
+GLOC 1 1
+GSIZE 98 7
+ENDGROUP
+
+TEXT "当前组: "
+TLOC 3 3
+ENDTEXT
+
+FIELD active_group
+FLOC 16 3
+ENUMSET 39
+POP "groupPopup"
+ENDFIELD
+
+FIELD add_group
+FLOC 59 3
+MENUBUTTON "添加" 12 3
+ENDFIELD
+
+FIELD copy_group
+FLOC 73 3
+MENUBUTTON "复制" 12 3
+ENDFIELD
+
+FIELD del_group
+FLOC 86 3
+MENUBUTTON "删除" 12 3
+ENDFIELD
+
+TEXT "主项定义: "
+TLOC 3 5
+ENDTEXT
+
+FIELD tech_file
+FLOC 16 5
+ENUMSET 39
+POP "libsPopup"
+ENDFIELD
+
+FIELD tech_save
+FLOC 59 5
+MENUBUTTON "保存..." 12 3
+ENDFIELD
+
+FIELD refresh_group
+FLOC 73 5
+MENUBUTTON "Refresh from Master" 25 3
+ENDFIELD
+
+GROUP " 定义 "
+GLOC 1 8
+GSIZE 98 27
+ENDGROUP
+
+GROUP " 常规 "
+GLOC 3 10
+GSIZE 44 5
+ENDGROUP
+
+FIELD bubble_enable
+FLOC 5 12
+CHECKLIST "推挤:"
+ENDFIELD
+FIELD bubble_value
+FLOC 20 12
+ENUMSET 22
+POP "bubblePopup"
+ENDFIELD
+
+GROUP " 图案 "
+GLOC 3 16
+GSIZE 44 9
+ENDGROUP
+
+FIELD pattern_enable
+FLOC 5 18
+CHECKLIST "样式:"
+ENDFIELD
+FIELD pattern_value
+FLOC 20 18
+ENUMSET 22
+POP "patternPopup"
+ENDFIELD
+TEXT "长度:"
+TLOC 10 20
+ENDTEXT
+FIELD pattern_length
+FLOC 20 20
+STRFILLIN 23 20
+ENDFIELD
+
+FIELD bond_rings_enable
+FLOC 5 22
+CHECKLIST "Bond to rings:"
+ENDFIELD
+FIELD bond_rings_value
+FLOC 20 22
+ENUMSET 22
+POP "booleanPopup"
+ENDFIELD
+
+GROUP " 导线 "
+GLOC 3 26
+GSIZE 44 7
+ENDGROUP
+
+FIELD profile_enable
+FLOC 5 28
+CHECKLIST "配置:"
+ENDFIELD
+FIELD profile_value
+FLOC 20 28
+ENUMSET 22
+POP "profilePopup"
+ENDFIELD
+
+FIELD multi_wire_enable
+FLOC 5 30
+CHECKLIST "允许多线层:"
+ENDFIELD
+FIELD multi_wire_value
+FLOC 20 30
+ENUMSET 22
+POP "booleanPopup"
+ENDFIELD
+
+GROUP " 键合指 "
+GLOC 53 10
+GSIZE 44 11
+ENDGROUP
+
+FIELD padstack_enable
+FLOC 55 12
+CHECKLIST "焊盘栈:"
+ENDFIELD
+FIELD padstack_value
+FLOC 70 12
+ENUMSET 22
+POP "padPopup"
+ENDFIELD
+
+FIELD alignment_enable
+FLOC 55 14
+CHECKLIST "对齐:"
+ENDFIELD
+FIELD alignment_value
+FLOC 70 14
+ENUMSET 22
+POP "alignPopup"
+ENDFIELD
+TEXT "角度:"
+TLOC 60 16
+ENDTEXT
+FIELD alignment_angle
+FLOC 70 16
+STRFILLIN 23 20
+ENDFIELD
+
+FIELD snap_enable
+FLOC 55 18
+CHECKLIST "吸附点:"
+ENDFIELD
+FIELD snap_value
+FLOC 70 18
+ENUMSET 22
+POP "snapPopup"
+ENDFIELD
+
+GROUP " 布线残桩 "
+GLOC 53 22
+GSIZE 44 11
+ENDGROUP
+
+FIELD outer_enable
+FLOC 55 24
+CHECKLIST "外层:"
+ENDFIELD
+FIELD outer_length
+FLOC 70 24
+STRFILLIN 23 20
+ENDFIELD
+TEXT "过孔:"
+TLOC 60 26
+ENDTEXT
+FIELD outer_via
+FLOC 70 26
+ENUMSET 22
+POP "stubViaPopup"
+ENDFIELD
+
+FIELD inner_enable
+FLOC 55 28
+CHECKLIST "内部:"
+ENDFIELD
+FIELD inner_length
+FLOC 70 28
+STRFILLIN 23 20
+ENDFIELD
+TEXT "过孔:"
+TLOC 60 30
+ENDTEXT
+FIELD inner_via
+FLOC 70 30
+ENUMSET 22
+POP "stubViaPopup"
+ENDFIELD
+
+FIELD done
+FLOC 1 37
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 12 37
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD apply
+FLOC 25 37
+MENUBUTTON "应用" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 90 37
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

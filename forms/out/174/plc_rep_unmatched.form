@@ -1,0 +1,120 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 75 20
+HEADER "Place Replicate Unmatched Component Interface"
+
+TILE
+
+TEXT "Seed circuit -> Match:" seedlabel
+TLOC 2 1
+ENDTEXT
+
+TEXT "Similar components:  Refdes  (Device ; Value)" similarlabel
+TLOC 39 1
+ENDTEXT
+
+TEXT "筛选:"
+TLOC 39 3
+ENDTEXT
+
+FIELD sl_filter
+FLOC 44 3
+STRFILLIN 28 253
+OPTIONS space
+ENDFIELD
+
+FIELD seedlist
+FLOC 2 3
+LIST "" 35 12
+OPTIONS prettyprint
+ENDFIELD
+
+FIELD similarlist
+FLOC 39 5
+LIST "" 35 11
+OPTIONS alphanumsort prettyprint
+ENDFIELD
+
+FIELD unmatch
+FLOC 2 27
+MENUBUTTON "取消匹配" 10 3
+ENDFIELD
+
+FIELD unmatch_all
+FLOC 27 27
+MENUBUTTON "Unmatch all" 10 3
+ENDFIELD
+
+GROUP "匹配" match
+FLOC 39 26
+FSIZE 20 6
+ENDGROUP
+
+FIELD filter_device
+FGROUP "Match"
+FLOC 40 28
+CHECKLIST "器件名称"
+ENDFIELD
+
+FIELD filter_value
+FGROUP "Match"
+FLOC 42 30
+CHECKLIST "值"
+ENDFIELD
+
+GROUP "Component details  Refdes (Symbol, Device, Value) " details
+FLOC 1 32
+FSIZE 73 6
+ENDFIELD
+
+TEXT 
+TLOC 3 34
+INFO sdetails 100
+FSIZE 70 2
+ENDFIELD
+
+TEXT
+TLOC 3 36
+INFO mdetails 100
+FSIZE 70 2
+ENDFIELD
+
+FIELD ok
+FLOC 2 39
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 14 39
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 26 39
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+FLEXMODE edgegravity 40 25
+FLEX seedlabel		     0  0 .5 1
+FLEX seedlist		     0  0 .5 1
+FLEX similarlabel	     .5 0 .5 1
+FLEX similarlist	     .5 0 .5 1
+
+FLEX unmatch		     0  1 1 1
+FLEX unmatch_all             .5 1 1 1
+
+FLEX match		     .5 1 0 0
+
+FLEX details		     0 1 1 0
+FLEX mdetails		     0 1 1 0
+FLEX sdetails		     0 1 1 0
+
+FLEX ok			     0 1 0 0
+FLEX cancel		     0 1 0 0
+FLEX help		     0 1 0 0
+
+ENDTILE
+
+ENDFORM
+

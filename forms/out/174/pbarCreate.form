@@ -1,0 +1,128 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 40 14
+
+#ifdef PKG_EDGE_CONNECTOR
+HEADER "创建边缘连接器"
+#else
+HEADER "Create Plating Bar"
+#endif
+
+POPUP <class_popup> "" "".
+POPUP <subclass_popup> "" "".
+
+TILE
+
+#ifdef PKG_EDGE_CONNECTOR
+TEXT "器件名称:"
+TLOC 2 1
+ENDTEXT
+
+FIELD pbar_name
+FLOC 21 1
+STRFILLIN 30 50
+ENDFIELD
+#endif
+
+FIELD pbar_plate_unused
+FLOC 2 3
+#ifdef PKG_EDGE_CONNECTOR
+CHECKLIST "连接未用封装引脚"
+#else
+CHECKLIST "Plate unused package pins"
+#endif
+ENDFIELD
+
+TEXT "Distance from package edge:"
+TLOC 2 5
+ENDTEXT
+
+FIELD pbar_length
+FLOC 21 5
+STRFILLIN 30 50
+ENDFIELD
+
+#ifdef ICP_PBAR_NEW_BETA
+
+TEXT "Plating bar width:"
+TLOC 2 7
+ENDTEXT
+
+FIELD pbar_width
+FLOC 21 7
+STRFILLIN 30 50
+ENDFIELD
+
+TEXT "电镀网络:"
+TLOC 2 9
+ENDTEXT
+
+FIELD pbar_net
+FLOC 21 9
+STRFILLIN 30 50
+ENDFIELD
+
+TEXT "Plating tail spacing:"
+TLOC 2 11
+ENDTEXT
+
+FIELD pbar_tail_spacing
+FLOC 21 11
+STRFILLIN 30 50
+ENDFIELD
+
+#else
+
+#ifdef PKG_EDGE_CONNECTOR
+TEXT "Layer for connector outline:"
+#else
+TEXT "Layer for plating bar outline:"
+#endif
+TLOC 2 7
+ENDTEXT
+
+FIELD pbar_class
+FLOC 21 7
+ENUMSET 30
+POP "class_popup"
+ENDFIELD
+
+FIELD pbar_subclass
+FLOC 21 9
+ENUMSET 30
+POP "subclass_popup"
+ENDFIELD
+
+#endif
+
+FIELD Create
+#ifdef ICP_PBAR_NEW_BETA
+FLOC 2 15
+#else
+FLOC 2 13
+#endif
+MENUBUTTON "创建" 10 2
+ENDFIELD
+ 
+FIELD cancel
+#ifdef ICP_PBAR_NEW_BETA
+FLOC 13 15
+#else
+FLOC 13 13
+#endif
+MENUBUTTON "取消" 10 2
+ENDFIELD
+ 
+FIELD help
+#ifdef ICP_PBAR_NEW_BETA
+FLOC 41 15
+#else
+FLOC 41 13
+#endif
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+ 
+ENDTILE
+
+ENDFORM

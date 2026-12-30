@@ -1,0 +1,76 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+#VARIABLE
+PORT 26 10
+HEADER " "
+
+TILE StdTile
+
+GROUP ""
+GLOC 1 0
+GSIZE 24 14
+ENDGROUP
+
+FIELD rvi_color
+FLOC 2 2
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "颜色"
+TLOC 5 2
+ENDTEXT
+
+FIELD viewlog
+FLOC 2 4
+MENUBUTTON "查看日志" 10 2
+ENDFIELD
+
+FIELD dynamic_log
+FLOC 3 6
+CHECKLIST "动态日志"
+ENDFIELD
+
+FIELD log_current_view_only
+FLOC 3 8
+CHECKLIST "仅日志当前视图"
+ENDFIELD
+
+FIELD ignore_segs_in_pads
+FLOC 3 10
+CHECKLIST "Ignore Segs in Pads"
+ENDFIELD
+
+TEXT "Items on visible layers:"
+TLOC 2 12
+ENDTEXT
+
+TEXT ""
+TLOC 18 12
+INFO issues_label 6
+ENDTEXT
+
+FIELD all_on
+FLOC 1 15
+MENUBUTTON "全选" 6 2
+ENDFIELD
+
+FIELD all_off
+FLOC 7 15
+MENUBUTTON "全不选" 6 2
+ENDFIELD
+
+FIELD configure_checks
+FLOC 15 15
+MENUBUTTON "配置..." 10 2
+ENDFIELD
+
+TEXT ""
+TLOC 6 75
+INFO dummy_label 6
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

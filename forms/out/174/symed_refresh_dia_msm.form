@@ -1,0 +1,63 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "刷新"
+
+TILE
+
+TEXT "Refresh Co-design Die"
+TLOC 1 1
+ENDTEXT
+
+TEXT "文件:"
+TLOC 1 3
+ENDTEXT
+FIELD refresh_dia_name
+FLOC 1 5
+STRFILLIN 20 1024
+ENDFIELD
+FIELD refresh_dia_browse
+FLOC 23 5
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD refresh_sync_nets
+FLOC 1 8
+CHECKLIST "Synchronize IC and Package nets"
+ENDFIELD
+
+FIELD refresh_dia_ignore_fixed
+FLOC 1 10
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD refresh_dia_log_changes
+FLOC 1 12
+CHECKLIST "Log all changes (impacts performance)"
+ENDFIELD
+
+FIELD refresh_dia_ic_lib_mgr
+FLOC 1 15
+MENUBUTTON "IC 库管理器" 10 3
+ENDFIELD
+
+TEXT ""
+TLOC 18 15
+INFO refresh_library_status 25
+ENDTEXT
+
+FIELD refresh_dia_apply
+FLOC 1 18
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD refresh_dia_cancel
+FLOC 13 18
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

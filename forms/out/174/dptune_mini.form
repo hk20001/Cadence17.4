@@ -1,0 +1,63 @@
+FILE_TYPE=FORM_DEFN VERSION=1
+FORM autogreytext
+FIXED
+PORT 29 13
+
+HEADER "相位调节"
+
+POPUP <length_dbrep_vals>"0""0".
+POPUP <height_dbrep_vals>"0""0".
+
+TILE DPTUNE_MINI
+
+TEXT "绕线形式"
+FLOC 1 1
+ENDFIELD
+
+FIELD dptune_line_mode
+FLOC 14 1
+CHECKLIST "直线" "BumpStyle"
+ENDFIELD
+
+FIELD dptune_arc_mode
+FLOC 14 3
+CHECKLIST "圆弧" "BumpStyle"
+ENDFIELD
+
+TEXT "绕线长度"
+FLOC 1 5
+INFO dptune_length_label 16
+ENDFIELD
+
+FIELD dptune_length
+FLOC 18 5
+STRFILLIN 14 8
+POP "length_dbrep_vals"
+ENDFIELD
+
+TEXT "绕线高度"
+FLOC 1 7
+INFO dptune_height_label 16
+ENDFIELD
+
+FIELD dptune_height
+FLOC 18 7
+STRFILLIN 14 8
+POP "height_dbrep_vals"
+ENDFIELD
+
+TEXT ""
+FLOC 1 9
+INFO dptune_length_per_bump 35
+ENDTEXT
+
+FIELD dptune_dimension_bitmap
+THUMBNAIL dptune_line
+FLOC 1 11
+#FSIZE 22 13
+FSIZE 28 12
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

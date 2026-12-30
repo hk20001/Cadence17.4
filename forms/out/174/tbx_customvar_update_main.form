@@ -1,0 +1,111 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 70 48
+HEADER "自定义变量"
+POPUP <current_context_popup> "基准" "base".
+POPUP <grid_popup> "清除" "clear_current_context_variable","清除全部" "clear_all_context".
+POPUP <process_popup> "全部" "process_all", "仅当前上下文" "process_current".
+POPUP <match_source_popup>  "*" "*","设计" "design","局部" "local","Cpm" "cpm".
+TILE
+
+GROUP "变量"
+GLOC 1 1
+GSIZE 68 32
+ENDGROUP
+TEXT "编辑上下文"
+TLOC 2 4
+ENDTEXT
+FIELD current_context
+FLOC 12 4
+ENUMSET 15
+POP "current_context_popup"
+ENDFIELD
+FIELD add_new_context
+FLOC 37 4
+MENUBUTTON "添加" 8 3
+ENDFIELD
+FIELD  limit_view 
+FLOC 49 4
+MENUBUTTON "限制视图" 15 3
+ENDFIELD
+GRID grid
+FLOC 2 8
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+GROUP "选项"
+GLOC 1 34
+GSIZE 38 10
+ENDGROUP
+TEXT "层映射"
+TLOC 2 36
+ENDTEXT
+FIELD specify_layer_map
+FLOC 15 36
+MENUBUTTON "指定" 10 2
+ENDFIELD
+TEXT "可见性"
+TLOC 2 39
+ENDTEXT
+FIELD show_all
+FLOC 15 39
+MENUBUTTON "显示全部" 10 2
+ENDFIELD
+FIELD hide_all
+FLOC 26 39
+MENUBUTTON "Hide All" 10 2
+ENDFIELD
+
+GROUP "筛选显示"
+GLOC 40 34
+GSIZE 29 10
+ENDGROUP
+TEXT "名称"
+TLOC 41 36
+ENDTEXT
+FIELD match_name
+FLOC 49 36
+STRFILLIN 15 30
+ENDFIELD
+TEXT "值"
+TLOC 41 39
+ENDTEXT
+FIELD match_value
+FLOC 49 39
+STRFILLIN 15 30
+ENDFIELD
+
+FIELD done
+FLOC 3 46
+MENUBUTTON "确定" 8 2
+ENDFIELD
+FIELD push_to_history
+FLOC 16 46
+MENUBUTTON "更新历史" 16 2
+POP "process_popup"
+ENDFIELD
+FIELD var_update
+FLOC 36 46
+MENUBUTTON "更新变量" 16 2
+POP "process_popup"
+ENDFIELD
+FIELD ptb_help
+FLOC 57 46
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,105 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/prmedit.form /main/64 2010-09-02T07:55:28-04 jds $ 
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 19 13
+HEADER "AiPT 选项"
+
+# AiPT command related popups
+# Note that pop-ups are shared if pop-up names are shared
+
+# AIPT popups
+POPUP <boolean>"是""1","否""0".
+POPUP <aipt_location_pop>"任意""1","高端引脚补偿""2","低端引脚补偿""3".
+POPUP <aipt_height_vals_pop>"""".
+POPUP <aipt_max_height_vals_pop>"""".
+POPUP <aipt_length_vals_pop>"""".
+
+POPUP <elong_corner_45_only>"45""1".
+POPUP <aipt_ac_elong_gap_vals>"三倍线宽""0".
+POPUP <aipt_ac_elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <aipt_ac_elong_max_amplitude_vals>"三倍线宽""0".
+POPUP <aipt_ac_elong_corner_size_vals>"一倍线宽""0".
+
+# parameters for AIPT
+
+TILE AIPT_MINI
+
+# parameters for AIPT (Phase Tuning)
+
+TEXT "补偿位置" aipt_compensation_location_label
+TLOC 1 1
+ENDTEXT
+
+FIELD aipt_compensation_location
+FLOC 16 1
+ENUMSET 12
+POP "aipt_location_pop"
+ENDFIELD
+
+GROUP "补偿方式" aipt_compensation_techniques
+GLOC 1 3
+GSIZE 30 13
+ENDFIELD
+
+FIELD aipt_pad_entry_shortening_yes
+FLOC 2 5
+CHECKLIST
+ENDFIELD
+
+TEXT "焊盘入口缩短" aipt_pad_entry_shortening_label
+TLOC 6 5
+ENDTEXT
+
+FIELD aipt_pad_entry_lengthening_yes
+FLOC 2 7
+CHECKLIST 
+ENDFIELD
+
+TEXT "焊盘入口加长" aipt_pad_entry_lengthening_label
+TLOC 6 7
+ENDTEXT
+
+
+TEXT "允许非标准角度线段" aipt_allow_off_angle_label
+TLOC 10 9
+ENDTEXT
+
+
+FIELD aipt_allow_off_angle_yes
+FLOC 6 9
+CHECKLIST 
+ENDFIELD
+
+
+TEXT "允许移动汇聚段" aipt_allow_gather_movement_label
+TLOC 10 11
+ENDTEXT
+
+
+FIELD aipt_allow_gather_movement_yes
+FLOC 6 11
+CHECKLIST 
+ENDFIELD
+
+
+TEXT "非耦合绕线" aipt_uncoupled_bump_creation_label
+TLOC 6 13
+ENDTEXT
+
+FIELD aipt_uncoupled_bump_creation_yes
+FLOC 2 13
+CHECKLIST 
+ENDFIELD
+
+FIELD aipt_advance_params
+FLOC 4 17
+MENUBUTTON "更多选项..." 10 3
+ENDFIELD
+
+# end parameters for  AIPT (Phase Tuning)
+
+ENDTILE
+
+
+ENDFORM

@@ -1,0 +1,70 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 52 6
+HEADER "修改走线宽度"
+
+TILE
+
+FIELD single_trace_mode
+FLOC 1 1
+CHECKLIST "Single trace mode (two-pick)" "mode"
+ENDFIELD
+
+FIELD window_mode
+FLOC 1 3
+CHECKLIST "Multi trace mode (window)" "mode"
+ENDFIELD
+
+FIELD polygon_mode
+FLOC 1 5
+CHECKLIST "Multi trace mode (polygon)" "mode"
+ENDFIELD
+
+FIELD filter_width
+FLOC 1 8
+CHECKLIST "Filter by cline width"
+ENDFIELD 
+TEXT "最小值:"
+TLOC 3 10
+ENDTEXT
+FIELD min_width
+FLOC 15 10
+STRFILLIN 15 128
+ENDFIELD
+TEXT "最大值:"
+TLOC 3 12
+ENDTEXT
+FIELD max_width
+FLOC 15 12
+STRFILLIN 15 128
+ENDFIELD
+
+TEXT "新宽度:"
+TLOC 1 15
+ENDTEXT
+FIELD cline_width
+FLOC 15 15
+STRFILLIN 15 128
+ENDFIELD
+
+FIELD maximize_width
+FLOC 1 17
+CHECKLIST "Maximize line width"
+ENDFIELD
+
+FIELD remove
+FLOC 1 19
+CHECKLIST "Remove selected part of cline(s)"
+ENDFIELD
+
+#ifdef CLINE_CHANGE_WIDTH_VIAS_BETA
+FIELD add_vias
+FLOC 3 21
+CHECKLIST "Add vias to retain nets at cut ends"
+ENDFIELD
+#endif
+
+ENDTILE
+
+ENDFORM

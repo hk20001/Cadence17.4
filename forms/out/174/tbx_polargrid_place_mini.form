@@ -1,0 +1,104 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "极坐标网格放置"
+POPUP <rotation_type_popup>   "1" "1", "2" "2".
+POPUP <angle_value_popup>   "0"  "0", "45" "45", "90" "90", "135" "135", "180" "180", "225" "225", "270" "270", "315" "315".
+POPUP <style_popup>  "图形线"  "lines", "点" "dots".
+TILE
+
+TEXT "模式"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+FIELD place_only
+FLOC 3 3
+CHECKLIST "放置"  "pm" 
+ENDFIELD
+FIELD place_and_spin
+FLOC 3 6
+CHECKLIST "Place and Spin"  "pm" 
+ENDFIELD
+FIELD spin_only
+FLOC 3 9
+CHECKLIST "仅旋转"  "pm" 
+ENDFIELD
+
+TEXT "吸附选项"
+TLOC 1 13
+OPTIONS bold
+ENDTEXT
+FIELD snap_coarse_grid
+FLOC 3 15
+CHECKLIST "粗略"
+ENDFIELD
+FIELD toggle_coarse_grid
+FLOC 10 15
+MENUBUTTON "显示" 4 2
+ENDFIELD
+FIELD coarse_style
+FLOC 19 15
+ENUMSET 5
+POP "style_popup"
+ENDFIELD
+FIELD snap_fine_grid
+FLOC 3 17
+CHECKLIST "精细"
+ENDFIELD
+FIELD toggle_fine_grid
+FLOC 10 17
+MENUBUTTON "显示" 4 2
+ENDFIELD
+FIELD fine_style
+FLOC 19 17
+ENUMSET 5
+POP "style_popup"
+ENDFIELD
+FIELD snap_system_grid
+FLOC 3 19
+CHECKLIST "系统"
+ENDFIELD
+FIELD toggle_system_grid
+FLOC 10 19
+MENUBUTTON "显示" 4 2
+ENDFIELD
+
+TEXT "其他"
+TLOC 1 23
+OPTIONS bold
+ENDTEXT
+TEXT "旋转"
+FLOC 3 25
+ENDTEXT
+TEXT "类型"
+FLOC 6 27
+ENDTEXT
+FIELD rotation_type
+FLOC 10 27
+ENUMSET 12
+POP "rotation_type_popup"
+ENDFIELD
+TEXT "角度"
+FLOC 6 29
+ENDTEXT
+FIELD angle_value
+FLOC 10 29
+STRFILLIN 12 10
+POP "angle_value_popup"
+ENDFIELD
+TEXT "符号选取"
+FLOC 3 33
+ENDTEXT
+FIELD symbol_origin
+FLOC 6 35
+CHECKLIST "原点"  "so" 
+ENDFIELD
+FIELD symbol_center
+FLOC 15 35
+CHECKLIST "居中"  "so" 
+ENDFIELD
+
+ENDTILE
+ENDFORM

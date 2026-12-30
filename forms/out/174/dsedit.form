@@ -1,0 +1,214 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 102 35
+HEADER "Die-stack Editor"
+
+POPUP <diestackNamePopup>"""".
+POPUP <diestackViewPopup>"北""NORTH","东""EAST","南""SOUTH","西""WEST".
+POPUP <diestackLayerPopup>"TOP_COND" "TOP_COND".
+
+POPUP <dieRefdesPopup>"""".
+POPUP <typePopup>"倒装芯片""FLIPCHIP","引线键合""WIREBOND".
+POPUP <rotationPopup>"0""0.000","90""90.000","180""180.000","270""270.000".
+POPUP <dieAttachPopup>"FLIP-CHIP" "FLIP-CHIP", "引线键合" "WIREBOND".
+POPUP <dieOrientPopup>"芯片朝下" "CD", "芯片朝上" "CU".
+POPUP <dieAttachFilterPopup>"FLIP-CHIP" "FLIP-CHIP", "引线键合" "WIREBOND", "*" "*".
+POPUP <dieOrientFilterPopup>"芯片朝下" "CD", "芯片朝上" "CU", "*" "*".
+POPUP <RMBMenuPopup>"""".
+POPUP <dieLayerPopup>"""".
+POPUP <dieWBLayerPopup>"""".
+POPUP <spacerLayerPopup>"""".
+POPUP <dielectricMaterialPopup>"""".
+POPUP <conductorMaterialPopup>"""".
+POPUP <diestackCavityTopLayerPopup>"""".
+TILE
+TEXT "裸片堆叠名称:"
+TLOC 1 1
+ENDTEXT
+FIELD diestackName
+FLOC 13 1
+ENUMSET 15
+POP "diestackNamePopup"
+ENDFIELD
+FIELD diestackRename
+FLOC 32 1
+MENUBUTTON "重命名..." 9 3
+ENDFIELD
+
+FIELD excludeSingle
+FLOC 1 3
+CHECKLIST " Exclude single-die stacks"
+ENDFIELD
+
+FIELD manageCavitySettings
+FLOC 1 5
+CHECKLIST " Auto clear embedded layer status"
+HELPTIP <body>Enable this option to allow the die stack editor to clear protruding, body-up, and body-down flags on cross-section layers when there are no cavity holes remaining for a given layer.</body>
+ENDFIELD
+
+GROUP "堆叠布局"
+GLOC 1 8
+GSIZE 37 18
+ENDGROUP
+
+TEXT "Substrate location:"
+TLOC 3 9
+ENDTEXT
+TEXT
+TLOC 19 9
+INFO diestackLocation 16
+ENDTEXT
+
+TEXT "Sits on layer:"
+TLOC 3 11
+ENDTEXT
+FIELD dieStackStartLayer
+FLOC 19 11
+ENUMSET 18
+POP "diestackLayerPopup"
+ENDFIELD
+
+TEXT "空腔顶层:"
+TLOC 3 13
+ENDTEXT
+FIELD cavityTopLayer
+FLOC 19 13
+ENUMSET 18
+POP "diestackCavityTopLayerPopup"
+ENDFIELD
+
+TEXT "空腔边缘净距:"
+TLOC 3 15
+ENDTEXT
+FIELD dieStackCavityClearance
+FLOC 19 15
+STRFILLIN 15 128
+ENDFIELD
+
+TEXT "Expansion per layer:"
+TLOC 3 17
+ENDTEXT
+FIELD dieStackCavityExpansion
+FLOC 19 17
+STRFILLIN 15 128
+ENDFIELD
+
+TEXT "裸片堆叠高度:"
+TLOC 3 19
+ENDTEXT
+TEXT
+TLOC 19 19
+INFO diestackHeight 16
+ENDTEXT
+
+FIELD diestackMove
+FLOC 3 22
+MENUBUTTON "移动" 15 2
+ENDFIELD
+
+FIELD diestackDefaults
+FLOC 19 22
+MENUBUTTON "Save as Defaults" 18 2
+ENDFIELD
+
+FIELD report
+FLOC 45 22
+MENUBUTTON "报告" 9 3
+ENDFIELD
+
+FIELD 3dview
+FLOC 55 22
+MENUBUTTON "Launch 3D viewer" 16 2
+ENDFIELD
+
+TEXT "视图方向:"
+TLOC 75 22
+ENDTEXT
+FIELD diestackView
+FLOC 88 22
+ENUMSET 7
+POP "diestackViewPopup"
+ENDFIELD
+
+####################################
+# die stack members info all in the grid
+####################################
+GROUP "Die stack members:"
+INFO  components_group 40
+GLOC 1 27
+GSIZE 100 20
+ENDGROUP
+
+FIELD placementbox
+FLOC 2 28
+CHECKLIST "放置" "radio"
+ENDFIELD
+
+FIELD detailsbox
+FLOC 15 28
+CHECKLIST "成员详情" "radio"
+ENDFIELD
+
+FIELD upArrow
+FLOC 91 28
+MENUBUTTON "" 3 2
+BITMAP :/ID_V_UP
+ENDFIELD
+
+FIELD downArrow
+FLOC 94 28
+MENUBUTTON "" 3 2
+BITMAP :/ID_V_DOWN
+ENDFIELD
+
+GRID symsGrid
+FLOC 2 30
+FSIZE 98 17
+POP "RMBMenuPopup"
+OPTIONS HLINES VLINES USERSIZE 
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+ENDGHEAD
+ENDGRID
+
+# BITMAPS
+FIELD diestackDwg
+THUMBNAIL
+FLOC 45 1
+FSIZE 54 20
+ENDFIELD
+
+FIELD done
+FLOC 2 48
+MENUBUTTON "确定" 9 2
+ENDFIELD
+
+FIELD apply
+FLOC 16 48
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 30 48
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 95 48
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+FLEXMODE edgegravity
+FLEX         report             1   0   0   0
+FLEX        components_group    0   0   1   1
+FLEX        symsGrid            0   0   1   1
+FLEX        done                0   1   0   0
+FLEX        cancel              0   1   0   0
+FLEX        apply               0   1   0   0
+FLEX        help                1   1   0   0
+
+ENDTILE
+ENDFORM

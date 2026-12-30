@@ -1,0 +1,61 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "高级线圈设计器"
+POPUP <core_type_popup>   "Core1" "core1", "Core2" "core2".
+POPUP <spiral_type_popup>  "Spiral1" "spiral1", "Spiral2" "spiral2".
+POPUP <refdes_popup>      "L1"    "L1", "L2" "L2" , "L3" "L3".
+TILE
+
+TEXT "参数"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+TEXT "位号"
+TLOC 3 3
+ENDTEXT
+FIELD refdes
+FLOC  10 3
+ENUMSET 6 
+POP "refdes_popup"
+ENDFIELD
+TEXT "芯层类型"
+TLOC 3 6
+ENDTEXT
+FIELD core_type
+FLOC  10 8
+ENUMSET 14
+POP "core_type_popup"
+ENDFIELD
+FIELD specify_core_param
+FLOC 10 10
+MENUBUTTON "参数" 12 2
+ENDFIELD
+TEXT "绕组"
+TLOC 3 13
+ENDTEXT
+FIELD spiral_type
+FLOC  10 15
+ENUMSET 14
+POP "spiral_type_popup"
+ENDFIELD
+FIELD specify_spiral_param
+FLOC 10 17
+MENUBUTTON "参数" 12 3
+ENDFIELD
+FIELD subcolor
+FLOC 3 20
+COLOR 2 1
+ENDFIELD
+FIELD subclass
+FLOC 6  20
+ENUMSET 16
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

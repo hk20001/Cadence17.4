@@ -1,0 +1,28 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 28 12
+HEADER "×é×°¼ä¾à"
+
+TILE
+
+GROUP "Disbanded assemblies in modules"
+GLOC 1 0
+GSIZE 27 26
+ENDGROUP
+
+FIELD hardreusemodulelist
+FLOC 2 2
+TREEVIEW 25 10
+ENDFIELD
+
+FIELD fixmodule
+FLOC 2 23
+MENUBUTTON "Regroup disbanded assemblies" 14 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+

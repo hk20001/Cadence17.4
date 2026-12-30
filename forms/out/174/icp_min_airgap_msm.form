@@ -1,0 +1,98 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 12
+
+HEADER "Calc Min Airgap"
+
+POPUP <class_popup> "" "".
+POPUP <subclass_popup> "" "".
+POPUP <alt_class_popup> "" "".
+POPUP <alt_subclass_popup> "" "".
+
+TILE
+
+FIELD two_item_mode
+FLOC 1 1
+CHECKLIST "Two item mode"
+ENDFIELD
+
+TEXT "Layer for gap computation:"
+TLOC 1 3
+ENDTEXT
+
+FIELD gap_class
+FLOC 3 5
+ENUMSET 21
+POP "class_popup"
+ENDFIELD
+
+FIELD gap_subclass
+FLOC 3 7
+ENUMSET 21
+POP "subclass_popup"
+ENDFIELD
+
+TEXT "次要层:"
+TLOC 1 9
+ENDTEXT
+
+FIELD alt_gap_class
+FLOC 3 11
+ENUMSET 21
+POP "alt_class_popup"
+ENDFIELD
+
+FIELD alt_gap_subclass
+FLOC 3 13
+ENUMSET 21
+POP "alt_subclass_popup"
+ENDFIELD
+
+FIELD include_same_net
+FLOC 1 16
+CHECKLIST "包含同网络项目"
+ENDFIELD
+
+GROUP "结果"
+GLOC 1 19
+GSIZE 27 13
+ENDGROUP
+
+TEXT "项目已选:"
+TLOC 3 21
+ENDTEXT
+TEXT "0"
+TLOC 15 21
+INFO selected_count 1024
+ENDTEXT
+
+TEXT "Items on layer:"
+TLOC 3 23
+ENDTEXT
+TEXT "0"
+TLOC 15 23
+INFO layer_count 1024
+ENDTEXT
+
+TEXT "最小间隙:"
+TLOC 3 25
+ENDTEXT
+TEXT "---"
+TLOC 15 25
+INFO min_gap 1024
+ENDTEXT
+
+FIELD zoom_to_gap
+FLOC 3 27
+CHECKLIST "Zoom display to minimum gap"
+ENDFIELD
+
+FIELD calc_progress
+FLOC 3 29
+CHECKLIST "进度"
+PROGRESS 23 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

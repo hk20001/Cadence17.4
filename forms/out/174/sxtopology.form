@@ -1,0 +1,44 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 15
+HEADER "拓扑连接顺序"
+
+TILE
+
+TEXT "The current topology schedule is:"
+TLOC 2 1
+ENDTEXT
+
+TEXT
+TLOC 27 1
+INFO "CurrentSchedule" 23
+ENDTEXT
+
+TEXT "Select new schedule from list:"
+TLOC 2 3
+ENDTEXT
+
+FIELD ScheduleChoices
+FLOC 2 5
+LIST "" 29 5
+ENDFIELD
+
+FIELD Done
+FLOC 2 15
+MENUBUTTON "完成" 10 3
+ENDFIELD
+ 
+FIELD Cancel
+FLOC 21 15
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 39 15
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,197 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 24 80
+
+HEADER "焊盘排气孔"
+
+TILE
+
+POPUP <padstack_popup> "" "".
+POPUP <degas_subclass_popup> """".
+POPUP <ref_subclass_popup> """".
+POPUP <hole_shape_popup> "圆形" "ROUND", "阵列" "ARRAY".
+
+FIELD create
+FLOC 1 0
+MENUBUTTON "添加排气孔" 13 2
+ENDFIELD
+
+FIELD remove
+FLOC 15 0
+MENUBUTTON "移除排气孔" 13 2
+ENDFIELD
+
+TEXT "焊盘栈:" 
+TLOC 1 4
+ENDTEXT
+FIELD mesh_padstack
+FLOC 15 4
+ENUMSET 20
+POP "padstack_popup"
+ENDFIELD
+
+TEXT "排气孔层:"
+TLOC 1 7
+ENDTEXT
+FIELD degas_pad_layer
+FLOC 15 7
+ENUMSET 20
+POP "degas_subclass_popup"
+ENDFIELD
+
+TEXT "参考层:"
+TLOC 1 9
+ENDTEXT
+FIELD ref_pad_layer
+FLOC 15 9
+ENUMSET 20
+POP "ref_subclass_popup"
+ENDFIELD
+
+TEXT "图案:"
+TLOC 1 12
+ENDTEXT
+FIELD mode
+FLOC 15 12
+ENUMSET 20
+POP "hole_shape_popup"
+ENDFIELD
+
+#####
+##### Fields for round/wheel pattern style.
+#####
+TEXT "环直径:"
+TLOC 1 14
+INFO ring_diameter_label 9
+ENDTEXT
+TEXT "外部:" 
+TLOC 3 16
+INFO ring_outside_label 9
+ENDTEXT
+FIELD diam_outside
+FLOC 15 16
+STRFILLIN 20 128
+ENDFIELD
+TEXT "内部:" 
+TLOC 3 18
+INFO ring_inside_label 9
+ENDTEXT
+FIELD diam_inside
+FLOC 15 18
+STRFILLIN 20 128
+ENDFIELD
+TEXT "引线:" 
+TLOC 1 20
+INFO ring_spokes_label 9
+ENDTEXT
+TEXT "宽度:" 
+TLOC 3 22
+INFO ring_width_label 9
+ENDTEXT
+FIELD spoke_width
+FLOC 15 22
+STRFILLIN 20 128
+ENDFIELD
+TEXT "数量:" 
+TLOC 3 24
+INFO ring_count_label 9
+ENDTEXT
+FIELD spoke_count
+FLOC 15 24
+STRFILLIN 20 128
+ENDFIELD
+TEXT "拐角:" 
+TLOC 1 26
+INFO ring_corners_label 9
+ENDTEXT
+TEXT "半径:" 
+TLOC 3 28
+INFO ring_radius_label 9
+ENDTEXT
+FIELD radius_corner
+FLOC 15 28
+STRFILLIN 20 128
+ENDFIELD
+
+#####
+##### Fields for array pattern style.
+#####
+TEXT "阵列距离:" 
+TLOC 1 14
+INFO array_offset_label 9
+ENDTEXT
+TEXT "边缘:" 
+TLOC 3 16
+INFO array_edge_label 9
+ENDTEXT
+FIELD array_edge_dist
+FLOC 15 16
+STRFILLIN 20 128
+ENDFIELD
+TEXT "居中:" 
+TLOC 3 18
+INFO array_center_label 9
+ENDTEXT
+FIELD array_center_dist
+FLOC 15 18
+STRFILLIN 20 128
+ENDFIELD
+TEXT "孔:" 
+TLOC 1 20
+INFO array_hole_label 9
+ENDTEXT
+TEXT "尺寸:"
+TLOC 3 22
+INFO array_hole_size_label 9
+ENDTEXT
+FIELD array_hole_size
+FLOC 15 22
+STRFILLIN 20 128
+ENDFIELD
+TEXT "间距:" 
+TLOC 3 24
+INFO array_hole_spacing_label 9
+ENDTEXT
+FIELD array_hole_spacing
+FLOC 15 24
+STRFILLIN 20 128
+ENDFIELD
+
+#####
+##### Fields for reference-layer based clearances on active layer.
+#####
+TEXT "参考间距:" 
+TLOC 1 32
+ENDTEXT
+TEXT "走线:" 
+TLOC 3 34
+ENDTEXT
+FIELD clearance_clines
+FLOC 15 34
+STRFILLIN 20 128
+ENDFIELD
+TEXT "过孔:" 
+TLOC 3 36
+ENDTEXT
+FIELD clearance_vias
+FLOC 15 36
+STRFILLIN 20 128
+ENDFIELD
+TEXT "铜皮边界:" 
+TLOC 3 38
+ENDTEXT
+FIELD clearance_boundary
+FLOC 15 38
+STRFILLIN 20 128
+ENDFIELD
+TEXT "Ref pad:" 
+TLOC 3 40
+ENDTEXT
+FIELD clearance_ref_pad
+FLOC 15 40
+STRFILLIN 20 128
+ENDFIELD
+
+ENDTILE
+ENDFORM

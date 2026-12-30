@@ -1,0 +1,384 @@
+# PTB 3  GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 62 65
+HEADER "变体装配"
+POPUP <color_grid_popup>                "添加行" "add_row", "删除行" "delete_row".
+POPUP <grid_property_select_popup>      "1" "1", "2" "2".
+POPUP <grid_color_select_popup>         "1" "1", "2" "2".
+POPUP <get_graphics_from_popup>         "1" "1", "2" "2".
+POPUP <get_labels_from_popup>           "1" "1", "2" "2".
+POPUP <dni_style_popup>                 "1" "1", "2" "2".
+POPUP <label_master_popup>              "1" "1", "2" "2".
+POPUP <alt_graphics_style_popup>        "1" "1", "2" "2".
+POPUP <alt_color_id_popup>            "1" "1", "2" "2".
+POPUP <variant_popup>                   "1" "1", "2" "2".
+POPUP <direction_popup>                 "1" "1", "2" "2".
+POPUP <bottom_view_handling_popup>      "1" "1", "2" "2".
+POPUP <settings_popup> "保存" "save", "加载" "load".
+TILE
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 60 25
+
+TAB "常规     "
+GROUP "Generate Assembly View for"
+GLOC 1 1
+GSIZE 58 10
+ENDGROUP
+TEXT "变体"
+FLOC 3 4
+ENDTEXT
+FIELD variant
+FLOC 10 4
+ENUMSET 15
+POP "variant_popup"
+ENDFIELD
+TEXT "文件"
+FLOC 3 7
+ENDTEXT
+TEXT
+FLOC 10 7
+INFO variant_file 40 
+ENDTEXT
+FIELD variant_file_load
+FLOC 40 7
+MENUBUTTON "..." 2  2
+ENDFIELD
+
+GROUP "DNI Parts"
+GLOC 1 11
+GSIZE 30 11
+ENDGROUP
+FIELD modify_dni_style
+FLOC 3 13
+CHECKLIST "修改样式" 
+ENDFIELD
+FIELD dni_style
+FLOC 17 13
+ENUMSET 12
+POP "dni_style_popup"
+ENDFIELD
+FIELD modify_dni_color
+FLOC 3 16
+CHECKLIST "修改颜色" 
+ENDFIELD
+FIELD dni_color_id
+FLOC 17 16
+COLOR 2 2 
+ENDFIELD
+FIELD dni_remove_label_2
+FLOC 3 19
+CHECKLIST "移除第二标签" 
+ENDFIELD
+
+GROUP "Alternate Parts"
+GLOC 32 11
+GSIZE 27 11
+ENDGROUP
+FIELD modify_alt_labels
+FLOC 34 13
+CHECKLIST "修改标签" 
+ENDFIELD
+TEXT "前缀"
+FLOC 39 13
+ENDTEXT
+FIELD alt_label_prefix
+FLOC 42 13
+STRFILLIN 1 5
+ENDFIELD
+TEXT "后缀"
+FLOC 45 13
+ENDTEXT
+FIELD alt_label_suffix
+FLOC 48 13
+STRFILLIN 1 5
+ENDFIELD
+FIELD modify_alt_color
+FLOC 34 16
+CHECKLIST "修改颜色" 
+ENDFIELD
+FIELD alt_color_id
+FLOC 39 16
+COLOR 2 2
+ENDFIELD
+FIELD modify_alt_graphics
+FLOC 34 19
+CHECKLIST "修改图形" 
+ENDFIELD
+FIELD alt_graphics_style
+FLOC 39 19
+ENUMSET 11
+POP "alt_graphics_style_popup"
+ENDFIELD
+ENDTAB
+
+
+TAB "图纸选项     "
+GROUP "元件标签"
+GLOC 1 1
+GSIZE 30 24
+ENDGROUP
+TEXT "属性"
+FLOC 4 4
+ENDTEXT
+FIELD get_labels_from
+FLOC 12 4
+ENUMSET 18
+POP "get_labels_from_popup"
+ENDFIELD
+TEXT "Text attr"
+FLOC 4 6
+ENDTEXT
+FIELD label_master
+FLOC 12 6
+ENUMSET 18
+POP "label_master_popup"
+ENDFIELD
+FIELD annotate_label_2
+FLOC 2 9
+CHECKLIST "分配位号第二标签"
+ENDFIELD
+TEXT "属性"
+FLOC 4 11
+ENDTEXT
+FIELD get_labels_from_2
+FLOC 12 11
+ENUMSET 18
+POP "get_labels_from_popup"
+ENDFIELD
+TEXT "Text attr"
+FLOC 4 13
+ENDTEXT
+FIELD label_master_2
+FLOC 12 13
+ENUMSET 18
+POP "label_master_popup"
+ENDFIELD
+FIELD create_view_label_2
+FLOC 4 15
+CHECKLIST "创建独立视图"
+ENDFIELD
+FIELD attach_to_symbol
+FLOC 2 18
+CHECKLIST "Attach objects to symbol instance"
+ENDFIELD
+FIELD retain_existing_label_attr
+FLOC 2 20
+CHECKLIST "Inherit attributes from existing labels"
+ENDFIELD
+
+GROUP "元件外框"
+GLOC 32 1
+GSIZE 26 24
+ENDGROUP
+TEXT "分配位号"
+FLOC 34 4
+ENDTEXT
+FIELD get_graphics_from
+FLOC 44 4
+ENUMSET 10
+POP "get_graphics_from_popup"
+ENDFIELD
+TEXT "|"
+FLOC 55 6
+ENDTEXT
+FIELD decompose_shapes
+FLOC 34 6
+CHECKLIST "分解元件铜皮"
+ENDFIELD
+FIELD decompose_shapes_mini_help
+FLOC 55 6
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+
+FIELD use_fixed_outline_width
+FLOC 34 9
+CHECKLIST "使用固定线宽"
+ENDFIELD
+FIELD fixed_outline_width
+FLOC 44 9
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+FIELD use_fixed_outline_width_mini_help
+FLOC 55 9
+MENUBUTTON "?" 3 2
+ENDFIELD
+TEXT "DNI Cross line width"
+FLOC 34 12
+ENDTEXT
+FIELD cross_line_width
+FLOC 44 12
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+TEXT "DNI Cross scale"
+FLOC 34 15
+ENDTEXT
+FIELD cross_scale
+FLOC 44 15
+REALFILLIN 5 10
+DECIMAL 3
+MIN 0.5
+MAX 1.5
+ENDFIELD
+TEXT "Hatch shape line width"
+FLOC 34 18
+ENDTEXT
+FIELD hatch_line_width
+FLOC 44 18
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+TEXT "Hatch shape spacing"
+FLOC 34 21
+ENDTEXT
+FIELD hatch_spacing
+FLOC 44 21
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+TEXT ""
+FLOC 34 24
+ENDTEXT
+ENDTAB
+
+TAB "组颜色     "
+GRID color_grid
+FLOC 2 3
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "color_grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 3
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+FIELD enable_group_color
+FLOC 2 21
+CHECKLIST "启用组颜色"
+ENDFIELD
+FIELD variant_color_wins_over_group
+FLOC 20 21
+CHECKLIST "Variant color wins over group color"
+ENDFIELD
+ENDTAB
+
+
+TAB "高级     "
+GROUP "底部视图"
+GLOC 1 1
+GSIZE 26 12
+ENDGROUP
+TEXT "模式"
+FLOC 2 4
+ENDTEXT
+FIELD bottom_view_handling
+FLOC 8 4
+ENUMSET 15
+POP "bottom_view_handling_popup"
+ENDFIELD
+TEXT "板面"
+FLOC 2 7
+ENDTEXT
+FIELD direction
+FLOC 8 7
+ENUMSET 6
+POP "direction_popup"
+ENDFIELD
+TEXT "间距"
+FLOC 2 10
+ENDTEXT
+FIELD distance_value
+FLOC 8 10
+REALFILLIN 5 10
+DECIMAL 3
+ENDFIELD
+
+GROUP "其他"
+GLOC 1 13
+GSIZE 26 11
+ENDGROUP
+FIELD update_custom_variables
+FLOC 2 15
+CHECKLIST "更新自定义变量"
+ENDFIELD
+FIELD copy_custom_variables_to_variant_view
+FLOC 4 17
+CHECKLIST "Copy labels to variant view"
+ENDFIELD
+FIELD full_clean_before_update
+FLOC 2 19
+CHECKLIST "Full clean before update"
+ENDFIELD
+FIELD write_view_files
+FLOC 2 21
+CHECKLIST "Write view files (*.color)"
+ENDFIELD
+
+GROUP "附加图层"
+GLOC 28 1
+GSIZE 27 23
+ENDGROUP
+FIELD include_other_layers
+FLOC 29 4
+CHECKLIST "Include additional layers to variant view"
+ENDFIELD
+TEXT "顶面"
+FLOC 30 7
+ENDTEXT
+FIELD top_layer_specify
+FLOC 40 7
+MENUBUTTON "指定" 10  2
+ENDFIELD
+TEXT "底面"
+FLOC 30 10
+ENDTEXT
+FIELD bottom_layer_specify
+FLOC 40 10
+MENUBUTTON "指定" 10  2
+ENDFIELD
+TEXT "常规"
+FLOC 30 13
+ENDTEXT
+FIELD generic_layer_specify
+FLOC 40 13
+MENUBUTTON "指定" 10  2
+ENDFIELD
+ENDTAB
+ENDTABSET
+
+FIELD done
+FLOC 2 27
+MENUBUTTON "确定" 8  2
+ENDFIELD
+FIELD run
+FLOC 12 27
+MENUBUTTON "生成" 11  2
+ENDFIELD
+FIELD cancel
+FLOC 25 27
+MENUBUTTON "取消" 10  2
+ENDFIELD
+FIELD settings
+FLOC 37 27
+MENUBUTTON "设置" 12 2
+POP "settings_popup"
+ENDFIELD
+FIELD ptb_help
+FLOC 50 27
+MENUBUTTON "帮助" 8  2
+ENDFIELD
+
+ENDTILE
+ENDFORM

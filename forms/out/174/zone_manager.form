@@ -1,0 +1,103 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 100 80
+HEADER "区域管理器"
+
+POPUP <select_popup> "全选""0","全不选""1".
+POPUP <stack_pop>" "" ".
+POPUP <cns_pop>" "" ".
+POPUP <pstk_pop>" "" ".
+POPUP <room_pop>" "" ".
+
+MESSAGE zone_none 0 "No valid zones selected for %s.  Verify selections and press %s again."
+MESSAGE zone_apply 0 "Use the Apply button to save changes."
+
+TILE
+
+GRID zone_mgr_grid
+FLOC 1 0
+FSIZE 98 12
+OPTIONS HLINES VLINES USERSIZE
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI 
+POP "select_popup"
+ENDGHEAD
+
+ENDGRID
+
+FIELD zone_mgr_delete
+FLOC 1 13
+MENUBUTTON "删除" 11 3
+ENDFIELD
+
+#FIELD zone_mgr_preview
+#FLOC 44 13
+#MENUBUTTON "Preview" 11 3
+#ENDFIELD
+
+#FIELD zone_mgr_report
+#FLOC 89 13
+#MENUBUTTON "Report" 11 3
+#ENDFIELD
+
+TEXT "Add/Replace Note:" zone_mgr_add_label
+TLOC 1 17
+ENDTEXT
+
+FIELD zone_mgr_new_note
+FLOC 1 19
+STRFILLIN 40 1024
+FSIZE 48 10
+ENDFIELD
+
+TEXT "备注:" zone_mgr_note_label
+TLOC 51 17
+FSIZE 50 3
+ENDTEXT
+
+FIELD zone_mgr_note
+FLOC 51 19
+STRFILLIN 40 1024
+FSIZE 48 10
+ENDFIELD
+
+FIELD zone_mgr_done
+FLOC 1 34
+MENUBUTTON "完成" 8 3
+ENDFIELD
+
+FIELD zone_mgr_apply
+FLOC 21 34
+MENUBUTTON "应用" 8 3
+ENDFIELD
+
+FIELD zone_mgr_cancel
+FLOC 42 34
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+FIELD help
+FLOC 92 34
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+FLEXMODE edgegravity 30 30
+FLEX zone_mgr_grid           0   0   1 1
+FLEX zone_mgr_delete         0   1 0.5 1
+FLEX zone_mgr_new_note       0   1 0.5 1
+FLEX zone_mgr_add_label      0   1 0.5 1
+FLEX zone_mgr_note           0.5 1 0.5 1
+FLEX zone_mgr_note_label     0.5 1 0.5 1
+
+FLEX zone_mgr_done           0   1 0 0
+FLEX zone_mgr_apply          .25 1 0 0 
+FLEX zone_mgr_cancel         .5  1 0 0 
+FLEX help		     1   1 0 0
+
+ENDTILE
+
+ENDFORM
+

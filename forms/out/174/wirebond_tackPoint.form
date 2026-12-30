@@ -1,0 +1,111 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 12
+HEADER "Wire Bond Tack Point Options"
+
+TILE
+
+TEXT "Wire end to move:"
+TLOC 1 0
+ENDTEXT
+
+FIELD move_start
+FLOC 3 2
+CHECKLIST "Start (pin)" "move_point"
+ENDFIELD
+
+FIELD move_end
+FLOC 16 2
+CHECKLIST "End (finger)" "move_point"
+ENDFIELD
+
+TEXT "Axis of movement:"
+FLOC 1 4
+ENDTEXT
+
+FIELD move_parallel
+FLOC 3 6
+CHECKLIST "Along axis / die edge" "move_die_axis"
+ENDFIELD 
+
+FIELD move_orthogonal
+FLOC 3 8
+CHECKLIST "Orthogonal to axis / die edge" "move_die_axis"
+ENDFIELD 
+
+FIELD auto
+FLOC 1 11
+CHECKLIST "Auto spread wires on pad" "move_mode"
+ENDFIELD
+
+FIELD auto_visible
+FLOC 3 13
+CHECKLIST "仅可见导线"
+ENDFIELD
+
+FIELD auto_manual_space
+FLOC 3 15
+CHECKLIST "距离:"
+ENDFIELD
+
+FIELD auto_distance
+FLOC 13 15
+STRFILLIN 10 18
+ENDFIELD
+
+FIELD move_axis
+FLOC 1 17
+CHECKLIST "Movement along pad axis" "move_mode"
+ENDFIELD
+
+FIELD move_align
+FLOC 3 19
+CHECKLIST "交互式" "move_axis_mode"
+ENDFIELD
+
+FIELD move_increment
+FLOC 16 19
+CHECKLIST "增量" "move_axis_mode"
+ENDFIELD 
+
+FIELD radial_dist
+FLOC 3 21
+STRFILLIN 15 18
+ENDFIELD
+TEXT "(+/-)"
+TLOC 20 21
+ENDTEXT
+
+FIELD move_anywhere
+FLOC 1 23
+CHECKLIST "Free movement inside pad" "move_mode"
+ENDFIELD
+
+FIELD copy
+FLOC 1 25
+CHECKLIST "Copy existing tack point offset" "move_mode"
+ENDFIELD
+
+FIELD remove
+FLOC 1 27
+CHECKLIST "Remove tack point offset(s)" "move_mode"
+ENDFIELD
+
+FIELD check_min_gap
+FLOC 1 30
+CHECKLIST "Min. distance from pad edge:"
+ENDFIELD
+FIELD min_gap
+FLOC 4 32
+STRFILLIN 15 18
+ENDFIELD
+
+SPACER
+FLOC 1 34
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+ENDFORM

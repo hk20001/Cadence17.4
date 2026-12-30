@@ -1,0 +1,72 @@
+////////////////////////////////////////////////////////////////////////////////
+// (c) Copyright 1997-2021 Cadence Design Systems, Inc.
+// All rights reserved worldwide.
+// 
+// This work may not be copied, modified, re-published, uploaded, executed,
+// or distributed in any way, in any medium, whether in whole or in part,
+// without prior written permission from Cadence Design Systems, Inc.
+////////////////////////////////////////////////////////////////////////////////
+
+// File Type:  loadable menu file
+// File Name:  allegro_3d.men
+//
+// Abstract:
+//  This is the Allegro padstack editor menu file.
+//
+
+v3d_viewer MENU DISCARDABLE
+BEGIN
+    POPUP "文件 (&File)"
+    BEGIN
+    MENUITEM "导出图像 (&Export Image...)",                "view3d export"
+        MENUITEM SEPARATOR
+        MENUITEM "退出 (E&xit)",                       "view3d exit"
+    END
+
+    POPUP "视图 (&View)"
+    BEGIN
+        MENUITEM "Z 轴缩放 (Z &Scale...)",                 "view3d zscale"
+        MENUITEM SEPARATOR
+        MENUITEM "动态图层可见性 (Dynamic Layer Visibilty)",     "view3d refresh_auto"
+        MENUITEM SEPARATOR
+        POPUP "STEP 模型 (&Step Models)"
+        BEGIN
+            MENUITEM "隐藏装配件和外壳件 (Hide  Assembly and Enclosure Parts)", "view3d noenclosures"
+            MENUITEM "实体显示装配件和外壳件 (Solid Assembly and Enclosure Parts)", "view3d transp_enclosures"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "显示设计叠层 (Show Design Stackup)",         "view3d nolayer"
+        MENUITEM SEPARATOR
+//        MENUITEM "Hide External Components",  "view3d nocomp_external"
+        MENUITEM "隐藏元件 (Hide Components)",             "view3d nocomp"
+        MENUITEM "隐藏走线 (Hide Etch)",                   "view3d noetch"
+        MENUITEM "不填充铜皮 (No Shape Fill)",               "view3d noshape_fill"
+        MENUITEM "隐藏焊盘 (Hide Pads)",                   "view3d nopad"
+        MENUITEM "隐藏钻孔 (Hide Drill Holes)",            "view3d nodrill"
+        MENUITEM "隐藏内层 (Hide Internal Layers)",        "view3d nointernal_layers"
+        MENUITEM SEPARATOR
+        MENUITEM "显示包围盒 (Show Bounding Box)",           "view3d boundingbox"
+        MENUITEM SEPARATOR
+        MENUITEM "模型颜色 (Model Colors)",                "view3d default_colors"
+    END
+
+    POPUP "相机 (&Camera)"
+    BEGIN
+        MENUITEM "缩放至全图 (&Zoom Fit)",                   "view3d zoom_fit"
+        MENUITEM SEPARATOR
+        MENUITEM "俯视图 (&Top)",                        "view3d top"
+        MENUITEM "底部 (&Bottom)",                     "view3d bottom"
+        MENUITEM "正面 (&Front)",                      "view3d front"
+        MENUITEM "背面 (&Back)",                       "view3d back"
+        MENUITEM "左侧 (&Left)",                       "view3d left"
+        MENUITEM "右侧 (&Right)",                      "view3d right"
+    END
+
+    POPUP "模型 (&Model)"
+    BEGIN
+        MENUITEM "不透明 (&Solid)",                      "view3d solid"
+        MENUITEM "透明 (&Transparent)",                "view3d transparent"
+        MENUITEM "线框 (&Wireframe)",                  "view3d wireframe"
+    END
+END
+

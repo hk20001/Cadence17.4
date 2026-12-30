@@ -1,0 +1,38 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/arect_msm.form /main/10 19-Jun-12.11:26:14 akryukov $
+#
+# Ministatus form for add parallel line 
+#
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "添加平行线"
+
+TILE
+
+TPANEL 1
+TEXT "偏移:"
+TLOC 1 1
+ENDTEXT
+
+TEXT "重复次数:"
+TLOC 1 3
+ENDTEXT
+
+FIELD parallel_offset
+FLOC 14 1
+REALFILLIN 9 9
+DECIMAL 3
+ENDFIELD
+
+FIELD parallel_repetitions
+FLOC 14 3
+INTFILLIN 9 9
+MIN 1
+MAX 9999
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

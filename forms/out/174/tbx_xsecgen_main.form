@@ -1,0 +1,329 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 65
+HEADER "叠层生成器"
+POPUP <chart_name_popup> "1" "1", "2" "2".
+POPUP <place_symbol_popup> "1" "1", "2" "2".
+POPUP <more_popup> "保存设置" "save", "加载设置" "load", "Export SVG"  "export_svg".
+POPUP <shape_type_popup> "取消填充" "unfill", "填充" "fill", "Hatch both" "hatch_both", "Hatch pos" "hatch_pos", "Hatch neg" "hatch_neg".
+POPUP <thickness_scaling_popup> "线性" "linear", "Log2" "log2", "Log5" "log5", "Log10" "log10".
+POPUP <style_item_popup> "导体层" "conductor", "介质层" "dielectric", "掩膜" "mask", "过孔"  "via" , "钻孔跨层范围"  "drill", "背钻"  "backdrill", "嵌入状态"  "embedded_status" , "埋入式连接"  "embedded_attach" ,"文字"  "text".
+POPUP <table_units_popup> "Mils" "mils","微米" "microns","毫米" "millimeters", "英寸"  "inches" , "厘米" "centimeters" .
+POPUP <specify_data_popup>  "层备注" "layer_notes", "总板厚容差"  "total_thickness_tolerance".
+POPUP <grid_popup>  "1" "1", "2" "2".
+TILE
+
+TABSET tabselector
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 58 36
+
+TAB  "内容"  
+TEXT "Chart/Table"
+TLOC 3 1
+ENDTEXT
+FIELD chart_name
+FLOC 14 1
+ENUMSET 15
+POP chart_name_popup
+ENDFIELD
+FIELD add_custom
+FLOC 33 1
+MENUBUTTON "添加" 8 2
+ENDFIELD
+FIELD delete_custom
+FLOC 45 1
+MENUBUTTON "删除" 8 2
+ENDFIELD
+TEXT "可用"
+TLOC 3 4
+OPTIONS bold
+ENDTEXT
+FIELD available_items
+FLOC 3 6
+LIST "" 21 19
+ENDFIELD
+TEXT ""
+TLOC 3 33
+ENDTEXT
+FIELD add_selected
+FLOC 25 7 
+MENUBUTTON ">" 8 2
+ENDFIELD
+FIELD move_up
+FLOC 25 10
+MENUBUTTON "向上" 8 2
+ENDFIELD
+FIELD move_down
+FLOC 25 13
+MENUBUTTON "向下" 8 2
+ENDFIELD
+FIELD remove_selected
+FLOC 25 16
+MENUBUTTON "<" 8 2
+ENDFIELD
+FIELD reset
+FLOC 25 19
+MENUBUTTON "重置" 8 2
+ENDFIELD
+TEXT "内容"
+TLOC 36 4
+OPTIONS bold
+ENDTEXT
+FIELD selected_items
+FLOC 36 6
+LIST "" 19 13
+ENDFIELD
+TEXT "包含选项"
+TLOC 36 26
+OPTIONS bold
+ENDTEXT
+FIELD include_drills
+FLOC 36 28
+CHECKLIST "钻孔"
+ENDFIELD
+FIELD include_stacked_vias
+FLOC 46 28
+CHECKLIST "叠孔"
+ENDFIELD
+FIELD include_embedded
+FLOC 36 30
+CHECKLIST "埋入式设置"
+ENDFIELD
+FIELD include_backdrill
+FLOC 46 30
+CHECKLIST "背钻"
+ENDFIELD
+ENDTAB
+
+TAB "图形"  
+GROUP "符号"
+GLOC 1 1
+GSIZE 28 26
+ENDGROUP
+TEXT "符号宽度"
+FLOC 3 3
+ENDTEXT
+FIELD symbol_width
+FLOC 15 3
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+TEXT "行间距"
+FLOC 3 6
+ENDTEXT
+FIELD row_spacing
+FLOC  15 6
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+TEXT "列间距"
+FLOC 3 9
+ENDTEXT
+FIELD column_spacing
+FLOC 15 9
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+TEXT "文字块"
+FLOC 3 12
+ENDTEXT
+FIELD text_block
+FLOC 15 12
+INTSLIDEBAR 9 11 
+MIN 1
+MAX 64
+ENDFIELD
+TEXT "文字块标题"
+FLOC 3 15
+ENDTEXT
+FIELD text_block_title
+FLOC 15 15
+INTSLIDEBAR 9 11 
+MIN 1
+MAX 64
+ENDFIELD
+FIELD proportional_thickness
+FLOC 3 18
+CHECKLIST "Proportional thickness"
+ENDFIELD
+TEXT "类型"
+FLOC 5 20
+ENDTEXT
+FIELD thickness_scaling
+FLOC 15 20
+ENUMSET 9
+POP thickness_scaling_popup
+ENDFIELD
+TEXT "最小高度"
+FLOC 5 22
+ENDTEXT
+FIELD min_layer_height
+FLOC 15 22
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+FIELD draw_frame
+FLOC 3 24
+CHECKLIST "Draw symbol frame"
+ENDFIELD
+
+GROUP "符号样式"
+GLOC  30 1
+GSIZE 27 26
+ENDGROUP
+FIELD design_style
+FLOC 32 3 
+CHECKLIST "设计" "dstyle" 
+ENDFIELD
+FIELD svg_style
+FLOC 42 3
+CHECKLIST "SVG Export" "dstyle" 
+ENDFIELD
+FIELD style_item
+FLOC 32 6
+ENUMSET 18
+POP style_item_popup
+ENDFIELD
+TEXT "颜色"
+TLOC 32 9
+ENDTEXT
+FIELD color
+FLOC 41 9
+COLOR 3 1
+ENDFIELD
+TEXT "铜皮"
+TLOC 32 12
+ENDTEXT
+FIELD shape_type
+FLOC 41 12
+ENUMSET 9
+POP shape_type_popup
+ENDFIELD
+TEXT "宽度"
+TLOC 34 15
+ENDTEXT
+FIELD hatch_width
+FLOC 41 15
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+TEXT "间距"
+TLOC  34 18
+ENDTEXT
+FIELD hatch_spacing
+FLOC 41 18
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+TEXT "固定高度"
+TLOC 32 21 
+ENDTEXT
+FIELD fix_height
+FLOC 41 21
+REALFILLIN 10 10
+DECIMAL 3
+ENDFIELD
+ENDTAB
+
+TAB "表格"
+TEXT "单位"
+TLOC 1 1
+ENDTEXT
+FIELD table_units
+FLOC 15 1
+ENUMSET  8 
+POP table_units_popup
+ENDFIELD
+TEXT "标题"
+TLOC 1 3
+ENDTEXT
+FIELD table_title
+FLOC 15 3
+STRFILLIN 35 100
+ENDFIELD
+TEXT "文字块"
+TLOC 1 5
+ENDTEXT
+FIELD table_text_block
+FLOC 15 5
+INTSLIDEBAR 9 11 
+MIN 1
+MAX 64
+ENDFIELD
+FIELD table_report_zones
+FLOC 1 7
+CHECKLIST "报告区域"
+ENDFIELD
+FIELD table_ignore_unused_stackups
+FLOC 15 7
+CHECKLIST "Ignore unused stackups"
+ENDFIELD
+TEXT "表格注释"
+TLOC 1 9
+ENDTEXT
+FIELD table_notes
+FLOC 1 11
+STRFILLIN 16 1024
+FSIZE 43 7
+ENDFIELD
+ENDTAB
+
+TAB "附加数据" 
+TEXT "指定"
+TLOC 1 1
+ENDTEXT
+FIELD specify_data
+FLOC 10 1
+ENUMSET  20 
+POP specify_data_popup
+ENDFIELD
+TEXT ""
+TLOC 1 3
+ENDTEXT
+GRID grid
+FLOC 1 5
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE  CONTENTSIZE STRETCHLAST
+POP grid_popup
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+ENDTAB
+
+ENDTABSET
+
+FIELD done
+FLOC 2 38
+MENUBUTTON "确定" 8 2
+ENDFIELD
+FIELD place_symbol
+FLOC 12 38
+MENUBUTTON "放置" 10 2
+POP place_symbol_popup
+ENDFIELD
+FIELD update_symbols
+FLOC 24 38
+MENUBUTTON "更新" 10 2
+ENDFIELD
+FIELD more 
+FLOC 36 38
+MENUBUTTON "更多" 12  2
+POP more_popup
+ENDFIELD
+FIELD ptb_help
+FLOC 50 38
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

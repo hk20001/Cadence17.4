@@ -1,0 +1,1551 @@
+3D Canvas	三维画布
+3D View	三维视图
+3D-EM	三维电磁分析
+3D-EM...	三维电磁分析
+3pt Arc	三点圆弧
+About	关于
+About Symbol	封装符号信息
+About Symbol...	封装符号信息
+About...	关于
+Accept Change	接受更改
+Active Times	信号活动时间
+Active Times...	信号活动时间
+Add	添加
+Add Circle	添加圆形
+Add Component	添加元件
+Add component	添加元件
+Add Connect	添加走线
+Add Differential Pairs	添加差分对
+Add Differential Pairs...	添加差分对
+Add driver	添加驱动器
+Add embedded property	添加嵌入属性
+Add Fillet	添加圆角
+Add Flag	添加标记
+Add grid	添加网格
+Add Guide	添加引导
+Add Guide Path	添加引导路径
+Add Jumper	添加跳线
+Add keepin/keepout	添加允许区或禁止区
+Add Non-Standard Wire Bond	添加非标准键合线
+Add notch	添加缺口
+Add Parallel Line	添加平行线
+Add Parallel Line(s)	添加平行线
+Add Perpendicular Line	添加垂线
+Add Perpendicular Line(s)	添加垂线
+Add pin	添加引脚
+Add Polygon	添加多边形
+Add Rectangle	添加矩形
+Add RF Trace	添加射频走线
+Add Routing Channel(s)	添加布线通道
+Add Shape	添加铜皮
+Add Tangent Line	添加切线
+Add Tangent Line(s)	添加切线
+Add Tapered Trace	添加渐变宽度走线
+Add Tapered Traces	添加渐变宽度走线
+Add Teardrop	添加泪滴
+Add Teardrops	添加泪滴
+Add testpoint	添加测试点
+Add to group	添加到组
+Add Vertex	添加顶点
+Add Via	添加过孔
+Add Via Structure	添加过孔结构
+Add void	添加挖空区
+Add Wire Bond	添加键合线
+Add ZigZag Pattern	添加之字形走线
+Adjust Min DRC	调整最小 DRC 间距
+Adjust to Min DRC	调整到最小 DRC 间距
+Advance Priority Control	高级优先级控制
+Advance Priority Control...	高级优先级控制
+Advanced	高级
+Advanced Cross Section Chart	高级层叠图表
+Advanced Cross Section Chart...	高级层叠图表
+Advanced Mirror	高级镜像
+Advanced Mirror...	高级镜像
+Advanced Testpoint Check	高级测试点检查
+Advanced Testpoint Check...	高级测试点检查
+Aliases/Function Keys	命令别名与功能键
+Aliases/Function Keys...	命令别名与功能键
+Align components	对齐元件
+Align modules	对齐模块
+Align Vias	对齐过孔
+All	全部
+All Above	上方全部
+All Below	下方全部
+All Bundled Rats	所有已成束飞线
+All Bundles	所有线束
+All Levels Off	关闭所有层级显示
+All Levels On	开启所有层级显示
+All Off	全部关闭
+All On	全部开启
+All Random Logic	所有未成束逻辑连接
+All Unbundled Rats	所有未成束飞线
+Alternate symbol	备用封装
+Altium PCB	Altium 电路板
+Altium PCB...	Altium 电路板
+Altium Schematic to DE HDL	将 Altium 原理图转换为 DE HDL
+Altium Schematic to DE HDL...	将 Altium 原理图转换为 DE HDL
+Analysis	分析
+Analysis Preferences	分析首选项
+Analysis Preferences...	分析首选项...
+Analyze	分析
+Anchor 3D View	固定三维视图
+AND	交集
+ANDNOT	差集
+Annotations	标注
+Annotations...	标注
+Any Angle Bend Connect	任意角度弯折连线
+Application Mode	应用模式
+Arc	圆弧
+Arc 3pt	三点圆弧
+Arc Tangent	圆弧相切
+Arc w/ Radius	按半径绘制圆弧
+Arc w/Radius	按半径绘制圆弧
+Arc/Circle Center	圆弧或圆心
+Areas	区域
+Artwork	光绘
+Artwork...	光绘
+Assemble	组装
+Assign Color	指定显示颜色
+Assign Colors	指定颜色
+Assign Differential Pair	分配差分对
+Assign Differential Pair...	分配差分对
+Assign net	分配网络
+Assign Net to Via	为过孔分配网络
+Assign Net to Via...	为过孔分配网络
+Assign Nets	分配网络
+Assign Port	分配端口
+Assign Power	分配电源
+Assign RefDes	分配位号
+Assign Region	分配区域
+Assign to keepout group	分配到禁止区组
+Assign to region	分配到区域
+Assign to subsystem	分配到子系统
+Auto Bond Lead Frame	自动键合引线框架
+Auto Bundle	自动成束
+Auto Connect	自动连接
+Auto Connect (Prototype)	自动连接（试验）
+Auto Define B/B Via	自动定义盲埋孔
+Auto Define B/B Via...	自动定义盲埋孔
+Auto Define B/B Vias	自动定义盲埋孔
+Auto Define B/B Vias...	自动定义盲埋孔
+Auto Pinswap	自动交换引脚
+Auto Pinswap...	自动交换引脚
+Auto Rename Refdes	自动重编位号
+Auto Rename Refdes...	自动重编位号
+Auto Wire Bond	自动引线键合
+Auto-I. Adjust Spacing (Prototype)	自动交互式调整间距（试验）
+Auto-I. Delete Breakout	自动交互式删除扇出
+Auto-I. Swap Pins Closest End (Prototype)	自动交互式就近换脚（试验）
+Auto-I. Trim To Breakout	自动交互式修剪至扇出
+Auto-I. Trunk Route	自动交互式主干布线
+Auto-interactive Convert Corner	自动交互式转换拐角
+Auto-interactive Delay Tune	自动交互式延时调节
+Auto-interactive Phase Tune	自动交互式相位调节
+Auto-route selected net(s)	自动布线选中网络
+Automatic	自动
+Automatic...	自动
+Autoplace	自动布局
+Autoswap	自动交换
+Autoswap...	自动交换
+B/B Via Definitions	盲埋孔定义
+Back	上一步
+Back Annotation Netlist	反标网表
+Back Annotation Netlist...	反标网表
+Backdrill	背钻
+Backdrill Setup and Analysis	背钻设置与分析
+Backdrill Setup and Analysis...	背钻设置与分析
+Backdrill...	背钻
+Barcode Generator	条码生成器
+Batch Plot	批量绘图
+Batch Plot...	批量绘图
+Bend	弯折
+BGA Abstract Export	导出 BGA 抽象视图
+BGA Abstract File	BGA 摘要文件
+BGA Abstract File...	BGA 摘要文件
+Blank	隐藏已豁免的 DRC
+Blank All	全部隐藏
+Blank All Bundles	隐藏所有线束
+Blank All Router Plan	隐藏全部布线规划
+Blank Bundle	隐藏线束
+Blank Bundle Router Plan	隐藏线束布线规划
+Blank Bundles	隐藏线束
+Blank Rats	隐藏飞线
+Blank Rats All	隐藏全部飞线
+Blank Router Plan	隐藏布线规划
+Blank Unselected Bundles	隐藏未选线束
+Board	电路板
+Board Outline	板框
+Board Outline...	板框
+Board...	电路板
+Bond Wire	键合线
+Bond Wire Midpoint	键合线中点
+Bond Wire Vertex	键合线端点
+Bond Wires	键合线
+Boolean	布尔运算
+Boolean...	布尔运算
+Bottom Grids	底面网格
+Boundary	边界
+Break	打断
+Break and Delete	打断并删除
+Broadband SPICE	宽带 SPICE
+Broadband SPICE...	宽带 SPICE
+Bump/Ball attributes	凸点或焊球属性
+Bundle	线束
+Bundle Plan of Selection	所选对象的线束规划
+Bundle Properties	线束属性
+Bundle Swap	交换线束
+Bundle Swap...	交换线束
+Bundle...	线束
+Bundled Rats	已成束飞线
+CAD Translators	CAD 格式转换
+Cadence Unified Library	Cadence 统一元件库
+Cadence Unified Library...	Cadence 统一元件库
+CAF	导电阳极丝检查
+CAF...	导电阳极丝检查
+Cancel	取消
+Cap Fits	电容位置
+Capture Canvas Image	截取绘图区图像
+Capture Canvas Image...	截取绘图区图像
+Celsius Thermal Layout	Celsius 布局热分析
+Celsius Thermal Layout...	Celsius 布局热分析
+Center	居中
+Center Single Traces in Channel	单线在通道内居中
+Center Wires	键合线居中
+Chamfer	倒角
+Change	更改
+Change Active Layer	切换当前层
+Change active subclass	切换当前子层
+Change Alternate Layer	切换备用层
+Change Arc/Circle	更改圆弧或圆
+Change attributes	更改属性
+Change Characteristics	更改特性
+Change class/subclass	更改类别或子层
+Change co-design level	更改协同设计层级
+Change Control Trace	更改控制走线
+Change Drawing Origin	修改绘图原点
+Change Drawing Size	修改绘图尺寸
+Change Drawing Size...	修改绘图尺寸
+Change Editor	切换编辑器
+Change Editor...	切换编辑器
+Change Layer	切换层
+Change Line Font	更改线型
+Change Line Font...	更改线型...
+Change Objects	更改对象
+Change Origin	更改原点
+Change Parts	更换元件
+Change Profile	更改轮廓
+Change Radius	更改半径
+Change Radius...	更改半径...
+Change Reference Datum	更改参考基准
+Change Return Path Net	更改回流路径网络
+Change Shape Type	更改铜皮类型
+Change Shape Type to Dynamic	改为动态铜皮
+Change Shape Type to Static	改为静态铜皮
+Change Text block to	更改文字块为
+Change to layer	更改到图层
+Change Width	修改宽度
+Change Width...	修改宽度
+Channel	通道
+Check	检查
+Check Shapes	检查铜皮
+Check Symbol	检查封装符号
+Circle	圆
+Circular	圆形
+Clarity 3D Layout	Clarity 三维布局
+Clarity 3D Layout...	Clarity 三维布局
+Class Color	类别颜色
+Class Color...	类别颜色
+Clear all selections	清除全部选择
+Clear Selection	清除选择
+Clearance	净距
+Clearance Mode	间距模式
+Clearance View	间距视图
+Cline Change Width	修改走线宽度
+Cline Change Width...	修改走线宽度
+Cline Segs	走线段
+Cline to Tline Conversion	走线转传输线
+Clines	走线
+Clines already widened	走线已加宽
+Clines belong to symbols	封装内走线
+Clipboard	剪贴板
+Clipboard...	剪贴板
+Close	关闭
+Close Shape	闭合铜皮
+Code 39/128	Code 39/128 条码
+Code 39/128...	Code 39/128 条码
+Coil Designer	线圈设计器
+Coil Designer...	线圈设计器
+Color Legend	颜色图例
+Color Legend...	颜色图例...
+Color View Load	载入颜色视图
+Color View Restore Last	恢复上次颜色视图
+Color View Save	保存颜色视图
+Color View Save...	保存颜色视图
+Color/Board Parameters	颜色和板级参数
+Color/Board Parameters...	颜色和板级参数
+Color/Visibility	颜色和可见性
+Color/Visibility...	颜色和可见性
+Colors	颜色
+Colors...	颜色
+Command	命令
+Command Times	命令耗时
+Commit	提交
+Commit Plan	提交布线方案
+Commit...	提交
+Community	用户社区
+Compare component	比较元件
+Compare to die abstract	与裸片抽象视图比较
+Complete	完成
+Complete Net Short	完成网络短接
+Component to Shape	元件转铜皮
+Component(s)	元件
+Components	元件
+Components Manually	手动放置元件
+Components Manually...	手动放置元件
+Compose Shape	合成铜皮
+Comps	元件
+Connect	交互布线
+Connect Lines	连接线段
+Connections	连接
+Constraint	约束
+Constraint Manager	约束管理器
+Constraint Manager...	约束管理器
+Constraint Modes	约束模式
+Constraint Modes...	约束模式
+Constraints	约束
+Constraints...	约束
+Contour	轮廓
+Contour Mode	轮廓模式
+Contour Options	轮廓选项
+Contour Options...	轮廓选项...
+Contour...	轮廓...
+Control	控制
+Convert	转换
+Convert Fanout	转换扇出
+Convert pins to vias	引脚转过孔
+Convert RF Trace	转换射频走线
+Convert vias to pins	过孔转引脚
+Copy	复制
+Copy As	复制为
+Copy As...	复制为
+Copy component	复制元件
+Copy Fanout	复制扇出
+Copy Fanout to	复制扇出到
+Copy Flow	复制布线流向
+Copy Shape	复制铜皮
+Copy to Layers	复制到图层
+Copy to Layers...	复制到图层...
+Create	创建
+Create Assembly Drawing	生成装配图
+Create Assembly Drawing...	生成装配图
+Create Best Fit Path	创建最佳拟合路径
+Create Bill of Materials	生成物料清单
+Create Bill of Materials...	生成物料清单
+Create Bounding Shape	创建包围边界
+Create Bundle	创建线束
+Create Coupons	创建测试样条
+Create Coupons...	创建测试样条
+Create Detail	创建局部详图
+Create Device	创建器件
+Create Device...	创建器件
+Create Drill Table	创建钻孔表
+Create Drill Table...	创建钻孔表
+Create Fanout	创建扇出
+Create Fanout...	创建扇出...
+Create FIXTURE	创建测试夹具
+Create FIXTURE...	创建测试夹具
+Create Lines From Shape	由铜皮创建线段
+Create Merge Finger Shape	创建合并键合指图形
+Create Module	创建模块
+Create Module...	创建模块
+Create NC drill data	生成数控钻孔数据
+Create Non-wired Finger	创建无键合线键合指
+Create Partitions	创建分区
+Create Partitions...	创建分区
+Create Ring	创建环
+Create Shape From Lines	由线段创建铜皮
+Create Structure	创建结构
+Create Structure...	创建结构
+Create Symbol	创建封装符号
+Create Symbol...	创建封装符号
+Create TP Fixture	创建测试点治具
+Create TP Fixture...	创建测试点治具
+Creo View	Creo View 查看器
+Creo View...	Creo View 查看器
+Cross Copy	跨设计复制
+Cross Copy...	跨设计复制
+Cross Probe	交叉探查
+Cross Section Chart	层叠截面图
+Cross Section Chart...	层叠截面图
+Cross-Section	叠层设置
+Cross-section	叠层设置
+Cross-Section...	叠层设置
+Cross-section...	叠层设置
+CSV Pin File	CSV 引脚文件
+CSV Pin File...	CSV 引脚文件
+CTE compensation	热膨胀系数补偿
+Custom Colors	自定义颜色
+Custom Smooth	自定义平滑处理
+Custom Variables	自定义变量
+Customize	自定义
+Customize Drill Table	自定义钻孔表
+Customize Drill Table...	自定义钻孔表
+Customize Toolbar	自定义工具栏
+Customize Toolbar...	自定义工具栏
+Cut Marks	裁切标记
+Cut Marks...	裁切标记
+Database Check	数据库检查
+Database Check...	数据库检查
+Database Diary	数据库日志
+Database Diary...	数据库日志
+Database History	数据库历史记录
+Database History...	数据库历史记录
+Datamatrix	Data Matrix 二维码
+Datamatrix...	Data Matrix 二维码
+Datatip Customization	自定义数据提示
+Datatip Customization...	自定义数据提示
+DC Analysis Batch Mode	直流分析批处理模式
+DC Analysis Batch Mode...	直流分析批处理模式
+DC Analysis Interactive Mode	直流分析交互模式
+DC Analysis Interactive Mode...	直流分析交互模式...
+DC Full Report	直流完整报告
+DC Full Report...	直流完整报告...
+DC Report	直流分析报告
+DC Violation Marks	直流违规标记
+DC Violation Marks...	直流违规标记...
+DC Violation Report	直流违规报告
+DC Violation Report...	直流违规报告...
+Deassign Color	取消指定颜色
+Decap	去耦电容
+Decap Place	放置去耦电容
+Decap Place...	放置去耦电容...
+Decap Placement Replication	复制去耦电容布局
+Decap Placement Replication...	复制去耦电容布局...
+Decompose Shape	分解铜皮
+Default Double-Click	默认双击操作
+Default Drag	默认拖动操作
+Defer Dynamic Fill	延迟动态填充
+Deferred Degassing	延迟生成排气孔
+Define	定义
+Define B/B Via	定义盲埋孔
+Define B/B Via...	定义盲埋孔
+Define B/B Vias	定义盲埋孔
+Define B/B Vias...	定义盲埋孔
+Define Lists	定义列表
+Define Lists...	定义列表
+Define Via Structure	定义过孔结构
+Define Via Structure...	定义过孔结构...
+Define...	定义
+Degas Shape	铜皮排气孔
+Dehighlight	取消高亮
+Dehighlight associated nets	取消高亮关联网络
+Delay Tune	延时调节
+Delete	删除
+Delete All Voids	删除全部挖空区
+Delete Bundle	删除线束
+Delete By Line	沿线删除
+Delete by Line	沿线删除
+Delete By Rectangle	按矩形区域删除
+Delete by Rectangle	按矩形区域删除
+Delete component	删除元件
+Delete Fillet	删除圆角
+Delete Flow Vertex	删除布线流向顶点
+Delete Flow Via	删除布线流向过孔
+Delete Island Voids	删除孤岛挖空区
+Delete Islands	删除孤岛
+Delete Plan	删除布线方案
+Delete Routing Channel(s)	删除布线通道
+Delete Tab	删除走线凸片
+Delete Tapered Trace	删除渐变宽度走线
+Delete Tapered Traces	删除渐变宽度走线
+Delete Teardrop	删除泪滴
+Delete Teardrops	删除泪滴
+Delete Unconnected Copper	删除未连接铜
+Delete Vertex	删除顶点
+Delete...	删除
+Density Check	密度检查
+Density check	密度检查
+Density Check...	密度检查
+Density check...	密度检查
+Derive Connectivity	推导连接关系
+Derive Connectivity...	推导连接关系
+Design	设计
+Design Compare	比较设计
+Design Compare...	比较设计
+Design Outline	板框
+Design Outline...	板框
+Design Parameters	设计参数
+Design Parameters...	设计参数
+Design Partition	设计划分
+Design Status	设计状态
+Design Status...	设计状态
+Design Workflow	设计工作流程
+Design...	设计
+DesignTrue DFM Wizard	DesignTrue 可制造性检查向导
+DesignTrue DFM Wizard...	DesignTrue 可制造性检查向导
+Device	器件
+Devices	器件
+DFA Constraint Spreadsheet	面向装配的设计约束表
+DFA Constraint Spreadsheet...	面向装配的设计约束表
+DFx Check (legacy)	传统 DFx 检查
+DFx Check (legacy)...	传统 DFx 检查
+Diagonal Down	斜向下
+Diagonal Left	斜向左
+Diagonal Right	斜向右
+Diagonal Up	斜向上
+Die properties	裸片属性
+Dimension	标注
+Dimension / Drafting	尺寸标注和制图
+Dimension Environment	尺寸标注环境
+Disable Automatic Drag Operations	禁用自动拖动
+Disassemble	拆分
+Disband	解除分组
+Disband group	解散组
+Display	显示
+Display DRC	显示 DRC
+Display Parasitics	显示寄生参数
+Display Parasitics...	显示寄生参数...
+Display Rats of Selected Components	显示所选元件的飞线
+Documentation	文档
+Done	完成
+Down Hierarchy	向下一层
+Down Rev Design	另存为旧版设计
+Down Rev Design...	另存为旧版设计
+Downrev design	另存为旧版设计
+Downrev design...	另存为旧版设计
+Drafting	工程制图
+Drawing Symbols	制图符号
+Drawing Symbols...	制图符号
+DRC Browser	设计规则检查浏览器
+Drc Error(s)	DRC 错误
+DRC errors	DRC 错误
+DRC Update	更新设计规则检查
+DRC View All	查看全部 DRC
+DRC View All...	查看全部 DRC
+DRC Window	设计规则检查窗口
+Drill Customization	自定义钻孔
+Drill Customization...	自定义钻孔
+Drill Legend	钻孔图例
+Drill Legend...	钻孔图例
+Dummy Net Assignment	虚设网络分配
+Dummy Net Assignment...	虚设网络分配
+DXF	DXF 图形交换
+DXF...	DXF 图形交换
+Eagle PCB	EAGLE 电路板
+Eagle PCB...	EAGLE 电路板
+Edge Move	移动边
+Edge Plating	板边电镀
+Edge Spread	扩展边距
+Edge Stretch	拉伸边
+Edit	编辑
+Edit Boundary	编辑边界
+Edit Bundle	编辑线束
+Edit Flow Vertex	编辑布线流向顶点
+Edit Model	编辑模型
+Edit Model...	编辑模型...
+Edit Parameters	编辑参数
+Edit Routing Stubs	编辑布线短截线
+Edit Rule	编辑规则
+Electrical	电气规则
+Electrical...	电气规则
+Element	元素
+Elements	元素
+Elements...	元素
+Elongation By Pick	对选定走线加长
+Embedded Layer Setup	嵌入层设置
+Embedded Layer Setup...	嵌入层设置
+EMI Rule Checker	电磁干扰规则检查
+Enable Crossprobing	启用交叉探查
+Enable Datatips	启用数据提示
+Enable On-Line DFM checks	启用实时可制造性检查
+Enable On-Line DRC	启用在线设计规则检查
+Enable Shape Selection through Shape Fill	允许点击填充区选择铜皮
+Enable Single Click Execution	启用单击执行
+End In View Only	仅限端点在视野内的飞线
+Env Variables	环境变量
+Env Variables...	环境变量
+ERC - SRC	电气和原理图规则检查
+Etch Edit	布线编辑
+Excitation	激励
+Excitation...	激励...
+Exclude	排除
+Exit	退出
+Expand/Contract	扩展或收缩
+Export	导出
+Export All	全部导出
+Export Padstacks to ADS	将焊盘栈导出到 ADS
+Export...	导出
+Extend Segments	延伸线段
+Fab Panelization Tool	制造拼板工具
+Fab Panelization Tool...	制造拼板工具
+FABMaster	导入 FABMaster
+Fabmaster out	导出 Fabmaster 数据
+Fanout By Pick	对选定对象扇出
+Fiber Weave Effect	玻纤编织效应
+Figure	图形
+Figures	图形
+File	文件
+File Manager	文件管理器
+File Manager...	文件管理器
+File Viewer	文件查看器
+File Viewer...	文件查看器
+Filled Shape	填充铜皮
+Fillet	圆角
+Fillet Parameters	圆角参数
+Fillet Parameters...	圆角参数
+Find	查找
+Find Next	查找下一个
+Find Previous	查找上一个
+Finger	键合指
+Finger Center	键合指中心
+Finish	结束
+Finished edits	完成编辑
+Fit	适合窗口
+Fix	固定
+Fix All	全部固定
+Fix Teardrop	锁定泪滴
+Fix/Unfix Test Points	锁定或解锁测试点
+Fix/Unfix Test Points...	锁定或解锁测试点
+Fix/unfix testpoints	固定或解除固定测试点
+Fix/unfix testpoints...	固定或解除固定测试点
+Flash	闪光焊盘
+Flexible Shape Editor	柔性板形状编辑器
+Flip	翻转
+Flip Design	翻转设计视图
+Flip Dynamics	翻转动态预览
+Float	浮动
+Flow Edit	编辑布线流向
+Flow Planning	布线流向规划
+FlowPlan	布局布线规划
+FPGA System Planner	FPGA系统规划
+Frectangle	填充矩形
+Free Floating Via (or Ctrl)	自由放置过孔（或按 Ctrl）
+FSP	FSP 工具
+FSP Auto Pinswap	FSP 自动换脚
+FSP Bundle Swap	FSP 交换线束
+FSP...	FSP 工具
+Full Report	完整报告
+Full Report...	完整报告
+Function(s)	功能单元
+Functions	功能单元
+General Edit	常规编辑
+Generate Tab	生成走线凸片
+Gerber	Gerber 光绘
+Gerber Parameters	Gerber 参数
+Gerber Parameters...	Gerber 参数
+Gerber...	Gerber 光绘
+Global Dynamic Parameters	全局动态铜皮参数
+Global Dynamic Parameters...	全局动态铜皮参数
+Global Dynamic Params	全局动态铜皮参数
+Global Dynamic Params...	全局动态铜皮参数
+Global Shape Parameters	全局铜皮参数
+Gloss	优化走线
+Gloss Keepout	布线优化禁止区
+Gloss Line Parameters	走线优化参数
+Gloss Line Parameters...	走线优化参数
+Grid Point	栅格点
+Grids	网格
+Grids...	网格
+Group	编组
+Group Edit	编辑组
+Group Edit...	编辑组
+Group Schedule	分组连接顺序
+Groups	分组
+Guideports	引导端口
+Heal	修复
+Help	帮助
+Help On Unsupported Utilities	未正式支持的工具帮助
+Help on Unsupported Utilities	未正式支持的工具帮助
+Hide form	隐藏窗口
+Hide Main Form	隐藏主窗口
+Highlight	高亮
+Highlight associated nets	高亮关联网络
+Highlight Dummy Pins	高亮虚设引脚
+Highlight Dummy Pins...	高亮虚设引脚
+Highlighted	已高亮对象
+Horizontal	水平
+I/O pad ring spreadsheet	I/O 焊盘环表格
+Identify DC Nets	识别直流网络
+Identify DC Nets...	识别直流网络
+IDF	IDF 机电交换
+IDF...	IDF 机电交换
+IDX	IDX 机电交换
+IDX...	IDX 机电交换
+IFF	IFF 格式
+IFF Interface	IFF 接口
+IFF...	IFF 格式
+Ignore Layer	忽略图层
+Ignore Layer...	忽略图层...
+IInterface Planning	接口规划
+Import	导入
+Import Bundles	导入线束
+Import File Manager	导入文件管理器
+Import File Manager...	导入文件管理器
+Import...	导入
+In	放大
+In Taper	向内渐变
+Information	信息
+Initialize	初始化
+Initialize...	初始化
+Insert Flow Vertex	插入流向顶点
+Insert Flow Via	插入布线流向过孔
+Insight	Insight 布局工具
+Insight...	Insight 布局工具
+InspectAR Procedures	InspectAR 操作流程
+InspectAR Procedures...	InspectAR 操作流程
+Interactive	交互式
+InterComm	InterComm 接口
+InterComm...	InterComm 接口
+Interface Planning	接口规划
+Interface Visibility	接口可见性
+Intersection	交点
+IPC 2581	IPC-2581 制造数据
+IPC 2581...	IPC-2581 制造数据
+IPC 356	IPC-356 测试网表
+IPC 356...	IPC-356 测试网表
+IPC spec edit	编辑 IPC 规范
+IPC-2581	IPC-2581 制造数据
+IPC-2581...	IPC-2581 制造数据
+IPC-356	IPC-356 测试网表
+IPC-356...	IPC-356 测试网表
+IPC2581	IPC-2581 制造数据
+IPC2581 Spec Definitions	IPC-2581 规范定义
+IPC2581 Spec Definitions...	IPC-2581 规范定义
+IPC2581 Specs	IPC-2581 规范
+IPC2581...	IPC-2581 制造数据
+IPF	IPF 绘图数据
+IPF...	IPF 绘图数据
+Japanese Input	日文输入
+Keepout	禁止区
+Keepout...	禁止区
+Keyboard Commands	键盘命令
+Keyboard Commands...	键盘命令
+Label Tune	调整标签
+Label Tune...	调整标签
+Labels	标签
+Layer Dynamic Parameters	层动态铜皮参数
+Layer Dynamic Parameters...	层动态铜皮参数
+Layer Dynamic Params	层动态铜皮参数
+Layer Dynamic Params...	层动态铜皮参数
+Layer Priority	图层显示优先级
+Layer Priority...	图层显示优先级
+Layer Shape Parameters	图层铜皮参数
+Layout	布局
+Lead Editor	引脚编辑器
+Lead Editor...	引脚编辑器
+Left / Top	左侧或顶部
+Libraries	库
+Libraries...	库
+Library Drill Report	库钻孔报告
+Library Drill Report...	库钻孔报告
+Licenses Used	已用许可证
+Licenses Used...	已用许可证
+Line	直线
+Line End Connect	线端连接
+Line Parameters	线段参数
+Line Parameters...	线段参数
+Line Types	线型
+Line width	线宽
+LineFont	线型
+Lines	线条
+List	列表
+Load All Wire Bonds in Die Stack	载入裸片堆叠内全部键合线
+Load Database	加载数据库
+Load Database...	加载数据库
+Load Module	加载模块
+Lock	锁定
+Lock Via Structure	锁定过孔结构
+Logic	逻辑
+Logic...	逻辑
+Logic/Netlist	逻辑和网表
+Logic/Netlist...	逻辑和网表
+Logo	标志
+Lower Priority	降低优先级
+Lower Shape Priority	降低铜皮优先级
+Manage	管理
+Manage Settings	管理设置
+Manage Settings...	管理设置
+Manual	手动
+Manual Isolation/Cavity	手动隔离或开腔
+Manual Pinswap	手动交换引脚
+Manual Pinswap...	手动交换引脚
+Manual Void	手动挖空
+Manual Void/Cavity	手动创建挖空区或腔体
+Manual...	手动
+Manually	手动放置
+Manually...	手动放置
+Manualplace	手动放置
+Manufacture	制造输出
+Manufacturing	制造
+Mark	标记
+Mark As Fanout	标为扇出
+Mask Generator	掩膜生成器
+Mask Generator...	掩膜生成器
+Materials	材料
+Materials...	材料
+Matrix	矩阵
+MCAD	机械 CAD
+MCAD Collaboration	机械 CAD 协作
+MCAD Collaboration...	机械 CAD 协作
+Measure	测量
+Measurement	测量
+Mechanical Symbols	机械符号
+Mechanical Symbols...	机械符号
+Mentor	Mentor 格式
+Mentor...	Mentor 格式
+Merge Shapes	合并铜皮
+Message Detail	消息详情
+Metal Usage Report	金属用量报告
+Metal Usage Report...	金属用量报告
+Min Airgap	最小净距
+Minimal	最少
+Mirror	镜像
+Miter By Pick	对选定对象切角
+Model Assigment	模型分配
+Model Assigment...	模型分配
+Model Assignment	分配模型
+Model Assignment...	分配模型
+Model Browser	模型浏览器
+Model Browser...	模型浏览器
+Model Dump/Refresh	导出或刷新模型
+Model Dump/Refresh...	导出或刷新模型
+Modes	检查模式
+Modes...	检查模式
+Modify Connectivity	修改连接关系
+Modify Design Padstack	修改设计内焊盘栈
+Modify Design Padstack...	修改设计内焊盘栈
+Modify Library Padstack	修改库焊盘栈
+Modify Library Padstack...	修改库焊盘栈
+More	更多
+Move	移动
+Move by	按偏移移动
+Move Display	移动视图
+Move Flow	移动布线流向
+Move Flow Vertex	移动流向顶点
+Move Flow Via	移动布线流向过孔
+Move segment(s)	移动线段
+Move symbol origin	移动封装原点
+Move Tab	移动走线凸片
+Move Tack Point	移动固定点
+Move vertex	移动顶点
+Move wire bond	移动键合线
+Multi-Layer Shape ZCopy	多层铜皮跨层复制
+Multi-Layer Shape ZDelete	多层铜皮跨层删除
+Multi-Line Route	多线布线
+Multi-Line Route...	多线布线...
+Multi-User Lock	多用户锁定
+Multi-User Unlock	多用户解锁
+Narrow select	缩小选择范围
+NC	数控制造
+NC Drill	数控钻孔
+NC Drill...	数控钻孔
+NC Panel Route	数控拼板铣边
+NC Parameters	数控加工参数
+NC Parameters...	数控加工参数
+NC Route	数控铣削
+NC Route...	数控铣削
+Neck Mode	缩颈模式
+Net	网络
+Net Logic	网络逻辑
+Net Properties	网络属性
+Net Properties...	网络属性
+Net Schedule	网络连接顺序
+Net Short	网络短接
+Net Visibility Manager	网络可见性管理器
+Net Visibility Manager...	网络可见性管理器
+Net(s)	网络
+Netlist	网表
+Netlist w/ Properties	带属性的网表
+Netlist w/ Properties...	带属性的网表
+Netlist w/Properties	带属性的网表
+Netlist w/Properties...	带属性的网表
+Netlist...	网表
+Nets	网络
+New	新建
+New Component	新建元件
+New Target	新目标
+New...	新建
+Next	下一个
+Next Pattern	下一图案
+No Target	无目标
+Non-circular vias	非圆形过孔
+None	无
+Object Browser	对象浏览器
+Object Browser ...	对象浏览器...
+Object Browser...	对象浏览器...
+Object Properties	对象属性
+ODB++ Inside	ODB++ 制造数据
+ODB++ inside	ODB++ 制造数据
+ODB++ Inside...	ODB++ 制造数据
+ODB++ inside...	ODB++ 制造数据
+Of Selection	已选对象
+Off	关闭
+Off-grid Location	离栅格位置
+Offset Copy	偏移复制
+Offset Move	偏移移动
+On	开启
+On-Line DRC	实时设计规则检查
+Online Support	在线支持
+Oops	撤回上一步
+Open	打开
+Open from Pulse	从 Pulse 打开
+Open from Pulse...	从 Pulse 打开
+Open Project	打开项目
+Open Project...	打开项目
+Open...	打开
+OpenGL Status	OpenGL 状态
+OpenGL Status...	OpenGL 状态
+Optimize Rat Ts	优化飞线的 T 形分支
+OptimizePI	OptimizePI 电源完整性优化
+OptimizePI...	OptimizePI 电源完整性优化
+Options	选项
+OR	并集
+OrbitIO	OrbitIO 工具
+OrbitIO...	OrbitIO 工具
+OrCAD Layout	OrCAD Layout 格式
+OrCAD Layout...	OrCAD Layout 格式
+Other Segs	其他线段
+Out	缩小
+Out Taper	向外渐变
+Outline	板框轮廓
+Outlines	轮廓
+Package Boundary	封装边界
+Package Height	元件高度限制区
+Package Keepin	元件允许放置区
+Package Keepout	元件禁放区
+Pad	焊盘
+Pad Edge	焊盘边缘
+Pad Edge Midpoint	焊盘边缘中点
+Pad Edge Vertex	焊盘边缘端点
+PADS	PADS 格式
+PADS Library	PADS 库
+PADS Library...	PADS 库
+PADS...	PADS 格式
+Padstack	焊盘栈
+Padstack Finder	焊盘栈查找器
+Padstack Finder...	焊盘栈查找器
+Padstack Usage Report	焊盘栈使用报告
+Padstack Usage Report...	焊盘栈使用报告
+Padstack...	焊盘栈...
+Parameters	参数
+Parameters...	参数
+Parasitic	查看寄生参数
+Parasitics Calculator	寄生参数计算器
+Part Logic	元件逻辑
+Part Logic...	元件逻辑
+Part Number	物料编号
+Paste	粘贴
+Pause/Resume	暂停或继续
+PCAD	PCAD 格式
+PCAD...	PCAD 格式
+PCB Blog	PCB 技术博客
+PCB Design Compare	PCB 设计比较
+PCB Design Compare...	PCB 设计比较
+PCB Forum	PCB 论坛
+PCB Library Plot	PCB 库绘图
+PCB Library Plot...	PCB 库绘图
+PCB Router	PCB 布线器
+PDF	PDF 文档
+PDF...	PDF 文档
+PDN Analysis	电源分配网络分析
+PDN Analysis...	电源分配网络分析
+Perform Auto Bonding	执行自动键合
+Perpendicular	垂直
+Persistent snap	持续捕捉
+Phase	相位
+Phase Tune	相位调节
+Photoplot Outline	光绘轮廓
+Physical	物理规则
+Physical Net Overrides	网络级物理约束覆盖
+Physical Net Overrides...	网络级物理约束覆盖
+Physical...	物理规则
+Pick	选取
+Pick/Place Data	贴片坐标数据
+Pick/Place Data...	贴片坐标数据
+Pin	引脚
+Pin Center	引脚中心
+Pin Delay	引脚延时
+Pin delay	引脚延时
+Pin Delay...	引脚延时
+Pin delay...	引脚延时
+Pin Edge Midpoint	引脚边缘中点
+Pin Edge Vertex	引脚边缘端点
+Pin Group	引脚组
+Pin Group...	引脚组...
+Pin numbering settings	引脚编号设置
+Pin pitch settings	引脚间距设置
+Pin text settings	引脚文字设置
+Pins	引脚
+Place	放置
+Place driver	放置驱动器
+Place on layer	放置到图层
+Place replicate apply	应用布局复用
+Place replicate create	创建布局复用
+Place replicate update	更新布局复用
+Place vision	布局可视化
+Place...	放置
+Placement	布局
+Placement Edit	布局编辑
+Placement...	布局
+Plan	规划
+Plan Status	规划状态
+Plane	平面层
+Plane Generator	平面生成器
+Plane Generator...	平面生成器
+Plane Outline	平面层轮廓
+Plane Outline...	平面层轮廓
+Plane...	平面层
+Plot	绘图输出
+Plot Preview	绘图预览
+Plot Preview...	绘图预览
+Plot Setup	绘图设置
+Plot Setup...	绘图设置
+Plot...	绘图输出
+Polar	极坐标
+Polar Grid	极坐标网格
+Polar:	极坐标:
+Polygon	多边形
+Populate with Fingers	填充键合指
+Port Group	端口组
+Port Group...	端口组...
+Post Processing	后处理
+Post Processing...	后处理
+Power Analysis	电源分析
+Power Feasibility Editor	电源可行性编辑器
+Power Feasibility Editor...	电源可行性编辑器...
+Power Supply	电源
+Power Supply...	电源...
+PowerDC	PowerDC 直流电源分析
+PowerDC...	PowerDC 直流电源分析
+PowerSI	PowerSI 电源与信号完整性分析
+PowerSI...	PowerSI 电源与信号完整性分析
+Preferences	首选项
+Preferences...	首选项...
+Previous	上一个
+Print	打印
+Print Preview	打印预览
+Print Setup	打印设置
+Print Setup...	打印设置
+Print...	打印
+Probe	探针
+Probe Keepout	探针禁止区
+Probe...	探针
+Progress of Active Planning	当前规划进度
+Properties	属性
+Properties...	属性
+Property	属性
+Property Definitions	属性定义
+Property Definitions...	属性定义
+Property edit	编辑属性
+Property...	属性
+Push	推挤
+Push to Grid	对齐到栅格
+Push to Grid...	对齐到栅格
+QR Code	二维码
+QR Code...	二维码
+Query Find	查询查找
+Quick Reports	快速报告
+Quick Symbol Edit	快速编辑符号
+Quick Symbol Edit...	快速编辑符号
+Quick Utilities	快捷工具
+Quickplace	快速放置
+Quickplace...	快速布局
+Raise Priority	提高优先级
+Raise Shape Priority	提高铜皮优先级
+Rat Layer Control	飞线图层控制
+Rat Ts	飞线 T 点
+Ratsnest	飞线
+Read from File	从文件读取
+Recent Designs	最近设计
+Recent File List	最近文件
+Recent Settings	最近设置
+Recent Settings...	最近设置
+Rectangle	矩形
+Rectangular	矩形
+Redefine	重新定义
+Redistribute Fingers	重新分布键合指
+Redo	重做
+RefDes	元件位号
+Refresh	刷新
+Refresh co-design die	刷新协同设计裸片
+Refresh definition	刷新定义
+Refresh symbol	刷新封装
+Refresh symbol instance	刷新封装实例
+Refresh symbol...	刷新封装...
+Refresh...	刷新
+Reject	拒绝
+Reject Change	拒绝更改
+Relative Copy	相对复制
+Relative Move	相对移动
+Remove Merge Finger Shape	移除合并键合指图形
+Remove Tuning	移除调长结构
+Remove/Extend segment(s)	移除或延长线段
+Rename	重命名
+Rename component	重命名元件
+Rename symbol	重命名封装
+Rename...	重命名
+Renumber Pins	引脚重新编号
+Renumber pins	引脚重新编号
+Renumber Pins...	引脚重新编号
+Replace	替换
+Replace modules	替换模块
+Replace padstack	替换焊盘栈
+Replace SQ Temporary	替换 SQ 临时对象
+Replace Via with Structure	用结构替换过孔
+Replace...	替换
+Report	报告
+Report Tabs	凸片报告
+Report...	报告...
+Reports	报告
+Reports...	报告
+Resequence	重新排序
+Resequence...	重新排序
+Reset	重置
+Reset to Defaults	恢复默认设置
+Reset UI To Cadence Default	恢复默认界面布局
+Reset UI to Cadence Default	恢复默认界面布局
+Reset UI to Cadence Default...	恢复默认界面布局
+Reset UI to Default	恢复默认界面
+Reset UI to Default...	恢复默认界面
+Resize Display	调整视图大小
+Resize/Respace	调整线宽与间距
+Resize/Respace Diff Pairs	调整差分对线宽与间距
+Resize/Respace DP	调整差分对线宽和间距
+Restore	还原
+Restore ALL	全部恢复
+Restore All	全部恢复
+Restore all waived DRCs	恢复全部已豁免的 DRC
+Restore Default Flow	恢复默认布线流向
+Restore Default Net Group Bundling	恢复网络组默认成束方式
+Restore DRC	恢复 DRC
+Return Path	回流路径
+Return Path Vias (Prototype)	回流过孔（试验）
+Return Path...	回流路径...
+Revert	还原
+RF Add component	射频添加元件
+RF Add connect	射频添加走线
+RF Add group	射频添加组
+RF Assemble clearance	射频合并间距
+RF Autoplace	射频自动放置
+RF Break	射频打断
+RF Chamfer	射频倒角
+RF Change	射频更改
+RF Cline to tline conversion	射频走线转传输线
+RF Component to shape	射频元件转图形
+RF Component to shape...	射频元件转图形...
+RF Delete	射频删除
+RF Delete clearance	射频删除间距
+RF Disassemble clearance	射频拆分间距
+RF Disband group	射频解散组
+RF Display group	射频显示组
+RF Display information	射频显示信息
+RF Edit	射频编辑
+RF Exclude group	射频排除组
+RF Flip	射频翻转
+RF Grouped copy	射频分组复制
+RF IFF Export	射频导出 IFF
+RF IFF Import	射频导入 IFF
+RF Initialize clearance	射频初始化间距
+RF Modify connectivity	射频修改连接关系
+RF Push	射频推挤
+RF Quickplace	射频快速放置
+RF Scaled copy	射频按比例复制
+RF Setup	射频设置
+RF Shape to component	射频图形转元件
+RF Snap	射频捕捉
+RF Tapered pin connect	射频渐变宽度引脚连接
+RF-PCB	射频电路板
+Right / Bottom	右侧或底部
+Ripup Etch	拆除走线
+Room	布局分区
+Room Assignment	布局区域分配
+Room Assignment...	布局区域分配...
+Room Outline	布局分区轮廓
+Room Outline...	布局分区轮廓
+Room...	布局分区
+Rotate	旋转
+Route	布线
+Route Automatic	自动布线
+Route Automatic...	自动布线
+Route Connect	交互布线
+Route Custom	自定义布线
+Route Custom...	自定义布线
+Route Editor	布线编辑器
+Route Editor...	布线编辑器
+Route from Target	从目标布线
+Route Keepin	布线允许区
+Route Keepout	布线禁止区
+Route Mode	布线模式
+Route Net(s) By Pick	对选定网络布线
+Route offset	布线偏移
+Route Spacing	布线间距
+Route Spacing...	布线间距...
+Route...	布线
+Router	布线器
+Router Checks	布线器检查
+Router Checks...	布线器检查
+Router Plan	布线规划
+Router...	布线器
+Same Net Spacing	同网络间距
+Same Net Spacing...	同网络间距
+Save	保存
+Save As	另存为
+Save As...	另存为
+Save Settings	保存设置
+Save Settings...	保存设置
+Scalable Vector Graphics	可缩放矢量图
+Scalable Vector Graphics...	可缩放矢量图
+Scaled Copy	按比例复制
+Scribble mode	手绘模式
+Script	脚本
+Script...	脚本
+Search	搜索
+Search...	搜索
+Segment	线段
+Segment Midpoint	线段中点
+Segment Vertex	线段端点
+Segments Over Voids	高亮跨越铜皮挖空区的走线段
+Select All	全选
+Select by Lasso	套索选择
+Select by Polygon	多边形选择
+Select Connected Etch Objects	选择相连的布线对象
+Select on Path	沿路径选择
+Select Shape	选择铜皮
+Select Shape or Isolation/Cavity	选择铜皮或隔离区、开腔
+Select Shape or Void	选择铜皮或挖空
+Select Shape or Void/Cavity	选择铜皮、挖空区或腔体
+Selected	已选
+Selection Set	选择集
+Selection set	选择集
+Sequence	顺序
+Session Name	会话名称
+Session Name...	会话名称...
+Set / Unset Default Action	设置或取消默认操作
+Set as active subsystem	设为当前子系统
+Set Rotate Angle	设置旋转角
+Settings	设置
+Settings...	设置
+Setup	设置
+Setup RAVEL Rules in CM	在约束管理器中设置 RAVEL 规则
+Setup RAVEL Rules in CM...	在约束管理器中设置 RAVEL 规则
+Setup...	设置
+Shape	铜皮
+Shape Center	铜皮中心
+Shape Corner Chamfer	铜皮拐角倒角
+Shape Degassing	铜皮排气孔
+Shape Degassing...	铜皮排气孔
+Shape Edge Midpoint	铜皮边缘中点
+Shape Edge Vertex	铜皮边缘端点
+Shape Edit	铜皮编辑
+Shape Keepout	铜皮禁止区
+Shape Operations	铜皮布尔运算
+Shape parameter override properties	铜皮参数覆盖属性
+Shape parameter override properties:	铜皮参数覆盖属性:
+Shape Scale	缩放铜皮
+Shape to Component	铜皮转元件
+Shape Utilities	铜皮实用工具
+Shape Utilities...	铜皮实用工具
+Shape Void	铜皮挖空
+Shape Void...	铜皮挖空
+Shape...	铜皮
+Shapes	铜皮
+Shield Generator	屏蔽生成器
+Shield Generator...	屏蔽生成器
+Shield Router	屏蔽布线工具
+Shield Router...	屏蔽布线工具
+Show	显示已豁免的 DRC
+Show All	显示全部
+Show All Bundles	显示所有线束
+Show All Router Plan	显示全部布线规划
+Show Bundle	显示线束
+Show Bundle Router Plan	显示线束布线规划
+Show Bundles	显示线束
+Show Element	查看元素
+Show form	显示窗口
+Show Interface Form	显示接口窗口
+Show Main Form	显示主窗口
+Show Rats	显示飞线
+Show Rats All	显示全部飞线
+Show Report	显示报告
+Show Report...	显示报告...
+Show Router Plan	显示布线规划
+Show Unplanned Rats	显示未规划飞线
+Show Waveform	显示波形
+Show Waveform...	显示波形...
+SI Design Audit	信号完整性设计审核
+SI Design Audit...	信号完整性设计审核
+SI Design Setup	信号完整性设计设置
+SI Design Setup...	信号完整性设计设置
+Signal Integrity	信号完整性
+Signal Screening	信号筛选
+Signal Screening...	信号筛选...
+Silkscreen	丝印
+Silkscreen DRC	丝印规则检查
+Silkscreen DRC...	丝印规则检查
+Silkscreen...	丝印
+Single Segment Connect	单线段连接
+Single trace mode	单线模式
+Skip	跳过
+Slide	滑移
+Slide Etch	滑移走线
+Slide Flow	滑移布线流向
+Slide segment	滑移线段
+SMT Library Translator	SMT 封装库转换
+SMT Library Translator...	SMT 封装库转换
+Snake mode	蛇形模式
+Snake options	蛇形选项
+Snap	吸附
+Snap Offset	捕捉偏移
+Snap pick to	捕捉到
+Snap Rat T	捕捉飞线 T 点
+Soft Net Assignment	软网络分配
+Software Updates	软件更新
+Space Evenly	等间距分布
+Spacing	间距
+Spacing Net Overrides	网络级间距约束覆盖
+Spacing Net Overrides...	网络级间距约束覆盖
+Spacing...	间距
+Spatial	空间模式
+SPDLink Preferences	SPDLink 首选项
+SPDLink Preferences...	SPDLink 首选项
+SPEED2000	SPEED2000 时域仿真
+SPEED2000...	SPEED2000 时域仿真
+Spin	旋转
+Split Bundle	拆分线束
+Split Bundle View	拆分线束视图
+Split Plane	分割平面
+Split Plane Parameters	分割平面参数
+Split Plane Parameters...	分割平面参数
+Split View	拆分视图
+Spread Between Voids	在挖空区之间调整走线间距
+Stagger	交错
+Start Symphony Server	启动 Symphony 服务器
+Start Symphony Server...	启动 Symphony 服务器
+Status	状态
+Status...	状态
+STEP	STEP 三维模型
+STEP Mapping	STEP 模型映射
+STEP Mapping...	STEP 模型映射
+Step Package Mapping	STEP 封装映射
+Step Package Mapping...	STEP 封装映射
+STEP...	STEP 三维模型
+Stimulus	激励
+Stimulus...	激励...
+Stream (GDSII)	GDSII 版图数据
+Stream (GDSII)...	GDSII 版图数据
+Stream Out(GDSII)	导出 GDSII 版图
+Stretch Etch	拉伸走线
+Strip Design	精简设计
+Strip design	精简设计
+Strip Design...	精简设计
+Strip design...	精简设计
+Stroke Editor	鼠标手势编辑器
+Stroke Editor...	鼠标手势编辑器
+Structures	结构
+Sub-Drawing	局部图形
+Sub-Drawing...	局部图形
+Subclasses	子层
+Subclasses...	子层
+Super Filter	对象过滤器
+Super filter	对象过滤器
+Swap	交换
+Swap components	交换元件
+Swap Layers	交换图层
+Swap modules	交换模块
+Swap Pin Assignment	交换引脚分配
+Swap pins	交换引脚
+Swap Portgroups	交换端口组
+Swap Views	交换视图
+Switch Single Trace to other Lane	将单线移至另一通道
+Symbol Center	封装中心
+Symbol Origin	封装原点
+Symbol Rotation Pad Entry	按封装旋转角入焊盘
+Symbol Spreadsheet	封装符号表
+Symbol Spreadsheet...	封装符号表
+Symbols	封装符号
+Symphony Connect	连接 Symphony
+Symphony Connect...	连接 Symphony
+Synchronize	同步
+Synchronize...	同步
+System Info	系统信息
+System Info...	系统信息...
+SystemSI-PBA	SystemSI 并行总线分析
+SystemSI-PBA...	SystemSI 并行总线分析
+SystemSI-SLA	SystemSI 串行链路分析
+SystemSI-SLA...	SystemSI 串行链路分析
+T2B	T2B 模型转换
+T2B...	T2B 模型转换
+Tabbed Routing	带凸片布线
+Tack Point Move	移动固定点
+Tangent Segment	相切线段
+Tapered Pin Connect	渐变宽度引脚连接
+Teardrop / Tapered Trace	泪滴和渐变走线
+Techfile	工艺文件
+Techfile...	工艺文件
+Technology Dependent Footprints	工艺相关封装
+Technology Dependent Footprints...	工艺相关封装
+Technology File Compare	比较工艺文件
+Technology File Compare...	比较工艺文件
+Temp Group	临时组
+Terminator Assignment	分配端接器件
+Terminator Assignment...	分配端接器件
+Test Point NC Drill	测试点数控钻孔
+Test Points	测试点
+Testprep	测试准备
+Text	文字
+Text edit	编辑文字
+Thieving	工艺补铜
+Thieving...	工艺补铜
+Timing Vision	时序可视化
+to Spatial	转为空间模式
+to Topological	转为拓扑模式
+Toggle	切换
+Toggle driver visibility	切换驱动器可见性
+Toggle RDL visibility	切换重布线层可见性
+Toggle select	切换选择
+Tolerance	容差
+Tools	工具
+Top	顶部
+Top Grids	顶面网格
+Topological	拓扑模式
+Topology Extract	提取拓扑
+Topology Extract...	提取拓扑
+Training	培训
+Translators	格式转换器
+Transmission Line Calculator	传输线计算器
+Trim corner	修剪拐角
+Trim corners	修剪拐角
+Trim Segments	修剪线段
+UI Settings	界面设置
+UI Settings...	界面设置
+Unbundled Rats	未成束飞线
+Undo	撤销
+Unfix	解除固定
+Unfix All	全部解除固定
+Unfix Teardrop	解除泪滴锁定
+Unknown Elem(s)	未知对象
+Unlock	解锁
+Unlock (force)	强制解锁
+Unlock to Edit	解锁以编辑
+Unmark	清除标记
+Unmark Fanout	取消扇出标记
+UnMiter By Pick	取消选定对象切角
+Unplace	取消放置
+Unplace component	取消放置元件
+Unplanned	未规划
+Unplanned Bundles	未规划线束
+Unplanned Rats	未规划飞线
+Unselect All	全部取消选择
+Unselected	未选中
+Unsupported Prototypes	未正式支持的原型功能
+Unused Pads Suppression	抑制未使用的焊盘
+Unused Pads Suppression...	抑制未使用的焊盘
+Up Hierarchy	向上一层
+Update	更新
+Update DRC	更新设计规则检查
+Update Layout	更新 PCB 布局
+Update Layout...	更新 PCB 布局
+Update Other Instances	更新其他实例
+Update Schematic	更新原理图
+Update Schematic...	更新原理图
+Update Symbols	更新封装
+Update Symbols...	更新封装
+Update...	更新
+Use Legacy Menu (Requires Restart)	使用旧版菜单（需重启）
+User Preferences	用户首选项
+User Preferences...	用户首选项
+Utilities	实用工具
+Value	数值
+VAR Edit	编辑设计变体
+VAR Edit...	编辑设计变体
+Variant Assembly	变体装配
+Variant Assembly...	变体装配
+Variant BOM	变体物料清单
+Variant BOM...	变体物料清单
+Variant Document Manager	变体文档管理器
+Variants	装配变体
+Variants 3D	装配变体三维视图
+Variants 3D...	装配变体三维视图
+Version Control	版本控制
+Version Control...	版本控制
+Vertex	顶点
+Vertex Convert	转换顶点
+Vertex Insert	插入顶点
+Vertex Move	移动顶点
+Vertical	垂直
+Via	过孔
+Via Array	过孔阵列
+Via Arrays	过孔阵列
+Via Center	过孔中心
+Via Edge Midpoint	过孔边缘中点
+Via Edge Vertex	过孔边缘端点
+Via Keepout	过孔禁止区
+Via Pattern	过孔阵列
+Via Structure	过孔结构
+Via Structure Return Net	过孔结构回流网络
+Via Structure Rotation	过孔结构旋转
+Via-Via Line Fattening	加宽过孔之间的走线
+Via-Via Line Fattening...	加宽过孔之间的走线
+Vias	过孔
+Videos	视频
+View	视图
+View die internals	查看裸片内部
+View Topology	查看拓扑
+View Topology...	查看拓扑...
+Viewlog	查看日志
+Viewlog...	查看日志
+Violation Report	违规报告
+Violation Report...	违规报告
+Virtual Noise	虚拟噪声
+Virtual Probe	虚拟探针
+Virtual VRM	虚拟稳压模块
+Visibility	可见性
+Vision Manager	Vision 管理器
+Void All	全部挖空
+Waive	豁免违规项
+Waive DRC	豁免 DRC
+Waive DRCs	豁免设计规则违规项
+Waived by line fattening	因线宽加宽而豁免
+Web Collaboration	在线协作
+Web Resources	网络资源
+What's New	新增功能
+Window	窗口
+Window DRC	区域设计规则检查
+Windows	窗口
+Wire Bond	引线键合
+Wire Bond Edit	编辑键合引线
+Wire Bond Report	键合引线报告
+Wire Bond Report...	键合引线报告
+Wire Keepout	导线禁止区
+Wire Profile Definitions	键合线轮廓定义
+Wire Profile Definitions...	键合线轮廓定义...
+Wirebond Global Settings	引线键合全局设置
+Wirebond Global Settings...	引线键合全局设置...
+Workflow Manager	工作流管理器
+Workflow Manager...	工作流管理器
+Working Layers	工作层
+Working Layers...	工作层...
+World	全局视图
+World View	全局视图
+Write device file	导出器件文件
+Write die abstract	导出裸片抽象视图
+Write library symbol	导出库封装
+Write symbol spreadsheet	导出封装表格
+XOR	对称差集
+Xtalk Table	串扰表
+Xtalk Table...	串扰表
+Z-Copy	跨层复制
+Z-Copy Shape	跨层复制铜皮
+Z-DRC	Z 向设计规则检查
+Z-DRC...	Z 向设计规则检查
+Zones	分区
+Zoom	缩放
+Zoom By Points	按框缩放
+Zoom Center	居中缩放
+Zoom Fit	缩放至全图
+Zoom In	放大
+Zoom Out	缩小
+Zoom Previous	上一视图
+Zoom to Selection	缩放至所选对象
+Zoom to Selections	缩放至所选对象
+Zoom World	显示全图

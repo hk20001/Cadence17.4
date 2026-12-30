@@ -1,0 +1,4 @@
+; CadenceZH 17.4 - menu rebuild only
+when(axlVersion('version) == 17.4 && isFile("C:/CadenceZH/resources/174/zh/menu.il")
+  errset(load("C:/CadenceZH/resources/174/zh/menu.il") t)
+)

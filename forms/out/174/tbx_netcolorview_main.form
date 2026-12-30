@@ -1,0 +1,115 @@
+# PTB  5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 38 65
+HEADER "网络颜色视图"
+POPUP <color_view_popup> "1" "1","2" "2".
+POPUP <global_rats_popup> "1" "1","2" "2".
+POPUP <global_blank_popup> "1" "1","2" "2".
+POPUP <global_highlight_popup> "1" "1","2" "2".
+POPUP <global_dehighlight_popup> "1" "1","2" "2".
+POPUP <misc_action_popup>  "显示内容" "show_contents","文件管理器" "file_manager".
+TILE
+
+GROUP "常规"
+GLOC 1 1
+GSIZE 37 9
+ENDGROUP
+TEXT "视图名"
+TLOC 3 3
+ENDTEXT
+FIELD color_view
+FLOC 15 3
+STRFILLIN 20 30
+POP "color_view_popup"
+ENDFIELD
+FIELD save_view
+FLOC 3 6
+MENUBUTTON "保存" 10 2
+ENDFIELD
+FIELD restore_view
+FLOC 15 6
+MENUBUTTON "还原" 10 2
+ENDFIELD
+FIELD misc_action
+FLOC 27 6
+MENUBUTTON "其他" 10 2
+POP "misc_action_popup"
+ENDFIELD
+
+
+GROUP "保存选项"
+GLOC 1 10
+GSIZE 18 9
+ENDGROUP
+FIELD include_rats
+FLOC 3 12
+CHECKLIST "可见飞线" 
+ENDFIELD
+FIELD include_colors
+FLOC 3 15
+CHECKLIST "着色网络" 
+ENDFIELD
+
+GROUP "恢复选项"
+GLOC 20 10
+GSIZE 18 9
+ENDGROUP
+FIELD mode_complete
+FLOC 22 12
+CHECKLIST "完整" "rm" 
+ENDFIELD
+FIELD mode_incremental
+FLOC 22 14
+CHECKLIST "增量" "rm" 
+ENDFIELD
+FIELD mode_toggle
+FLOC 22 16
+CHECKLIST "切换" "rm" 
+ENDFIELD
+
+GROUP "全局可见性"
+GLOC 1 19
+GSIZE 37 9
+ENDGROUP
+FIELD global_rats
+FLOC 4 22
+MENUBUTTON "显示飞线" 12 2
+POP "global_rats_popup"
+ENDFIELD
+FIELD global_blank
+FLOC 4 25
+MENUBUTTON "隐藏飞线" 12 2
+POP "global_blank_popup"
+ENDFIELD
+FIELD global_highlight
+FLOC 19 22
+MENUBUTTON "高亮" 12 2
+POP "global_highlight_popup"
+ENDFIELD
+FIELD highlight_color
+FLOC 33 22
+COLOR 2 2 
+ENDFIELD
+FIELD global_dehighlight
+FLOC 19 25
+MENUBUTTON "取消高亮" 12 2
+POP "global_dehighlight_popup"
+ENDFIELD
+
+FIELD done
+FLOC 2 29
+MENUBUTTON "确定" 9 2
+ENDFIELD
+FIELD clear_all
+FLOC 14 29
+MENUBUTTON "清除全部" 12 2
+ENDFIELD
+FIELD ptb_help
+FLOC 29 29
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,1002 @@
+# This is a dual-application form. It runs from both the allegro UI (Qt-based) and from the 
+# standalone spif.exe (MFC-based) as such. The VSE_AUTOROUTE_STANDALONE variable defines which 
+# mode is active when the form comes up. The two rendering engines have differences, necessitating
+# that the form itself have differences as well. 
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+
+HEADER "自动布线器"
+
+POPUP <PASS_INSERT>"插入""insert","删除""delete".
+POPUP <LAYER_DIRECTION>"水平""horizontal","垂直""vertical","正交""orthogonal","对角正片""positive_diagonal","对角负片""negative_diagonal","对角""diagonal".
+POPUP <SELECT_OBJECT_TYPES>"元件""Comp","网络""Net".
+POPUP <SELECT_FILTER_TYPES>"名称""name","# Pins >=""min_pin_count".
+#ifdef APD || SIP
+POPUP <PASS_TYPE>"扇出""fanout","种子过孔""seedvia","总线""bus","布线""route","清理""clean","Critic""critic","筛选""filter".
+#else
+POPUP <PASS_TYPE>"扇出""fanout","种子过孔""seedvia","总线""bus","布线""route","清理""clean","测试点""testpoint","Critic""critic","筛选""filter".
+#endif
+
+ACTIVEFIELD "execute"
+
+##################################
+##################################
+##################################
+
+#ifdef VSE_AUTOROUTE_STANDALONE
+
+PORT 71 40
+TILE
+
+TABSET "tabSelector"
+FLOC 1 1
+TSSIZE 58 42
+
+TAB "布线器设置"
+
+GROUP "策略"
+GLOC 1 0
+GSIZE 56 6
+ENDGROUP
+
+FIELD setup_stategyRoute
+FLOC 2 2
+CHECKLIST "Specify routing passes" "setup_stategy"
+ENDFIELD
+FIELD setup_stategySmart
+FLOC 28 2
+CHECKLIST "Use smart router" "setup_stategy"
+ENDFIELD
+FIELD setup_stategyDofile
+FLOC 2 4
+CHECKLIST "Do file:" "setup_stategy"
+ENDFIELD
+FIELD setup_stategyDofileName
+FLOC 12 4
+STRFILLIN 39 1023
+ENDFIELD
+FIELD setup_stategyDofileBrowse
+FLOC 53 4
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 6
+GSIZE 56 8
+ENDGROUP
+
+FIELD setup_routeDiagonal
+FLOC 20 10
+CHECKLIST "启用对角布线"
+ENDFIELD
+
+FIELD setup_limitVias
+FLOC 2 8
+CHECKLIST "Limit via creation"
+ENDFIELD
+
+FIELD setup_limitWrapArounds
+FLOC 2 10
+CHECKLIST "Limit wraparounds"
+ENDFIELD
+
+FIELD setup_turboStagger
+FLOC 20 8
+CHECKLIST "Turbo Stagger"
+ENDFIELD
+
+#ifdef APD || SIP
+FIELD setup_customSmoothEnable
+FLOC 36 8
+CHECKLIST "Post-route smooth"
+ENDFIELD
+
+FIELD setup_customSmoothParams
+FLOC 53 8
+MENUBUTTON "..." 3 2
+ENDFIELD
+#endif
+
+FIELD setup_protectWires
+FLOC 2 12
+CHECKLIST "Protect existing routes"
+ENDFIELD
+
+GROUP "线网格"
+GLOC 1 14
+GSIZE 56 6
+ENDGROUP
+
+TEXT "X网格:"
+TLOC 2 16
+ENDTEXT
+
+FIELD setup_wireGridX
+FLOC 11 16
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y网格:"
+TLOC 26 16
+ENDTEXT
+
+FIELD setup_wireGridY
+FLOC 35 16
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 2 18
+ENDTEXT
+
+FIELD setup_wireGridOffsetX
+FLOC 11 18
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 26 18
+ENDTEXT
+
+FIELD setup_wireGridOffsetY
+FLOC 35 18
+REALFILLIN 8 8
+ENDFIELD
+
+GROUP "过孔网格"
+GLOC 1 20
+GSIZE 56 6
+ENDGROUP
+
+TEXT "X网格:"
+TLOC 2 22
+ENDTEXT
+
+FIELD setup_viaGridX
+FLOC 11 22
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y网格:"
+TLOC 26 22
+ENDTEXT
+
+FIELD setup_viaGridY
+FLOC 35 22
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 2 24
+ENDTEXT
+
+FIELD setup_viaGridOffsetX
+FLOC 11 24
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 26 24
+ENDTEXT
+
+FIELD setup_viaGridOffsetY
+FLOC 35 24
+REALFILLIN 8 8
+ENDFIELD
+
+GRID "setup_routingLayers"
+FSIZE 56 14
+FLOC 1 27
+OPTIONS HLINES VLINES
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+ENDGHEAD
+ 
+ENDGRID
+
+
+
+ENDTAB
+
+
+TAB "Routing Passes"
+
+GROUP "Preroute and route"
+GLOC 1 1
+GSIZE 56 18
+ENDGROUP
+
+GRID "route_passList"
+FLOC 2 3
+FSIZE 43 16
+OPTIONS HLINES VLINES
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+ENDGHEAD
+ 
+GHEAD SIDE
+OPTIONS 3D NUMBER
+HEADSIZE 3
+POP "PASS_INSERT"
+ENDGHEAD
+
+ENDGRID
+
+FIELD route_params
+FLOC 47 8
+MENUBUTTON "参数..." 9 3
+ENDFIELD
+
+FIELD route_clear
+FLOC 47 11
+MENUBUTTON "清除" 9 3
+ENDFIELD
+
+GROUP "Post Route"
+GLOC 1 19
+GSIZE 56 14
+ENDGROUP
+
+FIELD route_postCriticEnable
+FLOC 2 21
+CHECKLIST "Critic"
+ENDFIELD
+
+FIELD route_postFilterEnable
+FLOC 2 23
+CHECKLIST "Filter routing passes:"
+ENDFIELD
+
+FIELD route_postFilterPasses
+FLOC 28 23
+INTFILLIN  3 3
+MIN -1
+ENDFIELD
+
+FIELD route_postCenterEnable
+FLOC 2 25
+CHECKLIST "中心导线"
+ENDFIELD
+
+FIELD route_postSpreadEnable
+FLOC 2 27
+CHECKLIST "Spread wires"
+ENDFIELD
+
+FIELD route_postSpreadParams
+FLOC 19 27
+MENUBUTTON "参数..." 8 2
+ENDFIELD
+
+FIELD route_postMiterEnable
+FLOC 2 29
+CHECKLIST "切角拐角"
+ENDFIELD
+
+FIELD route_postMiterParams
+FLOC 19 29
+MENUBUTTON "参数..." 8 2
+ENDFIELD
+
+FIELD route_postDeleteConflictsEnable
+FLOC 2 31
+CHECKLIST "Delete conflicts"
+ENDFIELD
+
+
+ENDTAB
+
+
+TAB "Smart Router"
+
+GROUP "网格"
+GLOC 1 1
+GSIZE 56 6
+ENDGROUP
+
+FIELD smart_minViaGridEnable
+FLOC 2 3
+CHECKLIST "最小过孔网格:"
+ENDFIELD
+FIELD smart_minViaGrid
+FLOC 24 3
+REALFILLIN  8 8
+ENDFIELD
+
+
+FIELD smart_minWireGridEnable
+FLOC 2 5
+CHECKLIST "最小线网格:"
+ENDFIELD
+FIELD smart_minWireGrid
+FLOC 24 5
+REALFILLIN  8 8
+ENDFIELD
+
+GROUP "扇出"
+GLOC 1 7
+GSIZE 56 8
+ENDGROUP
+
+FIELD smart_fanout
+FLOC 2 9
+CHECKLIST "Fanout if appropriate"
+ENDFIELD
+
+FIELD smart_fanoutViaSharing
+FLOC 4 11
+CHECKLIST "过孔共享"
+ENDFIELD
+
+FIELD smart_fanoutPinSharing
+FLOC 4 13
+CHECKLIST "引脚共享"
+ENDFIELD
+
+#ifdef APD || SIP
+FIELD smart_miterEnable
+FLOC 1 16
+CHECKLIST "Miter after route"
+ENDFIELD
+#else
+GROUP "生成测试点"
+GLOC 1 15
+GSIZE 56 7
+ENDGROUP
+
+FIELD smart_testpointOff
+FLOC 2 17
+CHECKLIST "关闭" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointFront
+FLOC 12 17
+CHECKLIST "顶部" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointBack
+FLOC 22 17
+CHECKLIST "底部" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointBoth
+FLOC 32 17
+CHECKLIST "两者" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointGridEnable
+FLOC 4 19
+CHECKLIST "使用网格:"
+ENDFIELD
+FIELD smart_testpointGrid
+FLOC 17 19
+REALFILLIN  8 8
+ENDFIELD
+
+FIELD smart_miterEnable
+FLOC 1 23
+CHECKLIST "Miter after route"
+ENDFIELD
+#endif
+
+ENDTAB
+
+#ifdef VSE_AUTOROUTE
+TAB "选择"
+
+TEXT "Objects to route:"
+TLOC 1 1
+ENDTEXT
+
+FIELD select_modeAll
+FLOC 2 3
+CHECKLIST "整个设计" "select_mode"
+ENDFIELD
+
+FIELD select_modeSelected
+FLOC 19 3
+CHECKLIST "全部选中" "select_mode"
+ENDFIELD
+
+FIELD select_modeNonselected
+FLOC 36 3
+CHECKLIST "All but selected" "select_mode"
+ENDFIELD
+
+GROUP "可选对象"
+GLOC 1 5
+GSIZE 27 26
+ENDGROUP
+
+TEXT "对象类型:"
+TLOC 2 7
+ENDTEXT
+FIELD select_objectType
+FLOC  14 7
+ENUMSET 11
+POP "SELECT_OBJECT_TYPES"
+ENDFIELD
+
+TEXT "筛选:"
+TLOC 3 9
+ENDTEXT
+FIELD select_filter
+FLOC 14 9
+STRFILLIN 12 32
+ENDFIELD
+
+FIELD select_srcList
+FLOC 3 11
+LIST "" 24 9
+OPTIONS SORT
+ENDFIELD
+
+FIELD select_all
+FLOC 3 28
+MENUBUTTON "Select all in list" 24 3
+ENDFIELD
+ 
+GROUP "已选对象"
+GLOC 29 5
+GSIZE 28 26
+ENDGROUP
+
+FIELD select_objList
+FLOC 30 7
+LIST "" 26 10
+OPTIONS SORT
+ENDFIELD
+
+{
+GRID "select_objList"
+FSIZE 29 21
+FLOC 30 7
+ENDGRID
+}
+
+FIELD select_deselectAll
+FLOC 30 28
+MENUBUTTON "全不选" 26 3
+ENDFIELD
+
+ENDTAB
+#endif
+
+ENDTABSET
+
+FIELD close
+FLOC 60 3
+MENUBUTTON "关闭" 11 3
+ENDFIELD
+
+#ifdef VSE_AUTOROUTE
+FIELD execute
+FLOC 60 6
+MENUBUTTON "布线" 11 3
+ENDFIELD
+
+FIELD undo
+FLOC 60 9
+MENUBUTTON "撤销" 11 3
+ENDFIELD
+
+FIELD results
+FLOC 60 12
+MENUBUTTON "结果" 11 3
+ENDFIELD
+#endif
+
+FIELD router_checks
+FLOC 60 18
+MENUBUTTON "运行检查" 11 3
+ENDFIELD
+
+FIELD script
+FLOC 60 21
+MENUBUTTON "脚本..." 11 3
+ENDFIELD
+
+FIELD help
+FLOC 60 24
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+##################################
+##################################
+##################################
+
+#else 
+
+PORT 75 46
+TILE
+
+TABSET "tabSelector"
+FLOC 1 1
+TSSIZE 70 42
+
+TAB "布线器设置"
+
+GROUP "策略"
+GLOC 1 0
+GSIZE 62 6
+ENDGROUP
+
+FIELD setup_stategyRoute
+FLOC 2 1
+CHECKLIST "Specify routing passes" "setup_stategy"
+ENDFIELD
+
+FIELD setup_stategySmart
+FLOC 28 1
+CHECKLIST "Use smart router" "setup_stategy"
+ENDFIELD
+
+FIELD setup_stategyDofile
+FLOC 2 3
+CHECKLIST "Do file:" "setup_stategy"
+ENDFIELD
+
+FIELD setup_stategyDofileName
+FLOC 12 3
+STRFILLIN 39 1023
+ENDFIELD
+
+FIELD setup_stategyDofileBrowse
+FLOC 53 3
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 7
+GSIZE 62 8
+ENDGROUP
+
+FIELD setup_routeDiagonal
+FLOC 30 10
+CHECKLIST "启用对角布线"
+ENDFIELD
+
+FIELD setup_limitVias
+FLOC 2 8
+CHECKLIST "Limit via creation"
+ENDFIELD
+
+FIELD setup_limitWrapArounds
+FLOC 2 10
+CHECKLIST "Limit wraparounds"
+ENDFIELD
+
+FIELD setup_turboStagger
+FLOC 30 8
+CHECKLIST "Turbo Stagger"
+ENDFIELD
+
+#ifdef APD || SIP
+FIELD setup_customSmoothEnable
+FLOC 30 12
+CHECKLIST "Post-route smooth"
+ENDFIELD
+
+FIELD setup_customSmoothParams
+FLOC 42 12
+MENUBUTTON "..." 3 2
+ENDFIELD
+#endif
+
+FIELD setup_protectWires
+FLOC 2 12
+CHECKLIST "Protect existing routes"
+ENDFIELD
+
+GROUP "线网格"
+GLOC 1 16
+GSIZE 62 7
+ENDGROUP
+
+TEXT "X网格:"
+TLOC 2 17
+ENDTEXT
+
+FIELD setup_wireGridX
+FLOC 11 17
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y网格:"
+TLOC 26 17
+ENDTEXT
+
+FIELD setup_wireGridY
+FLOC 35 17
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 2 19
+ENDTEXT
+
+FIELD setup_wireGridOffsetX
+FLOC 11 19
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 26 19
+ENDTEXT
+
+FIELD setup_wireGridOffsetY
+FLOC 35 19
+REALFILLIN 8 8
+ENDFIELD
+
+GROUP "过孔网格"
+GLOC 1 24
+GSIZE 62 7
+ENDGROUP
+
+TEXT "X网格:"
+TLOC 2 25
+ENDTEXT
+
+FIELD setup_viaGridX
+FLOC 11 25
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y网格:"
+TLOC 26 25
+ENDTEXT
+
+FIELD setup_viaGridY
+FLOC 35 25
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 2 27
+ENDTEXT
+
+FIELD setup_viaGridOffsetX
+FLOC 11 27
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 26 27
+ENDTEXT
+
+FIELD setup_viaGridOffsetY
+FLOC 35 27
+REALFILLIN 8 8
+ENDFIELD
+
+GRID "setup_routingLayers"
+FLOC 1 32
+FSIZE 0 0
+OPTIONS HLINES VLINES 
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+ENDGHEAD
+ENDGRID
+
+ENDTAB
+
+
+TAB "Routing Passes"
+
+GROUP "Preroute and route"
+GLOC 1 1
+GSIZE 62 18
+ENDGROUP
+
+GRID "route_passList"
+FLOC 2 3
+FSIZE 43 16
+OPTIONS HLINES VLINES 
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+ENDGHEAD
+ 
+GHEAD SIDE
+OPTIONS 3D NUMBER
+HEADSIZE 3
+POP "PASS_INSERT"
+ENDGHEAD
+
+ENDGRID
+
+FIELD route_params
+FLOC 47 8
+MENUBUTTON "参数..." 9 2
+ENDFIELD
+
+FIELD route_clear
+FLOC 47 11
+MENUBUTTON "清除" 9 2
+ENDFIELD
+
+GROUP "Post Route"
+GLOC 1 19
+GSIZE 62 16
+ENDGROUP
+
+FIELD route_postCriticEnable
+FLOC 2 21
+CHECKLIST "Critic"
+ENDFIELD
+
+FIELD route_postFilterEnable
+FLOC 2 23
+CHECKLIST "Filter routing passes:"
+ENDFIELD
+
+FIELD route_postFilterPasses
+FLOC 28 23
+INTFILLIN  3 3
+MIN -1
+ENDFIELD
+
+FIELD route_postCenterEnable
+FLOC 2 25
+CHECKLIST "中心导线"
+ENDFIELD
+
+FIELD route_postSpreadEnable
+FLOC 2 27
+CHECKLIST "Spread wires"
+ENDFIELD
+
+FIELD route_postSpreadParams
+FLOC 19 27
+MENUBUTTON "参数..." 8 2
+ENDFIELD
+
+FIELD route_postMiterEnable
+FLOC 2 29
+CHECKLIST "切角拐角"
+ENDFIELD
+
+FIELD route_postMiterParams
+FLOC 19 29
+MENUBUTTON "参数..." 8 2
+ENDFIELD
+
+FIELD route_postDeleteConflictsEnable
+FLOC 2 31
+CHECKLIST "Delete conflicts"
+ENDFIELD
+
+SPACER
+FLOC 2 33
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+
+TAB "Smart Router"
+
+GROUP "网格"
+GLOC 1 1
+GSIZE 62 7
+ENDGROUP
+
+FIELD smart_minViaGridEnable
+FLOC 2 3
+CHECKLIST "最小过孔网格:"
+ENDFIELD
+FIELD smart_minViaGrid
+FLOC 24 3
+REALFILLIN  8 8
+ENDFIELD
+
+
+FIELD smart_minWireGridEnable
+FLOC 2 5
+CHECKLIST "最小线网格:"
+ENDFIELD
+FIELD smart_minWireGrid
+FLOC 24 5
+REALFILLIN  8 8
+ENDFIELD
+
+GROUP "扇出"
+GLOC 1 9
+GSIZE 62 9
+ENDGROUP
+
+FIELD smart_fanout
+FLOC 2 11
+CHECKLIST "Fanout if appropriate"
+ENDFIELD
+
+FIELD smart_fanoutViaSharing
+FLOC 4 13
+CHECKLIST "过孔共享"
+ENDFIELD
+
+FIELD smart_fanoutPinSharing
+FLOC 4 15
+CHECKLIST "引脚共享"
+ENDFIELD
+
+#ifdef APD || SIP
+
+FIELD smart_miterEnable
+FLOC 1 20
+CHECKLIST "Miter after route"
+ENDFIELD
+
+SPACER
+FLOC 1 22
+FSIZE 1 0
+ENDSPACER
+
+#else
+
+GROUP "生成测试点"
+GLOC 1 20
+GSIZE 62 7
+ENDGROUP
+
+FIELD smart_testpointOff
+FLOC 2 22
+CHECKLIST "关闭" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointFront
+FLOC 12 22
+CHECKLIST "顶部" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointBack
+FLOC 22 22
+CHECKLIST "底部" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointBoth
+FLOC 32 22
+CHECKLIST "两者" "smart_testpointSide"
+ENDFIELD
+
+FIELD smart_testpointGridEnable
+FLOC 4 24
+CHECKLIST "使用网格:"
+ENDFIELD
+FIELD smart_testpointGrid
+FLOC 17 24
+REALFILLIN  8 8
+ENDFIELD
+
+FIELD smart_miterEnable
+FLOC 1 28
+CHECKLIST "Miter after route"
+ENDFIELD
+
+SPACER
+FLOC 1 30
+FSIZE 1 0
+ENDSPACER
+
+#endif
+
+ENDTAB
+
+#ifdef VSE_AUTOROUTE
+TAB "选择"
+
+TEXT "Objects to route:"
+TLOC 1 1
+ENDTEXT
+
+FIELD select_modeAll
+FLOC 2 3
+CHECKLIST "整个设计" "select_mode"
+ENDFIELD
+
+FIELD select_modeSelected
+FLOC 19 3
+CHECKLIST "全部选中" "select_mode"
+ENDFIELD
+
+FIELD select_modeNonselected
+FLOC 36 3
+CHECKLIST "All but selected" "select_mode"
+ENDFIELD
+
+GROUP "可选对象"
+GLOC 1 5
+GSIZE 27 36
+ENDGROUP
+
+TEXT "对象类型:"
+TLOC 2 7
+ENDTEXT
+
+FIELD select_objectType
+FLOC  14 7
+ENUMSET 13
+POP "SELECT_OBJECT_TYPES"
+ENDFIELD
+
+TEXT "筛选:"
+TLOC 3 9
+ENDTEXT
+
+FIELD select_filter
+FLOC 14 9
+STRFILLIN 13 32
+ENDFIELD
+
+FIELD select_srcList
+FLOC 3 11
+LIST "" 24 0
+OPTIONS SORT
+ENDFIELD
+
+FIELD select_all
+FLOC 3 38
+MENUBUTTON "Select all in list" 24 2
+ENDFIELD
+ 
+GROUP "已选对象"
+GLOC 29 5
+GSIZE 36 36
+ENDGROUP
+
+FIELD select_objList
+FLOC 30 7
+LIST "" 34 0
+OPTIONS SORT
+ENDFIELD
+
+FIELD select_deselectAll
+FLOC 30 38
+MENUBUTTON "全不选" 26 2
+ENDFIELD
+
+ENDTAB
+#endif
+
+ENDTABSET
+
+FIELD close
+FLOC 72 3
+MENUBUTTON "关闭" 11 2
+ENDFIELD
+
+#ifdef VSE_AUTOROUTE
+FIELD execute
+FLOC 72 6
+MENUBUTTON "布线" 11 2
+ENDFIELD
+
+FIELD undo
+FLOC 72 9
+MENUBUTTON "撤销" 11 2
+ENDFIELD
+
+FIELD results
+FLOC 72 12
+MENUBUTTON "结果" 11 2
+ENDFIELD
+#endif
+
+FIELD help
+FLOC 72 24
+MENUBUTTON "帮助" 11 2
+ENDFIELD
+
+#endif
+
+ENDTILE
+ENDFORM

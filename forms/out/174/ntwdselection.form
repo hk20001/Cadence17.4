@@ -1,0 +1,95 @@
+FILE_TYPEt=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 80 33
+HEADER "Text Wizard Step 2, File Info."
+
+POPUP <UNITPOPUP>"""".
+
+TILE
+
+TEXT "Identify the column delimeters used in this file. Delimiters are characters used to mark the boundary between two columns of data."
+TLOC 3 1
+FSIZE 77 8
+ENDTEXT
+
+GROUP "分隔符"
+GLOC 3 9
+GSIZE 75 9
+ENDGROUP
+
+FIELD delimiter_tab
+FLOC 5 11
+CHECKLIST "选项卡"
+ENDFIELD
+
+FIELD delimiter_semicolon
+FLOC 5 13
+CHECKLIST "分号"
+ENDFIELD
+
+FIELD delimiter_comma
+FLOC 5 15
+CHECKLIST "逗号"
+ENDFIELD
+
+FIELD delimiter_space
+FLOC 17 11
+CHECKLIST "间距"
+ENDFIELD
+
+FIELD delimiter_other
+FLOC 17 13
+CHECKLIST "其他:"
+ENDFIELD
+
+FIELD delimiter_char
+FLOC 24 13
+STRFILLIN 1 1
+ENDFIELD
+
+FIELD delimiter_consec
+FLOC 35 11
+CHECKLIST "Ignore consecutive delimiters"
+ENDFIELD
+
+FIELD delimiter_trailing
+FLOC 35 13
+CHECKLIST "移除尾随分隔符"
+ENDFIELD
+
+TEXT "文件名:"
+TLOC 3 18
+INFO file_name 55
+ENDGROUP
+
+GRID grid
+FLOC 3 20
+FSIZE 75 15
+ENDGRID
+
+FIELD back
+FLOC 3 35
+MENUBUTTON "<上步" 9 3
+ENDFIELD
+
+FIELD next
+FLOC 13 35
+MENUBUTTON "下步>" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 24 35
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 69 35
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+
+ENDTILE
+
+ENDFORM
+

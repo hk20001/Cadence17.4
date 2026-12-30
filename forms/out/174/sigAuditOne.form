@@ -1,0 +1,127 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 88 42
+HEADER "信号完整性设计审核"
+
+POPUP <StatusFilterChoices> "全部""All","未解决""Unresolved","已解决""Resolved","已忽略""Ignored".
+
+POPUP <TestFilterChoices> "全部""All".
+
+POPUP <SortByChoices> "状态""Status","测试类型""Test Type".
+
+POPUP <StatusPopup> "解决""Resolve","未解决""Unresolved","忽略""Ignore".
+
+ACTIVEFIELD "AuditOneOK"
+
+TILE
+
+GROUP "审核错误"
+GLOC 1 1
+GSIZE 86 37
+ENDGROUP
+
+TEXT "状态筛选:"
+TLOC 3 4
+ENDTEXT
+
+FIELD StatusFilter
+FLOC 20 4
+ENUMSET 9
+POP StatusFilterChoices
+ENDFIELD
+
+TEXT "测试筛选:"
+TLOC 30 4
+ENDTEXT
+
+FIELD TestFilter
+FLOC 46 4
+ENUMSET 11
+POP TestFilterChoices
+ENDFIELD
+
+TEXT "排序依据:"
+TLOC 61 4
+ENDTEXT
+
+FIELD SortBy
+FLOC 71 4
+ENUMSET 10
+POP SortByChoices
+ENDFIELD
+
+GRID "ErrorsGrid"
+FLOC 3 6
+FSIZE 81 26
+OPTIONS HLINES VLINES MULTISELROW
+POP StatusPopup
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+GROUP "解决错误"
+GLOC 3 32
+GSIZE 34 4
+ENDGROUP
+
+FIELD ResolveAllErrors
+FLOC 4 34
+MENUBUTTON "全部" 10 3
+ENDFIELD
+
+FIELD ResolveSelectedErrors
+FLOC 15 34
+MENUBUTTON "已选" 10 3
+ENDFIELD
+
+FIELD ManuallyResolveError
+FLOC 26 34
+MENUBUTTON "手动放置" 10 3
+ENDFIELD
+
+GROUP "忽略错误"
+GLOC 39 32
+GSIZE 24 4
+ENDGROUP
+
+FIELD IgnoreAllErrors
+FLOC 40 34
+MENUBUTTON "全部" 10 3
+ENDFIELD
+
+FIELD IgnoreSelectedErrors
+FLOC 51 34
+MENUBUTTON "已选" 10 3
+ENDFIELD
+
+FIELD ShowResolution
+FLOC 66 32
+MENUBUTTON "显示分辨率" 18 3
+ENDFIELD
+
+FIELD ReportErrors
+FLOC 66 35
+MENUBUTTON "报告" 18 3
+ENDFIELD
+
+FIELD AuditOneOK
+FLOC 2 39
+MENUBUTTON "确定" 12 3
+ENDFIELD
+
+FIELD AuditOneCancel
+FLOC 30 39
+MENUBUTTON "取消" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 58 39
+MENUBUTTON "帮助" 12 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

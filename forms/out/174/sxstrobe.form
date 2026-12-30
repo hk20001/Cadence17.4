@@ -1,0 +1,135 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 80 40
+HEADER "Set Strobe Pin Groups"
+
+POPUP <edgeTypePOPUP>"上升""Rising","下降""Falling","两者""Both".
+
+ACTIVEFIELD "done"
+
+TILE
+
+GROUP "Existing Strobe Groups"
+GLOC 1 0
+GSIZE 79 10
+ENDGROUP
+
+TEXT "Strobe Pin    Active Edge   Data Pins"
+TLOC 3 2
+TGROUP "Existing Strobe Groups"
+ENDTEXT
+
+FIELD strobeGroups
+FLOC 3 4
+FGROUP "Existing Strobe Groups"
+LIST "" 75 3
+ENDFIELD
+
+GROUP "可用引脚"
+GLOC 1 10
+GSIZE 38 24
+ENDGROUP
+
+TEXT "引脚名筛选:"
+TLOC 3 12
+TGROUP "Available Pins"
+ENDTEXT
+
+FIELD pinFilter
+FLOC 20 12
+FGROUP "Available Pins"
+STRFILLIN 15 20
+ENDFIELD
+
+TEXT " 引脚信号"
+TLOC 3 14
+TGROUP "Available Pins"
+ENDTEXT
+
+FIELD pins
+FLOC 3 16
+FGROUP "Available Pins"
+LIST "" 34 9
+ENDFIELD
+
+GROUP "Strobe Selection"
+GLOC 44 10
+GSIZE 36 24
+ENDGROUP
+
+TEXT "Strobe Pin: "
+TLOC 46 12
+TGROUP "Strobe Selection"
+ENDTEXT
+
+FIELD strobe
+FLOC 59 12
+FGROUP "Strobe Selection"
+STRFILLIN 15 20
+ENDFIELD
+
+TEXT "当前边缘: "
+TLOC 46 14
+TGROUP "Strobe Selection"
+ENDTEXT
+
+FIELD edge
+FLOC 59 14
+ENUMSET 14
+FGROUP "Strobe Selection"
+POP "edgeTypePOPUP"
+ENDFIELD
+
+TEXT "数据引脚"
+TLOC 46 16
+TGROUP "Strobe Selection"
+ENDTEXT
+
+FIELD dataPins
+FLOC 46 18
+FGROUP "Strobe Selection"
+LIST "" 20 8
+ENDFIELD
+
+FIELD add
+FLOC 68 20
+FGROUP "Strobe Selection"
+MENUBUTTON "添加" 9 3
+ENDFIELD
+
+FIELD modify
+FLOC 68 22
+FGROUP "Strobe Selection"
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD delete
+FLOC 68 24
+FGROUP "Strobe Selection"
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+FIELD done
+FLOC 5 35
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD apply
+FLOC 23 35
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 41 35
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 58 35
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+ 
+ENDTILE
+
+ENDFORM

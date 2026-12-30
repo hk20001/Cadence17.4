@@ -1,0 +1,46 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 52 6
+HEADER "线段转走线"
+
+POPUP <layerPopup>"""".
+POPUP <layerClassPopup>"""".
+
+TILE
+
+FIELD create_clines
+FLOC 1 2
+CHECKLIST "转换为走线" "mode"
+ENDFIELD
+FIELD create_lines
+FLOC 1 4
+CHECKLIST "转换为图形线" "mode"
+ENDFIELD
+
+FIELD delete_original
+FLOC 1 7
+CHECKLIST "删除原始对象"
+ENDFIELD
+
+TEXT "目标层:"
+TLOC 1 10
+ENDTEXT
+FIELD match_layer
+FLOC 3 12
+CHECKLIST "匹配原始层"
+ENDFIELD
+FIELD dest_class
+FLOC  3 14
+ENUMSET 16
+POP "layerClassPopup"
+ENDFIELD
+FIELD dest_layer
+FLOC  3 16
+ENUMSET 16
+POP "layerPopup"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

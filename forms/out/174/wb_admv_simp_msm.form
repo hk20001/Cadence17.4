@@ -1,0 +1,108 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 40
+HEADER "组"
+
+POPUP <padPopup>"""".
+POPUP <alignPopup>"""".
+
+TILE
+
+GROUP "添加引线键合"
+GLOC 1 1
+GSIZE 27 5
+INFO wirebond_label 8 8
+ENDGROUP
+
+FIELD addWire
+FLOC 2 3
+CHECKLIST "键合线"
+ENDFIELD
+
+FIELD addFinger
+FLOC 11 3
+CHECKLIST "键合指"
+ENDFIELD
+
+# The following fields are only present in "wire only" mode.
+
+GROUP "目标"
+GLOC 1 6
+GSIZE 27 5
+INFO dest_group_wireonly 8 8
+ENDGROUP
+
+FIELD dest_pins_wireonly
+FLOC 3 8
+CHECKLIST "Connect to die pads"
+ENDFIELD
+
+GROUP "键合线"
+GLOC 1 11
+GSIZE 27 5
+INFO wire_group_wireonly 8 8
+ENDGROUP
+
+FIELD allow_wired_wireonly
+FLOC 3 13
+CHECKLIST "Allow multiple wires to finger"
+ENDFIELD
+
+GROUP "键合指"
+GLOC 1 16
+GSIZE 27 10
+INFO finger_group_wireonly 8 8
+ENDGROUP
+
+FIELD adjust_finger
+FLOC 3 18
+CHECKLIST "Adjust finger rotation"
+ENDFIELD
+
+# The remaining fields are present in all BUT wire only mode. 
+
+GROUP "键合线"
+GLOC 1 6
+GSIZE 27 5
+INFO wire_group 8 8
+ENDGROUP
+
+FIELD allow_multi_wires
+FLOC 3 8
+CHECKLIST "Allow multiple wires to finger"
+ENDFIELD
+
+GROUP "键合指"
+GLOC 1 11
+GSIZE 27 8
+INFO finger_group 8 8
+ENDGROUP 
+
+TEXT "焊盘:"
+TLOC 3 13
+INFO padName_label 8 8
+ENDTEXT
+FIELD padName
+FLOC 7 13
+ENUMSET 12
+POP "padPopup"
+ENDFIELD
+
+TEXT "对齐:"
+TLOC 3 15
+INFO padAlign_label 8 8
+ENDTEXT
+FIELD padAlign
+FLOC 10 15
+ENUMSET 14
+POP "alignPopup"
+ENDFIELD
+
+FIELD apply
+FLOC 2 40
+MENUBUTTON "Apply changes and exit" 25 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,190 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 36
+HEADER "过孔阵列"
+
+POPUP <netlist>"""".
+POPUP <padstacklist>"""".
+POPUP <angletype>"增量""0","绝对""1".
+POPUP <thermaltype>"正交""1","对角""0","全连接""2","八向连接""3", "无""4".
+POPUP <arraytype>"单侧""1","两侧""2","居中""3","环绕""4","之间""5","径向""6","整板""7","整个铜皮""8","框选范围""9".
+
+TILE
+
+GROUP "常规选项:"
+GLOC 1 0
+GSIZE 26 12
+ENDGROUP
+
+FIELD action_place
+FLOC 2 2
+CHECKLIST "放置" "ActionType"
+ENDFIELD
+
+FIELD action_delete
+FLOC 10 2
+CHECKLIST "删除" "ActionType"
+ENDFIELD
+
+FIELD action_update
+FLOC 18 2
+CHECKLIST "更新" "ActionType"
+ENDFIELD
+
+FIELD enable_drc
+FLOC 2 4
+CHECKLIST "启用 DRC 检查"
+ENDFIELD
+
+FIELD enable_preview
+FLOC 2 6
+CHECKLIST "启用预览"
+ENDFIELD
+
+FIELD enable_extend
+FLOC 2 8
+CHECKLIST "启用延长走线"
+ENDFIELD
+
+FIELD enable_origin
+FLOC 2 10
+CHECKLIST "启用原点"
+ENDFIELD
+
+GROUP "过孔定义:"
+GLOC 1 12
+GSIZE 26 15
+ENDGROUP
+
+TEXT "过孔网络:"
+TLOC 2 14
+ENDTEXT
+
+FIELD net_list
+FLOC 8 14
+STRFILLIN 13 36
+POP "netlist"
+ENDFIELD
+
+FIELD net_browser
+FLOC 21 14
+MENUBUTTON "..." 3 2
+ENDFIELD
+
+TEXT "过孔焊盘栈/结构:"
+TLOC 2 16
+ENDTEXT
+
+FIELD padstack_list
+FLOC 2 18
+STRFILLIN 21 255
+POP "padstacklist"
+ENDFIELD
+
+TEXT "角度:"
+TLOC 2 20
+ENDTEXT
+
+FIELD angle_degree
+FLOC 7 20
+REALFILLIN 6 8
+REALMIN 0.000
+REALMAX 360.000
+DECIMAL 3
+ENDFIELD
+
+FIELD angle_type
+FLOC 15 20
+STRFILLIN 8 36
+POP "angletype"
+ENDFIELD
+
+TEXT "热焊盘类型:"
+TLOC 2 22
+ENDTEXT
+
+FIELD thermal_type
+FLOC 2 24
+STRFILLIN 21 36
+POP "thermaltype"
+ENDFIELD
+
+GROUP "阵列参数:"
+GLOC 1 27
+GSIZE 26 44
+ENDGROUP
+
+TEXT "类型:"
+TLOC 2 29
+ENDTEXT
+
+FIELD array_type
+FLOC 7 29
+STRFILLIN 20 36
+POP "arraytype"
+ENDFIELD
+
+FIELD array_drawing
+THUMBNAIL
+FLOC 2 32
+FSIZE 25 25
+ENDFIELD
+
+TEXT "孔到对象间距(A):"
+TLOC 2 58
+ENDTEXT
+
+FIELD via_object_gap
+FLOC 18 58
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "孔间偏移(B):" vvoffsetinfo
+TLOC 2 60
+ENDTEXT
+
+FIELD via_via_offset
+FLOC 18 60
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "过孔最大位移:"
+TLOC 2 62
+ENDTEXT
+
+FIELD max_via_displacement
+FLOC 18 62
+REALFILLIN 8 128
+ENDFIELD
+
+TEXT "行数:"
+TLOC 2 64
+ENDTEXT
+
+FIELD row_count
+FLOC 18 64
+LONGFILLIN 8 128
+ENDFIELD
+
+TEXT "行偏移(C):" rroffsetinfo
+TLOC 2 66
+ENDTEXT
+
+FIELD row_row_offset
+FLOC 18 66
+REALFILLIN 8 128
+ENDFIELD
+
+FIELD staggered_vias
+FLOC 2 68
+CHECKLIST "交错过孔"
+ENDFIELD
+
+TEXT ""
+TLOC 1 73
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

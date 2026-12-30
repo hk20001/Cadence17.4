@@ -1,0 +1,70 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2014                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 73 60
+    HEADER "Decoupling Capacitors Placement Replication"
+
+    ACTIVEFIELD Mark
+    DEFAULT Mark
+
+    TILE
+    
+    POPUP <TemplateGridTemplatePopup>"""".
+    POPUP <TemplateGridHeadPopup>"…˝–Ú≈≈¡–""SortAscending","Ωµ–Ú≈≈¡–""SortDescending".
+    GRID TemplateGrid
+    FLOC 2 1
+    FSIZE 70 20
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+        POP "TemplateGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+    
+#    FIELD Done
+#        FLOC 2 22
+#        MENUBUTTON "OK" 10 3
+#    ENDFIELD
+    
+    FIELD Cancel
+        FLOC 2 22
+        MENUBUTTON "πÿ±’" 10 3
+    ENDFIELD
+    
+    FIELD BtnOops
+        FLOC 51 22
+        MENUBUTTON "≥∑ªÿ" 10 3
+    ENDFIELD
+    
+    FIELD Replicate
+        FLOC 62 22
+        MENUBUTTON "∏¥÷∆" 10 3
+    ENDFIELD
+    
+   FLEXMODE EdgeGravity
+   FLEX TemplateGrid     0 0 1 1
+    
+    ENDTILE
+ENDFORM

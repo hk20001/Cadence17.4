@@ -1,0 +1,39 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 48 24
+HEADER "帮助消息详情"
+
+TILE
+
+TEXT "Enter message error code:"
+TLOC 2 2
+ENDTEXT
+
+FIELD msg_id
+FLOC 22 2
+STRFILLIN 22 22
+ENDFIELD
+
+TEXT "Not all messages have additional detail."
+TLOC 17 5
+ENDTEXT
+
+FIELD view_detail
+FLOC 2 8
+MENUBUTTON "视图消息详情" 9 3
+ENDFIELD
+
+FIELD close
+FLOC 25 8
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 35 8
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

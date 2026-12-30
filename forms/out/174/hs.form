@@ -1,0 +1,149 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 42 48
+HEADER "高亮线段"
+
+TILE
+
+FIELD all_on
+FLOC 2 1
+MENUBUTTON "全选" 7 2
+ENDFIELD
+
+FIELD all_off
+FLOC 10 1
+MENUBUTTON "全不选" 7 2
+ENDFIELD
+
+FIELD preferred_spacing
+FLOC 1 3
+CHECKLIST "Parallel Segs Less Than Line-To-Line Space:"
+ENDFIELD
+
+FIELD preferred_spacing_value
+FLOC 36 3
+STRFILLIN 5 6
+ENDFIELD
+
+FIELD diff_pair_gap_violations
+FLOC 1 5
+CHECKLIST "Uncoupled Diff-Pair Segments"
+ENDFIELD
+
+FIELD ignore_uncoupling_at_gathers
+FLOC 5 7
+CHECKLIST "Ignore uncoupling at gathers"
+ENDFIELD
+
+FIELD enhanced_pad_entry_violations
+FLOC 1 9
+CHECKLIST "增强焊盘入口违规"
+ENDFIELD
+
+FIELD min_corner_violations
+FLOC 1 11
+CHECKLIST "Min Corner Violations (< 1x width)"
+ENDFIELD
+
+FIELD 90_corner_violations
+FLOC 1 13
+CHECKLIST "90 Degree Corners (+/- 1 degree)"
+ENDFIELD
+
+FIELD min_radius_violations
+FLOC 1 15
+CHECKLIST "Min Radius Violations (< 1x width)"
+ENDFIELD
+
+FIELD uncentered_violations
+FLOC 1 17
+CHECKLIST "Uncentered Segs (1 or 2 line channels)"
+ENDFIELD
+
+FIELD odd_angle_violations
+FLOC 1 19
+CHECKLIST "Segs not Line-Lock-45"
+ENDFIELD
+
+FIELD bendpoint_violations
+FLOC 1 21
+CHECKLIST "Unsmooth Arc Vertices (bend at vertex > 1 degree)"
+ENDFIELD
+
+FIELD min_length_violations
+FLOC 1 23
+CHECKLIST "Small Segments, less than:"
+ENDFIELD
+
+FIELD small_segs_1xw
+FLOC 5 25
+CHECKLIST "一倍线宽" "SmallSegsWidth"
+ENDFIELD
+
+FIELD small_segs_halfxw
+FLOC 15 25
+CHECKLIST "0.5x width" "SmallSegsWidth"
+ENDFIELD
+
+FIELD segments_having_drcs
+FLOC 1 27
+CHECKLIST "Segments having DRCs"
+ENDFIELD
+
+TEXT "可见图层"
+FLOC 1 29
+ENDTEXT
+
+GROUP ""
+FLOC 12 28
+FSIZE 15 6
+ENDFIELD
+
+FIELD full_design
+FLOC 13 30
+CHECKLIST "完整设计" "SelectMode"
+ENDFIELD
+
+FIELD current_view
+FLOC 13 32
+CHECKLIST "当前视图" "SelectMode"
+ENDFIELD
+
+FIELD ignore_1dbu_segs
+FLOC 1 35
+CHECKLIST "Ignore Tiniest Segments (length = 1 database-unit)"
+ENDFIELD
+
+FIELD dehighlight_all
+FLOC 1 37
+MENUBUTTON "Dehighlight All Segs" 16 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 20 37
+MENUBUTTON "查看日志" 10 3
+ENDFIELD
+
+FIELD ok
+FLOC 1 40
+MENUBUTTON "确定" 6 3
+ENDFIELD
+
+FIELD apply
+FLOC 8 40
+MENUBUTTON "应用" 6 3
+ENDFIELD
+
+FIELD close
+FLOC 16 40
+MENUBUTTON "关闭" 6 3
+ENDFIELD
+
+#FIELD help
+#FLOC 32 12
+#MENUBUTTON "Help" 6 3
+#ENDFIELD
+
+ENDTILE
+ENDFORM

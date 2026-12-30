@@ -1,0 +1,577 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/acon_retpatvia.form /main/9 2015-09-11T14:43:36-04:00 etatara $
+#
+# acon_viaspace.form - Add connect via spacing form
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext {fixed_font}
+FIXED
+PORT 110 75
+
+HEADER "回流过孔设置"
+
+POPUP <1via_space_vals> """0".
+POPUP <inline_space_vals> """0".
+POPUP <equid_space_vals> """0".
+POPUP <offset_space_vals> """0".
+POPUP <diam_space_vals> """0".
+POPUP <rectx_space_vals> """0".
+POPUP <recty_space_vals> """0".
+
+POPUP <default_net_vals>"""".
+POPUP <default_pad_vals>"""".
+POPUP <default_viap_vals>"""".
+
+POPUP <angle_1via_vals> "0""0.00".
+POPUP <angle_offset_vals> "0""0.00"
+
+
+TILE ACON_MINI
+
+TABSET "tab_selector"
+FLOC 0 1
+TSSIZE 110 41
+
+TAB "设置" setup_tab
+
+
+GROUP "回流网络"
+FLOC 1 2
+FSIZE 52 8
+ENDFIELD
+
+TEXT "指定网络名"
+TLOC 2 5
+ENDTEXT
+
+# ccr 1452688. request is to type in net-name without clicking "..." button.
+# See dynshape_msm.form for example that allows this.
+# enumset is not used in dynshape_msm.form.
+# Not sure what other changes would be needed.
+
+FIELD rpv_net_sel
+FLOC 2 7
+STRFILLIN 32 255
+POP "default_net_vals"
+#ENUMSET 32
+ENDFIELD
+
+#FIELD rpv_net_sel
+#FLOC 2 7
+#STRFILLIN 32 255
+#POP "default_net_vals"
+#ENUMSET 32
+#ENDFIELD
+
+FIELD rpv_load_net
+FLOC 39 7
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+#FIELD rpv_load_net
+#FLOC 37 7
+#MENUBUTTON "..." 3 3
+#ENDFIELD
+
+
+GROUP "回流过孔"
+FLOC 1 12
+FSIZE 52 9
+ENDFIELD
+
+#GROUP "Return Path Via"
+#FLOC 1 12
+#FSIZE 52 13
+#ENDFIELD
+
+
+TEXT "焊盘栈"
+TLOC 2 15
+ENDTEXT
+
+#FIELD rpv_padstack
+#FLOC 2 15
+#CHECKLIST "Padstack" "rpv_padstack_source"
+#ENDFIELD
+
+#FIELD rpv_viastruct
+#FLOC 2 20
+#CHECKLIST "Via Structure" "rpv_padstack_source"
+#ENDFIELD
+
+FIELD rpv_padstack_sel
+FLOC 2 17
+STRFILLIN 32 255
+POP "default_pad_vals"
+#ENUMSET 32
+ENDFIELD
+
+#FIELD rpv_viastruct_sel
+#FLOC 2 22
+#STRFILLIN 32 255
+#POP "default_viap_vals"
+#ENUMSET 32
+#ENDFIELD
+
+
+FIELD rpv_load_padstack
+FLOC 39 17
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+#FIELD rpv_load_viastruct
+#FLOC 37 22
+#MENUBUTTON "..." 3 3
+#ENDFIELD
+
+
+#ifdef rpv_singlenet_env
+
+GROUP "单个过孔"
+FLOC 55 2
+FSIZE 52 14
+INFO rpv_1via_group
+ENDGROUP
+
+FIELD rpv_1via_left
+FLOC 62 4
+CHECKLIST "左侧" "rpv_1via_side"
+ENDFIELD
+
+FIELD rpv_1via_right
+FLOC 69 4
+CHECKLIST "右侧" "rpv_1via_side"
+ENDFIELD
+
+FIELD rpv_1via_bitmap
+THUMBNAIL retpath_via_1via_right
+FLOC 59 6
+FSIZE 20 9
+ENDFIELD
+
+
+TEXT "间距模式"
+TLOC 82 4
+INFO rpv_1via_spacing_mode_label
+ENDTEXT
+
+
+FIELD rpv_1via_min
+FLOC 94 4
+CHECKLIST "最小值" "rpv_1via_space"
+ENDFIELD
+
+FIELD rpv_1via_ud
+FLOC 94 6
+CHECKLIST "用户定义" "rpv_1via_space"
+ENDFIELD
+
+
+TEXT "X 向间距" rpv_1via_space_label
+TLOC 82 9
+ENDTEXT
+
+FIELD rpv_1via_space_val
+FLOC 94 9
+STRFILLIN 7  20
+POP "1via_space_vals"
+ENDFIELD
+
+
+TEXT "角度" 
+TLOC 82 11
+ENDTEXT
+
+FIELD rpv_1via_angle
+FLOC 94 11
+REALFILLIN 7 20
+DECIMAL 2
+POP "angle_1via_vals"
+ENDFIELD
+
+TEXT "镜像图形"
+TLOC 82 13
+ENDTEXT
+
+FIELD rpv_1via_mirror
+FLOC 94 13
+CHECKLIST ""
+ENDFIELD
+
+#endif rpv_singlenet_env
+
+
+GROUP "参数说明"
+FLOC 1 29
+FSIZE 108 9
+ENDFIELD
+
+TEXT
+FLOC 2 31
+INFO text_info_string 1
+FSIZE 106 7
+ENDFIELD
+
+ENDTAB
+
+#ifndef rpv_singlenet_env
+
+TAB "间距" spacing_tab
+
+
+GROUP "单个过孔"
+FLOC 1 0
+FSIZE 52 14
+INFO rpv_1via_group
+ENDGROUP
+
+FIELD rpv_1via_left
+FLOC 8 2
+CHECKLIST "左侧" "rpv_1via_side"
+ENDFIELD
+
+FIELD rpv_1via_right
+FLOC 15 2
+CHECKLIST "右侧" "rpv_1via_side"
+ENDFIELD
+
+FIELD rpv_1via_bitmap
+THUMBNAIL retpath_via_1via_right
+FLOC 5 4
+FSIZE 20 9
+ENDFIELD
+
+
+TEXT "间距模式"
+TLOC 28 2
+INFO rpv_1via_spacing_mode_label
+ENDTEXT
+
+
+FIELD rpv_1via_min
+FLOC 40 2
+CHECKLIST "最小值" "rpv_1via_space"
+ENDFIELD
+
+FIELD rpv_1via_ud
+FLOC 40 4
+CHECKLIST "用户定义" "rpv_1via_space"
+ENDFIELD
+
+
+TEXT "X 向间距" rpv_1via_space_label
+TLOC 28 7
+ENDTEXT
+
+FIELD rpv_1via_space_val
+FLOC 40 7
+STRFILLIN 7  20
+POP "1via_space_vals"
+ENDFIELD
+
+
+TEXT "角度" 
+TLOC 28 9
+ENDTEXT
+
+FIELD rpv_1via_angle
+FLOC 40 9
+REALFILLIN 7 20
+DECIMAL 2
+POP "angle_1via_vals"
+ENDFIELD
+
+TEXT "镜像图形"
+TLOC 28 11
+ENDTEXT
+
+FIELD rpv_1via_mirror
+FLOC 40 11
+CHECKLIST ""
+ENDFIELD
+
+
+
+GROUP "共线"
+FLOC 1 14
+FSIZE 52 12
+INFO rpv_inline_group
+ENDGROUP
+
+FIELD rpv_inline_bitmap
+THUMBNAIL retpath_via_inline
+FLOC 3 16
+FSIZE 24 7
+ENDFIELD
+
+
+TEXT "间距模式"
+TLOC 28 16
+INFO rpv_inline_spacing_mode_label
+ENDTEXT
+
+
+FIELD rpv_inline_min
+FLOC 40 16
+CHECKLIST "最小值" "rpv_inline_space"
+ENDFIELD
+
+FIELD rpv_inline_ud
+FLOC 40 18
+CHECKLIST "用户定义" "rpv_inline_space"
+ENDFIELD
+
+
+TEXT "X 向间距" rpv_inline_space_label
+TLOC 28 21
+ENDTEXT
+
+FIELD rpv_inline_space_val
+FLOC 40 21
+STRFILLIN 7 20
+POP "inline_space_vals"
+ENDFIELD
+
+
+GROUP "等距排列"
+FLOC 1 26
+FSIZE 52 12
+INFO rpv_equid_group
+ENDGROUP
+
+FIELD rpv_equid_bitmap
+THUMBNAIL retpath_via_equid
+FLOC 4 28
+FSIZE 22 9
+ENDFIELD
+
+
+TEXT "间距模式"
+TLOC 28 28
+INFO rpv_equid_spacing_mode_label
+ENDTEXT
+
+
+FIELD rpv_equid_min
+FLOC 40 28
+CHECKLIST "最小值" "rpv_equid_space"
+ENDFIELD
+
+FIELD rpv_equid_ud
+FLOC 40 30
+CHECKLIST "用户定义" "rpv_equid_space"
+ENDFIELD
+
+
+TEXT "X 向间距"  rpv_equid_space_label
+TLOC 28 33
+ENDTEXT
+
+FIELD rpv_equid_space_val
+FLOC 40 33
+STRFILLIN 7 20
+POP "equid_space_vals"
+ENDFIELD
+
+
+TEXT "镜像图形"
+TLOC 28 35
+INFO rpv_equid_mirror_label
+ENDTEXT
+
+FIELD rpv_equid_mirror
+FLOC 40 35
+CHECKLIST ""
+ENDFIELD
+
+
+GROUP "偏移"
+FLOC 54 0
+FSIZE 52 14
+INFO rpv_offset_group
+ENDGROUP
+
+FIELD rpv_offset_bitmap
+THUMBNAIL retpath_via_offset
+FLOC 57 2
+FSIZE 22 9
+ENDFIELD
+
+
+TEXT "间距模式"
+TLOC 81 2
+INFO rpv_offset_spacing_mode_label
+ENDTEXT
+
+
+FIELD rpv_offset_min
+FLOC 93 2
+CHECKLIST "最小值" "rpv_offset_space"
+ENDFIELD
+
+FIELD rpv_offset_ud
+FLOC 93 4
+CHECKLIST "用户定义" "rpv_offset_space"
+ENDFIELD
+
+
+TEXT "X 向间距" rpv_offset_space_label
+TLOC 81 7
+ENDTEXT
+
+FIELD rpv_offset_space_val
+FLOC 93 7
+STRFILLIN 7 20
+POP "offset_space_vals"
+ENDFIELD
+
+
+TEXT "角度"
+TLOC 81 9
+INFO rpv_offset_angle_label
+ENDTEXT
+
+FIELD rpv_offset_angle
+FLOC 93 9
+REALFILLIN 7 20
+DECIMAL 2
+POP "angle_offset_vals"
+ENDFIELD
+
+TEXT "镜像图形"
+TLOC 81 11
+INFO rpv_offset_mirror_label
+ENDTEXT
+
+FIELD rpv_offset_mirror
+FLOC 93 11
+CHECKLIST ""
+ENDFIELD
+
+
+GROUP "菱形排列"
+FLOC 54 14
+FSIZE 52 12
+INFO rpv_diam_group
+ENDGROUP
+
+
+FIELD rpv_diam_bitmap
+THUMBNAIL retpath_via_diamond
+FLOC 57 16
+FSIZE 22 9
+ENDFIELD
+
+
+TEXT "间距模式"
+TLOC 81 16
+INFO rpv_diam_spacing_mode_label
+ENDTEXT
+
+
+FIELD rpv_diam_min
+FLOC 93 16
+CHECKLIST "最小值" "rpv_diam_space"
+ENDFIELD
+
+FIELD rpv_diam_ud
+FLOC 93 18
+CHECKLIST "用户定义" "rpv_diam_space"
+ENDFIELD
+
+
+TEXT "X 向间距"  rpv_diam_space_label
+TLOC 81 23
+ENDTEXT
+
+FIELD rpv_diam_space_val
+FLOC 93 23
+STRFILLIN 7 20
+POP "diam_space_vals"
+ENDFIELD
+
+
+
+GROUP "矩形"
+FLOC 54 26
+FSIZE 52 12
+INFO rpv_rect_group
+ENDGROUP
+
+FIELD rpv_rect_bitmap
+THUMBNAIL retpath_via_rect
+FLOC 57 28
+FSIZE 22 9
+ENDFIELD
+
+
+# TEXT "Spacing mode"
+# TLOC 28 48
+# ENDTEXT
+
+
+# FIELD rpv_rect_min
+# FLOC 40 48
+# CHECKLIST "Minimum" "rpv_rect_space"
+# ENDFIELD
+
+# FIELD rpv_rect_ud
+# FLOC 40 50
+# CHECKLIST "User-defined" "rpv_rect_space"
+# ENDFIELD
+
+
+TEXT "X 向间距"
+TLOC 81 33
+INFO rpv_rect_space_x_label
+ENDTEXT
+
+FIELD rpv_rect_space_valx
+FLOC 93 33
+STRFILLIN 7 20
+POP "rectx_space_vals"
+ENDFIELD
+
+
+TEXT "Y 向间距"
+TLOC 81 35
+INFO rpv_rect_space_y_label
+ENDTEXT
+
+FIELD rpv_rect_space_valy
+FLOC 93 35
+STRFILLIN 7 20
+POP "recty_space_vals"
+ENDFIELD
+
+
+ENDTAB
+
+#endif rpv_singlenet_env
+
+ENDTABSET
+
+FIELD done
+FLOC 11 43
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 22 43
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+#FIELD apply
+#FLOC 33 41
+#MENUBUTTON "Apply" 9 3
+#ENDFIELD
+
+FIELD rpv_help
+FLOC 33 43
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+
+ENDTILE
+
+ENDFORM
+

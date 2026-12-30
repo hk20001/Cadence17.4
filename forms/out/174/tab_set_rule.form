@@ -1,0 +1,98 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 90 30
+HEADER "添加规则"
+
+ACTIVEFIELD "done"
+
+POPUP <count_by> "尺寸" "0", "类型" "1".
+POPUP <reference_count> "最低" "0", "最高" "1", "用户输入" "2".
+
+TILE
+
+GROUP "选项卡类型选择"
+GLOC 1 1
+GSIZE 30 14
+ENDGROUP
+
+GRID tab_type_list
+FLOC 2 3
+FSIZE 28 12
+OPTIONS HLINES VLINES
+
+ENDGRID
+
+TEXT "All selected types are combined in count."
+TLOC 2 15
+ENDTEXT
+
+TEXT "选项卡类型值"
+TLOC 33 4
+ENDTEXT
+
+TEXT "Count By"
+TLOC 48 4
+ENDTEXT
+
+TEXT "容差"
+TLOC 60 4
+ENDTEXT
+
+TEXT "参考数量"
+TLOC 70 4
+ENDTEXT
+
+TEXT "值"
+TLOC 84 4
+ENDTEXT
+
+TEXT
+FLOC 33 6
+INFO tab_type_val 10
+FSIZE 10 4
+ENDTEXT
+
+FIELD count_by_mode
+FLOC 48 6
+ENUMSET 5
+POP "count_by"
+ENDFIELD
+
+TEXT "+/-"
+TLOC 57 6
+ENDTEXT
+
+FIELD tolerance_val
+FLOC 60 6
+INTFILLIN 6 6
+MIN 0
+# MAX 1000
+ENDFIELD
+
+FIELD reference_count_mode
+FLOC 70 6
+ENUMSET 9
+POP "reference_count"
+ENDFIELD
+
+FIELD value_val
+FLOC 84 6
+INTFILLIN 4 6
+MIN 1
+# MAX 1000
+ENDFIELD
+
+FIELD done
+FLOC 50 15
+MENUBUTTON "确定" 11 3
+ENDFIELD
+
+FIELD cancel
+FLOC 65 15
+MENUBUTTON "取消" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

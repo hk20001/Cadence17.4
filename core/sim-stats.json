@@ -1,0 +1,43 @@
+{
+  "174 OrCAD_CaptureViewer": {
+    "label": 530,
+    "statusMsg": 333,
+    "tooltip": 126,
+    "altlabel": 21
+  },
+  "174 OrCAD_ModelEd": {
+    "label": 65,
+    "statusMsg": 59,
+    "tooltip": 20
+  },
+  "174 OrCAD_PSpice": {
+    "label": 163,
+    "statusMsg": 133,
+    "tooltip": 49
+  },
+  "174 OrCAD_PSpiceAA": {
+    "label": 123,
+    "statusMsg": 89,
+    "tooltip": 15
+  },
+  "174 OrCAD_PSpiceTIPSpice": {
+    "label": 148,
+    "statusMsg": 129,
+    "tooltip": 49
+  },
+  "166 OrCAD_ModelEd": {
+    "label": 64,
+    "statusMsg": 59,
+    "tooltip": 20
+  },
+  "166 OrCAD_PSpice": {
+    "label": 156,
+    "statusMsg": 133,
+    "tooltip": 49
+  },
+  "166 OrCAD_PSpiceAA": {
+    "label": 119,
+    "statusMsg": 86,
+    "tooltip": 15
+  }
+}

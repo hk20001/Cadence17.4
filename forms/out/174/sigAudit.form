@@ -1,0 +1,190 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 88 43
+HEADER "信号完整性设计审核"
+
+POPUP <StatusFilterChoices> "全部""All","未解决""Unresolved","已解决""Resolved","已忽略""Ignored".
+POPUP <TestFilterChoices> "全部""All".
+POPUP <SortByChoices> "状态""Status","测试类型""Test Type".
+POPUP <StatusPopup> "解决""Resolve","未解决""Unresolved","忽略""Ignore".
+POPUP <TreeExpandControlChoices> "展开全部""Expand All","折叠全部""Collapse All".
+
+TILE
+
+TABSET SI_Audit
+FLOC 0 0
+TSSIZE 90 42
+
+TAB SelectTestsToRun
+
+GROUP "Select the audit tests to be performed"
+GLOC 11 1
+GSIZE 65 37
+ENDGROUP
+
+FIELD SelectedTests
+FLOC 13 5
+TREEVIEW 0 0
+ENDFIELD
+
+ENDTAB
+
+TAB XnetSelection
+
+GROUP "Select Xnets and nets that are to be audited"
+GLOC 16 1
+GSIZE 50 35
+ENDGROUP
+
+FIELD ShowBuses
+FLOC 18 4
+CHECKLIST "显示总线"
+ENDFIELD
+
+FIELD ShowDiffPairs
+FLOC 45 4
+CHECKLIST "显示差分对"
+ENDFIELD
+
+TEXT "XNet 过滤:"
+TLOC 18 6
+ENDTEXT
+
+FIELD XnetsFilter
+FLOC 31 6
+STRFILLIN 30 100
+ENDFIELD
+
+FIELD SelectedXnets
+FLOC 18 8
+TREEVIEW 0 0
+POP TreeExpandControlChoices
+ENDFIELD
+
+FIELD ImportSelectedXnets
+FLOC 18 30
+MENUBUTTON "导入待选扩展网络/网络" 46 2
+ENDFIELD
+
+FIELD ExportSelectedXnets
+FLOC 18 33
+MENUBUTTON "导出已选扩展网络/网络" 46 2
+ENDFIELD
+
+FIELD IncludeCoupledXnets
+FLOC 18 37
+CHECKLIST "包含耦合扩展网络"
+ENDFIELD
+
+FIELD ListCoupledXnets
+FLOC 44 37
+MENUBUTTON "列出耦合的扩展网络" 16 2
+ENDFIELD
+
+ENDTAB
+
+TAB AuditErrors
+
+GROUP "审核错误"
+GLOC 1 1
+GSIZE 86 38
+ENDGROUP
+
+TEXT "状态筛选:"
+TLOC 3 4
+ENDTEXT
+
+FIELD StatusFilter
+FLOC 18 4
+ENUMSET 9
+POP StatusFilterChoices
+ENDFIELD
+
+TEXT "测试筛选:"
+TLOC 33 4
+ENDTEXT
+
+FIELD TestFilter
+FLOC 46 4
+ENUMSET 11
+POP TestFilterChoices
+ENDFIELD
+
+TEXT "排序依据:"
+TLOC 63 4
+ENDTEXT
+
+FIELD SortBy
+FLOC 71 4
+ENUMSET 10
+POP SortByChoices
+ENDFIELD
+
+GRID "ErrorsGrid"
+FLOC 3 6
+FSIZE 81 26
+OPTIONS HLINES VLINES MULTISELROW USERSIZE CONTENTSIZE STRETCHLAST
+POP StatusPopup
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+GROUP "解决错误"
+GLOC 3 32
+GSIZE 34 6
+ENDGROUP
+
+FIELD ResolveAllErrors
+FLOC 4 34
+MENUBUTTON "全部" 10 2
+ENDFIELD
+
+FIELD ResolveSelectedErrors
+FLOC 15 34
+MENUBUTTON "已选" 10 2
+ENDFIELD
+
+FIELD ManuallyResolveError
+FLOC 26 34
+MENUBUTTON "手动放置" 10 2
+ENDFIELD
+
+GROUP "忽略错误"
+GLOC 39 32
+GSIZE 24 6
+ENDGROUP
+
+FIELD IgnoreAllErrors
+FLOC 40 34
+MENUBUTTON "全部" 10 2
+ENDFIELD
+
+FIELD IgnoreSelectedErrors
+FLOC 51 34
+MENUBUTTON "已选" 10 2
+ENDFIELD
+
+FIELD ShowResolution
+FLOC 66 32
+MENUBUTTON "显示分辨率" 18 2
+ENDFIELD
+
+FIELD ReportErrors
+FLOC 66 34
+MENUBUTTON "报告" 18 2
+ENDFIELD
+
+FIELD ImportReport
+FLOC 66 36
+MENUBUTTON "导入报告" 18 2
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+ENDTILE
+ENDFORM

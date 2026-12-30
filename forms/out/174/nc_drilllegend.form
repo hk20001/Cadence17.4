@@ -1,0 +1,245 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 52 60
+HEADER "钻孔图例"
+
+POPUP <UNITS_POP>"Mils""mils","英寸""inches","微米""microns",\
+"毫米""millimeters","厘米""centimeters".
+
+TILE
+
+TEXT "模板文件:"
+TLOC 1 2
+ENDTEXT
+
+FIELD filename
+FLOC 11 2
+STRFILLIN 28 1024
+ENDFIELD
+
+FIELD browse
+FLOC 43 2
+MENUBUTTON "浏览..." 3 3
+ENDFIELD
+
+FIELD library
+FLOC 43 4
+MENUBUTTON "元件库..." 3 3
+ENDFIELD
+
+TEXT "输出单位:"
+TLOC 1 4
+ENDTEXT
+
+FIELD output_unit
+FLOC 11 4
+ENUMSET 12 
+POP "UNITS_POP"
+ENDFIELD
+
+TEXT "钻孔:"
+TLOC 3 8
+ENDTEXT
+
+FIELD drill_title
+FLOC 10 8
+STRFILLIN 38 1024
+ENDFIELD
+
+#ifdef _backdrill_ok
+
+TEXT "背钻:"
+TLOC 3 10
+ENDTEXT
+
+FIELD backdrill_title
+FLOC 10 10
+STRFILLIN 38 1024
+ENDFIELD
+#endif
+
+
+TEXT "沉孔:"
+TLOC 3 12
+ENDTEXT
+
+FIELD counter_title
+FLOC 10 12
+STRFILLIN 38 1024
+ENDFIELD
+
+
+#ifdef _ALLEGRO_MINI_OK
+
+TEXT "空腔:"
+TLOC 3 14
+ENDTEXT
+
+FIELD cavity_title
+FLOC 10 14
+STRFILLIN 38 1024
+ENDFIELD
+
+#endif
+
+TEXT "按孔径"
+TLOC 4 19
+ENDTEXT
+
+FIELD ascending
+FLOC 4 21
+CHECKLIST "升序" "size_order"
+ENDFIELD
+
+FIELD descending
+FLOC 4 23
+CHECKLIST "降序" "size_order"
+ENDFIELD
+
+TEXT "按电镀状态"
+TLOC 30 19
+ENDTEXT
+
+FIELD platedf
+FLOC 30 21
+CHECKLIST "金属化优先" "plate_order"
+ENDFIELD
+
+FIELD nplatedf
+FLOC 30 23
+CHECKLIST "非金属化优先" "plate_order"
+ENDFIELD
+
+FIELD layer_pair_legends
+FLOC 4 27
+CHECKLIST "层对" "legends_group"
+ENDFIELD
+
+FIELD by_layer_legends
+FLOC 18 27 
+CHECKLIST "按层"   "legends_group"
+ENDFIELD
+
+#ifdef _backdrill_ok
+FIELD backdrill_legends
+FLOC 4 29
+CHECKLIST "包含背钻"
+ENDFIELD
+#endif
+
+FIELD counter_legends
+FLOC 20 29
+CHECKLIST "包含沉孔"
+ENDFIELD
+
+#ifdef _ALLEGRO_MINI_OK
+FIELD cavity_legends
+FLOC 35 29
+CHECKLIST "包含腔体"
+ENDFIELD
+#endif
+
+#FIELD dielectric_legends
+#FLOC 4 32
+#CHECKLIST "Dielectric"
+#ENDFIELD
+
+#----------------------------------
+FIELD tolerance_drill
+FLOC 5 35
+CHECKLIST "钻孔公差"
+ENDFIELD
+
+FIELD tolerance_travel
+FLOC 18 35
+CHECKLIST "行程公差"
+ENDFIELD
+
+FIELD tool_size
+FLOC 5 37
+CHECKLIST "刀具尺寸"
+ENDFIELD
+
+FIELD rotation
+FLOC 18 37
+CHECKLIST "旋转"
+ENDFIELD
+
+FIELD non_standard
+FLOC 33 37
+CHECKLIST "非标准类型"
+ENDFIELD
+
+FIELD total_drill
+FLOC 4 40
+CHECKLIST "显示槽孔和钻孔总数"
+ENDFIELD
+
+FIELD separate_slot
+FLOC 4 42
+CHECKLIST "分开显示槽孔和钻孔"
+ENDFIELD
+
+FIELD suppress_tolerance
+FLOC 4 44
+CHECKLIST "全为零时隐藏公差列"
+ENDFIELD
+
+FIELD suppress_toolsize
+FLOC 4 46
+CHECKLIST "全为空时隐藏刀具尺寸列"
+ENDFIELD
+
+FIELD suppress_rotation
+FLOC 4 48
+CHECKLIST "全为零时隐藏旋转角度列"
+ENDFIELD
+
+#----------------------------------
+
+FIELD done
+FLOC 2 51
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 14 51
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 41 51
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+GROUP "图例标题:"
+GLOC 1 6
+GSIZE 50 11 
+ENDGROUP
+
+GROUP "孔排序方式:"
+GLOC 1 17
+GSIZE 50 8 
+ENDGROUP
+
+GROUP "图例:"
+GLOC 1 25
+GSIZE 50 6 
+ENDGROUP
+
+GROUP "其他选项:"
+GLOC 1 31
+GSIZE 50 19 
+ENDGROUP
+
+GROUP "钻孔图例列:"
+GLOC 3 33
+GSIZE 47 6 
+ENDGROUP
+
+
+
+ENDTILE
+
+ENDFORM

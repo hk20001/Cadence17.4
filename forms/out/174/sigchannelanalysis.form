@@ -1,0 +1,566 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED 
+PORT 90 60
+HEADER "通道分析"
+
+POPUP <ConfigFile>     ""   ""
+
+POPUP <StdDataRateValues>  ""          ""
+#                          "2.5"       "2.5",\
+#                          "3.125"     "3.125",\
+#                          "5"         "5",\
+#                          "6.25"      "6.25",\
+#                          "10"        "10",\
+#                          "12.5"      "12.5".
+
+POPUP <StdNoofBits>       ""          ""
+#                          "1000"      "1000",\
+#                          "10000"     "10000",\
+#                          "100000"    "100000",\
+#                          "1000000"   "1000000".
+
+POPUP <Encoding>          "" ""
+
+POPUP <StdCrosstalkModes> ""          ""
+#                          "Odd"       "Odd",\
+#                          "Even"      "Even",\
+#                          "Random"    "Random".
+
+POPUP <EyeSnapshots>      ""          "". 
+
+POPUP <logBER>            ""          ""
+#                          "-15"       "-15",\
+#                          "-16"       "-16",\
+#                          "-17"       "-17",\
+#                          "-18"       "-18". 
+
+POPUP <StdNoofTaps>       ""          ""
+
+#                          "1 Tap"     "1 Tap",\
+#                          "2 Taps"    "2 Taps",\
+#                          "3 Taps"    "3 Taps",\
+#                          "4 Taps"    "4 Taps",\
+#                          "5 Taps"    "5 Taps",\
+#                          "6 Taps"    "6 Taps"
+                    
+POPUP <StdNoofPreTaps>    ""          ""
+#                          "0 Taps"    "0 Taps",\
+#                          "1 Tap"     "1 Tap",\
+#                          "2 Taps"    "2 Taps",\
+#                          "3 Taps"    "3 Taps",\
+#                          "4 Taps"    "4 Taps".
+
+POPUP <SimSpeed>          ""              ""
+#                          "Auto/Adaptive""Auto/Adaptive",\
+#                          "16"           "16",\
+#                          "32"           "32",\
+#                          "64"           "64". 
+                          
+POPUP <BlockSize>          ""              ""  
+#                          "Auto/Adaptive""Auto/Adaptive".
+
+TILE
+
+ACTIVEFIELD "Simulate"
+
+GROUP ""
+GLOC 1 0
+GSIZE 88 8
+ENDGROUP
+
+TEXT
+TLOC 3 2
+INFO TabDescription 256
+FSIZE 84 6
+ENDTEXT
+
+FIELD ChSim
+FLOC 3 10
+CHECKLIST "通道仿真" "analysismethod"
+FGROUP ""
+ENDFIELD
+
+FIELD ChStat
+FLOC 3 13
+CHECKLIST "Statistical (PDF Analyzer)" "analysismethod"
+FGROUP ""
+ENDFIELD
+
+
+GROUP "配置文件"
+GLOC 35 8
+GSIZE 54 8
+ENDGROUP
+
+FIELD CFGFileName
+FLOC 40 12
+ENUMSET 30
+POP "ConfigFile"
+ENDFIELD
+
+FIELD ImportCFG
+FLOC 77 10
+MENUBUTTON "浏览" 10 3
+ENDFIELD
+
+FIELD ExportCFG
+FLOC 77 13
+MENUBUTTON "另存为" 10 3
+ENDFIELD
+
+
+TABSET  Channel_Analysis_Tabs
+FLOC 1 17
+TSSIZE 88 37
+
+
+#Start Characterization Tab ********************************************************************
+TAB "  特性提取  " CharSetup
+
+TEXT "仿真目录名称:"
+TLOC 3 2
+ENDTEXT
+
+FIELD CharDir
+FLOC 32 2
+STRFILLIN 20 1024
+ENDFIELD
+
+#FIELD BrowseChar
+#FLOC 55 2
+#MENUBUTTON "Browse..." 15 3
+#ENDFIELD
+
+
+FIELD NewChar
+FLOC 3 8
+CHECKLIST "生成特性提取波形 " "new_or_import_char"
+FGROUP ""
+ENDFIELD
+
+FIELD EnablePreambleBits
+FLOC 8 10
+CHECKLIST "Enable Preamble Bits"
+ENDFIELD
+
+FIELD OpenPreambleForm
+FLOC 38 10
+MENUBUTTON "详情..." 15 3
+ENDFIELD
+
+
+FIELD ImportChar
+FLOC 3 14
+CHECKLIST "导入特性提取" "new_or_import_char"
+FGROUP ""
+ENDFIELD
+
+TEXT "Impulse Response:" "impulse"
+TLOC 8 16
+ENDTEXT
+
+FIELD ImportCharFileName
+FLOC 32 16
+STRFILLIN 20 1024
+ENDFIELD
+
+FIELD BrowseImpulseFile
+FLOC 55 16
+MENUBUTTON "浏览..." 15 3
+ENDFIELD
+
+ENDTAB
+#End Characterization Tab
+
+#Start Stimulus Tab *******************************************************************
+TAB "  激励  " Stimulus
+
+TEXT "Data Rate (Gbps):"
+TLOC 3 2
+ENDTEXT
+
+FIELD DataRate
+FLOC 21 2
+STRFILLIN 10 11
+POP "StdDataRateValues"
+ENDFIELD
+
+
+TEXT "Number of Bits:"
+TLOC 38 2
+ENDTEXT
+
+FIELD NoofBits
+FLOC 55 2
+STRFILLIN 10 1024
+POP "StdNoofBits"
+ENDFIELD
+
+
+GROUP "位模式"
+GLOC 3 4
+GSIZE 81 10
+ENDGROUP
+
+FIELD PRBS
+FLOC 5 7
+CHECKLIST "PRBS" "stimulus"
+FGROUP ""
+ENDFIELD
+
+TEXT "种子" "seed"
+TLOC 20 7
+ENDTEXT
+
+FIELD PRBSSeed
+FLOC 25 7
+STRFILLIN 5 1024
+ENDFIELD
+
+TEXT "Poly" "poly"
+TLOC 35 7
+ENDTEXT
+
+FIELD PRBSPoly
+FLOC 40 7
+STRFILLIN 5 1024
+ENDFIELD
+
+
+
+FIELD SavedStimulusFile
+FLOC 5 10
+CHECKLIST "Bits from File:" "stimulus"
+FGROUP ""
+ENDFIELD
+
+FIELD BitPatternFileName
+FLOC 25 10
+STRFILLIN 20 1024
+ENDFIELD
+
+FIELD BrowseStimulsFile
+FLOC 50 10
+MENUBUTTON "浏览..." 8 3
+ENDFIELD
+
+
+
+FIELD EnableEncoding
+FLOC 3 15
+CHECKLIST "启用编码"
+ENDFIELD
+
+FIELD Encoding
+FLOC 30 15
+ENUMSET 13
+POP "Encoding"
+ENDFIELD
+
+FIELD EnableJitter
+FLOC 3 18
+CHECKLIST "Enable Jitter Injection"
+ENDFIELD
+
+FIELD OpenJitterForm
+FLOC 30 18
+MENUBUTTON "详情..." 15 3
+ENDFIELD
+
+FIELD EnableXtalk
+FLOC 3 21
+CHECKLIST "启用串扰"
+ENDFIELD
+
+FIELD CrosstalkMode
+FLOC 30 21
+ENUMSET 13
+POP "StdCrosstalkModes"
+ENDFIELD
+
+TEXT " 干扰源切换模式" "xtalkinfo"
+TLOC 46 21
+ENDTEXT
+
+ENDTAB
+#End Stimulus Tab
+
+
+#Start Preferences Tab ********************************************************************
+TAB "  首选项  " PrefSetup
+
+
+TEXT "测量延迟:"
+TLOC 3 3
+ENDTEXT
+
+TEXT "Ignore Bits:"
+TLOC 24 5
+ENDTEXT
+
+FIELD IgnoreBits
+FLOC 38 5
+STRFILLIN 8 20
+ENDFIELD
+
+TEXT "忽略时间:"
+TLOC 24 8
+ENDTEXT
+
+FIELD IgnoreTime
+FLOC 38 8
+STRFILLIN 8 20
+ENDFIELD
+
+TEXT "Samples per Bit:" "txsimspeed"
+TLOC 3 13
+ENDTEXT 
+
+FIELD SimSpeed
+FLOC 20 13
+STRFILLIN 12 15
+POP "SimSpeed"
+ENDFIELD
+
+FIELD OpenSigxpOptsForm
+FLOC 5 19
+MENUBUTTON "分析首选项" 15 3
+ENDFIELD
+
+
+ENDTAB
+#End Preferences Tab
+
+
+
+#Start Output Tab *************************************************************
+TAB "  输出  " Output
+
+TEXT "结果目录名称:"
+TLOC 3 2
+ENDTEXT
+
+FIELD ResultsDir
+FLOC 28 2
+STRFILLIN 25 1024
+ENDFIELD
+
+#FIELD BrowseResultDir
+#FLOC 48 2
+#MENUBUTTON "Browse..." 15 3
+#ENDFIELD
+
+GROUP "选择所需输出文件"
+GLOC 2 5
+GSIZE 83 28
+ENDGROUP
+
+FIELD GigasimReport
+FLOC 4 8
+CHECKLIST "通道分析报告"
+ENDFIELD
+
+FIELD CharWaveform
+FLOC 4 10
+CHECKLIST "特性提取波形"
+ENDFIELD
+
+FIELD TimeDomainWaveform
+FLOC 4 12
+CHECKLIST "Time Domain Waveform (Significantly increases run time)"
+ENDFIELD
+
+TEXT "Start Bit:" "startbit"
+TLOC 14 14
+ENDTEXT
+
+FIELD TimeDomainRptStart
+FLOC 24 14
+STRFILLIN 6 1024
+ENDFIELD
+
+TEXT "End Bit: Start Bit + " "endbit"
+TLOC 34 14
+ENDTEXT
+
+FIELD TimeDomainRptDuration
+FLOC 55 14
+STRFILLIN 6 1024
+ENDFIELD
+
+
+FIELD EyeContour
+FLOC 4 17
+CHECKLIST "Eye Contour Plot"
+ENDFIELD
+
+TEXT "Number of Snapshots:" "snapshots"
+TLOC 14 19
+ENDTEXT
+
+FIELD EyeSnapshots
+FLOC 35 19
+STRFILLIN 5 20
+ENDFIELD
+
+TEXT "Bathtub Curves" 
+TLOC 4 21
+ENDTEXT
+
+FIELD BathtubInTime
+FLOC 7 23
+CHECKLIST "UI/Time(Horizontal)"
+ENDFIELD
+
+FIELD BathtubInVoltage
+FLOC 33 23
+CHECKLIST "Voltage(Vertical)"
+ENDFIELD
+
+TEXT "BER Limit (10 e" "berlimit"
+TLOC 14 25
+ENDTEXT
+
+FIELD MaxlogBER
+FLOC 31 25
+ENUMSET 11
+POP "logBER"
+ENDFIELD
+
+TEXT ")" "endberlimit"
+TLOC 45 25
+ENDTEXT
+
+
+
+TEXT "Distribution Plots"
+TLOC 4 27
+ENDTEXT
+
+FIELD JitterDistribution
+FLOC 7 29
+CHECKLIST "抖动"
+ENDFIELD
+
+FIELD VoltageDistribution
+FLOC 33 29
+CHECKLIST "电压"
+ENDFIELD
+
+ENDTAB
+
+
+#Start Advanced Features Tab *************************************************************
+TAB "  Advanced Features  " Advanced
+
+GROUP "Tap Optimization"
+GLOC 2 1
+GSIZE 82 10
+ENDGROUP
+
+FIELD TapfromModel
+FLOC 3 4
+CHECKLIST "Use from Model" "taptype"
+FGROUP ""
+ENDFIELD
+
+FIELD UserDefinedTap
+FLOC 3 8
+CHECKLIST "生成数值" "taptype"
+FGROUP ""
+ENDFIELD
+
+TEXT "Post-Cursor Taps:"
+TLOC 24 6
+ENDTEXT
+
+FIELD NoofTaps
+FLOC 24 8
+ENUMSET 15
+POP "StdNoofTaps"
+ENDFIELD
+
+TEXT "Pre-Cursor Taps:"
+TLOC 44 6
+ENDTEXT
+
+FIELD NoofPreTaps
+FLOC 44 8
+ENUMSET 15
+POP "StdNoofPreTaps"
+ENDFIELD
+
+
+GROUP "AMI Model Detail"
+GLOC 2 11
+GSIZE 82 10
+ENDGROUP
+
+FIELD IgnoreClockTicks
+FLOC 3 14
+CHECKLIST "Ignore Clock Ticks from AMI Models"
+ENDFIELD
+
+
+TEXT "块尺寸:"
+TLOC 3 18
+ENDTEXT 
+
+FIELD BlockSize
+FLOC 24 18
+STRFILLIN 12 15
+POP "BlockSize"
+ENDFIELD
+
+
+
+
+ENDTAB
+
+
+ENDTABSET
+
+
+#########################################################
+TEXT
+TLOC 2 55
+INFO FieldInfo 256
+FSIZE 82 3
+ENDTEXT
+
+
+FIELD RunChar
+FLOC 3 61
+MENUBUTTON "特性提取" 13 3
+ENDFIELD
+
+FIELD ForceChar
+FLOC 4 58
+CHECKLIST "覆盖特性提取"
+ENDFIELD
+
+FIELD Simulate
+FLOC 24 61
+MENUBUTTON "仿真" 13 3
+ENDFIELD
+
+FIELD ViewResults
+FLOC 43 61
+MENUBUTTON "视图结果" 13 3
+ENDFIELD
+
+FIELD Close
+FLOC 64 61
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD Help
+FLOC 79 61
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+
+
+ENDTILE
+ENDFORM

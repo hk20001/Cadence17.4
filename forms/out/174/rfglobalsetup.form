@@ -1,0 +1,352 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM AUTOGREYTEXT 
+FIXED
+PORT 30 49
+HEADER "RFPCB设置"
+
+POPUP <modes>"Default layers & groundings""0","默认物理尺寸""1","其他""2".
+POPUP <mactlayers>"""".
+POPUP <mgndlayers>"""".
+POPUP <sactlayers>"""".
+POPUP <sgndlayers1>"""".
+POPUP <sgndlayers2>"""".
+POPUP <scactlayers>"""".
+POPUP <scsndlayers>"""".
+POPUP <scgndlayers1>"""".
+POPUP <scgndlayers2>"""".
+POPUP <cpwactlayers>"""".
+POPUP <cpwgndlayers>"""".
+POPUP <linelock>"关闭""0","45""45","90""90".
+POPUP <mbendmode>"弯曲模式""bendmode".
+POPUP <sbendmode>"弯曲模式""bendmode".
+POPUP <frequnits>"Hz""1","KHz""1000","MHz""1000000","GHz""1000000000".
+POPUP <refdesopts>"All RF Component Text Off""0","RF Trace Component Text Off""1","All RF Component Text On""2".
+POPUP <routingmodes>"单线段模式""0","Multi-Segment Mode""1".
+POPUP <rflibraries>"""".
+
+TILE
+
+TEXT "参数设置:"
+TLOC 1 1
+ENDTEXT
+
+FIELD mode
+FLOC 3 3
+ENUMSET 21
+POP "modes"
+ENDFIELD
+
+GROUP "微带线" microstriplabel
+GLOC 1 5
+GSIZE 29 7
+ENDGROUP
+
+TEXT "导体层:" mclabel
+TLOC 2 7 
+ENDTEXT
+
+FIELD mactive_subclass
+FLOC 13 7
+ENUMSET 13
+POP "mactlayers"
+ENDFIELD
+
+TEXT "地:" mglabel
+TLOC 2 9
+ENDTEXT
+
+FIELD mground_subclass
+FLOC 13 9
+ENUMSET 13
+POP "mgndlayers"
+ENDFIELD
+
+GROUP "带状线" striplinelabel
+GLOC 1 12
+GSIZE 29 9
+ENDGROUP
+
+TEXT "上方地层:" sgalabel
+TLOC 2 14
+ENDTEXT
+
+FIELD sground1_subclass
+FLOC 13 14
+ENUMSET 13
+POP "sgndlayers1"
+ENDFIELD
+
+TEXT "导体层:" sclabel
+TLOC 2 16
+ENDTEXT
+
+FIELD sactive_subclass
+FLOC 13 16
+ENUMSET 13
+POP "sactlayers"
+ENDFIELD
+
+TEXT "下方地层:" sgblabel
+TLOC 2 18
+ENDTEXT
+
+FIELD sground2_subclass
+FLOC 13 18
+ENUMSET 13
+POP "sgndlayers2"
+ENDFIELD
+
+GROUP "Broadside/offset coupled striplines" cstriplinelabel
+GLOC 1 21
+GSIZE 29 11
+ENDGROUP
+
+TEXT "上方地层:" csgalabel
+TLOC 2 23
+ENDTEXT
+
+FIELD scground1_subclass
+FLOC 13 23
+ENUMSET 13
+POP "scgndlayers1"
+ENDFIELD
+
+TEXT "导体层:" csclabel
+TLOC 2 25
+ENDTEXT
+
+FIELD scactive_subclass
+FLOC 13 25
+ENUMSET 13
+POP "scactlayers"
+ENDFIELD
+
+TEXT "次要:" csslabel
+TLOC 2 27
+ENDTEXT
+
+FIELD scsecond_subclass
+FLOC 13 27
+ENUMSET 13
+POP "scsndlayers"
+ENDFIELD
+
+TEXT "下方地层:" csgblabel
+TLOC 2 29
+ENDTEXT
+
+FIELD scground2_subclass
+FLOC 13 29
+ENUMSET 13
+POP "scgndlayers2"
+ENDFIELD
+
+GROUP "共面波导" waveguidelabel
+GLOC 1 32
+GSIZE 29 7
+ENDGROUP
+
+TEXT "导体层:" cwclabel
+TLOC 2 34
+ENDTEXT
+
+FIELD cpwactive_subclass
+FLOC 13 34
+ENUMSET 13
+POP "cpwactlayers"
+ENDFIELD
+
+TEXT "下方接地:" cwglabel
+TLOC 2 36
+ENDTEXT
+
+FIELD cpwground_subclass
+FLOC 13 36
+ENUMSET 13
+POP "cpwgndlayers"
+ENDFIELD
+
+GROUP "导体尺寸" cdlabel
+GLOC 1 5
+GSIZE 29 9
+ENDGROUP
+
+TEXT "导体宽度:" widthlabel
+TLOC 2 7
+ENDTEXT
+
+FIELD width
+FLOC 15 7
+REALFILLIN 12 32
+ENDFIELD
+
+TEXT "曲线半径:" radiuslabel
+TLOC 2 9
+ENDTEXT
+
+FIELD radius
+FLOC 15 9
+REALFILLIN 12 32
+ENDFIELD
+
+TEXT "切角比例:" miterlabel
+TLOC 2 11
+ENDTEXT
+
+FIELD miterfraction
+FLOC 15 11
+REALFILLIN 10 32
+MIN 0.0
+MAX 1.0
+ENDFIELD
+
+GROUP "默认方向锁定" linelocklabel
+GLOC 1 14
+GSIZE 29 5
+ENDGROUP
+
+TEXT "方向锁定:" locklabel
+TLOC 2 16
+ENDTEXT
+
+FIELD linelock
+FLOC 14 16
+ENUMSET 12
+POP "linelock"
+ENDFIELD
+
+GROUP "弯折模式" bendlabel
+GLOC 1 19
+GSIZE 29 7
+ENDGROUP
+
+TEXT "微带线:" mbendlabel
+TLOC 2 21
+ENDTEXT
+
+FIELD mbend
+FLOC 12 21
+ENUMSET 14
+POP "mbendmode"
+ENDFIELD
+
+TEXT "带状线:" sbendlabel
+TLOC 2 23
+ENDTEXT
+
+FIELD sbend
+FLOC 12 23
+ENUMSET 14
+POP "sbendmode"
+ENDFIELD
+
+GROUP "工作频率" frequencylabel
+GLOC 1 5
+GSIZE 29 5
+ENDGROUP
+
+FIELD frequency
+FLOC 2 7
+REALFILLIN 20 16
+MIN 0.0
+ENDFIELD
+
+FIELD frequnit
+FLOC 22 7
+ENUMSET 6
+POP "frequnits"
+ENDFIELD
+
+GROUP "RF元件显示" displaylabel
+GLOC 1 10
+GSIZE 29 7
+ENDGROUP
+
+FIELD refdesdisplay
+FLOC 2 12
+ENUMSET 0
+POP "refdesopts"
+ENDFIELD	
+
+FIELD listTraceDefinition
+FLOC 2 14
+MENUBUTTON "显示RF走线" 27 3
+ENDFIELD			
+
+GROUP "RF布线模式" routelabel
+GLOC 1 17
+GSIZE 29 5
+ENDGROUP
+
+FIELD routingmode
+FLOC 2 19
+ENUMSET 0
+POP "routingmodes"
+ENDFIELD
+
+GROUP "RF元件示意图" diagramlabel
+GLOC 1 22
+GSIZE 29 4
+ENDGROUP
+
+FIELD description
+FLOC 2 23
+CHECKLIST "显示RF元件示意图"
+ENDFIELD	
+
+GROUP "工程文件" projectlabel
+GLOC 1 26
+GSIZE 29 5
+ENDGROUP
+
+FIELD project
+FLOC 2 28
+STRFILLIN 0 256
+ENDFIELD
+
+FIELD projectbrowser
+FLOC 26 28
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "变量定义文件目录" vardefdirlabel
+GLOC 1 26
+GSIZE 29 5
+ENDGROUP
+
+FIELD vardefdir
+FLOC 2 28
+STRFILLIN 0 256
+ENDFIELD
+
+FIELD vardefdirbrowser
+FLOC 26 28
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "当前RF元件库" librarylabel
+GLOC 1 31
+GSIZE 29 5
+ENDGROUP
+
+FIELD library
+FLOC 2 33
+ENUMSET 0
+POP "rflibraries"
+ENDFIELD
+
+FIELD apply
+FLOC 1 41
+MENUBUTTON "应用" 9 3
+ENDFIELD
+
+
+
+FLEXMODE EdgeGravity
+FLEX diagramlabel	0 0 1 1
+FLEX microstriplabel 0 0 1 0
+
+ENDTILE
+
+ENDFORM
+

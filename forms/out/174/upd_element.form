@@ -1,0 +1,102 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 38 37
+HEADER "Update Modules and Symbols"
+
+TILE
+
+TEXT "Select definitions to update:"
+TLOC 3 1
+ENDTEXT
+
+FIELD tree
+FLOC 3 3
+TREEVIEW 33 10
+ENDFIELD
+
+TEXT "or enter a file containing a list of symbols:" sfnote
+TLOC 2 23
+ENDTEXT
+
+FIELD symbolfile
+FLOC 4 25
+STRFILLIN 26 1024
+ENDFIELD
+
+FIELD sfbrowse
+FLOC 32 25
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD reset_step_map
+FLOC 2 29
+CHECKLIST "仅更新STEP映射数据"
+ENDFIELD
+
+FIELD keep_padstacks
+FLOC 2 31
+CHECKLIST "Keep design padstack names for symbol pins"
+ENDFIELD
+
+FIELD padstacks
+FLOC 2 33
+CHECKLIST "Update symbol padstacks from library"
+ENDFIELD
+
+FIELD reset_symbol_text
+FLOC 2 35
+CHECKLIST "Reset symbol text location and size"
+ENDFIELD
+
+FIELD reset_drill_data
+FLOC 2 37
+CHECKLIST "重置自定义钻孔数据"
+ENDFIELD
+
+FIELD reset_pin_escape
+FLOC 2 39
+CHECKLIST "Reset pin escapes (fanouts)"
+ENDFIELD
+
+FIELD ripup_etch
+FLOC 2 41
+CHECKLIST "移除走线"
+ENDFIELD
+
+FIELD ignore_fixed
+FLOC 2 43
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD viewlog
+FLOC 27 43
+MENUBUTTON "查看日志" 10 3
+ENDFIELD
+
+FIELD refresh
+FLOC 1 46
+MENUBUTTON "刷新" 10 3
+ENDFIELD
+
+FIELD close
+FLOC 13 46
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 27 46
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+FLEXMODE EdgeGravityOne
+FLEX tree 0 0 1 1
+FLEX sfnote 0 1 0 0
+FLEX symbolfile 0 1 1 0
+FLEX sfbrowse 1 1 0 0
+FLEX viewlog 0 1 0 0
+FLEX reset_symbol_text 0 1 0 0
+
+ENDFORM

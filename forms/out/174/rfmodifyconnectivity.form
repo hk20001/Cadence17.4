@@ -1,0 +1,137 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 20
+HEADER "修改连接关系操作"
+
+TILE
+
+GROUP "源元件:"
+GLOC 1 0
+GSIZE 29 9
+ENDGROUP
+
+TEXT "名称:"
+TLOC 2 2
+TGROUP "Source component:"
+ENDTEXT
+
+TEXT
+TLOC 8 2
+TGROUP "Source component:"
+INFO srcname 20
+ENDTEXT
+
+TEXT "Pin #:"
+TLOC 2 4
+TGROUP "Source component:"
+ENDTEXT
+
+TEXT
+TLOC 8 4
+TGROUP "Source component:"
+INFO srcpin 20
+ENDTEXT
+
+TEXT "网络:"
+TLOC 2 6
+TGROUP "Source component:"
+ENDTEXT
+
+TEXT
+TLOC 8 6
+TGROUP "Source component:"
+INFO srcnet 20
+ENDTEXT
+
+GROUP "目标元件:"
+GLOC 1 9
+GSIZE 29 9
+ENDGROUP
+
+TEXT "名称:"
+TLOC 2 11
+TGROUP "Destination component:"
+ENDTEXT
+
+TEXT
+TLOC 8 11
+TGROUP "Destination component:"
+INFO dstname 20
+ENDTEXT
+
+TEXT "Pin #:"
+TLOC 2 13
+TGROUP "Destination component:"
+ENDTEXT
+
+TEXT
+TLOC 8 13
+TGROUP "Destination component:"
+INFO dstpin 20
+ENDFIELD
+
+TEXT "网络:"
+TLOC 2 15
+TGROUP "Destination component:"
+ENDTEXT
+
+TEXT
+TLOC 8 15
+TGROUP "Destination component:"
+INFO dstnet 20
+ENDTEXT
+
+FIELD ignorefixed
+FLOC 2 19
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD autoshove
+FLOC 2 21
+CHECKLIST "Snap and auto shove"
+ENDFIELD
+
+FIELD snaptopadedge
+FLOC 4 23
+CHECKLIST "吸附焊盘边缘"
+ENDFIELD
+
+FIELD fixsource
+FLOC 4 25
+CHECKLIST	"固定源元件" 1
+ENDFIELD
+
+FIELD fixdestination
+FLOC 4 27
+CHECKLIST "固定目标元件" 1
+ENDFIELD
+
+FIELD includeAssembly
+FLOC 4 29
+CHECKLIST "包含间隙装配"
+ENDFIELD
+
+TEXT "锁定旋转:"
+TLOC 4 31
+ENDTEXT
+
+FIELD rotationlock
+FLOC 15 31
+INTFILLIN 5 8
+MIN 0
+ENDFIELD
+
+FIELD swappinnets
+FLOC 2 33
+CHECKLIST "交换引脚网络"
+ENDFIELD
+
+TEXT 
+TLOC 2 35
+ENDTEXT
+
+ENDTILE
+
+ENDFORM
+

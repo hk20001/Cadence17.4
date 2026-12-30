@@ -1,0 +1,507 @@
+//------------------------------------------------------------------------
+//
+// Cadence Design Systems
+//
+// (C) COPYRIGHT, Cadence Design Systems, Inc. 1997-2018
+// All Rights Reserved
+// Licensed Materials - Property of Cadence Design Systems
+//
+// No part of this file may be reproduced, stored in a retrieval system,
+// or transmitted in any form or by any means --- electronic, mechanical,
+// photocopying, recording, or otherwise --- without prior written permission
+// of Cadence Design Systems, Inc.
+//
+// WARRANTY:
+// Use all material in this file at your own risk.  Cadence Design Systems
+// makes no claims about any material contained in this file.
+//
+//------------------------------------------------------------------------
+
+// Loadable Menu File
+// *******************  SIP Digital - SIP **********************
+
+// Currently active tools:
+//   SiP Digital Architect L -- SCM-based tool only.
+//   SiP Digital Architect GXL -- SCM + Allegro tool
+//                                This file w/ _SIP_ARCHITECT.
+//   SiP Digital SI XL -- Allegro tool
+//                        This file w/ _SIP_ENGINEER.
+//   SiP Digital Layout GXL -- Allegro tool
+//                             This file w/ _SIP_LAYOUT.
+//   SiP Layout XL -- Allegro tool, This file w/ _SIP_LAYOUT_XL.
+//   Sip Allegro Sigrity SI -- Allegro Sigrity SI Base
+
+// ENVIRONMENT VARIABLES USED:
+//  _SIP_LAYOUT
+//  _SIP_ARCHITECT
+//  _SIP_ENGINEER
+//  _RWM_SIP_CHILD_ACTIVE
+//  _sip_chip_integration2
+//  _adv_pkg_router
+//  _SIP_ALLEGRO_SIGRITY_SI
+//  _SIGRITYSI_OPTION_PKGASSESSMENT
+//  _SIGRITYSI_OPTION_SERIALLNKSI
+//  _SIGRITYSI_OPTION_PWRAWRSI
+//  __unix
+//  _pcb_package_codesign
+
+sip_layout MENU DISCARDABLE
+BEGIN
+
+// FILE MENU
+POPUP "文件(&F)"
+BEGIN
+    MENUITEM "另存为(&A)...",                    "write"
+    MENUITEM "连接 Symphony(&y)...",            "muconnect"
+    MENUITEM SEPARATOR
+    POPUP "导入(&I)"
+    BEGIN
+#ifndef _SIP_ALLEGRO_SIGRITY_SI
+        MENUITEM "局部图形(&S)",                "clppaste"
+#endif
+    END
+    POPUP "导出(&E)"
+    BEGIN
+        MENUITEM "IPF 绘图数据(&P)...",                     "create plot"
+#ifndef _SIP_ALLEGRO_SIGRITY_SI
+        MENUITEM "局部图形(&S)",                "clpcopy"
+#endif
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "查看日志(&V)...",                     "viewlog -last"
+    MENUITEM "文件查看器(&F)...",                 "viewlog -browse"
+    MENUITEM "绘图设置(&u)...",                  "plot setup"
+#ifndef __unix
+    MENUITEM "绘图预览(&w)...",                "plot preview"
+#endif
+    MENUITEM "绘图输出(&P)...",                        "plot"
+    MENUITEM "截取绘图区图像(&C)...",        "capture image"
+    MENUITEM SEPARATOR
+    MENUITEM "脚本(&c)...",                      "script"
+    MENUITEM SEPARATOR
+    MENUITEM "退出(&x)",                           "exit"
+END
+
+// EDIT MENU.
+POPUP "编辑(&E)"
+BEGIN
+    MENUITEM "撤销(&U)",                           "undo"
+    MENUITEM "重做(&R)",                           "redo"
+    MENUITEM SEPARATOR
+    MENUITEM "多用户锁定(&L)",                "mulock"
+    MENUITEM "多用户解锁(&o)",              "muunlock"
+    MENUITEM SEPARATOR
+    MENUITEM "移动(&M)",                           "move"
+    MENUITEM "复制(&C)",                           "copy"
+    MENUITEM "粘贴(&a)",                          "paste"
+    MENUITEM "镜像(&i)",                         "mirror"
+    MENUITEM "旋转(&S)",                           "spin"
+    MENUITEM "修改(&h)",                         "change"
+    MENUITEM "删除(&D)",                         "delete"
+    MENUITEM SEPARATOR
+    MENUITEM "跨层复制(&Z)",                         "zcopy shape"
+    MENUITEM SEPARATOR
+    MENUITEM "顶点(&V)",                         "vertex"
+    MENUITEM "删除顶点(&x)",                  "delete vertex"
+    MENUITEM "文字(&T)",                           "text edit"
+    MENUITEM SEPARATOR
+    MENUITEM "属性(&r)",                     "property edit"
+END
+// END of EDIT MENU
+
+// VIEW Menu
+POPUP "视图(&V)"
+BEGIN
+    MENUITEM "按框缩放(&Z)",                 "zoom points"
+    MENUITEM "缩放至全图(&F)",                       "zoom fit"
+    MENUITEM "放大(&I)",                        "zoom in"
+    MENUITEM "缩小(&O)",                       "zoom out"
+    MENUITEM "显示全图(&W)",                     "zoom world"
+    MENUITEM "居中缩放(&m)",                    "zoom center"
+    MENUITEM "上一视图(&v)",                  "zoom previous"
+    MENUITEM SEPARATOR
+    MENUITEM "保存颜色视图(&S)",                "colorview create"
+    MENUITEM "恢复上次颜色视图(&L)",        "colorview restore"
+    MENUITEM SEPARATOR
+    MENUITEM "翻转设计视图(&D)",                    "flipdesign"
+    MENUITEM SEPARATOR
+    MENUITEM "重绘(&R)",                         "redraw"
+    POPUP "窗口(&n)"
+    BEGIN
+        MENUITEM "命令",                     "showhide text"
+        MENUITEM "全局视图",                  "showhide view"
+        MENUITEM "选项",                     "showhide options"
+        MENUITEM "查找",                        "showhide find"
+        MENUITEM "可见性",                  "showhide vis"
+        MENUITEM "设计工作流程",             "showhide_workflow"
+        MENUITEM "显示全部",                    "show allpanes"
+    END
+    MENUITEM SEPARATOR
+    POPUP "拆分视图"
+    BEGIN
+        MENUITEM "浮动",                       "showhide views1"
+        MENUITEM "水平",                  "showhide viewsh"
+        MENUITEM "垂直",                    "showhide viewsv"
+    END
+    MENUITEM "交换视图(&S)",                     "zoom swap views"
+    MENUITEM SEPARATOR
+    MENUITEM "自定义工具栏(&C)...",           "display toolbar param"
+    POPUP "界面设置..."
+    BEGIN
+        MENUITEM "恢复默认界面布局...",  "reset dockwindows"
+        MENUITEM SEPARATOR
+        MENUITEM "最近设置...",          "recent settings"
+        MENUITEM "管理设置...",          "manage_settings"
+        MENUITEM "保存设置...",            "save_settings"
+    END
+END
+// END of VIEW MENU
+
+// ADD MENU
+POPUP "添加(&A)"
+BEGIN
+    MENUITEM "直线(&L)",                           "add line"
+    MENUITEM "指定半径圆弧(&A)",                "add rarc"
+    MENUITEM "三点圆弧(&3)",                        "add arc"
+    MENUITEM "圆(&C)",                         "add circle"
+#ifndef _SIP_ARCHITECT
+    MENUITEM "矩形(&R)",                      "add rect"
+    MENUITEM "填充矩形(&F)",                     "add frect"
+#endif
+    MENUITEM "文字(&T)",                           "add text"
+END
+// END of ADD MENU
+
+// DISPLAY MENU
+POPUP "显示(&D)"
+BEGIN
+    MENUITEM "颜色和可见性(&C)...",            "color192"
+    MENUITEM "图层显示优先级(&L)...",              "layer priority"
+    MENUITEM SEPARATOR
+    MENUITEM "状态(&t)",                         "status"
+    MENUITEM "显示对象信息(&E)",                        "show element"
+    MENUITEM "测量(&M)",                        "show measure"
+#ifdef _SIP_LAYOUT_XL
+    MENUITEM "最小净距(&M)",                     "calc min airgap"
+#endif
+    MENUITEM "约束(&i)",                     "cns show"
+    POPUP "高亮跨越铜皮挖空区的走线段(&V)"
+    BEGIN
+        MENUITEM "高亮(&H)",          "highlight sov"
+        MENUITEM "取消高亮(&D)",        "highlight sov clear"
+    END
+    MENUITEM "属性(&r)...",                    "show property"
+    MENUITEM SEPARATOR
+    MENUITEM "指定显示颜色(&A)",                   "assign color"
+    MENUITEM "高亮(&H)",                      "hilight"
+    MENUITEM "取消高亮(&D)",                    "dehilight"
+    MENUITEM "高级高亮...",           "advanced highlight"
+    MENUITEM SEPARATOR
+    POPUP "豁免设计规则违规项(&W)"
+    BEGIN
+        MENUITEM "显示已豁免的 DRC(&S)",                       "show waived drcs"
+        MENUITEM "隐藏已豁免的 DRC(&B)",                      "blank waived drcs"
+    END
+    MENUITEM SEPARATOR
+#ifdef _ALLEGRO_IBD_VIEW && _ALLEGRO_GRE_VIEW
+        POPUP "接口可见性"
+        BEGIN
+            MENUITEM "向上一层",            "interface_vis up"
+            MENUITEM "向下一层",          "interface_vis down"
+            MENUITEM SEPARATOR
+            MENUITEM "顶部",                     "interface_vis top"
+            MENUITEM "线束",                  "interface_vis bundle"
+            MENUITEM "飞线",                "interface_vis rat"
+            MENUITEM "关闭所有层级显示",          "interface_vis alloff"
+            MENUITEM "开启所有层级显示",           "interface_vis allon"
+        END
+#endif
+    MENUITEM "按层显示飞线(&L)...",               "rats layer"
+    POPUP "显示飞线(&S)"
+    BEGIN
+        MENUITEM "全部(&A)",                        "rats all"
+#ifdef _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN || _ALLEGRO_GRE_IFD
+        MENUITEM "所有未成束飞线(&l)",         "rats unbundled show_all"
+        MENUITEM "所有已成束飞线(&A)",           "rats bundled show_all"
+        MENUITEM "未规划飞线(&U)",             "rats show unplanned"
+#endif
+        MENUITEM "元件(&C)",                 "rats component"
+        MENUITEM "网络(&N)",                        "rats net"
+        MENUITEM "已选对象(&O)",               "rats show"
+    END
+#ifndef _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN || _ALLEGRO_GRE_IFD
+#ifdef _ALLEGRO_GRE_VIEW
+    MENUITEM "显示所有线束",                "bundle show_all"
+    MENUITEM "显示全部布线规划",            "rplan show_all"
+#endif
+#endif
+#ifdef _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN || _ALLEGRO_GRE_IFD
+        POPUP "显示线束(&u)"
+        BEGIN
+            MENUITEM "全部(&A)",                    "bundle show_all"
+            MENUITEM "未规划(&U)",              "bundle show_unplanned"
+            MENUITEM "已选(&S)",               "bundle show"
+        END
+        POPUP "显示布线规划(&o)"
+        BEGIN
+            MENUITEM "全部(&A)",                    "rplan show_all"
+            MENUITEM "所有线束(&B)",            "rplan bundled show_all"
+            MENUITEM "所有未成束逻辑连接(&R)",       "rplan unbundled show_all"
+            MENUITEM "已选对象(&S)",           "rplan show"
+            MENUITEM "所选对象的线束规划(&u)", "rplan bundled show"
+        END
+#endif
+    POPUP "隐藏飞线(&B)"
+    BEGIN
+        MENUITEM "全部(&A)",                        "unrats all"
+#ifdef _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN || _ALLEGRO_GRE_IFD
+        MENUITEM "所有已成束飞线(&A)",           "rats bundled blank_all"
+#endif
+        MENUITEM "元件(&C)",                 "unrats component"
+        MENUITEM "网络(&N)",                       "unrats net"
+        MENUITEM "已选对象(&O)",               "rats blank"
+    END
+#ifndef _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN || _ALLEGRO_GRE_IFD
+#ifdef _ALLEGRO_GRE_VIEW
+    MENUITEM "隐藏所有线束",               "bundle blank_all"
+    MENUITEM "隐藏全部布线规划",           "rplan blank_all"
+#endif
+#endif
+#ifdef _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN || _ALLEGRO_GRE_IFD
+    POPUP "隐藏线束(&n)"
+    BEGIN
+        MENUITEM "全部(&A)",                        "bundle blank_all"
+        MENUITEM "已选(&S)",                   "bundle blank"
+    MENUITEM "未选中(&U)",                     "bundle blank_unselected"
+    END
+    POPUP "隐藏布线规划(&l)"
+    BEGIN
+        MENUITEM "全部(&A)",                        "rplan blank_all"
+        MENUITEM "所有线束(&B)",                "rplan bundled blank_all"
+        MENUITEM "所有未成束逻辑连接(&R)",           "rplan unbundled blank_all"
+        MENUITEM "已选对象(&S)",               "rplan blank"
+        MENUITEM "所选对象的线束规划(&u)",   "rplan bundled blank"
+    END
+#endif
+END
+// END of DISPLAY MENU
+
+// SETUP (DRAWING) MENU
+POPUP "设置(&u)"
+BEGIN
+    MENUITEM "设计参数(&g)...",           "prmed"
+    MENUITEM "网格(&G)...",                       "define grid"
+    POPUP "应用模式(&t)"
+    BEGIN
+      MENUITEM "常规编辑",                  "generaledit"
+      MENUITEM "布局编辑",                "placementedit"
+      MENUITEM "布线编辑",                     "etchedit"
+#ifndef _SIP_ARCHITECT
+      MENUITEM "铜皮编辑",                    "shapeedit"
+#endif
+      MENUITEM "无",                          "noappmode"
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "启用在线设计规则检查(&R)",             "cns onlinedrc"
+    MENUITEM "启用数据提示",                 "datatips toggle"
+    POPUP "约束(&n)"
+    BEGIN
+       MENUITEM "电气规则(&E)...",               "cmgr_elec"
+       MENUITEM "物理规则(&P)...",                 "cmgr_phys"
+       MENUITEM "间距(&S)...",                  "cmgr_spac"
+       MENUITEM "同网络间距(&m)...",         "cmgr_snspac"
+       MENUITEM "约束管理器(&C)...",       "cmgr"
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "定义列表(&L)...",                "define list"
+    MENUITEM SEPARATOR
+    MENUITEM "自定义数据提示...",        "custom datatips"
+    MENUITEM "用户首选项(&U)...",            "enved"
+END
+// END of SETUP MENU
+
+// SHAPES MENU
+#ifndef _SIP_ARCHITECT
+POPUP "铜皮(&S)"
+BEGIN
+    MENUITEM "多边形(&P)",                        "shape add"
+    MENUITEM "矩形(&R)",                    "shape add rect"
+    MENUITEM "圆形(&C)",                       "shape add circle"
+    MENUITEM SEPARATOR
+    MENUITEM "选择铜皮、挖空区或腔体(&S)",    "shape select"
+    MENUITEM SEPARATOR
+    POPUP "手动创建挖空区或腔体(&V)"
+    BEGIN
+        MENUITEM "多边形(&P)",                    "shape void polygon"
+        MENUITEM "矩形(&R)",                "shape void rectangle"
+        MENUITEM "圆形(&C)",                   "shape void circle"
+        MENUITEM "删除(&D)",                     "shape void delete"
+        MENUITEM "按元素挖空(&E)",                    "shape void element"
+        MENUITEM "移动(&M)",                       "shape void move"
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "编辑边界(&B)",                  "shape edit boundary"
+#ifdef _SIP_LAYOUT_XL
+    MENUITEM "创建包围边界",           "create bounding shape"
+#endif
+    MENUITEM SEPARATOR
+    POPUP "铜皮布尔运算(&h)"
+    BEGIN
+        MENUITEM "并集(&O)",                         "shape operations or"
+        MENUITEM "交集(&A)",                        "shape operations and"
+        MENUITEM "差集(&N)",                     "shape operations andnot"
+        MENUITEM "对称差集(&X)",                        "shape operations xor"
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "合并铜皮(&M)",                   "shape merge shapes"
+    MENUITEM "检查(&k)",                          "shape check"
+END
+#endif
+// END of SHAPES MENU
+
+// PLACE MENU
+POPUP "放置(&P)"
+BEGIN
+#ifdef _SIP_LAYOUT || _SIP_LAYOUT_XL
+    POPUP "交换(&w)"
+    BEGIN
+        MENUITEM "元件(&C)",                 "swap components"
+#ifndef disable_unsupported_menus
+        MENUITEM SEPARATOR
+        POPUP "未正式支持的原型功能(&U)"
+        BEGIN
+            MENUITEM "引脚(&P)",                   "swap pins"
+            MENUITEM SEPARATOR
+            MENUITEM "未正式支持的工具帮助", "helpcmd -unsupported"
+        END
+#endif
+    END
+#endif
+END
+// END of PLACE MENU
+
+// ROUTE MENU
+POPUP "布线(&R)"
+BEGIN
+    MENUITEM "交互布线(&C)",                        "add connect"
+    MENUITEM "滑移调整(&S)",                          "slide"
+    MENUITEM SEPARATOR
+    MENUITEM "创建扇出",                   "create fanout"
+    MENUITEM "复制扇出",                     "copy fanout"
+    MENUITEM SEPARATOR
+    MENUITEM "自定义平滑处理(&o)",                  "custom smooth"
+#ifdef _SIP_LAYOUT_XL
+    MENUITEM "时序可视化",                   "tvision"
+#endif
+    MENUITEM "延时调节",                      "delay tune"
+#ifdef _ALLEGRO_GRE_ALL || _SIP_LAYOUT_XL
+    MENUITEM "自动交互式延时调节",     "aidt"
+#endif
+    MENUITEM "相位调节(&h)",                     "phase_tune"
+#ifdef _SIP_LAYOUT_XL
+    MENUITEM "自动交互式相位调节",     "aipt"
+    MENUITEM "移除调长结构",                   "detune"
+    POPUP "调整线宽与间距"
+    BEGIN
+        MENUITEM "拉开走线间距(&l)",              "spread clines"
+    END
+#endif
+END
+// END of ROUTE MENU
+
+// MANUFACTURING MENU
+#ifdef _SIP_LAYOUT || _SIP_LAYOUT_XL
+POPUP "制造输出(&M)"
+BEGIN
+    POPUP "工程制图"
+    BEGIN
+        MENUITEM "沿线删除(&L)",             "delete by line"
+        MENUITEM "按矩形区域删除(&R)",        "delete by rectangle"
+    END
+#ifdef _SIP_LAYOUT_XL
+    MENUITEM SEPARATOR
+    POPUP "测试准备(&T)"
+    BEGIN
+        MENUITEM "手动(&M)...",                  "testprep manual"
+        MENUITEM "属性(&P)...",              "testprep properties"
+        MENUITEM "参数...",               "testprep prmed"        
+    END
+#endif
+END
+#endif
+// END of MANUFACTURING MENU
+
+// REPORTS MENU
+POPUP "报告(&R)"
+BEGIN
+#ifndef _SIP_ALLEGRO_SIGRITY_SI
+    MENUITEM "设计汇总报告(&S)...",       "design summary report"
+#endif
+    MENUITEM "网络延迟报告(&N)...",            "net delay report"
+    MENUITEM "导体长度报告(&L)",        "cond length report"
+#ifdef _SIP_LAYOUT || _SIP_LAYOUT_XL
+    MENUITEM "堆叠过孔报告(&S)",             "stacked via report"
+#endif
+#ifdef _SIP_LAYOUT || _SIP_LAYOUT_XL
+    MENUITEM "金属用量报告(&M)...",          "metal usage report"
+#endif
+    MENUITEM "报告(&R)...",                     "reports"
+    POPUP "快速报告"
+    BEGIN
+        MENUITEM "报告...",                  "reports"
+    END
+END
+// END of REPORTS MENU
+
+// TOOLS MENU
+POPUP "工具(&T)"
+BEGIN
+    MENUITEM "更新设计规则检查(&U)",                     "drc update"
+    MENUITEM "更新 DRC（含批量检查）",  "drc update -b"
+    MENUITEM "区域设计规则检查(&W)",                     "drc window"
+    MENUITEM "设计规则检查浏览器(&B)",                    "browse drcs"
+    MENUITEM SEPARATOR
+    POPUP "实用工具(&l)"
+    BEGIN
+        MENUITEM "文件管理器(&F)...",            "filemgr"
+        MENUITEM SEPARATOR
+        MENUITEM "环境变量(&E)...",           "set"
+        MENUITEM "命令别名与功能键(&A)...",   "alias"
+        MENUITEM "键盘命令(&K)",          "helpcmd"
+        MENUITEM "OpenGL 状态(&O)",              "opengl report"
+        MENUITEM SEPARATOR
+        MENUITEM "已用许可证(&L)...",           "license_use"
+        MENUITEM "鼠标手势编辑器(&S)...",           "stroke editor"
+    END
+END
+// END of TOOLS MENU
+
+// HELP MENU
+POPUP "帮助(&H)"
+BEGIN
+#ifdef _SIP_ENGINEER
+    MENUITEM "文档(&D)",              "cdsdoc sipsq HSmast"
+#endif
+#ifndef _SIP_ENGINEER
+    MENUITEM "文档(&D)",              "cdsdoc sip siplaunch"
+#endif
+    MENUITEM "新增功能(&W)",                 "cdsdoc sip sipPN"
+    MENUITEM "搜索(&S)...",                  "cdsdoc_search"
+    MENUITEM "消息详情(&M)",             "smi_message_detail"
+    POPUP "网络资源(&W)"
+    BEGIN
+           MENUITEM "在线支持(&O)",      "http http://support.cadence.com"
+           MENUITEM "用户社区(&C)",           "http http://community.cadence.com"
+           MENUITEM "在线协作(&W)",   "http http://cdns.webex.com"
+           MENUITEM "培训(&T)",            "http http://www.cadence.com/training/pages/default.aspx"
+        MENUITEM "软件更新(&U)",       "http http://downloads.cadence.com"
+        MENUITEM SEPARATOR
+        MENUITEM "IC 封装论坛(&I)",     "http http://www.cadence.com/community/pkg"
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "关于(&A)...",                   "about"
+END
+// END of HELP MENU
+
+END
+

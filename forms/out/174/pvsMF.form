@@ -1,0 +1,275 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 75 10
+HEADER "PVS金属填充"
+DEFAULT execute
+
+POPUP <flow> "创建 GDSII""createGDS", "使用已有 GDSII""existGDS".
+POPUP <flowOld> "创建 GDSII""createGDS", "使用已有 GDSII""existGDS", "Direct read from memory""fromMemory".
+
+MESSAGE nofile          3 "File '%s' does not exist. Please re-enter."
+MESSAGE not_cnv_file    3 "'%s' is not a GDS Conversion file. Please re-enter."
+MESSAGE nologfile       3 "No log file 'pvs_mf.log' to display."
+MESSAGE nopvs           0 "PVS is not available on Windows. Will output GDSII only."
+MESSAGE badresultfile   3 "Missing keyword 'input_scale' and/or 'results_db' in PVS rule deck."
+MESSAGE wrongscale      3 "Change Design precision to match PVS Input Scale."
+MESSAGE abort           3 "Command aborted. See command window for details."
+MESSAGE complete        0 "PVS metal fill completed. See log file for details."
+MESSAGE reuse_folder    0 "Folder will be reused for PVS results."
+MESSAGE not_folder      3 "Item not a folder. Please re-enter."
+MESSAGE no_folder       3 "No folder name specified. Please re-enter."
+MESSAGE folder_not_writable 3 "Folder not writable. Please re-enter."
+MESSAGE nametoolong     3 "Name exceeded 31 char. Please re-enter."
+MESSAGE illegalchar     3 "Name contains illegal char '%s'. Please re-enter."
+MESSAGE read_only       2 "** Rule's select state was defined in Rule file."
+
+TILE 
+
+GROUP "设计"
+FLOC 2 0
+FSIZE 33 10
+ENDGROUP
+
+TEXT "名称:"
+TLOC 4 2
+ENDTEXT
+
+TEXT
+TLOC 15 2
+INFO design_name 31
+ENDTEXT
+
+TEXT "用户单位:"
+TLOC 4 4
+ENDTEXT
+
+TEXT
+TLOC 15 4
+INFO drawing_units 8
+ENDTEXT
+
+TEXT "精度:"
+TLOC 4 6
+ENDTEXT
+
+TEXT
+TLOC 15 6
+INFO user_precision 8
+ENDTEXT
+
+# Note: 'gdsii_scale' should be "(GDSII scale = 1000)"
+TEXT
+TLOC 18 6
+INFO gdsii_scale 17
+ENDTEXT
+
+SPACER 
+FLOC 4 8
+FSIZE 1 0
+ENDSPACER
+
+TEXT "重要:"
+TLOC 37 0
+OPTIONS bold
+ENDTEXT
+
+TEXT "1) Make sure that PVS Rule file, Design stackup and GDSII Layer Conversion file are coordinated."
+TLOC 40 2
+FSIZE 36 4
+ENDTEXT
+
+TEXT "2) Design's accuracy must be the same as PVS rule file's input_scale."
+TLOC 40 6
+FSIZE 36 4
+ENDTEXT
+
+TEXT "流程:"
+TLOC 3 11
+ENDTEXT
+FIELD pvs_flow
+FLOC 10 11
+ENUMSET 21 
+POP "flow"
+ENDFIELD
+
+
+FIELD outputGDS
+FLOC 35 11
+CHECKLIST "输出GDSII"
+ENDFIELD
+
+
+FIELD pvs_setting
+FLOC 60 11
+MENUBUTTON "设置" 14 3
+ENDFIELD
+
+
+
+
+
+
+GROUP "GDS Stream Out"
+FLOC 2 14
+FSIZE 73 9
+ENDGROUP
+
+TEXT "层转换文件:"
+TLOC 4 16
+ENDTEXT
+
+FIELD conv_file
+FLOC 21 16
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_cnv_file
+FLOC 68 16
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+TEXT "GDSII文件名:"
+TLOC 4 18
+ENDTEXT
+
+FIELD out_file
+FLOC 21 18
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_out_file
+FLOC 68 18
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+TEXT "顶层结构名称:"
+TLOC 4 20
+ENDTEXT
+
+FIELD top_structure
+FLOC 21 20
+STRFILLIN 24 1024
+ENDFIELD
+ 
+TEXT 
+FLOC 48 20
+INFO top_structure_info 25
+ENDTEXT
+
+
+
+
+
+GROUP "PVS金属填充规则"
+FLOC 2 24
+FSIZE 73 13
+ENDGROUP
+
+TEXT "SiP 运行目录:"
+TLOC 4 26
+ENDTEXT
+
+FIELD pvs_results_folder
+FLOC 21 26
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_pvs_results_folder
+FLOC 68 26
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+FIELD use_default_folder
+FLOC 21 28
+MENUBUTTON "使用默认文件夹" 12 3
+ENDFIELD
+
+TEXT "规则文件名:"
+TLOC 4 30
+ENDTEXT
+
+FIELD pvs_rule_file
+FLOC 21 30
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_pvs_rule_file
+FLOC 68 30
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+TEXT "输入比例:"
+TLOC 6 32
+ENDTEXT
+
+TEXT
+TLOC 22 32
+INFO input_scale 20
+ENDTEXT
+
+TEXT "Results_db name:"
+TLOC 6 34
+ENDTEXT
+
+TEXT
+TLOC 22 34
+INFO results_db 25 
+ENDTEXT
+
+
+
+
+GROUP "GDS Stream In"
+FLOC 2 38
+FSIZE 73 5
+ENDGROUP
+
+TEXT "层转换文件:"
+TLOC 4 40
+ENDTEXT
+
+FIELD strin_conv_file
+FLOC 21 40
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_strin_conv_file
+FLOC 68 40
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+
+
+
+
+FIELD run
+FLOC 2 45
+MENUBUTTON "运行" 9 3
+ENDFIELD
+
+FIELD getLSF
+FLOC 12 45
+MENUBUTTON "获取 LSF 结果" 9 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 25 45
+MENUBUTTON "查看日志..." 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 36 45
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+
+
+FIELD help
+FLOC 66 45
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

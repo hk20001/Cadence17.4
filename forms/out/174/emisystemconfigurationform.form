@@ -1,0 +1,86 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 32 25
+    HEADER "EMC系统配置"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+   
+    GROUP ""
+        GLOC 1 0
+        GSIZE 31 20
+    ENDGROUP
+
+    FIELD SystemDirectoryConfiguration
+        FLOC 4 2
+        MENUBUTTON "系统目录" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD MappingFilesConfiguration
+        FLOC 4 5
+        MENUBUTTON "映射文件" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD RuleFilesConfiguration
+        FLOC 4 8
+        MENUBUTTON "规则文件" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD ParamFilesConfiguration
+        FLOC 4 11
+        MENUBUTTON "参数文件" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD SkillFilesConfiguration
+        FLOC 4 14
+        MENUBUTTON "SKILL文件" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD SystemPreference
+        FLOC 4 17
+        MENUBUTTON "系统首选项" 25 3
+        FGROUP ""
+    ENDFIELD     
+   
+    FIELD Done
+        FLOC 4 21
+        MENUBUTTON "完成" 10 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 19 21
+        MENUBUTTON "帮助" 10 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+

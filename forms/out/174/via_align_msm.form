@@ -1,0 +1,40 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 12
+
+HEADER "过孔对齐"
+
+POPUP <align_horizontal> "无" "NONE", "左侧" "LEFT", "居中" "CENTER", "右侧" "RIGHT", "均匀间距" "EVEN", "手动选点" "USER".
+POPUP <align_vertical>   "无" "NONE", "顶部" "TOP", "居中" "CENTER", "底部" "BOTTOM", "均匀间距" "EVEN", "手动选点" "USER".
+
+TILE
+
+TEXT "垂直放置"
+TLOC 1 1
+ENDTEXT
+
+FIELD vertical_align
+FLOC 3 3
+ENUMSET 13
+POP "align_vertical"
+ENDFIELD
+
+TEXT "水平放置"
+TLOC 1 6
+ENDTEXT
+
+FIELD horizontal_align
+FLOC 3 8
+ENUMSET 13
+POP "align_horizontal"
+ENDFIELD
+
+FIELD stretch_etch
+FLOC 1 11
+CHECKLIST "拉伸走线"
+ENDFIELD
+
+
+ENDTILE
+ENDFORM

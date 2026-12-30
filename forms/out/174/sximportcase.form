@@ -1,0 +1,53 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 90 36
+HEADER "导入扫描工况"
+
+ACTIVEFIELD "done"
+
+TILE
+
+GROUP "扫描工况选择"
+GLOC 2 1
+GSIZE 88 19
+ENDGROUP
+
+TEXT "Case     Topology            Description 
+TLOC 4 4
+ENDTEXT
+
+FIELD caseList
+FLOC 3 6
+LIST "" 86 6
+ENDFIELD
+
+FIELD caseDelete
+FLOC 40 17
+MENUBUTTON "删除工况" 14 3
+ENDFIELD
+
+FIELD done
+FLOC 5 22
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD caseImport
+FLOC 40 22
+MENUBUTTON "导入工况" 14 3
+ENDFIELD
+
+FIELD help
+FLOC 78 22
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+{
+FLEXMODE edgegravityone
+FLEX caseList 0 0 1 1
+}
+
+ENDTILE
+
+ENDFORM
+

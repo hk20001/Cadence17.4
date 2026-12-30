@@ -1,0 +1,188 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+FLEXMODE STANDBUTTONS
+PORT 73 33
+HEADER "Stream In Edit Layer Mapping"
+
+POPUP <allClasses>""""
+POPUP <popSubClass>""""
+POPUP <layerFilters>""""
+POPUP <dataTypes>""""
+
+POPUP <Analysis>""""
+POPUP <AntiEtch>""""
+POPUP <Boundary>""""
+POPUP <BrdGeo>""""
+POPUP <Cavity>""""
+POPUP <CompVal>""""
+POPUP <ConstReg>""""
+POPUP <DevType>""""
+POPUP <DrcErr>""""
+POPUP <DrngFmt>""""
+POPUP <EmbGeo>""""
+POPUP <Etch>""""
+POPUP <Mfg>""""
+POPUP <Pin>""""
+POPUP <PkgGeo>""""
+POPUP <PkgKpIn>""""
+POPUP <PkgKpOut>""""
+POPUP <Plan>""""
+POPUP <RefDes>""""
+POPUP <RigFlex>""""
+POPUP <RtKpIn>""""
+POPUP <RtKpOut>""""
+POPUP <SurfFin>""""
+POPUP <Toler>""""
+POPUP <UsrPrtNum>""""
+POPUP <Via>""""
+POPUP <ViaKpOut>""""
+POPUP <dummyPop>""""
+
+TILE
+
+GRID MappingGrid
+
+FLOC 2 5
+FSIZE 0 0
+OPTIONS HLINES VLINES
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD SelectAll
+FLOC 3 2
+CHECKLIST "全选"
+ENDFIELD
+
+FIELD ShowAll
+FLOC 15 2
+CHECKLIST "Show all data types"
+ENDFIELD
+
+TEXT "Stream layer filter:" layerFilterLabel
+TLOC 36 2
+ENDTEXT
+
+FIELD LayerFilter
+FLOC 49 2
+ENUMSET 7
+FSIZE  19 3
+POP "layerFilters"
+STRFILLIN 19 19
+ENDFIELD
+
+FIELD view_one
+FLOC 36 2
+CHECKLIST "View One Layer" "viewSwitch"
+ENDFIELD
+
+FIELD view_all
+FLOC 16 2
+CHECKLIST "视图多图层" "viewSwitch"
+ENDFIELD
+
+FIELD rfsym_gdsii_mapping_browse
+FLOC 3 25
+MENUBUTTON " 加载转换文件" 20 3
+ENDFIELD 
+
+
+FIELD rfsym_gdsii_mapping_file
+FLOC 24 25
+STRFILLIN 46 80  
+ENDFIELD 
+ 
+
+GROUP "映射已选项目" mappingGroup
+GLOC 2 23
+GSIZE 70 11
+ENDGROUP
+
+FIELD UseSubclassName
+FLOC 4 25
+CHECKLIST "Use Stream layer as subclass name"
+ENDFIELD
+
+FIELD UseDataTypeName
+FLOC 34 25
+CHECKLIST "包含数据类型"
+ENDFIELD
+
+TEXT  "类:" classText
+TLOC 4 28
+TGROUP "Map selected items" 
+ENDTEXT
+
+TEXT  "子类:" subclassText
+TLOC 36 28
+TGROUP "Map selected items"
+ENDTEXT
+
+FIELD ClassEnum
+FLOC 9 28
+ENUMSET 7
+FSIZE  25 3
+FGROUP "Map selected items"
+POP "allClasses"
+ENDFIELD
+
+FIELD SubClassEnum
+FLOC 43 28
+ENUMSET 7
+FSIZE  25 3
+FGROUP "Sub Class"
+POP "popSubClass"
+ENDFIELD
+
+FIELD Map
+FLOC 3 31
+MENUBUTTON "映射" 12 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD UnMap
+FLOC 16 31
+MENUBUTTON "取消映射" 12 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD NewSubclass
+FLOC 29 31
+MENUBUTTON "新子类" 12 3
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD Done
+FLOC 2 35
+MENUBUTTON "确定" 11 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 14 35
+MENUBUTTON "取消" 11 3
+ENDFIELD
+
+FIELD SaveCNV
+FLOC 26 35
+MENUBUTTON "保存转换文件" 18 3
+ENDFIELD
+
+FIELD View
+FLOC 45 35
+MENUBUTTON "视图图层" 14 3
+ENDFIELD
+
+
+FIELD Help
+FLOC 60 35
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

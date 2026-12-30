@@ -1,0 +1,534 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 65 22
+HEADER "SI模型浏览器"
+
+POPUP <DmlLibraryFilterPopup> "placeholder""0".
+POPUP <DmlModelTypePopup>"placeholder""0".
+POPUP <AddDmlModelPopup>"placeholder""0".
+POPUP <ImlModelTypePopup>"placeholder""0".
+POPUP <ImlLibraryFilterPopup>"placeholder""0".
+POPUP <AddImlModelPopup>"placeholder""0".
+POPUP <ImlFieldSolverPopup>"placeholder""0".
+
+ACTIVEFIELD "Close"
+
+TILE
+
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 65 45
+
+TAB "DML模型" DML_Models
+
+TEXT "库过滤"
+TLOC 1 1
+ENDTEXT
+
+TEXT "模型类型过滤"
+TLOC 1 3
+ENDTEXT
+
+TEXT "模型名称模式"
+TLOC 1 5
+ENDTEXT
+
+TEXT "模型名模型类型"
+TLOC 10 7
+ENDTEXT
+
+FIELD DmlLibraryFilter
+FLOC 22 1
+ENUMSET 39
+POP "DmlLibraryFilterPopup"
+ENDFIELD
+
+FIELD DmlModelTypeFilter
+FLOC 22 3
+ENUMSET 39
+POP "DmlModelTypePopup"
+ENDFIELD
+
+FIELD DmlModelNamePattern
+FLOC 22 5
+STRFILLIN 39 40
+ENDFIELD
+
+FIELD DmlModels
+FLOC 1 9
+#ifndef ALLEGRO_NO_QT
+LIST "" 0 0
+#else
+LIST "" 61 12
+#endif
+OPTIONS multiselect
+ENDFIELD
+
+TEXT "元件库:"
+TLOC 1 34
+ENDTEXT
+
+TEXT
+TLOC 10 34
+INFO SelectedDmlLib 33
+ENDTEXT
+
+FIELD DmlLibraryMgmt
+FLOC 49 34
+MENUBUTTON "库管理" 14 3
+ENDFIELD
+
+TEXT "工作库:"
+TLOC 1 36
+ENDTEXT
+
+TEXT
+TLOC 18 36
+INFO WorkingDmlLibrary 43
+ENDTEXT
+
+FIELD AddDmlModel
+FLOC 1 38
+MENUBUTTON "添加" 10 3
+POP "AddDmlModelPopup"
+ENDFIELD
+
+FIELD DeleteDmlModel
+FLOC 13 38
+MENUBUTTON "删除" 10 3
+ENDFIELD
+
+FIELD EditDmlModel
+FLOC 25 38
+MENUBUTTON "编辑" 10 3
+ENDFIELD
+
+FIELD AssignDmlModel
+FLOC 37 38
+MENUBUTTON "分配" 10 3
+ENDFIELD
+
+FIELD ModelEditDmlModel
+FLOC 49 38
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+ENDTAB
+
+TAB "IBIS模型" IBIS_Models
+
+TEXT "文件名过滤"
+TLOC 1 1
+ENDTEXT
+
+FIELD IbisFileNameFilter
+FLOC 19 1
+STRFILLIN 42 50
+ENDFIELD
+
+TEXT "IBIS文件名模型类型"
+TLOC 7 4
+ENDTEXT
+
+#ifndef USE_IBIS_INDEX_FILES
+
+FIELD IbisModelTree
+FLOC 1 6
+#ifndef ALLEGRO_NO_QT
+TREEVIEW 0 0
+#else
+TREEVIEW 61 12
+#endif
+ENDFIELD
+
+FIELD IbisCheckOpt
+FLOC 1 31
+CHECKLIST "Do not pass the input file through IBIS Check program"
+ENDFIELD
+
+TEXT 
+TLOC 1 34
+INFO SelectedIbisFilePath 62
+ENDTEXT
+
+FIELD DeleteIbisModel
+FLOC 1 37
+MENUBUTTON "删除派生模型" 12 3
+ENDFIELD
+
+FIELD EditIbisModel
+FLOC 25 37
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+FIELD TranslateIbisModel
+FLOC 40 37
+MENUBUTTON "转换" 13 3
+ENDFIELD
+
+FIELD AssignIbisModel
+FLOC 54 37
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+#else
+
+FIELD IbisModelTree
+FLOC 1 6
+#ifndef ALLEGRO_NO_QT
+TREEVIEW 0 0
+#else
+TREEVIEW 61 14
+#endif
+ENDFIELD
+
+TEXT 
+TLOC 1 32
+INFO SelectedIbisFilePath 62
+ENDTEXT
+
+FIELD DeleteIbisModel
+FLOC 1 34
+MENUBUTTON "删除派生模型" 24 3
+ENDFIELD
+
+FIELD EditIbisModel
+FLOC 25 34
+MENUBUTTON "模型编辑器" 18 3
+ENDFIELD
+
+FIELD TranslateIbisModel
+FLOC 43 34
+MENUBUTTON "转换" 11 3
+ENDFIELD
+
+FIELD AssignIbisModel
+FLOC 55 34
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+FIELD DefineIbisIndexFiles
+FLOC 1 37
+MENUBUTTON "Define Index Files" 24 3
+ENDFIELD
+
+FIELD ShowIbisModelInfo
+FLOC 25 37
+MENUBUTTON "显示模型信息" 18 3
+ENDFIELD
+
+#endif
+
+ENDTAB
+
+TAB "SPICE模型" SPICE_Models
+
+TEXT "文件名过滤"
+TLOC 1 1
+ENDTEXT
+
+FIELD SpiceFileNameFilter
+FLOC 19 1
+STRFILLIN 42 50
+ENDFIELD
+
+TEXT "SPICE文件名模型类型"
+TLOC 7 4
+ENDTEXT
+
+FIELD SpiceModelTree
+FLOC 1 6
+#ifndef ALLEGRO_NO_QT
+TREEVIEW 0 0
+#else
+TREEVIEW 61 14
+#endif
+ENDFIELD
+
+TEXT
+TLOC 1 34
+INFO SelectedSpiceFilePath 62
+ENDTEXT
+
+FIELD DeleteSpiceModel
+FLOC 1 37
+MENUBUTTON "删除派生模型" 12 3
+ENDFIELD
+
+FIELD EditSpiceModel
+FLOC 25 37
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+FIELD TranslateSpiceModel
+FLOC 40 37
+MENUBUTTON "转换" 13 3
+ENDFIELD
+
+FIELD AssignSpiceModel
+FLOC 54 37
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+ENDTAB
+
+TAB "HSPICE模型" HSPICE_Models
+
+TEXT "文件名过滤"
+TLOC 1 1
+ENDTEXT
+
+FIELD HSpiceFileNameFilter
+FLOC 19 1
+STRFILLIN 42 50
+ENDFIELD
+
+TEXT "HSPICE文件名模型类型"
+TLOC 7 4
+ENDTEXT
+
+FIELD HSpiceModelTree
+FLOC 1 6
+#ifndef ALLEGRO_NO_QT
+TREEVIEW 0 0
+#else
+TREEVIEW 61 14
+#endif
+ENDFIELD
+
+TEXT
+TLOC 1 34
+INFO SelectedHSpiceFilePath 62
+ENDTEXT
+
+FIELD DeleteHSpiceModel
+FLOC 1 37
+MENUBUTTON "删除派生模型" 12 3
+ENDFIELD
+
+FIELD EditHSpiceModel
+FLOC 25 37
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+FIELD TranslateHSpiceModel
+FLOC 40 37
+MENUBUTTON "转换" 13 3
+ENDFIELD
+
+FIELD AssignHSpiceModel
+FLOC 54 37
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+ENDTAB
+
+TAB "SPECTRE Models" SPECTRE_Models
+
+TEXT "文件名过滤"
+TLOC 1 1
+ENDTEXT
+
+FIELD SpectreFileNameFilter
+FLOC 19 1
+STRFILLIN 42 50
+ENDFIELD
+
+TEXT "Spectre File Name                    Model Type"
+TLOC 7 4
+ENDTEXT
+
+FIELD SpectreModelTree
+FLOC 1 6
+#ifndef ALLEGRO_NO_QT
+TREEVIEW 0 0
+#else
+TREEVIEW 61 14
+#endif
+ENDFIELD
+
+TEXT
+TLOC 1 34
+INFO SelectedSpectreFilePath 62
+ENDTEXT
+
+FIELD DeleteSpectreModel
+FLOC 1 37
+MENUBUTTON "删除派生模型" 12 3
+ENDFIELD
+
+FIELD EditSpectreModel
+FLOC 25 37
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+FIELD TranslateSpectreModel
+FLOC 40 37
+MENUBUTTON "转换" 13 3
+ENDFIELD
+
+FIELD AssignSpectreModel
+FLOC 54 37
+MENUBUTTON "分配" 7 3
+ENDFIELD
+
+ENDTAB
+
+TAB "IML Models" IML_Models
+
+TEXT "库过滤"
+TLOC 1 1
+ENDTEXT
+
+TEXT "模型类型过滤"
+TLOC 1 3
+ENDTEXT
+
+TEXT "模型名称模式"
+TLOC 1 5
+ENDTEXT
+
+TEXT "模型字段求解器"
+TLOC 1 7
+ENDTEXT
+
+TEXT "模型名称及类型"
+TLOC 10 9
+ENDTEXT
+
+FIELD ImlLibraryFilter
+FLOC 22 1
+ENUMSET 39
+POP "ImlLibraryFilterPopup"
+ENDFIELD
+
+FIELD ImlModelTypeFilter
+FLOC 22 3
+ENUMSET 39
+POP "ImlModelTypePopup"
+ENDFIELD
+
+FIELD ImlModelNamePattern
+FLOC 22 5
+STRFILLIN 39 40
+ENDFIELD
+
+FIELD ImlModelFieldSolverFilter
+FLOC 22 7
+ENUMSET 39
+POP "ImlFieldSolverPopup"
+ENDFIELD
+
+FIELD ImlModels
+FLOC 1 11
+#ifndef ALLEGRO_NO_QT
+LIST "" 0 0
+#else
+LIST "" 61 12
+#endif
+OPTIONS multiselect
+ENDFIELD
+
+TEXT "元件库:"
+TLOC 1 34
+ENDTEXT
+
+TEXT
+TLOC 10 34
+INFO SelectedImlLib 33
+ENDTEXT
+
+FIELD ImlLibraryMgmt
+FLOC 49 34
+MENUBUTTON "库管理" 14 3
+ENDFIELD
+
+TEXT "工作库:"
+TLOC 1 36
+ENDTEXT
+
+TEXT
+TLOC 18 36
+INFO WorkingImlLibrary 43
+ENDTEXT
+
+FIELD AddImlModel
+FLOC 1 38
+MENUBUTTON "添加" 10 3
+POP "AddImlModelPopup"
+ENDFIELD
+
+FIELD DeleteImlModel
+FLOC 13 38
+MENUBUTTON "删除" 10 3
+ENDFIELD
+
+FIELD EditImlModel
+FLOC 25 38
+MENUBUTTON "编辑" 10 3
+ENDFIELD
+
+FIELD AssignImlModel
+FLOC 37 38
+MENUBUTTON "分配" 10 3
+ENDFIELD
+
+FIELD ModelEditImlModel
+FLOC 49 38
+MENUBUTTON "模型编辑器" 14 3
+ENDFIELD
+
+ENDTAB
+ENDTABSET
+
+#ifndef ALLEGRO_NO_QT
+
+FIELD Close
+FLOC 3 80
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+FIELD SetSearchPath
+FLOC 17 80
+MENUBUTTON "设置搜索路径" 14 3
+ENDFIELD
+
+FIELD Refresh
+FLOC 37 80
+MENUBUTTON "刷新" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 52 80
+MENUBUTTON "帮助" 12 3
+ENDFIELD
+
+#else 
+
+FIELD Close
+FLOC 3 48
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+FIELD SetSearchPath
+FLOC 17 48
+MENUBUTTON "设置搜索路径" 14 3
+ENDFIELD
+
+FIELD Refresh
+FLOC 37 48
+MENUBUTTON "刷新" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 52 48
+MENUBUTTON "帮助" 12 3
+ENDFIELD
+
+#endif
+
+
+ENDTILE
+
+ENDFORM

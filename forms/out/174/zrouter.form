@@ -1,0 +1,109 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 44 11
+HEADER "Zrouter"
+
+MESSAGE nexist 0 "Enter a filename."
+MESSAGE nerror 0 "A problem occurred, check the logfile (use Viewlog)."
+MESSAGE ndone 0 "Zrouter completed."
+MESSAGE ndemo 0 "Cannot Run in Demo Mode."
+MESSAGE nogrid 0 "Grid must be greater than 0."
+
+ACTIVEFIELD "filename"
+TILE
+TEXT "连接文件名:"
+TLOC 1 0
+ENDTEXT
+
+TEXT "最小间距"
+TLOC 1 16
+ENDTEXT
+
+TEXT "过孔与焊盘边缘:"
+TLOC 3 18
+ENDTEXT
+
+TEXT "X 网格间距:"
+TLOC 1 6
+ENDTEXT
+
+TEXT "Y 网格间距:"
+TLOC 1 8
+ENDTEXT
+
+TEXT "X 网格偏移:"
+TLOC 1 10
+ENDTEXT
+
+TEXT "Y 网格偏移:"
+TLOC 1 12
+ENDTEXT
+
+FIELD filename
+FLOC 1 2
+STRFILLIN 33 255
+ENDFIELD
+
+FIELD execute
+FLOC 37 6
+MENUBUTTON "运行" 11 2
+ENDFIELD
+
+FIELD cancel
+FLOC 37 8
+MENUBUTTON "关闭" 11 2
+ENDFIELD
+
+FIELD browse
+FLOC 37 2
+MENUBUTTON "浏览..." 11 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 37 10
+MENUBUTTON "查看日志" 11 2
+ENDFIELD
+
+
+FIELD help
+FLOC 37 18
+MENUBUTTON "帮助" 11 2
+ENDFIELD
+
+FIELD minspace
+FLOC 19 18
+REALFILLIN 15 8 
+DECIMAL 2
+ENDFIELD
+
+FIELD xgrid
+FLOC 19 6
+REALFILLIN 15 8 
+DECIMAL 2
+ENDFIELD
+
+FIELD ygrid
+FLOC 19 8
+REALFILLIN 15 8 
+DECIMAL 2
+ENDFIELD
+
+FIELD xoffset
+FLOC 19 10
+REALFILLIN 15 8 
+DECIMAL 2
+ENDFIELD
+
+FIELD yoffset
+FLOC 19 12
+REALFILLIN 15 8 
+DECIMAL 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+
+

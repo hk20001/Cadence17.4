@@ -1,0 +1,52 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 45 12
+HEADER "元件选择"
+
+POPUP <REFDESPOPUP>"""".
+
+TILE
+
+TEXT "Select the component to export."
+TLOC 1 0
+ENDTEXT
+
+TEXT "Pick in the main window, or select from the list below."
+TLOC 1 2
+ENDTEXT
+
+TEXT "位号:"
+TLOC 1 4
+ENDTEXT
+
+FIELD refdes_list
+FLOC 9 4
+ENUMSET 33
+POP "REFDESPOPUP"
+ENDFIELD
+
+FIELD back
+FLOC 1 9
+MENUBUTTON "<上步" 9 2
+ENDFIELD
+
+FIELD next
+FLOC 11 9
+MENUBUTTON "下步>" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 23 9
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 35 9
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

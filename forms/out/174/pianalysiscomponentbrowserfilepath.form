@@ -1,0 +1,54 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2013                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 80 20
+    HEADER "Component Browser - File Path"
+
+    ACTIVEFIELD Refresh
+    DEFAULT Exit
+
+    TILE
+    
+    TEXT "文件路径:"
+        TLOC 1 1
+    ENDTEXT
+    
+    FIELD FilePath
+    		FLOC 8 1
+    		STRFILLIN 60 1024
+    ENDFIELD
+    
+    FIELD FilePathBrowse
+    		FLOC 70 1
+    		MENUBUTTON "浏览..." 10 3
+    ENDFIELD
+
+    FIELD OK
+        FLOC 59 4
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+    
+    FIELD Cancel
+        FLOC 70 4
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+   ENDTILE
+ENDFORM

@@ -1,0 +1,157 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 88 40
+HEADER "Tabbed Routing: Analyze"
+
+ACTIVEFIELD "close"
+
+POPUP <TableRulePopup> "编辑规则" "0", "删除规则" "1"
+POPUP <TableTabPopup> "高亮已选" "0", "取消高亮已选" "1"
+POPUP <TableTabTopPopup> "升序排列""0", "降序排列""1"
+
+TILE
+
+TABSET "tab_selector"
+FLOC 1 1
+TSSIZE 90 35
+
+TAB "选项卡数量" tab_count
+
+GROUP "Pass/Fail Criteria" pass_fail_group
+GLOC 1 1
+GSIZE 89 16
+ENDGROUP
+
+GRID cnt_rule_list
+FLOC 3 3
+FSIZE 0 0
+OPTIONS HLINES VLINES
+POP TableRulePopup
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD cnt_tab_add_rule
+FLOC 73 5
+MENUBUTTON "添加规则" 11 2
+ENDFIELD
+
+FIELD view_rule_tabs
+FLOC 73 10
+CHECKLIST "View rule tabs only"
+ENDFIELD
+
+GRID cnt_tab_list
+FLOC 1 19
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+#POP TableTabPopup
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+POP TableTabTopPopup
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+TAB "选项卡节距" tab_pitch
+
+GROUP "Pass/Fail Criteria" pass_fail_group
+GLOC 1 1
+GSIZE 89 16
+ENDGROUP
+
+GRID ptch_rule_list
+FLOC 3 3
+FSIZE 0 0
+OPTIONS HLINES VLINES
+POP TableRulePopup
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD ptch_tab_add_rule
+FLOC 73 5
+MENUBUTTON "添加规则" 11 2
+ENDFIELD
+
+FIELD view_fail_tabs
+FLOC 73 10
+CHECKLIST "View Fail tabs only"
+ENDFIELD
+
+GRID ptch_tab_list
+FLOC 1 18
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+#POP TableTabPopup
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+POP TableTabTopPopup
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+ENDTABSET
+
+FIELD close
+FLOC 1 37
+MENUBUTTON "关闭" 11 2
+ENDFIELD
+
+FIELD clear_all
+FLOC 13 37
+MENUBUTTON "清除全部" 11 2
+ENDFIELD
+
+FIELD add_nets
+FLOC 25 37
+MENUBUTTON "添加网络" 11 2
+ENDFIELD
+
+FIELD refresh
+FLOC 37 37
+MENUBUTTON "刷新" 11 2
+ENDFIELD
+
+FIELD report
+FLOC 49 37
+MENUBUTTON "报告" 11 2
+ENDFIELD
+
+FIELD tab_help
+FLOC 76 37
+MENUBUTTON "帮助" 11 2
+ENDFIELD
+
+FLEXMODE edgegravity
+FLEX close 0 1 0 0
+FLEX close 0 1 0 0
+FLEX clear_all 0 1 0 0
+FLEX add_nets 0 1 0 0
+FLEX refresh 0 1 0 0
+FLEX report 0 1 0 0
+FLEX tab_selector 0 0 1 1
+#FLEX pass_fail_group 0 0 1 0
+FLEX cnt_tab_list 0 0 1 1
+FLEX ptch_tab_list 0 0 1 1
+
+ENDTILE
+
+ENDFORM

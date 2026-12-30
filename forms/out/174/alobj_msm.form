@@ -1,0 +1,117 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/alobj_msm.form /main/99 2011-06-10 10:45:42 akryukov $
+#
+# Options for Align components command
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "对齐选项"
+
+TILE
+
+GROUP "对齐方向"
+FLOC 1 1
+FSIZE 32 7
+ENDGROUP
+
+FIELD alobj_hor
+FLOC 4 3
+CHECKLIST "水平" "radio_dir"
+ENDFIELD
+
+FIELD alobj_ver
+FLOC 4 5
+CHECKLIST "垂直" "radio_dir"
+ENDFIELD
+
+GROUP "对齐边缘"
+FLOC 1 8
+FSIZE 32 9
+ENDGROUP
+
+TEXT
+TLOC 7 10
+INFO label_lb 10
+ENDTEXT
+
+FIELD alobj_left
+FLOC 4 10
+CHECKLIST "" "radio_edg"
+ENDFIELD
+
+TEXT
+TLOC 7 12
+INFO label_cn 10
+ENDTEXT
+
+FIELD alobj_center
+FLOC 4 12
+CHECKLIST "" "radio_edg"
+ENDFIELD
+
+TEXT
+TLOC 7 14
+INFO label_rt 10
+ENDTEXT
+
+FIELD alobj_right
+FLOC 4 14
+CHECKLIST "" "radio_edg"
+ENDFIELD
+
+GROUP "间距"
+FLOC 1 17
+FSIZE 32 12
+ENDGROUP
+
+FIELD alobj_spoff
+FLOC 4 19
+CHECKLIST "关闭" "radio_sp"
+ENDFIELD
+
+FIELD alobj_spdfa
+FLOC 4 21
+CHECKLIST "使用DFA约束" "radio_sp"
+ENDFIELD
+
+FIELD alobj_spuse
+FLOC 4 23
+CHECKLIST "等间距" "radio_sp"
+ENDFIELD
+
+FIELD space_val
+FLOC 14 23
+REALFILLIN 12 9
+DECIMAL 4
+ENDFIELD
+
+TEXT
+TLOC 27 23
+INFO label_units1 8
+ENDTEXT
+
+FIELD space_dicr
+FLOC 4 26
+MENUBUTTON "-" 2 3
+ENDFIELD
+
+FIELD space_incr
+FLOC 8 26
+MENUBUTTON "+" 2 3
+ENDFIELD
+
+FIELD incr_val
+FLOC 14 26
+REALFILLIN 12 9
+DECIMAL 4
+ENDFIELD
+
+TEXT
+TLOC 27 26
+INFO label_units2 8
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,396 @@
+(+)Tol.	正偏差容限
+(+)Tolerance	正偏差容限
+(-)Tol.	负偏差容限
+(-)Tolerance	负偏差容限
++/-	正负偏差
+Accordion Elongation Controls	手风琴形调长控制
+Active Window	活动时间窗
+Active Xtalk Window	串扰活动时间窗
+Actual	实际值
+Acute Angle Cavity Check	腔体锐角检查
+Acute Angle Routing	锐角走线
+Acute Angle Shape Check	铜皮锐角检查
+All Gates	所有逻辑门
+Allow	允许
+Allow Pin Escape	允许引脚扇出
+Alt Symbol	替代封装
+Any Metal to Any Metal Spacing	任意金属之间的间距
+Attach	连接
+Attachment Type	附接类型
+Auto Renaming	自动重命名
+BB Via	盲埋孔
+BB Via Stagger	盲埋孔错位量
+BB Via To	盲孔或埋孔 至
+BOM Ignore	物料清单忽略
+Backdrill	背钻
+Best Connection	最佳连接
+Bit Pattern	位模式
+Bond Finger	键合指
+Bond Finger Edge	键合指边缘
+Bond Finger To	键合指 至
+Bond Finger To Cavity Spacing	键合指至腔体间距
+Bottom Substrate	底部基板
+Center to Center Delta	中心距差值
+Check	检查
+Check Fingers	检查键合指
+Check Phase	检查相位匹配
+Check Under Die	检查裸片下方
+Clearance Type	间隙类型
+Clock	时钟
+Clock 2Out	时钟至输出延时
+Clock Skew	时钟偏斜
+Comment	备注
+Component	元器件
+Component Name	器件名称
+Component Name Suffix	器件名称后缀
+Conductivity	电导率
+Conductor to Package Edge	导体至封装边缘
+Connected Dies	已连接裸片
+Connected Finger	已连接键合指
+Connected Metal Along the Vector of Wire	沿键合线方向的相连金属
+Connected Shape Edge	相连铜皮边缘
+Connection Type	连接类型
+Constraint Set	约束集
+Corner Type	拐角类型
+Count	数量
+Coupling Parameters	耦合参数
+Crossing Length	跨越长度
+Cycle to Measure	待测周期
+DRC Subclass	DRC 子层
+Degassing Void Overlap	排气开窗重叠
+Delay	延时
+Delta:Tolerance	目标差值及容差
+Diameter	直径
+Die Flag	裸片承载台
+Die Flag to	裸片承载台至
+Die Overhang	裸片悬伸
+Die Pad Pitch	裸片焊盘节距
+Die Pad to	裸片焊盘至
+Die Pin Edge	裸片引脚边缘
+Die Stack Height	裸片堆叠高度
+Die Stack to Die Stack Spacing	裸片堆叠组间距
+Die To Cavity Spacing	裸片至腔体间距
+Die to	裸片 至
+Die to Die	裸片至裸片
+Dielectric Constant	相对介电常数
+Different Net	不同网络
+Differential Pair	差分对
+Disable Automatic Ratsnest Bundle Creation	禁用自动创建飞线束
+Discrete Component Pad	分立器件焊盘
+Discrete Component Pad to	分立器件焊盘至
+Duty Cycle	占空比
+Dynamic Phase	动态相位匹配
+Dynamic Phase Max Length	动态相位偏差允许持续的最大长度
+Dynamic Phase Tolerance	动态相位容差
+EMC Critical Net	电磁兼容关键网络
+Edge Distortions	边沿失真
+Edge Sensitivity	边沿敏感性
+Embedded	埋入式
+Embedded Placement	埋入式布局
+Enable DRC By-Layer	按层启用设计规则检查
+Etch	布线铜箔
+Etch Factor	蚀刻因子
+Exclude	排除
+Exposed Length	暴露走线长度
+Exposed Metal to Exposed Metal	裸露金属之间
+Extents Based	按外接边界
+Fall Actual	下降沿实际值
+Filled	已填充
+Final Settle	最终稳定
+Finger	键合指
+Finger Spacing	键合指间距
+Finger to Component Edge	键合指至器件边缘
+Finger to Package Edge	键合指至封装边缘
+First Incident	首次入射
+First Incident Switch	首次入射翻转
+First Switch	首次翻转
+Fixed	固定
+Freq. Dep. File	频率相关文件
+Frequency	频率
+Full Solder Mask to  Full Solder Mask	完整阻焊开窗之间
+Gap	间隙
+Gates	逻辑门
+Gates(ext)	逻辑门（外部）
+Gather Control	差分对汇合段控制
+Ground Bus Name	地总线名称
+Ground Net	地网络
+Group	编组
+Height	高度
+High Actual	高电平实际值
+Hold	保持时间
+Hole	孔
+Hole To	孔 至
+ID	标识
+IDF Owner	IDF 所有者
+Ignore (X)Net for Library/Model DiffPairs	库或模型差分对忽略网络及扩展网络
+Ignore Nets	忽略网络
+Ignore Unused Pads Suppression	忽略未用焊盘抑制
+Instance	实例
+Interconnect Delay	互连延时
+JEDEC Type	JEDEC 类型
+Jitter	抖动
+Layer	层
+Layer Matching	层匹配
+Layer Sets	层集合
+Layer Transitions	换层
+Layer Type	层类型
+Length	长度
+Length Ignored	忽略的长度
+Line	走线
+Line To	走线 至
+Line Width	走线宽度
+Loss Tangent	介质损耗角正切
+Low Actual	低电平实际值
+Lower Die	下层裸片
+Lower Die Overhang	下层裸片悬伸
+Mapping Mode	映射方式
+Margin	裕量
+Match	匹配
+Match Vias	过孔匹配
+Material	材料
+Max	最大值
+Max Amplitude	最大振幅
+Max Delay	最大延时
+Max Exposed Length	最大暴露走线长度
+Max Final Settle	最迟最终稳定时间
+Max Length	最大长度
+Max Levels	最大层级数
+Max PTH Stub	最大金属化通孔残桩长度
+Max Parallel	最大平行布线长度
+Max Peak	最大峰值
+Max Peak Xtalk	最大峰值串扰
+Max Power Pin Distance	电源引脚最大距离
+Max SSN	最大同步开关噪声
+Max Transition Count	最大换层次数
+Max Uncoupled	最大非耦合长度
+Max Via Count	最大过孔数
+Max Wire Angle to Die Edge	键合线与裸片边缘最大夹角
+Max Wire Angle to Finger	键合线与键合指最大夹角
+Max Wire Length Over	最大跨越键合线长度
+Max Xtalk	最大串扰
+Maximum	最大值
+Maximum Angle	最大角度
+Maximum Total Etch	最大走线总长度
+Merged Metal Minimum Angle	合并金属的最小夹角
+Microvia	微孔
+Microvia To	微孔 至
+Min	最小值
+Min Amplitude	最小振幅
+Min BB Via Gap	盲埋孔最小间距
+Min Delay	最小延时
+Min First Switch	最早首次翻转时间
+Min Line	差分对最小线间距
+Min Line Spacing	最小线间距
+Min Noise Margin	最小噪声裕量
+Min Pin Plated Thru Hole	最小引脚金属化通孔
+Min Width	最小宽度
+Minimum	最小值
+Minimum Cavity Size	最小腔体尺寸
+Minimum Cline Segment Length	最小走线段长度
+Minimum Length	最小长度
+Minimum Shape Check	最小铜皮检查
+Minimum Solder Mask	最小阻焊尺寸
+Minimum Total Etch	最小走线总长度
+Minimum Void Check	最小避空区检查
+Minimum Wire Diameter	最小键合线直径
+Mirrored	已镜像
+Miter Size	倒角尺寸
+Module	模块
+NC Pins	未连接引脚
+Name	名称
+Neck	缩颈段
+Neck Gap	缩颈段线间距
+Neck Width	缩颈线宽
+Negative Artwork	负片光绘
+No DRC	禁用规则检查
+No Gloss	禁止走线优化
+No Pin Escape	禁止引脚扇出
+No Pin Swap	禁止引脚交换
+No Rat	隐藏飞线
+No Ripup	禁止拆线
+No Route	禁止布线
+No Shape Connect	禁止连接铜皮
+No Via Connect	禁止连接过孔
+Noise Margin	噪声裕量
+Number of Capacitors	电容数量
+Object 1	对象一
+Object 2	对象二
+Object Thickness	对象厚度
+Objects	对象
+Offset	偏移量
+On Finger to SM Edge	键合指上至阻焊边缘
+On Metal Along Wire To SM Edge	沿键合线的金属至阻焊边缘
+On Shape to SM Edge	铜皮上至阻焊边缘
+Opposite Layer	相对侧层
+Origin	原点
+Override	覆盖设置
+Overshoot	过冲
+Oversized	超尺寸
+Pack Ignore	封装分配时忽略
+Pack Short	封装内短接
+Pack Type	封装分配类型
+Package	封装
+Package Edge	封装边缘
+Package Edge Spacing	封装边缘间距
+Pad-Pad Connect	焊盘直接互连
+Parallel	平行布线
+Parent Die	父级裸片
+Part Name	零件名称
+Part Number	物料编号
+Peak Xtalk	峰值串扰
+Period	周期
+Phase Tolerance	相位容差
+Phys Des prefix	物理位号前缀
+Pin	引脚
+Pin 1	引脚一
+Pin 2	引脚二
+Pin Based	按引脚
+Pin Delay	引脚延时
+Pin Number	引脚编号
+Pin Pairs	引脚对
+Pin To Hole	引脚至孔
+Pins	引脚
+Pinuse	引脚用途
+Placement	布局
+Power Bus Name	电源总线名称
+Power Dissipation	功耗
+Power Group	电源组
+Power Pins	电源引脚
+Prim. Gap	主布线段线间距
+Prim. Width	主布线段线宽
+Primary Gap	主布线段线间距
+Primary Width	主布线段线宽
+Priority	优先级
+Probe Number	探针编号
+Prohibit	禁止
+Prop Delay	传播延迟
+Propagation Delay	传播延时
+Quantity	数量
+Referenced Assembly CSet	引用的装配约束集
+Referenced Electrical CSet	引用的电气约束集
+Referenced Physical CSet	引用的物理约束集
+Referenced Power Integrity CSet	引用的电源完整性约束集
+Referenced Same Net Spacing CSet	引用的同网络间距约束集
+Referenced Spacing CSet	引用的间距约束集
+Reflection	反射
+Relative Delay	相对延时
+Relative Propagation Delay	相对传播延时
+Required	要求值
+Retain Net on Vias	保留过孔网络
+Rise Actual	上升沿实际值
+Room	布局分区
+Rotation	旋转角度
+Route	布线
+Route Restrictions	布线限制
+Routed/Manhattan Ratio	已布线长度与曼哈顿距离之比
+Routing	布线
+SMD Pin	表贴引脚
+SMD Pin To	表贴引脚 至
+Same Layer	同一层
+Schedule	网络连接顺序
+Scope	作用范围
+Sensitive Edge	敏感边沿
+Sensitive Window	敏感时间窗
+Sensitive Xtalk Window	串扰敏感时间窗
+Sensitivity	敏感性
+Setback Distance	退让距离
+Setup	建立时间
+Shape	铜皮
+Shape Check	铜皮检查
+Shape To	铜皮 至
+Shield	屏蔽层
+Shorting Net	短接网络
+Signal Model	信号模型
+Single-line Impedance	单线阻抗
+Solder Mask	阻焊
+Solder Mask to Package Edge	阻焊开窗至封装边缘
+Solder Mask to Via Drill	阻焊开窗至过孔钻孔
+Spacing within Bundle	线束内间距
+Static Phase	静态相位匹配
+Static Phase Tolerance	静态相位容差
+Status	状态
+Stub Length	支线长度
+Swap Group	交换组
+Switch	翻转
+Switch/Settle Delays	翻转与稳定延时
+TOL	公差
+Tag	标签
+Tag for ECSet Mapping	电气约束集映射标签
+Target	目标值
+Test Pin	测试引脚
+Test Pin To	测试引脚 至
+Test Via	测试过孔
+Test Via To	测试过孔 至
+Tester Guardband	测试仪保护裕量
+Testpoints	测试点
+The Same Net	同一网络
+Thermal Clearance	热焊盘间隙
+Thermal Connect Width	热焊盘连接宽度
+Thermal Connections	热焊盘连接
+Theta-JB	结至板热阻
+Theta-JC	结至壳热阻
+Thickness	厚度
+Thru Pin	通孔引脚
+Thru Pin To	通孔引脚 至
+Thru Via	通孔过孔
+Thru Via To	通孔过孔 至
+To Bond Finger Edge	至键合指边缘
+To Connected Metal Along the Vector of Wire	至沿键合线方向的相连金属
+To Connected Shape Edge	至相连铜皮边缘
+To Die Pin Edge	至裸片引脚边缘
+Tolerance	容差
+Tombstone Tolerance	立碑效应容差
+Top Substrate	顶部基板
+Topology	拓扑
+Total Etch Length	走线总长
+Trace Extension from Finger	从键合指延伸的走线
+Trace Minimum Angle	走线最小角度
+Trombone Elongation Controls	长号形调长控制
+Ts	T 形分支
+Tuning Pattern	调长图案
+Type	类型
+Unconnected Dies	未连接裸片
+Unconnected Finger	未连接键合指
+Uncoupled Length	非耦合长度
+Underneath Component	元件下方
+Unfilled	未填充
+Unrouted Net Length	未布线网络长度
+Upper Die	上层裸片
+Value	数值
+Values	数值
+Verify Schedule	核对连接顺序
+Via	过孔
+Via Count	过孔数
+Via Quantity	过孔数量
+Via To Hole	过孔至孔
+Via to Package Edge	过孔至封装边缘
+Vias	过孔
+Void Check	避空区检查
+Voltage	电压
+Voltage Source Pin	电压源引脚
+Weight	权重
+Wire	键合线
+Wire End to Wire End	键合线端点间距
+Wire Length	键合线长度
+Wire Profile	键合线轮廓
+Wire Substrate End Gap Inside Solder Mask	阻焊开窗内键合线基板端间距
+Wire Tack Point Minimum Gap	键合线固定点最小间距
+Wire Tack Point Minimum Gap To	键合线固定点至对象的最小间距
+Wire Tack Point to Cavity Edge	键合线固定点至腔体边缘
+Wire to Cavity Edge	键合线至腔体边缘
+Wire to Component Edge	键合线至器件边缘
+Wire to Die Pad	键合线至裸片焊盘
+Wire to Finger	键合线至键合指
+Wire to Wire, Die to Die	键合线间距（裸片至裸片）
+Wire to Wire, Die to Substrate	键合线间距（裸片至基板）
+Wiring	布线规则
+X-overlap	X 向重叠
+Xtalk	串扰
+Y-overlap	Y 向重叠
+to Die Edge	至裸片边缘
+to Die Pin	至裸片引脚
+to Finger	至键合指
+to Pad	至焊盘
+to Shape	至铜皮
+to Trace	至走线
+to Wire	至键合线

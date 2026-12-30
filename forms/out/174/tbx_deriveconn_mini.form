@@ -1,0 +1,55 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "推导连接关系"
+POPUP <layer_popup>    "1" "1", "2" "2".
+POPUP <check_item_popup>   "Cline <-> Cline" "cline2cline", "Cline <-> Pad" "cline2pad", "Cline <-> All" "cline2all" ,"Pad <-> Pad" "pad2pad", "Shape <-> Pad" "shape2pad"   .
+TILE
+TEXT "层"
+FLOC 3 1
+ENDTEXT
+FIELD layer
+FLOC 7 1
+ENUMSET 14
+POP "layer_popup"
+ENDFIELD
+TEXT "检查"
+FLOC 3 4
+ENDTEXT
+FIELD check_item
+FLOC 7 4
+ENUMSET 14
+POP "check_item_popup"
+ENDFIELD
+TEXT "模式"
+FLOC 3 7
+ENDTEXT
+FIELD  fix_connectivity
+FLOC 7 7
+CHECKLIST "固定" "run_mode" 
+ENDFIELD
+FIELD mark_only
+FLOC 7 10
+CHECKLIST "仅标记" "run_mode" 
+ENDFIELD
+TEXT "最小宽度"
+FLOC 3 13
+ENDTEXT
+FIELD connect_width
+FLOC 7 13
+REALFILLIN 8 15
+MIN 0.000
+ENDFIELD
+FIELD layout_extents
+FLOC 7 17
+MENUBUTTON "布局图幅边界" 15 2
+ENDFIELD
+FIELD ptb_help
+FLOC 7 21
+MENUBUTTON "帮助" 15 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

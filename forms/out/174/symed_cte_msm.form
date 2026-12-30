@@ -1,0 +1,72 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "CTE Settings"
+
+POPUP <GHOSTCLASS_POPUP> "封装几何图形" "PACKAGE GEOMETRY".
+POPUP <GHOSTSUBCLASS_POPUP> "DISPLAY_TOP" "DISPLAY_TOP".
+
+TILE
+
+#####################################
+# Configuration modes (add pin only)
+#####################################
+
+FIELD cte_ignore_fixed
+FLOC 1 1
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD cte_stretch_routing
+FLOC 1 3
+CHECKLIST "拉伸走线"
+ENDFIELD
+
+TEXT "CTE expansion:"
+TLOC 1 7
+ENDTEXT
+TEXT "X:"
+TLOC 3 9
+ENDTEXT
+FIELD cte_value_x
+FLOC 6 9
+STRFILLIN 15 1024
+ENDFIELD
+TEXT "Y:"
+TLOC 3 11
+ENDTEXT
+FIELD cte_value_y
+FLOC 6 11
+STRFILLIN 15 1024
+ENDFIELD
+
+FIELD cte_alt_sym
+FLOC 1 13
+CHECKLIST "创建新建符号定义"
+ENDFIELD
+
+FIELD cte_ghost
+FLOC 1 15
+CHECKLIST "Create ghost pins"
+ENDFIELD
+FIELD cte_ghost_class
+FLOC 3 17
+ENUMSET 20
+POP "GHOSTCLASS_POPUP"
+ENDFIELD
+FIELD cte_ghost_subclass
+FLOC 3 19
+ENUMSET 20
+POP "GHOSTSUBCLASS_POPUP"
+ENDFIELD
+
+FIELD cte_apply
+FLOC 1 23
+MENUBUTTON "应用" 24 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

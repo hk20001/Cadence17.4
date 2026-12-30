@@ -1,0 +1,129 @@
+#
+# Orbit Import Command Form
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 112 48
+HEADER "Orbit Import"
+
+POPUP <ORBIT_TREE_POP> "" "".
+
+TILE
+
+GROUP "网表导入选项"
+GLOC 2 1
+GSIZE 46 40
+ENDGROUP
+
+FIELD orbit_override_netlist
+FLOC 4 3
+CHECKLIST "Override all existing Allegro netlist" "radioNetlist"
+ENDFIELD
+
+FIELD orbit_update_netlist
+FLOC 4 5
+CHECKLIST "Only create/update netlist for selected devices" "radioNetlist"
+ENDFIELD
+
+FIELD orbit_tree
+FLOC 4 7
+TREEVIEW 0 0
+ENDFIELD
+
+###############################
+
+GROUP "Import/Override Data"
+GLOC 49 1
+GSIZE 60 10
+ENDGROUP
+
+FIELD orbit_import_routing
+FLOC 52 3
+CHECKLIST "Routing (includes wires, vias, metals; excludes wire bonds)"
+ENDFIELD
+
+FIELD orbit_import_wirebond
+FLOC 52 5
+CHECKLIST "Wire bonds (includes bond fingers, wire profiles, bond wires)"
+ENDFIELD
+
+FIELD orbit_import_ignore_fixed
+FLOC 52 7
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+###############################
+
+GROUP "Padstack Import Options (includes pins, vias, bond fingers)"
+GLOC 49 13
+GSIZE 60 8
+ENDGROUP
+
+FIELD orbit_override_padstack
+FLOC 52 15
+CHECKLIST "Override (Use padstack defined in OrbitIO)" "radioPstk"
+ENDFIELD
+
+FIELD orbit_reuse_padstack
+FLOC 52 17
+CHECKLIST "Reuse    (Use padstack defined in Allegro)" "radioPstk"
+ENDFIELD
+
+###############################
+
+GROUP "线束导入选项"
+GLOC 49 23
+GSIZE 60 18
+ENDGROUP
+
+GROUP "网络连接顺序"
+GLOC 51 25
+GSIZE 56 7
+ENDGROUP
+
+FIELD orbit_override_net_schedule
+FLOC 53 27
+CHECKLIST "Override (Use net schedule defined in OrbitIO)" "radioNetSchedule"
+ENDFIELD
+
+FIELD orbit_reuse_net_schedule
+FLOC 53 29
+CHECKLIST "Reuse    (Use net schedule defined in Allegro)" "radioNetSchedule"
+ENDFIELD
+
+GROUP "Override/Merge"
+GLOC 51 32
+GSIZE 56 7
+ENDGROUP
+
+FIELD orbit_delete_bundles
+FLOC 53 34
+CHECKLIST "Remove all existing Allegro bundles" "radioBundles"
+ENDFIELD
+
+FIELD orbit_merge_bundles
+FLOC 53 36
+CHECKLIST "Merge/Rename existing bundles" "radioBundles"
+ENDFIELD
+
+###############################
+
+FIELD orbit_ok
+FLOC 2 44
+MENUBUTTON "确定" 8 2
+ENDFIELD
+
+FIELD orbit_cancel
+FLOC 14 44
+MENUBUTTON "取消" 8 2
+ENDFIELD
+
+FIELD help
+FLOC 100 44
+MENUBUTTON "帮助" 8 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

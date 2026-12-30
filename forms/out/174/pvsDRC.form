@@ -1,0 +1,312 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 75 80
+HEADER "PVS DRC"
+DEFAULT execute
+
+
+POPUP <flow> "创建 GDSII""createGDS", "使用已有 GDSII""existGDS", "Direct read from memory""fromMemory".
+
+MESSAGE nofile    3 "File '%s' does not exist. Please re-enter."
+MESSAGE not_cnv_file  3 "'%s' is not a GDS Conversion file. Please re-enter."
+MESSAGE nologfile 3 "No log file 'pvs_drc.log' to display."
+MESSAGE nopvs  0 "PVS is not available on Windows. Will output GDSII only."
+MESSAGE badresultfile 3 "Missing keyword 'input_scale' and/or 'result_db' in PVS rule deck."
+MESSAGE wrongscale   3 "Change Design precision to match PVS Input Scale."
+MESSAGE abort     3 "Command aborted. See command window for details."
+MESSAGE complete  0 "PVS DRC completed. See log file for details."
+MESSAGE reuse_folder 0 "Folder will be reused for PVS results."
+MESSAGE not_folder   3 "Item not a folder. Please re-enter."
+MESSAGE no_folder    3 "No folder name specified. Please re-enter."
+MESSAGE folder_not_writable 3 "Folder not writable. Please re-enter."
+MESSAGE nametoolong  3 "Name exceeded 31 char. Please re-enter."
+MESSAGE illegalchar  3 "Name contains illegal char '%s'. Please re-enter."
+MESSAGE read_only    2 "** Rule's select state was defined in Rule file."
+MESSAGE window_drc    3 "Visible window drc supports flow 'Create GDSII' only."
+
+TILE 
+
+GROUP "设计"
+FLOC 2 0
+FSIZE 33 10
+ENDGROUP
+
+TEXT "名称:"
+TLOC 4 2
+ENDTEXT
+
+TEXT
+TLOC 15 2
+INFO design_name 31
+ENDTEXT
+
+TEXT "用户单位:"
+TLOC 4 4
+ENDTEXT
+
+TEXT
+TLOC 15 4
+INFO drawing_units 8
+ENDTEXT
+
+TEXT "精度:"
+TLOC 4 6
+ENDTEXT
+
+TEXT
+TLOC 15 6
+INFO user_precision 8
+ENDTEXT
+
+# Note: 'gdsii_scale' should be "(GDSII scale = 1000)"
+TEXT
+TLOC 18 6
+INFO gdsii_scale 17
+ENDTEXT
+
+SPACER 
+FLOC 4 8
+FSIZE 1 0
+ENDSPACER
+
+TEXT "重要:"
+TLOC 37 0
+OPTIONS bold
+ENDTEXT
+
+TEXT "1) Make sure that PVS Rule file, Design stackup and GDSII Layer Conversion file are coordinated."
+TLOC 40 2
+FSIZE 36 4
+ENDTEXT
+
+TEXT "2) Design's accuracy must be the same as PVS rule file's input_scale."
+TLOC 40 6
+FSIZE 36 4
+ENDTEXT
+
+TEXT "流程:"
+TLOC 3 11
+ENDTEXT
+FIELD pvs_flow
+FLOC 10 11
+ENUMSET 21 
+POP "flow"
+ENDFIELD
+
+
+FIELD outputGDS
+FLOC 35 11
+CHECKLIST "输出GDSII"
+ENDFIELD
+
+
+FIELD pvs_setting
+FLOC 60 11
+MENUBUTTON "设置" 14 2
+ENDFIELD
+
+
+
+TEXT "层转换文件:"
+TLOC 3 14
+ENDTEXT
+
+FIELD conv_file
+FLOC 21 14
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_cnv_file
+FLOC 68 14
+MENUBUTTON "..." 5 2
+ENDFIELD
+
+TEXT "GDSII文件名:"
+TLOC 3 16
+ENDTEXT
+
+FIELD out_file
+FLOC 21 16
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_out_file
+FLOC 68 16
+MENUBUTTON "..." 5 2
+ENDFIELD
+
+TEXT "顶层结构名称:"
+TLOC 3 18
+ENDTEXT
+
+FIELD top_structure
+FLOC 21 18
+STRFILLIN 24 1024
+ENDFIELD
+ 
+TEXT 
+FLOC 49 18
+INFO top_structure_info 25
+ENDTEXT
+
+
+
+
+
+
+
+
+
+
+
+
+
+GROUP "PVSDRC规则"
+FLOC 2 20
+FSIZE 73 45
+ENDGROUP
+
+TEXT "SiP 运行目录:"
+TLOC 4 22
+ENDTEXT
+
+FIELD pvs_results_folder
+FLOC 21 22
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_pvs_results_folder
+FLOC 68 22
+MENUBUTTON "..." 5 2
+ENDFIELD
+
+FIELD use_default_folder
+FLOC 21 24
+MENUBUTTON "使用默认文件夹" 12 2
+ENDFIELD
+
+TEXT "规则文件名:"
+TLOC 4 26
+ENDTEXT
+
+FIELD pvs_rule_file
+FLOC 21 26
+STRFILLIN 45 1024
+ENDFIELD
+
+FIELD browse_pvs_rule_file
+FLOC 68 26
+MENUBUTTON "..." 5 2
+ENDFIELD
+
+TEXT "输入比例:"
+TLOC 6 28
+ENDTEXT
+
+TEXT
+TLOC 22 28
+INFO input_scale 20
+ENDTEXT
+
+TEXT "Results_db file name:"
+TLOC 6 30
+ENDTEXT
+
+TEXT
+TLOC 22 30
+INFO results_db 25 
+ENDTEXT
+
+GROUP "规则选择器"
+FLOC 4 32
+FSIZE 40 32 
+ENDGROUP
+
+FIELD rule_tree
+FLOC 6 35
+TREEVIEW 0 0
+ENDFIELD
+
+TEXT "规则已选:"
+TLOC 6 69
+ENDTEXT
+
+TEXT 
+TLOC 18 69
+INFO selected_rule_count 5
+ENDTEXT
+
+TEXT "out of"
+TLOC 23 69
+ENDTEXT
+
+TEXT 
+TLOC 30 69
+INFO total_rule_count 5
+ENDTEXT
+
+FIELD hide_deselected_rule
+FLOC 6 71
+CHECKLIST " Hide rules not selected"
+ENDFIELD
+
+GROUP "规则说明"
+INFO rule_name 40
+GLOC 45 32
+GSIZE 28 32
+ENDGROUP
+
+TEXT ""
+TLOC 47 39
+INFO rule_description 256
+FSIZE 24 17
+ENDTEXT
+
+TEXT "规则筛选:"
+TLOC 45 68 
+ENDTEXT
+
+FIELD rule_filter
+FLOC 54 68
+STRFILLIN 16 255
+ENDFIELD
+
+FIELD select_rules
+FLOC 54 71
+MENUBUTTON "选择" 9 2
+ENDFIELD
+
+FIELD deselect_rules
+FLOC 63 71
+MENUBUTTON "取消选择" 9 2
+ENDFIELD
+
+FIELD run
+FLOC 3 76
+MENUBUTTON "运行" 9 2
+ENDFIELD
+
+FIELD getLSF
+FLOC 14 76
+MENUBUTTON "获取 LSF 结果" 9 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 27 76
+MENUBUTTON "查看日志..." 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 39 76
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 65 76
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

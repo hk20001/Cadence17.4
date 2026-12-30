@@ -1,0 +1,111 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 70 24
+HEADER "Altium PCB Translator"
+POPUP <pad_pad_touch_popup> "忽略"  "ignore", "Connect by cline" "connect_by_cline", "Connect by patch shape" "connect_by_patch_shape".
+POPUP <shape_mode_popup> "动态"  "dynamic", "静态" "static".
+TILE
+TEXT "ASCII PcbDoc File:"
+TLOC 2 1
+ENDTEXT
+FIELD pcb_ascii_file
+FLOC 16 1
+STRFILLIN 46 800
+ENDFIELD
+FIELD pcb_ascii_browse
+FLOC 63 1
+MENUBUTTON "..." 3 2
+ENDFIELD
+FIELD make_unique
+HELPTIP  <body>Select this option to generate a separate symbol definition for each footprint by adding a suffix. <br>
+HELPTIP  Applies only to designs with instance specific footprint modifications. For more details refer to Help.</body>
+FLOC 2 4
+CHECKLIST "创建单独符号定义"
+ENDFIELD
+FIELD cleanup_dangling_clines
+HELPTIP  <body>Dangling clines where at least one end <br>is unconnected will be deleted.</body>
+FLOC 2 6
+CHECKLIST "Cleanup dangling clines"
+ENDFIELD
+FIELD skip_shape_based_teardrops
+HELPTIP  <body><b>Shape</b> based teardrops may be skipped, as teardrop generation in PCB Editor is completely parameter driven.<br>
+HELPTIP  Converting such teardrops may sometimes lead to shape voiding issues.<br>
+HELPTIP  Note: <b>Track</b> based teardrops from Altium are always converted to shapes, as otherwise connections may be incomplete.</body>
+FLOC 2 8 
+CHECKLIST "Skip shape based teardrops"
+ENDFIELD
+
+TEXT "转换铜皮"
+TLOC 2 10
+ENDTEXT
+FIELD shape_mode
+HELPTIP <body>When choosing <b>dynamic</b> option, only the shape boundary will be translated, automatic voiding from clines, pins and vias is handled PCB Editor.<br>
+HELPTIP Differences may occur, as dynamic shape parameters from both tools do not match.<br>
+HELPTIP When choising <b>static</b> option actual boundary as well as voids will be translated as defined in Altium after pouring.<br>
+HELPTIP This will lead to many more vertices and harder to use when it comes to layout modifications.</body>
+FLOC 22 10
+ENUMSET 18
+POP shape_mode_popup
+ENDFIELD
+
+
+TEXT "Pad touch connections"
+TLOC 2 12
+ENDTEXT
+FIELD pad_pad_touch
+HELPTIP <body> If a via is just touching a pin pad boundary, connections<br>
+HELPTIP will be incomplete. Select one of the following options:<br>
+HELPTIP <b>Ignore</b><br>
+HELPTIP <b>Connect by cline:</b> Route a cline as specified by min width<br>
+HELPTIP <b>Connect by patch shape:</b> A patch shape will be added to one of the pads. 
+HELPTIP In addition system property PAD_SHAPE_TOUCH_CONNECTIONS will be assigned on drawing level.</body>
+FLOC 22 12
+ENUMSET 18
+POP pad_pad_touch_popup
+ENDFIELD
+TEXT "最小宽度"
+TLOC 44 12
+ENDTEXT
+FIELD minconn_width
+FLOC 52 12
+REALFILLIN 12 15
+MIN 0.000
+ENDFIELD
+TEXT
+FLOC 2 15
+INFO info_field 20
+ENDTEXT
+FIELD status
+FLOC 48 15
+COLOR 2 2 
+INFO_ONLY
+ENDFIELD
+FIELD next_step
+FLOC 52 15
+MENUBUTTON "下步" 12 2
+ENDFIELD
+
+FIELD run_translator
+FLOC 1 18
+MENUBUTTON "转换" 12 2
+ENDFIELD
+FIELD report
+FLOC 15 18
+MENUBUTTON "查看日志" 12 2
+ENDFIELD
+FIELD close
+FLOC 29 18
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+FIELD my_help
+FLOC 52 18
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 54 18
+MENUBUTTON "取消" 12 2
+ENDFIELD
+ENDTILE
+ENDFORM

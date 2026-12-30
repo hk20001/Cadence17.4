@@ -1,0 +1,58 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 120 49
+
+HEADER "XNet ”Õº"
+
+TILE XNET_VISION_HELP
+
+GROUP ""
+FLOC 1 0
+INFO help_title 1
+FSIZE 90 19
+ENDFIELD
+
+# TEXT "Sample Description."
+TEXT
+FLOC 2 2
+INFO help_description 1
+FSIZE 85 18
+ENDFIELD
+
+FIELD help_graphic
+# THUMBNAIL rvi1.bmp
+THUMBNAIL
+FLOC 1 20
+OPTIONS STRETCH
+FSIZE 90 26
+ENDFIELD
+
+#FIELD xnet_vision
+#TEXT "Xnets Vision"
+#FLOC 1 1
+#ENDFIELD
+
+#FIELD ratsnest_vision
+#FLOC 1 3
+#CHECKLIST "Ratsnest Vision"
+#ENDFIELD
+
+#FIELD assoc_comp_vision
+#FLOC 1 5
+#CHECKLIST "Associated Component Vision"
+#ENDFIELD
+
+FIELD ok
+FLOC 2 46
+MENUBUTTON "»∑∂®" 6 2
+ENDFIELD
+
+#FIELD cancel
+#FLOC 8 34
+#MENUBUTTON "Cancel" 6 2
+#ENDFIELD
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,102 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2015                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 141 42
+    HEADER "Place DeCaps from OptimizePI"
+
+    ACTIVEFIELD Done
+    DEFAULT Done
+
+    TILE
+    
+    GROUP "" "OPIReportFile"
+        GLOC 1 0
+        GSIZE 140 5
+    ENDGROUP
+    
+    TEXT "报告文件:"
+        TLOC 2 2
+    ENDTEXT
+    
+    FIELD ReportFile
+        FLOC 11 2
+        STRFILLIN 115 480
+    ENDFIELD
+    
+    FIELD Browse
+       FLOC 128 2
+       MENUBUTTON "浏览..." 10 3
+    ENDFIELD
+    
+    POPUP <DeCapInfoGridPackagePopup>"""".
+    POPUP <DeCapInfoGridHeadPopup>"""".
+    GRID DeCapInfoGrid
+    FLOC 1 6
+    FSIZE 140 25
+    OPTIONS HLINES VLINES USERSIZE
+    
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D 
+        POP "DeCapInfoGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+    
+    FIELD Done
+        FLOC 1 32
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 12 32
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+#	FIELD BtnOops
+#        FLOC 79 32
+#        MENUBUTTON "Oops" 10 3
+#    ENDFIELD
+
+#	FIELD BackAnnotation
+#        FLOC 75 32
+#        MENUBUTTON "Back Annotation" 14 3
+#    ENDFIELD
+    
+    FIELD Place
+        FLOC 120 32
+        MENUBUTTON "放置" 10 3
+    ENDFIELD
+
+    FIELD Help
+        FLOC 131 32
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+    
+    FLEXMODE EdgeGravity
+    FLEX OPIReportFile                          0 0 1 0
+    FLEX ReportFile                             0 0 1 0
+    
+    FLEX DeCapInfoGrid							0 0 1 1
+   
+    ENDTILE
+ENDFORM

@@ -1,0 +1,88 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/placevision_mini.form /main/4 10-Oct-13.08:54:34 jds $
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 29 13
+
+HEADER "放置视图选项"
+
+POPUP <pvenv_mode_pop>" ""0".
+
+TILE PLACEVISION_MINI
+
+#if the following GLOC is at 3 rather than 4 or more the Show button
+# display gets broken
+GROUP "显示控制" pvenv_display_control_group
+GLOC 1 0
+GSIZE 36 16
+ENDFIELD
+
+TEXT "颜色:" pvenv_colors_label
+TLOC 2 2
+ENDTEXT
+
+FIELD pvenv_good_color_chooser
+FLOC 4 4
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "满足所需距离" pvenv_good_color_label
+TLOC 7 4
+ENDTEXT
+
+FIELD pvenv_error_color_chooser
+FLOC 4 6
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "长于要求值" pvenv_error_color_label
+TLOC 7 6
+ENDTEXT
+
+TEXT "检查模式:" pvenv_placevision_mode_label
+GLOC 2 9
+ENDFIELD
+
+FIELD pvenv_style_design
+FLOC 7 11
+CHECKLIST "设计" "pvenv_ds"
+ENDFIELD
+
+FIELD pvenv_style_instance
+FLOC 7 13
+CHECKLIST "实例" "pvenv_ds"
+ENDFIELD
+
+FIELD pvenv_component_list
+FLOC 19 13
+ENUMSET 12
+OPTIONS prettyprint dispatchsame
+POP "pvenv_mode_pop"
+ENDFIELD
+
+FIELD pvenv_preserve_shadow
+FLOC 1 17
+CHECKLIST "退出时保留阴影状态"
+ENDFIELD
+
+FIELD pvenv_update_results
+FLOC 1 20
+MENUBUTTON "更新结果" 25 3
+ENDFIELD
+
+FIELD pvenv_disband
+FLOC 1 23
+MENUBUTTON "清除选择" 25 3
+ENDFIELD
+
+FIELD pvenv_show_report
+FLOC 1 26
+MENUBUTTON "显示报告" 25 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

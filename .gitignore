@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local build and package artifacts
+*.zip
+*.exe
+*.dll
+*.ocx
+*.pyd
+*.mcf
+*.brd
+*.lck
+
+# Cadence installation/runtime and local test data
+runtime/
+baseline/
+evidence/
+tests/
+
+# Screenshots and temporary captures
+*.png
+*.tmp
+*.jrl

@@ -1,0 +1,214 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/fileprop.form /main/rel_16.6/1 2013-01-27T19:21:19-05 ajoshi $
+# File Properties form
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 67 14
+HEADER "文件属性"
+
+POPUP <EXP_DURATION_POP>"无""0","14""14","90""90","180""180","365""365"
+
+MESSAGE old_export_disabled_message 0 "Export is disabled but only Write lock type is shown selected because the design was locked in a pre-16.6 release"
+
+TILE
+TABSET "tab_selector"
+FLOC 2 1
+TSSIZE 65 38
+
+TAB "锁定"
+
+TEXT "文件:"
+FLOC 2 1
+ENDFIELD
+
+TEXT "" 
+FLOC 7 1
+INFO file 32
+ENDTEXT
+
+FIELD lock
+FLOC 2 4
+CHECKLIST "锁定设计" 
+ENDFIELD
+
+TEXT "密码:"
+FLOC 5 6
+ENDFIELD
+
+FIELD lock_password
+FLOC 15 6
+STRFILLIN 14 20
+ENDFIELD
+
+TEXT "有效期（天）:"
+FLOC 2 9
+ENDFIELD
+
+FIELD exp_duration
+FLOC 21 9
+STRFILLIN 5 5 
+POP "EXP_DURATION_POP"
+ENDFIELD 
+
+GROUP "NTP 时间服务选项"
+FLOC 33 3
+FSIZE 29 10
+ENDGROUP
+
+FIELD ntp
+FLOC 34 5
+CHECKLIST "使用 NTP 服务器验证时间" 
+ENDFIELD
+
+TEXT "服务器:"
+FLOC 34 7
+ENDFIELD
+
+FIELD ntp_server
+FLOC 40 7
+STRFILLIN 18 128
+ENDFIELD
+
+FIELD ntp_test
+FLOC 43 10 
+MENUBUTTON "测试" 8 3
+ENDFIELD
+
+GROUP "锁定类型"
+FLOC 2 11
+FSIZE 29 20
+ENDGROUP
+
+FIELD view_only
+FLOC 3 12
+CHECKLIST "查看（无法保存或导出）" "LOCK_LEVELS"
+ENDFIELD
+
+FIELD view_export
+FLOC 3 14
+CHECKLIST "导出（无法导出）" "LOCK_LEVELS"
+ENDFIELD
+
+FIELD export_manufacturing
+FLOC 5 16
+CHECKLIST "制造" 
+ENDFIELD
+
+FIELD export_database
+FLOC 5 18
+CHECKLIST "数据库" 
+ENDFIELD
+
+FIELD export_logic
+FLOC 5 20
+CHECKLIST "逻辑" 
+ENDFIELD
+
+FIELD export_constraints
+FLOC 5 22
+CHECKLIST "约束" 
+ENDFIELD
+
+FIELD export_mcadecad
+FLOC 5 24
+CHECKLIST "MCAD/ECAD" 
+ENDFIELD
+
+FIELD write_lock
+FLOC 3 26
+CHECKLIST "写入（无法保存）" "LOCK_LEVELS"
+ENDFIELD
+
+FIELD pulse_lock
+FLOC 3 28
+CHECKLIST "Pulse 锁定" "PULSE_LOCK"
+ENDFIELD
+
+TEXT "" 
+FLOC 3 31
+INFO days 25
+ENDTEXT
+
+FIELD unlock
+FLOC 10 33
+MENUBUTTON "解锁" 15 3
+ENDFIELD
+
+GROUP "信息" 
+FLOC 33 13
+FSIZE 29 8
+ENDGROUP
+
+TEXT "作者:" 
+FLOC 35 15
+ENDTEXT
+
+TEXT "" 
+FLOC 42 15
+INFO lock_by 17
+ENDTEXT
+
+TEXT "系统:" 
+FLOC 35 17
+ENDTEXT
+
+TEXT "" 
+FLOC 42 17
+INFO lock_system 17
+ENDTEXT
+
+TEXT "时间:" 
+FLOC 35 19
+ENDTEXT
+
+TEXT ""
+FLOC 42 19
+INFO lock_when 17
+ENDTEXT
+
+TEXT "注释:"
+FLOC 33 21
+ENDTEXT
+
+FIELD lock_comments
+FLOC 33 23
+STRFILLIN 28 256
+FSIZE 29 9
+ENDFIELD
+
+ENDTAB
+
+TAB "分级"
+
+FIELD update_tier
+FLOC 20 4 
+MENUBUTTON "更新到级别" 9 4
+ENDFIELD
+
+TEXT "If enabled, pushing the button, 'Update to Tier', changes the design capability to match the current product and options selected. This has the effect of suppressing the open drawing product capability mismatch message. Note message cannot be entirely suppressed if design has constraint regions or embedded layers, they must be resolved manually.
+FLOC 2 9
+FSIZE 60 7
+ENDTEXT
+
+ENDTAB
+
+ENDTABSET
+
+FIELD ok
+FLOC 15 40 
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 29 40
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 43 40
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

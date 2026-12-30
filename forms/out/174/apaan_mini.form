@@ -1,0 +1,44 @@
+# $Header: /net/wicked/pcs/data/cuiforms/apaan_mini.form,v 1.4 1902/01/04 15:05:33 fxf Exp $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 20
+HEADER "状态栏"
+
+POPUP <algorithm>"最近""nearest","自定义""custom".
+
+TILE
+
+FIELD diepac
+FLOC 3 3
+CHECKLIST "裸片到封装" "dir"
+ENDFIELD
+
+FIELD pacdie
+FLOC 3 5
+CHECKLIST "封装到裸片" "dir"
+ENDFIELD
+
+FIELD pacpla
+FLOC 3 7
+CHECKLIST "封装到电镀条" "dir"
+ENDFIELD
+
+FIELD reas
+FLOC 1 13
+CHECKLIST "允许重分配引脚"
+ENDFIELD
+
+TEXT "算法:"
+TLOC 1 17
+ENDTEXT
+
+FIELD algo
+FLOC 12 17
+ENUMSET 12
+POP "algorithm"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

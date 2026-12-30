@@ -1,0 +1,71 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 30 20
+HEADER "全部复制"
+
+TILE
+
+GROUP "目标"
+GLOC 1 1
+GSIZE 29 19
+ENDGROUP
+
+FIELD pse_copy_reg_layers
+FLOC 2 4
+CHECKLIST "常规层"
+ENDFIELD
+
+FIELD pse_copy_reg_pad
+FLOC 8 6
+CHECKLIST "常规焊盘"
+ENDFIELD
+
+FIELD pse_copy_therm_pad
+FLOC 8 8
+CHECKLIST "热焊盘" 
+ENDFIELD
+
+FIELD pse_copy_anti_pad
+FLOC 8 10
+CHECKLIST "反焊盘" 
+ENDFIELD
+
+FIELD pse_copy_ud_masks
+FLOC 2 12
+CHECKLIST "自定义掩膜"
+ENDFIELD
+
+FIELD pse_copy_soldermask
+FLOC 2 14
+CHECKLIST "阻焊"
+ENDFIELD
+
+FIELD pse_copy_pastemask
+FLOC 2 16
+CHECKLIST "锡膏层"
+ENDFIELD
+
+FIELD pse_copy_filmmask
+FLOC 2 18
+CHECKLIST "胶片掩膜"
+ENDFIELD
+
+FIELD pse_copy_done
+FLOC 1 22
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD pse_copy_cancel
+FLOC 11 22
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 21 22
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

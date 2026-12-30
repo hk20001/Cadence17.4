@@ -1,0 +1,104 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT  40 65
+HEADER "Cleanliness Check"
+POPUP <mode_popup>    "默认"  "default", "详细"  "detailed".
+POPUP <side_popup>    "顶部"      "top"    , "底部"    "bottom" , "两者"  "both".
+POPUP <clear_popup>   "标记"  "markers", "铜皮"    "shapes" , "全部"  "all".
+POPUP <help_popup>    "用户引导"  "user_guide", "ZVEI Technical Cleanliness"  "zvei_guide".
+TILE
+
+GROUP "常规"
+GLOC 1 1
+GSIZE 39 24
+ENDGROUP
+TEXT "Particle size"
+FLOC 3 3
+ENDTEXT
+FIELD particle_size
+FLOC 25 3
+REALFILLIN 10 15
+MIN 0.0
+MAX 1000
+ENDFIELD
+TEXT "板面"
+FLOC 3 6
+ENDTEXT
+FIELD side
+FLOC 25 6 
+ENUMSET 9
+POP side_popup
+ENDFIELD
+TEXT "Min shape aperture"
+FLOC 3 9
+ENDTEXT
+FIELD min_shape_aperture
+FLOC 25 9 
+REALFILLIN 10 15
+ENDFIELD
+FIELD  merge_particle_shapes
+FLOC 3 12
+CHECKLIST "Merge contact area shapes"
+ENDFIELD
+FIELD  enable_data_tiling
+FLOC 6 14
+CHECKLIST "Enable data tiling"
+ENDFIELD
+FIELD tile_size
+FLOC 25 14
+REALFILLIN 10 15
+MIN 0.0
+ENDFIELD
+FIELD  ignore_small_voids
+FLOC 6 16
+CHECKLIST "Ignore small voids"
+ENDFIELD
+FIELD void_fraction
+FLOC 25 16
+INTFILLIN 10 15
+ENDFIELD
+FIELD  subtract_open_copper
+FLOC 6 18
+CHECKLIST "Subtract open copper"
+ENDFIELD
+FIELD  create_drc
+FLOC 3 21
+CHECKLIST "创建DRC"
+ENDFIELD
+
+GROUP "其他"
+GLOC 1 26 
+GSIZE 39 7 
+ENDGROUP
+FIELD clear
+FLOC  5 28 
+MENUBUTTON "清除" 10 3
+POP clear_popup
+ENDFIELD
+FIELD report
+FLOC  25 28
+MENUBUTTON "报告" 10 3
+ENDFIELD
+FIELD done
+FLOC  2 33
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+FIELD run
+FLOC  15 33 
+MENUBUTTON "运行" 9 3
+ENDFIELD
+FIELD ptb_help
+FLOC  27 33
+MENUBUTTON "帮助" 9 3
+POP help_popup
+ENDFIELD
+FIELD cancel
+FLOC  27 33
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

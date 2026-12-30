@@ -1,0 +1,82 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2015                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 85 42
+    HEADER "Back Annotate DeCaps from OptimizePI"
+
+    ACTIVEFIELD Cancel
+    DEFAULT Cancel
+
+    TILE
+    
+    GROUP "OptimizePI report file:" "OPIReportFile"
+        GLOC 1 0
+        GSIZE 84 6
+    ENDGROUP
+    
+    FIELD ReportFile
+        FLOC 2 3
+        STRFILLIN 70 480
+    ENDFIELD
+    
+    FIELD Browse
+       FLOC 75 3
+       MENUBUTTON "‰Ø¿¿..." 8 3
+    ENDFIELD
+
+	GROUP "Name of design to be generated:" "DesignNameGroup"
+        GLOC 1 6
+        GSIZE 84 6
+    ENDGROUP
+
+	FIELD DesignName
+        FLOC 2 9
+        STRFILLIN 70 480
+    ENDFIELD
+    
+#    FIELD Done
+#        FLOC 1 14
+#        MENUBUTTON "OK" 10 3
+#    ENDFIELD
+
+    FIELD Cancel
+        FLOC 1 14
+        MENUBUTTON "πÿ±’" 10 3
+    ENDFIELD
+
+	FIELD BackAnnotation
+        FLOC 60 14
+        MENUBUTTON "Back Annotation" 14 3
+    ENDFIELD
+    
+    FIELD Help
+        FLOC 75 14
+        MENUBUTTON "∞Ô÷˙" 10 3
+    ENDFIELD
+    
+    FLEXMODE EdgeGravity
+    FLEX OPIReportFile                          0 0 1 0
+    FLEX ReportFile                             0 0 1 0
+
+	FLEX DesignNameGroup                        0 0 1 0
+    FLEX DesignName							    0 0 1 0
+   
+    ENDTILE
+ENDFORM

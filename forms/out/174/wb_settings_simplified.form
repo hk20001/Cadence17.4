@@ -1,0 +1,72 @@
+dFILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 36 26
+HEADER "引线键合设置"
+
+POPUP <profile_popup>"""".
+POPUP <orient_popup>"""".
+POPUP <guide_popup>"""".
+POPUP <padstack_popup>"""".
+POPUP <bubble_popup>"""".
+POPUP <style_popup>"""".
+
+TILE
+
+
+GROUP "默认键合指选项"
+GLOC 1 1
+GSIZE 35 11
+ENDGROUP
+
+TEXT "焊盘栈:"
+TLOC 2 3
+ENDTEXT
+FIELD bondpad_padstack
+FLOC 14 3
+ENUMSET 18
+POP "padstack_popup"
+ENDFIELD
+
+TEXT "对齐:"
+TLOC 2 5
+ENDTEXT
+FIELD bondpad_align
+FLOC 14 5
+ENUMSET 18
+POP "orient_popup"
+ENDFIELD
+
+FIELD bondpad_cavity
+FLOC 2 7
+CHECKLIST "允许空腔布局"
+ENDFIELD
+
+FIELD bondpad_labels
+FLOC 2 9
+CHECKLIST "标签键合指"
+ENDFIELD
+
+FIELD config_labels
+FLOC 20 9
+MENUBUTTON "配置..." 15 3
+ENDFIELD
+
+
+FIELD done
+FLOC 1 13
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 11 13
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 27 13
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

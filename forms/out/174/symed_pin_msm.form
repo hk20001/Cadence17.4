@@ -1,0 +1,557 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "引脚设置"
+
+POPUP <ROTATION_POPUP>   "自动" "0", "保持" "6", "北" "1", "西" "2", "南" "3", "东" "4".
+POPUP <PADSTACK_POPUP>   "DIE_PAD" "DIE_PAD".
+POPUP <BUMP_MACRO_POPUP> "凸点" "BUMP".
+POPUP <PINUSE_POPUP>     "BI" "BI".
+POPUP <NET_POPUP>        "Vdd" "VDD".
+POPUP <PATTERN_POPUP>    "阵列" "ARRAY", "单个" "SINGLE", "环" "RING", "文本文件" "TEXT", "电子表格" "XML".
+POPUP <ORIGIN_POPUP>     "光标中心" "CENTER", "光标左下" "LOWERLEFT", "元件中心" "COMP_CENTER", "元件左下" "COMP_LL".
+POPUP <PAD_LAYER_POPUP>  "顶部" "TOP".
+POPUP <WORKSHEET_POPUP>  "" "".
+POPUP <PAD_CONNECT_TYPE_POPUP>  "键合焊盘" "1", "凸点" "2", "柱" "3", "CONNECTPAD" "4", "PROBEPAD" "5", "NCPAD" "6".
+POPUP <BUMP_INST_POPUP>  "<引脚号>""<Pin Number>", "<引脚名>""<Pin Name>".
+
+TILE
+
+#####################################
+# Configuration modes (add pin only)
+#####################################
+
+FIELD pin_config
+FLOC 1 1
+CHECKLIST "引脚配置" "add_mode"
+ENDFIELD
+
+FIELD pin_pattern_config
+FLOC 16 1
+CHECKLIST "图案定义" "add_mode"
+ENDFIELD
+
+#####################################
+# Pin Config fields (all modes)
+#####################################
+
+FIELD pin_replace
+FLOC 1 4
+CHECKLIST "替换已有引脚"
+ENDFIELD
+
+FIELD pin_ripup
+FLOC 1 6
+CHECKLIST "移除走线"
+ENDFIELD
+
+FIELD pin_stretch
+FLOC 1 8
+CHECKLIST "拉伸走线"
+ENDFIELD
+
+TEXT "编号:"
+TLOC 1 11
+INFO pin_number_label 10
+ENDTEXT
+FIELD pin_number
+FLOC 10 11
+STRFILLIN 16 256
+ENDFIELD
+
+TEXT "名称:"
+TLOC 1 13
+INFO pin_name_label 10
+ENDTEXT
+FIELD pin_name
+FLOC 10 13
+STRFILLIN 16 256
+ENDFIELD
+
+TEXT "实例名:"
+TLOC 1 15
+INFO pin_inst_name_label 10
+ENDTEXT
+FIELD pin_inst_name
+FLOC 10 15
+STRFILLIN 13 256
+POP "BUMP_INST_POPUP"
+ENDFIELD
+
+TEXT "引脚用途:"
+TLOC 1 17
+INFO pin_use_label 10
+ENDTEXT
+FIELD pin_use
+FLOC 10 17
+ENUMSET 15
+POP "PINUSE_POPUP"
+ENDFIELD
+
+TEXT "交换代码:"
+TLOC 1 19
+INFO pin_swap_label 10
+ENDTEXT
+FIELD pin_swap
+FLOC 10 19
+STRFILLIN 16 23
+ENDFIELD
+
+TEXT "焊盘类型:"
+TLOC 1 22
+INFO pad_con_type_label 10
+ENDTEXT
+FIELD pin_con_type
+FLOC 10 22
+ENUMSET 15
+POP "PAD_CONNECT_TYPE_POPUP"
+ENDFIELD
+
+TEXT "旋转:"
+TLOC 1 24
+INFO pin_rot_label 10
+ENDTEXT
+FIELD pin_rot
+FLOC 10 24
+ENUMSET 15
+POP "ROTATION_POPUP"
+ENDFIELD
+
+TEXT "焊盘栈:"
+TLOC 1 26
+INFO pin_pad_label 10
+ENDTEXT
+FIELD pin_pad
+FLOC 10 26
+ENUMSET 12
+POP "PADSTACK_POPUP"
+ENDFIELD
+FIELD pin_pad_browse
+FLOC 25 26
+MENUBUTTON "..." 3 3
+ENDFIELD
+TEXT "层:"
+TLOC 3 28
+INFO pin_layer_label 10
+ENDTEXT
+FIELD pin_layer
+FLOC 10 28
+ENUMSET 12
+POP "PAD_LAYER_POPUP"
+ENDFIELD
+
+TEXT "LEF宏:"
+TLOC 1 30
+INFO pin_macro_label 10
+ENDTEXT
+FIELD pin_macro
+FLOC 10 30
+ENUMSET 12
+POP "BUMP_MACRO_POPUP"
+ENDFIELD
+
+FIELD pin_codesign_net_sync
+FLOC 1 32
+CHECKLIST "自动选择相关网络"
+ENDFIELD
+
+TEXT "网络:"
+TLOC 1 34
+INFO pin_net_label 10
+ENDTEXT
+FIELD pin_net
+FLOC 10 34
+STRFILLIN 13 23
+ENDFIELD
+FIELD pin_net_browse
+FLOC 25 34
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "IC网络:"
+TLOC 1 36
+INFO pin_codesign_net_label
+ENDTEXT
+FIELD pin_codesign_net
+FLOC 10 36
+STRFILLIN 13 23
+ENDFIELD
+FIELD pin_codesign_net_browse
+FLOC 25 36
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "网格:"
+TLOC 1 39
+INFO pin_grid_label 10
+ENDTEXT
+TEXT "无"
+TLOC 10 39
+INFO pin_grid 20 40
+ENDTEXT
+
+FIELD pin_apply
+FLOC 1 42
+MENUBUTTON "应用更改" 20 3
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 1 45
+INFO pin_offset_x_label 10
+ENDTEXT
+FIELD pin_offset_x
+FLOC 10 45
+STRFILLIN 15 100
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 1 47
+INFO pin_offset_y_label 10
+ENDTEXT
+FIELD pin_offset_y
+FLOC 10 47
+STRFILLIN 15 100
+ENDFIELD
+
+#####################################
+# Pattern Config fields (add only)
+#####################################
+
+# Common fields.
+
+FIELD pattern_add_group
+FLOC 1 4
+CHECKLIST "将引脚添加到用户组"
+ENDFIELD
+FIELD pattern_group
+FLOC 3 6
+STRFILLIN 23 23
+ENDFIELD
+
+TEXT "图案样式:"
+TLOC 1 9
+INFO pattern_style_label 10
+ENDTEXT
+FIELD pattern_style
+FLOC 11 9
+ENUMSET 14
+POP "PATTERN_POPUP"
+ENDFIELD
+
+TEXT "图案原点:"
+TLOC 1 11
+INFO pattern_origin_label 10
+ENDTEXT
+FIELD pattern_origin
+FLOC 11 11
+ENUMSET 14
+POP "ORIGIN_POPUP"
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 1 13
+INFO pattern_offset_x_label 10
+ENDTEXT
+FIELD pattern_offset_x
+FLOC 11 13
+STRFILLIN 15 100
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 1 15
+INFO pattern_offset_y_label 10
+ENDTEXT
+FIELD pattern_offset_y
+FLOC 11 15
+STRFILLIN 15 100
+ENDFIELD
+
+TEXT "引脚数:"
+TLOC 1 18
+INFO pattern_pin_count_label 10
+ENDTEXT
+TEXT "1"
+TLOC 11 18
+INFO pattern_pin_count 10
+ENDFIELD
+
+# Single pattern.
+
+TEXT "单引脚模式可点选或框选放置。框选区域将按该区域指定的网格间距填充引脚"
+TLOC 1 21
+INFO single_text_label 1024 1024
+FSIZE 25 20
+ENDTEXT
+
+# Text file pattern.
+
+TEXT "文件名:"
+TLOC 1 21
+INFO txt_file_label 10
+ENDTEXT
+FIELD txt_file
+FLOC 3 23
+STRFILLIN 19 1024
+ENDFIELD
+FIELD txt_file_browse
+FLOC 24 23
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "引脚间距:"
+TLOC 1 26
+INFO txt_pitch_label 20 20
+ENDTEXT
+TEXT "水平:"
+TLOC 3 28
+INFO txt_pitch_x_label 20 20
+ENDTEXT
+FIELD txt_pitch_x
+FLOC 15 28
+STRFILLIN 11 23
+ENDFIELD
+TEXT "垂直:"
+TLOC 3 30
+INFO txt_pitch_y_label 20 20
+ENDTEXT
+FIELD txt_pitch_y
+FLOC 15 30
+STRFILLIN 11 23
+ENDFIELD
+TEXT "对角:"
+TLOC 3 32
+INFO txt_pitch_diag_label 20 20
+ENDTEXT
+FIELD txt_pitch_diag
+FLOC 15 32
+STRFILLIN 11 23
+ENDFIELD
+
+# XML file pattern.
+
+TEXT "文件名:"
+TLOC 1 21
+INFO xml_file_label 10
+ENDTEXT
+FIELD xml_file
+FLOC 3 23
+STRFILLIN 19 1024
+ENDFIELD
+FIELD xml_file_browse
+FLOC 24 23
+MENUBUTTON "..." 3 3
+ENDFIELD
+FIELD xml_worksheet
+FLOC 3 25
+ENUMSET 18
+POP "WORKSHEET_POPUP"
+ENDFIELD
+FIELD xml_color_nets
+FLOC 3 27
+CHECKLIST "以单元颜色高亮网络"
+ENDFIELD
+
+TEXT "引脚间距:"
+TLOC 1 30
+INFO xml_pitch_label 20 20
+ENDTEXT
+TEXT "水平:"
+TLOC 3 32
+INFO xml_pitch_x_label 20 20
+ENDTEXT
+FIELD xml_pitch_x
+FLOC 15 32
+STRFILLIN 11 23
+ENDFIELD
+TEXT "垂直:"
+TLOC 3 34
+INFO xml_pitch_y_label 20 20
+ENDTEXT
+FIELD xml_pitch_y
+FLOC 15 34
+STRFILLIN 11 23
+ENDFIELD
+TEXT "对角:"
+TLOC 3 36
+INFO xml_pitch_diag_label 20 20
+ENDTEXT
+FIELD xml_pitch_diag
+FLOC 15 36
+STRFILLIN 11 23
+ENDFIELD
+
+# Array-based patterns.
+
+TEXT "阵列尺寸（引脚数）:"
+TLOC 1 21
+INFO array_size_label 20 20
+ENDTEXT
+TEXT "水平:"
+TLOC 3 23
+INFO array_width_label 6 6
+ENDTEXT
+FIELD array_width
+FLOC 15 23
+STRFILLIN 11 23
+ENDFIELD
+TEXT "垂直:"
+TLOC 3 25
+INFO array_height_label 7 7
+ENDTEXT
+FIELD array_height
+FLOC 15 25
+STRFILLIN 11 23
+ENDFIELD
+
+TEXT "阵列引脚间距:"
+TLOC 1 27
+INFO array_pitch_label 20 20
+ENDTEXT
+TEXT "水平:"
+TLOC 3 29
+INFO array_pitch_x_label 20 20
+ENDTEXT
+FIELD array_pitch_x
+FLOC 15 29
+STRFILLIN 11 23
+ENDFIELD
+TEXT "增加量:"
+TLOC 5 31
+INFO array_pitch_x_amount_label 20 20
+ENDTEXT
+FIELD array_pitch_x_amount
+FLOC 15 31
+STRFILLIN 11 23
+ENDFIELD
+TEXT "每隔:"
+TLOC 5 33
+INFO array_pitch_x_pins_label 20 20
+ENDTEXT
+FIELD array_pitch_x_pins
+FLOC 15 33
+STRFILLIN 11 23
+ENDFIELD
+TEXT "垂直:"
+TLOC 3 35
+INFO array_pitch_y_label 20 20
+ENDTEXT
+FIELD array_pitch_y
+FLOC 15 35
+STRFILLIN 11 23
+ENDFIELD
+TEXT "增加量:"
+TLOC 5 37
+INFO array_pitch_y_amount_label 20 20
+ENDTEXT
+FIELD array_pitch_y_amount
+FLOC 15 37
+STRFILLIN 11 23
+ENDFIELD
+TEXT "每隔:"
+TLOC 5 39
+INFO array_pitch_y_pins_label 20 20
+ENDTEXT
+FIELD array_pitch_y_pins
+FLOC 15 39
+STRFILLIN 11 23
+ENDFIELD
+TEXT "对角:"
+TLOC 3 41
+INFO array_pitch_diag_label 20 20
+ENDTEXT
+FIELD array_pitch_diag
+FLOC 15 41
+STRFILLIN 11 23
+ENDFIELD
+
+FIELD array_stagger
+FLOC 1 44
+CHECKLIST "交错引脚"
+ENDFIELD
+
+TEXT "STEP数量:"
+TLOC 3 46
+INFO array_stagger_count_label 20 20
+ENDTEXT
+FIELD array_stagger_count
+FLOC 15 46
+STRFILLIN 11 23
+ENDFIELD
+
+FIELD array_start_stagger
+FLOC 3 48
+CHECKLIST "从交错位置开始"
+ENDFIELD
+
+# Ring-based patterns.
+
+TEXT "外环尺寸（引脚数）:"
+TLOC 1 21
+INFO ring_size_label 20 20
+ENDTEXT
+TEXT "水平:"
+TLOC 3 23
+INFO ring_width_label 6 6
+ENDTEXT
+FIELD ring_width
+FLOC 15 23
+STRFILLIN 11 23
+ENDFIELD
+TEXT "垂直:"
+TLOC 3 25
+INFO ring_height_label 7 7
+ENDTEXT
+FIELD ring_height
+FLOC 15 25
+STRFILLIN 11 23
+ENDFIELD
+
+TEXT "环数量:"
+TLOC 1 28
+INFO ring_count_label 20 20
+ENDTEXT
+FIELD ring_count
+FLOC 15 28
+STRFILLIN 11 23
+ENDFIELD
+
+TEXT "引脚间距:"
+TLOC 1 31
+INFO ring_pin_pitch_label 20 20
+ENDTEXT
+FIELD ring_pin_pitch
+FLOC 15 31
+STRFILLIN 11 23
+ENDFIELD
+TEXT "环节距:"
+TLOC 1 33
+INFO ring_ring_pitch_label 20 20
+ENDTEXT
+FIELD ring_ring_pitch
+FLOC 15 33
+STRFILLIN 11 23
+ENDFIELD
+TEXT "对角节距:"
+TLOC 1 35
+INFO ring_pitch_diag_label 20 20
+ENDTEXT
+FIELD ring_pitch_diag
+FLOC 15 35
+STRFILLIN 11 23
+ENDFIELD
+
+FIELD ring_stagger
+FLOC 1 38
+CHECKLIST "交错引脚"
+ENDFIELD
+
+FIELD ring_exclude_corners
+FLOC 1 40
+CHECKLIST "排除拐角引脚"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

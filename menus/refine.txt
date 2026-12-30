@@ -1,0 +1,72 @@
+and|交集
+or|并集
+andnot|差集
+xor|对称差集
+convert|转换
+create device|创建器件
+blank|隐藏已豁免的 DRC
+show|显示已豁免的 DRC
+add tapered trace|添加渐变宽度走线
+add tapered traces|添加渐变宽度走线
+delete tapered traces|删除渐变宽度走线
+components|元件
+padstack summary|焊盘栈汇总
+padstack usage report|焊盘栈使用报告
+padstack finder|焊盘栈查找器
+recent padstacks|最近使用的焊盘栈
+padstack compliance report|焊盘栈合规报告
+padstack plating parameters|焊盘栈电镀参数
+export padstacks to ads|将焊盘栈导出到 ADS
+package keepin|元件允许放置区
+package keepout|元件禁放区
+package height|元件高度限制区
+paste resistor|浆料电阻
+bga|球栅阵列
+waive|豁免违规项
+shape operations|铜皮布尔运算
+copy shape|复制铜皮
+component to shape|元件转铜皮
+shape to component|铜皮转元件
+shape scale|缩放铜皮
+shape utilities|铜皮实用工具
+shape corner chamfer|铜皮拐角倒角
+multi-layer shape zcopy|多层铜皮跨层复制
+multi-layer shape zdelete|多层铜皮跨层删除
+remove zigzag pattern|移除之字形走线
+set package type|设置封装类型
+unroute|移除布线
+new|新建
+zoom previous|上一视图
+show all|显示全部
+stretch etch|拉伸走线
+ripup etch|拆除走线
+slide etch|滑移走线
+snap to|吸附至
+done|完成
+cancel|取消
+oops|撤销上一步
+unhighlight|取消高亮
+de-highlight|取消高亮
+show element|显示对象信息
+unfix|解除固定
+fix|固定
+resize|调整大小
+add via|添加过孔
+delete via|删除过孔
+add line|添加线段
+edit vertex|编辑顶点
+shape edit|铜皮编辑
+shape void|铜皮挖空
+wizard|向导
+interactive routing|交互式布线
+wheel zoom|滚轮缩放
+edit properties|编辑属性
+find by name|按名称查找
+update shapes|更新铜皮
+exit command|退出命令
+finish|完成
+recent files|最近文件
+show options|显示选项
+hide options|隐藏选项
+select all|全部选中
+deselect all|取消全选

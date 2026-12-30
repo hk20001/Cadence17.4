@@ -1,0 +1,780 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 79 64
+HEADER "PVS Verification"
+DEFAULT execute
+
+
+POPUP <flow> "创建 GDSII""createGDS", "使用已有 GDSII""existGDS".
+POPUP <area> "设计""DESIGN", "可见窗口""VISIBLE", "已选区域""AREA".
+POPUP <mode> "局部""local", "LSF 模式""lsf".
+
+MESSAGE illegalLauncher 3 "Illegal Launch command.  Please re-enter."
+MESSAGE illnumber    3 "Illegal threshold number. Please re-enter."
+MESSAGE nofile    3 "File '%s' does not exist. Please re-enter."
+MESSAGE not_cnv_file  3 "'%s' is not a GDS Conversion file. Please re-enter."
+MESSAGE nologfile 3 "No log file 'pvs.log' to display."
+MESSAGE nopvs  0 "PVS is not available on Windows. Will output GDSII only."
+MESSAGE badresultfile 3 "Missing keyword 'input_scale' and/or 'result_db' in PVS rule deck."
+MESSAGE wrongscale   3 "Change Design precision to match PVS Input Scale."
+MESSAGE abort     3 "Command aborted. See command window for details."
+MESSAGE complete  0 "PVS %s completed. View log for details."
+MESSAGE drc_complete 0 "PVS DRC completed. %d rules with DRC violations, %d DRC markers were imported."
+MESSAGE reuse_folder 0 "Folder will be reused for PVS results."
+MESSAGE not_folder   3 "Item not a folder. Please re-enter."
+MESSAGE no_folder    3 "No folder name specified. Please re-enter."
+MESSAGE folder_not_writable 3 "Folder not writable. Please re-enter."
+MESSAGE nametoolong  3 "Name exceeded 31 char. Please re-enter."
+MESSAGE illegalchar  3 "Name contains illegal char '%s'. Please re-enter."
+MESSAGE read_only    2 "** Rule's select state was defined in Rule file."
+MESSAGE window_drc    3 "Visible window drc supports flow 'Create GDSII' only."
+MESSAGE show_rule_no_cnv 3 "Need conversion file to link layers and rules"
+MESSAGE show_rule_no_pvs_map 3 "Need pvs rule file to link layers and rules"
+MESSAGE linux_host_success 0 "Link to linux host successfully."
+MESSAGE linux_host_fail    0 "Cannot link to linux host.  Check your setting and try again." 
+MESSAGE run_check_fail 0 "PVS aborted.  %s"
+
+TILE 
+
+TABSET "pvs_tabs"
+FLOC 1 1
+TSSIZE 76 57
+
+TAB "设置" tab_setup
+
+GROUP "设计数据"
+FLOC 1 1
+FSIZE 71 20
+ENDGROUP
+
+TEXT "名称:"
+TLOC 2 2
+ENDTEXT
+
+TEXT
+TLOC 13 2
+INFO design_name 57
+ENDTEXT
+
+TEXT "单位:"
+TLOC 2 4
+ENDTEXT
+
+TEXT
+TLOC 13 4
+INFO drawing_units 57
+ENDTEXT
+
+TEXT "精度:"
+TLOC 2 6
+ENDTEXT
+
+TEXT
+TLOC 13 6
+INFO user_precision 8
+ENDTEXT
+
+# Note: 'gdsii_scale' should be "(GDSII scale = 1000)"
+TEXT
+TLOC 48 6
+INFO gdsii_scale 22
+ENDTEXT
+
+TEXT "数据源:"
+TLOC 2 8
+ENDTEXT
+
+FIELD pvs_flow
+FLOC 13 8
+ENUMSET 57
+POP "flow"
+ENDFIELD
+
+FIELD data_on_server
+FLOC 13 10
+CHECKLIST "File exists on host machine"
+ENDFIELD 
+
+TEXT "Stream out settings:
+TLOC 2 12
+ENDTEXT
+
+FIELD stream_settings
+FLOC 13 12
+MENUBUTTON "Stream Out Settings..." 54 2
+ENDFIELD
+
+TEXT "层转换文件:"
+TLOC 2 14
+ENDTEXT
+
+FIELD conv_file
+FLOC 13 14
+STRFILLIN 54 1024
+ENDFIELD
+
+FIELD browse_cnv_file
+FLOC 68 14
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "GDSII文件名:"
+TLOC 2 16
+ENDTEXT
+
+FIELD out_file
+FLOC 13 16
+STRFILLIN 54 1024
+ENDFIELD
+
+FIELD browse_out_file
+FLOC 68 16
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "顶层结构名称:"
+TLOC 2 18
+ENDTEXT
+
+FIELD top_structure
+FLOC 13 18
+STRFILLIN 54 1024
+ENDFIELD
+
+GROUP "常规运行数据"
+FLOC 1 22
+FSIZE 71 4
+ENDGROUP
+
+TEXT "SiP 运行目录:"
+TLOC 2 23
+ENDTEXT
+
+FIELD pvs_results_folder
+FLOC 13 23
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_pvs_results_folder
+FLOC 52 23
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+FIELD use_default_folder
+FLOC 56 23
+MENUBUTTON "使用默认文件夹" 14 2
+ENDFIELD
+
+TEXT "重要信息:"
+TLOC 1 27
+ENDTEXT
+
+TEXT "1. Make sure that PVS Rule file, Design stackup and GDSII Layer Conversion file are coordinated."
+TLOC 3 29
+OPTIONS bold
+ENDTEXT
+
+TEXT "2. Design's accuracy must be the same as PVS rule file's input_scale."
+TLOC 3 31
+OPTIONS bold
+ENDTEXT
+
+SPACER
+FLOC 2 33
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB "PVS主机" tab_host
+
+GROUP "Linux Host Information (Windows Only)"
+GLOC 1 1
+GSIZE 71 10
+ENDGROUP
+
+TEXT "主机名称:"
+TLOC 2 2
+ENDTEXT
+
+FIELD pvshost
+FLOC 13 2
+STRFILLIN 0 512
+ENDFIELD
+
+TEXT "端口编号:"
+TLOC 37 2
+ENDTEXT
+
+FIELD port 
+FLOC 48 2
+STRFILLIN 22 512
+ENDFIELD
+
+TEXT "用户名称:"
+TLOC 2 4
+ENDTEXT
+
+FIELD pvsuser
+FLOC 13 4
+STRFILLIN 0 512
+ENDFIELD
+
+TEXT "PVS运行文件夹:"
+TLOC 37 4
+ENDTEXT
+
+FIELD pvs_folder
+FLOC 48 4
+STRFILLIN 22 512
+ENDFIELD
+
+TEXT "密码:"
+TLOC 2 6
+ENDTEXT
+
+FIELD ssh_password
+FLOC 13 6
+STRFILLIN 0 1024
+OPTIONS password
+ENDFIELD
+
+TEXT "SSH 密钥:"
+TLOC 37 6
+ENDTEXT
+
+FIELD ssh_key
+FLOC 48 6
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_key
+FLOC 68 6
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "主机状态:"
+TLOC 2 8
+ENDTEXT
+
+TEXT "未知"
+TLOC 13 8
+INFO test_host_info
+ENDTEXT
+
+FIELD test_host
+FLOC 37 8
+MENUBUTTON "测试" 7 2
+ENDFIELD
+
+GROUP "工具设置"
+GLOC 1 12
+GSIZE 71 8
+ENDGROUP
+
+TEXT "基准工具:"
+TLOC 2 13
+ENDTEXT
+
+FIELD tool_pegasus
+FLOC 13 13
+CHECKLIST "Pegasus" "tool"
+ENDFIELD
+
+FIELD tool_pvs
+FLOC 23 13
+CHECKLIST "PVS" "tool"
+ENDFIELD
+
+TEXT "启动命令:"
+TLOC 2 15
+ENDTEXT
+
+FIELD tool_launcher
+FLOC 13 15
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD get_version
+FLOC 64 15
+MENUBUTTON "Get version" 6 2
+ENDFIELD
+
+FIELD send_email
+FLOC 2 17
+CHECKLIST "Send email when complete:"
+ENDFIELD 
+
+FIELD email
+FLOC 13 17
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD get_email
+FLOC 64 17
+MENUBUTTON "Get email" 6 2
+ENDFIELD
+
+FIELD mode
+FLOC 1 21
+ENUMSET 10
+POP "mode"
+ENDFIELD
+
+GROUP "LSF设置"
+GLOC 1 23
+GSIZE 71 12
+ENDGROUP
+
+TEXT "最小CPUs:"
+TLOC 2 24
+ENDTEXT
+
+FIELD mincpu
+FLOC 13 24
+STRFILLIN 0 512
+ENDFIELD
+
+TEXT "Memory (MB):"
+TLOC 26 24
+ENDTEXT
+
+FIELD memory
+FLOC 37 24
+STRFILLIN 0 512
+ENDFIELD
+
+TEXT "系统名:"
+TLOC 50 24
+ENDTEXT
+
+FIELD osname
+FLOC 61 24
+STRFILLIN 9 512
+ENDFIELD
+
+TEXT "提交选项"
+TLOC 2 26
+ENDTEXT
+
+FIELD options
+FLOC 13 26
+STRFILLIN 57 1024
+ENDFIELD
+
+TEXT "资源:"
+TLOC 2 28
+ENDTEXT
+
+FIELD resource
+FLOC 13 28
+STRFILLIN 57 1024
+ENDFIELD
+
+TEXT "有效资源:"
+TLOC 2 30
+ENDTEXT
+
+FIELD effective
+FLOC 13 30
+STRFILLIN 57 1024
+ENDFIELD
+
+TEXT "匹配主机:"
+TLOC 2 32
+ENDTEXT
+
+FIELD matched
+FLOC 13 32
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD getHosts
+FLOC 62 32
+MENUBUTTON "获取匹配主机" 8 2
+ENDFIELD
+
+SPACER 
+FLOC 2 36
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB "物理DRC" tab_drc
+
+TEXT "规则文件名:"
+TLOC 1 1
+ENDTEXT
+
+FIELD drc_rule_file
+FLOC 17 1
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_drc_rule_file
+FLOC 68 1
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "输入比例:"
+TLOC 3 3
+ENDTEXT
+
+TEXT
+TLOC 17 3
+INFO drc_input_scale 53
+ENDTEXT
+
+TEXT "Results_db name:"
+TLOC 3 5
+ENDTEXT
+
+TEXT
+TLOC 17 5
+INFO drc_results_db 53
+ENDTEXT
+
+TEXT "布局主:"
+TLOC 3 7
+ENDTEXT
+
+TEXT
+TLOC 17 7
+INFO drc_layout_primary 53
+ENDTEXT
+
+TEXT "Custom arguments:"
+TLOC 1 9
+ENDTEXT
+
+FIELD pvs_arguments
+FLOC 17 9
+STRFILLIN 53 1024
+ENDFIELD
+
+TEXT "Maximum DRCs per rule:"
+TLOC 1 11
+ENDTEXT
+
+FIELD num_threshold
+FLOC 17 11
+STRFILLIN 53 1024
+ENDFIELD
+
+GROUP "图层"
+GLOC 1 14
+GSIZE 35 30
+ENDGROUP
+
+FIELD drc_layer_tree
+FLOC 2 15
+TREEVIEW 0 0
+ENDFIELD
+
+GROUP "规则选择器"
+FLOC 37 14
+FSIZE 35 30
+ENDGROUP
+
+TEXT "Selected: 0 of 0"
+TLOC 38 15
+INFO selected_rules 32
+ENDTEXT
+
+TEXT "筛选:"
+TLOC 38 17
+ENDTEXT
+
+FIELD rule_filter
+FLOC 45 17
+STRFILLIN 25 255
+ENDFIELD
+
+FIELD rule_tree
+FLOC 38 19
+TREEVIEW 32 0
+ENDFIELD
+
+GROUP "检查区域"
+FLOC 1 45
+FSIZE 71 6
+ENDGROUP
+
+FIELD drc_area
+FLOC 2 46
+ENUMSET 14
+POP "area"
+ENDFIELD
+
+TEXT "右上 X:"
+TLOC 18 46
+ENDTEXT
+
+FIELD drc_upper_x
+FLOC 30 46
+STRFILLIN 0 30
+ENDFIELD
+
+TEXT "左下 X:"
+TLOC 18 48
+ENDTEXT
+
+FIELD drc_lower_x
+FLOC 30 48
+STRFILLIN 0 30
+ENDFIELD
+
+TEXT "Y:"
+TLOC 48 46
+ENDTEXT
+
+FIELD drc_upper_y
+FLOC 54 46
+STRFILLIN 16 30
+ENDFIELD
+
+TEXT "Y:"
+TLOC 48 48
+ENDTEXT
+
+FIELD drc_lower_y
+FLOC 54 48
+STRFILLIN 16 30
+ENDFIELD
+
+FIELD drc_run
+FLOC 1 52
+MENUBUTTON "运行" 24 2
+ENDFIELD
+
+FIELD drc_getLSF
+FLOC 27 52
+MENUBUTTON "获取 LSF 结果" 24 2
+ENDFIELD
+
+FIELD drc_clearAll
+FLOC 53 52
+MENUBUTTON "Clear all DRCs" 17 2
+ENDFIELD
+
+ENDTAB
+
+TAB "金属填充" tab_metal_fill
+
+TEXT "规则文件名:"
+TLOC 1 1
+ENDTEXT
+
+FIELD mf_rule_file
+FLOC 18 1
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_mf_rule_file
+FLOC 68 1
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "输入比例:"
+TLOC 3 3
+ENDTEXT
+
+TEXT
+TLOC 18 3
+INFO mf_input_scale 52
+ENDTEXT
+
+TEXT "Results_db name:"
+TLOC 3 5
+ENDTEXT
+
+TEXT
+TLOC 18 5
+INFO mf_results_db 52
+ENDTEXT
+
+TEXT "布局主:"
+TLOC 3 7
+ENDTEXT
+
+TEXT
+TLOC 18 7
+INFO mf_layout_primary 52
+ENDTEXT
+
+TEXT "Custom arguments:"
+TLOC 1 9
+ENDTEXT
+
+FIELD mf_arguments
+FLOC 18 9
+STRFILLIN 52 1024
+ENDFIELD
+
+GROUP "导入设置"
+GLOC 1 11
+GSIZE 71 6
+ENDGROUP
+
+TEXT "层转换文件:"
+TLOC 2 12
+ENDTEXT
+
+FIELD mf_conv_file
+FLOC 18 12
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_mf_conv_file
+FLOC 68 12
+MENUBUTTON "..." 2 3
+ENDFIELD
+
+FIELD import_mf
+FLOC 18 14
+CHECKLIST "Import metal fills"
+ENDFIELD
+
+FIELD clr_current_mf
+FLOC 42 14
+CHECKLIST "Clear existing metal fills"
+ENDFIELD
+
+SPACER 
+FLOC 2 26
+FSIZE 1 0
+ENDSPACER
+
+FIELD mf_run
+FLOC 1 52
+MENUBUTTON "运行" 24 2
+ENDFIELD
+
+FIELD mf_getLSF
+FLOC 27 52
+MENUBUTTON "获取 LSF 结果" 24 2
+ENDFIELD
+
+ENDTAB
+
+TAB "LVS" tab_lvs
+
+TEXT "规则文件名:"
+TLOC 1 1
+ENDTEXT
+
+FIELD lvs_rule_file
+FLOC 18 1
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_lvs_rule_file
+FLOC 68 1
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "输入比例:"
+TLOC 3 3
+ENDTEXT
+
+TEXT
+TLOC 18 3
+INFO lvs_input_scale 52
+ENDTEXT
+
+TEXT "Results_db name:"
+TLOC 3 5
+ENDTEXT
+
+TEXT
+TLOC 18 5
+INFO lvs_results_db 52
+ENDTEXT
+
+TEXT "布局主:"
+TLOC 3 7
+ENDTEXT
+
+TEXT
+TLOC 18 7
+INFO lvs_layout_primary 52
+ENDTEXT
+
+TEXT "Custom arguments:"
+TLOC 1 9
+ENDTEXT
+
+FIELD lvs_arguments
+FLOC 18 9
+STRFILLIN 52 1024
+ENDFIELD
+
+TEXT "CDL netlist file:"
+TLOC 1 11
+ENDTEXT
+
+FIELD cdl_file
+FLOC 18 11
+STRFILLIN 0 1024
+ENDFIELD
+
+FIELD browse_cdl_file
+FLOC 68 11
+MENUBUTTON "..." 2 2
+ENDFIELD
+
+TEXT "顶层结构名称:"
+TLOC 1 13
+ENDTEXT
+
+FIELD sch_top_structure
+FLOC 18 13
+STRFILLIN 52 1024
+ENDFIELD
+ 
+TEXT 
+FLOC 18 15
+INFO sch_top_structure_info 52
+ENDTEXT
+
+SPACER 
+FLOC 2 17
+FSIZE 1 0
+ENDSPACER
+
+FIELD lvs_run
+FLOC 1 52
+MENUBUTTON "运行" 24 2
+ENDFIELD
+
+FIELD lvs_getLSF
+FLOC 27 52
+MENUBUTTON "获取 LSF 结果" 24 2
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD close
+FLOC 1 60
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+
+FIELD viewlog
+FLOC 15 60
+MENUBUTTON "查看日志..." 12 2
+ENDFIELD
+
+FIELD help
+FLOC 65 60
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+
+FLEXMODE edgegravity
+
+ENDTILE
+ENDFORM
+

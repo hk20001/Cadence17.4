@@ -1,0 +1,106 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/data_browser_quickview.form /main/5 22-Jan-04.10:07:27 fxf $
+# Allegro data browser with quickview panel
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 65 26
+HEADER "物理数据浏览器"
+
+POPUP <filter_pop>"*""*".
+
+MESSAGE INELIGIBLE_XPROBE 1 "Cross-probe selection not applicable."
+
+TILE
+
+FIELD filter
+FLOC 1 1
+STRFILLIN 26 128
+POP "filter_pop"
+ENDFIELD
+
+FIELD available
+FLOC 1 4
+LIST "" 26 12
+OPTIONS longstrings
+ENDFIELD
+
+FIELD qvprevwnd
+THUMBNAIL
+FLOC 42 5
+FSIZE 20 14
+ENDFIELD
+
+FIELD qvpropwnd
+FLOC 42 5
+STRFILLIN 8190 8190
+INFO_ONLY
+FSIZE 20 14
+ENDFIELD
+
+FIELD prevbtn
+FLOC 43 20
+CHECKLIST "图形" "quick"
+ENDFIELD
+
+FIELD propbtn
+FLOC 54 20
+CHECKLIST "文字" "quick"
+ENDFIELD
+
+GROUP "快速查看"
+FLOC 40 2
+FSIZE 24 21
+ENDGROUP
+
+FIELD done
+FLOC 28 4
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD cancel
+FLOC 28 7
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 28 12
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+FIELD database
+FLOC 28 17
+CHECKLIST "数据库"
+ENDFIELD
+
+FIELD library
+FLOC 28 19
+CHECKLIST "元件库"
+ENDFIELD
+
+FIELD vialist
+FLOC 28 21
+CHECKLIST "PCS Net Vialist"
+ENDFIELD
+
+TEXT "总元素:"
+TLOC 1 24
+ENDTEXT
+
+TEXT
+TLOC 13 24
+INFO total 8
+ENDTEXT
+
+FLEXMODE edgegravityone
+FLEX available 0 0 1 1
+FLEX done 1 0 0 0
+FLEX cancel 1 0 0 0
+FLEX help 1 0 0 0
+FLEX database 1 0 0 0
+FLEX library 1 0 0 0
+FLEX qvprevwnd 1 0 0 0
+FLEX qvpropwnd 1 0 0 0
+
+ENDTILE
+
+ENDFORM

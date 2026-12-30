@@ -1,0 +1,148 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 65 12
+HEADER "导入逻辑"
+
+MESSAGE MUST_BE_DIR 0 "Source must be a directory for HDL-Concept"
+
+TILE
+
+FIELD five_dot_x
+FLOC 5 4
+CHECKLIST "HDL-Concept" "netlist_group"
+ENDFIELD
+
+FIELD netrev_netlist
+FLOC 20 4
+CHECKLIST "SCALD" "netlist_group"
+ENDFIELD
+
+FIELD netin_netlist
+FLOC 32 4
+CHECKLIST "Third party" "netlist_group"
+ENDFIELD
+
+TEXT "数据库来源:"
+TLOC 3 6
+ENDTEXT
+
+TEXT
+TLOC 20 6
+INFO current_state 44
+ENDTEXT
+
+FIELD import
+FLOC 53 1
+MENUBUTTON "导入" 11 4
+ENDFIELD
+
+FIELD close
+FLOC 53 5
+MENUBUTTON "关闭" 11 3
+ENDFIELD
+
+FIELD apply
+FLOC 53 8
+MENUBUTTON "应用" 11 3
+ENDFIELD
+
+FIELD browse
+FLOC 53 12
+MENUBUTTON "浏览..." 11 3
+ENDFIELD
+
+FIELD help
+FLOC 53 16
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+TEXT "导入来源:"
+TLOC 2 10
+ENDTEXT
+
+FIELD filename
+FLOC 12 10
+STRFILLIN 36 1024
+ENDFIELD
+
+FIELD place_always
+FLOC 3 14
+CHECKLIST "始终" "pl"
+ENDFIELD
+
+FIELD place_never
+FLOC 3 16
+CHECKLIST "从不" "pl"
+ENDFIELD
+
+FIELD place_if_same
+FLOC 3 18
+CHECKLIST "封装相同时放置" "pl"
+ENDFIELD
+
+FIELD syntax_check_only
+FLOC 26 14
+CHECKLIST "仅检查语法" 
+ENDFIELD
+
+FIELD supercede
+FLOC 26 16
+FGROUP 3
+CHECKLIST "替换全部逻辑数据" 
+ENDFIELD
+
+FIELD append_device_log
+FLOC 26 18
+FGROUP 3
+CHECKLIST "追加器件文件日志"
+ENDFIELD
+
+FIELD remove_etch
+FLOC 3 21
+CHECKLIST "允许工程变更移除走线"
+ENDFIELD
+
+FIELD rename
+FLOC 3 23
+CHECKLIST "重命名现有位号" 
+ENDFIELD
+
+FIELD cmgr_enable
+FLOC 3 28
+CHECKLIST "启用导入"
+ENDFIELD
+
+FIELD cmgr_override
+FLOC 26 27
+CHECKLIST "Schematic Overrides" "cmgr"
+ENDFIELD
+
+FIELD cmgr_diff3
+FLOC 26 29
+CHECKLIST "Apply Diff3 Processing" "cmgr"
+ENDFIELD
+
+GROUP "逻辑类型"
+GLOC 2 1
+GSIZE 49 8
+ENDGROUP
+
+GROUP "放置已变更的元件"
+GLOC 2 12
+GSIZE 22 8
+ENDGROUP
+
+GROUP "Third Party"
+GLOC 25 12
+GSIZE 26 8
+ENDGROUP
+
+GROUP "导入电气约束"
+GLOC 2 25
+GSIZE 49 6
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

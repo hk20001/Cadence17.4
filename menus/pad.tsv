@@ -1,0 +1,364 @@
+# sides	边数
+# sides:	边数:
++ Tolerance	正公差
++ Tolerance:	正公差:
+- Tolerance	负公差
+- Tolerance:	负公差:
+2D Padstack Side Views	焊盘栈二维侧视图
+2D Top Padstack View	焊盘栈二维俯视图
+3D Padstack View	焊盘栈三维视图
+3D View	三维视图
+3DView	三维视图
+About	关于
+Add Layer	添加层
+ADJACENT LAYER	相邻层
+All	全部
+Allow as template padstack	允许作为模板焊盘栈
+Angle	角度
+Angle:	角度:
+Annular ring	孔环宽度
+Anti Pad	反焊盘
+Apply	应用
+Array	阵列
+Backdrill	背钻
+BACKDRILL CLEARANCE	背钻间隙
+Backdrill drill symbol	背钻符号
+BACKDRILL START	背钻起始层
+BB Via	盲埋孔
+BBVia	盲埋孔
+BEGIN LAYER	起始层
+Blind/Buried Via	盲埋孔
+Bond Finger	键合指
+Browse	浏览
+Browse...	浏览...
+Cancel	取消
+Cannot Delete Layer	无法删除层
+Centimeter	厘米
+Chamfered Rectangle	倒角矩形
+Chamfered rectangle	倒角矩形
+Characters	字符
+Characters:	字符:
+Check	检查
+Circle	圆形
+Clearance between columns	列间距
+Clearance between columns:	列间距:
+Clearance between rows	行间距
+Clearance between rows:	行间距:
+Clines	走线
+Close	关闭
+Command Reference	命令参考
+Community	用户社区
+Conductive ink formation	导电油墨成形
+Copy	复制
+Copy failed	复制失败
+Corner chamfer	倒角尺寸
+Corner chamfer:	倒角尺寸:
+Corner radius	圆角半径
+Corner radius:	圆角半径:
+Counter bore	平底沉孔
+Counter bore/sink	平底/锥形沉孔
+Counter sink	锥形沉孔
+Cross	十字形
+Custom	自定义
+Decimal places	小数位数
+Decimal places:	小数位数:
+DEFAULT INTERNAL	默认内层
+Define a drill symbol	定义钻孔符号
+Degassing holes	排气孔
+Delete Layer	删除层
+Depth	深度
+Depth:	深度:
+Design Layers	设计层
+Diameter	直径
+Diameter:	直径:
+Diamond	菱形
+Die Pad	裸片焊盘
+Die pad	裸片焊盘
+Documentation	文档
+Donut	圆环
+Downrev design	另存为旧版设计
+Downrev design...	另存为旧版设计
+Drill	钻孔
+Drill figure diameter	钻孔图形直径
+Drill figure diameter:	钻孔图形直径:
+Drill figure height	钻孔图形高度
+Drill figure height:	钻孔图形高度:
+Drill figure size	钻孔图形尺寸
+Drill figure size:	钻孔图形尺寸:
+Drill figure width	钻孔图形宽度
+Drill figure width:	钻孔图形宽度:
+Drill hole	钻孔
+Drill Method	钻孔方式
+Drill Offset	钻孔偏移
+Drill rows and columns	钻孔行列
+Drill Symbol	钻孔符号
+Drill tool size	钻刀尺寸
+Drill tool size:	钻刀尺寸:
+Drills	钻孔数
+Drills are staggered	钻孔交错排列
+Drills:	钻孔数:
+Dual	双工艺
+Enable for vialist	加入过孔列表
+END LAYER	结束层
+Error	错误
+Exit	退出
+Export Padstack to XML	导出焊盘栈到 XML
+Export XML	导出 XML
+Export XML...	导出 XML...
+Fetch padstack types	获取焊盘栈类型
+Fetching padstack types	正在获取焊盘栈类型
+Fetching padstack types...	正在获取焊盘栈类型...
+Fiducial	基准点
+File	文件
+File:	文件:
+FILMMASK	光绘掩膜层
+Filmmask clearance	光绘掩膜间距
+FILMMASK_BOTTOM	底层光绘掩膜
+FILMMASK_TOP	顶层光绘掩膜
+Finished diameter	成品孔径
+Finished diameter:	成品孔径:
+Finished size	成品尺寸
+Finished size:	成品尺寸:
+Flash	闪光符号
+Flash name	闪光符号名
+Flash name:	闪光符号名:
+Flash symbol	闪光符号
+Flash symbol:	闪光符号:
+Front	正视
+Geometry	形状
+Geometry:	形状:
+Height	高度
+Height:	高度:
+Help	帮助
+Hexagon x	横向六边形
+Hexagon y	纵向六边形
+Hole plating	孔金属化
+Hole type	孔类型
+Hole type:	孔类型:
+Hole/slot plating	孔/槽金属化
+Hole/slot plating:	孔/槽金属化:
+Illegal Value	数值无效
+Import XML	导入 XML
+Import XML...	导入 XML...
+Inch	英寸
+Info	信息
+Inner diameter	内径
+Inner diameter:	内径:
+Insert Layer Above	在上方插入层
+Insert Layer Below	在下方插入层
+Instance Report	实例报告
+Invalid flash	闪光符号无效
+Keep Out	禁布区
+Keep Out Exceptions	禁布区例外
+Keep Out Exceptions:	禁布区例外:
+Laser	激光
+Layer Name	层名
+Layers above	上方层数
+Layers above:	上方层数:
+Layers below	下方层数
+Layers below:	下方层数:
+Library Drill Report	库钻孔报告
+Library Drill Report...	库钻孔报告
+Library Padstack Browser	焊盘栈库浏览器
+Library Shape Symbol Browser	形状符号库浏览器
+Lock layer span	锁定跨层范围
+Lower left	左下
+Lower right	右下
+Mask Layers	掩膜层
+Max holes exceeded	超出最大孔数
+Max Layer Count	最大层数
+Mechanical Hole	机械孔
+Message	消息
+Micro Via	微孔
+Micron	微米
+Microvia	微孔
+Millimeter	毫米
+Mils	密耳
+Minimum clearance	最小间距
+Mounting Hole	安装孔
+Multiple Drill	多孔
+N-sided polygon	多边形
+n-Sided Polygon	多边形
+Name filter	名称筛选
+name filter	名称筛选
+Name filter:	名称筛选:
+name filter:	名称筛选:
+New	新建
+New Padstack	新建焊盘栈
+New Symbol	新建符号
+New...	新建
+No	否
+No File	无文件
+No pad selected	未选择焊盘
+No padstacks	无焊盘栈
+No Selected Pad	未选择焊盘
+No selected pad	未选择焊盘
+No shape selected.	未选择形状。
+Non-plated	非金属化
+Non-standard drill	非标钻孔
+Non-standard drill:	非标钻孔:
+None	无
+Num sides	边数
+Num sides:	边数:
+Number of drill columns	钻孔列数
+Number of drill columns:	钻孔列数:
+Number of drill rows	钻孔行数
+Number of drill rows:	钻孔行数:
+Oblong	长圆形
+Oblong x	横向长圆形
+Oblong y	纵向长圆形
+Octagon	八边形
+Offset	偏移
+Offset from padstack origin to hole	孔相对焊盘栈原点的偏移
+Offset x	X 偏移
+Offset x:	X 偏移:
+Offset y	Y 偏移
+Offset y:	Y 偏移:
+OK	确定
+Online Support	在线支持
+Open	打开
+Open Padstack	打开焊盘栈
+Open padstack	打开焊盘栈
+Open...	打开
+Options	选项
+Origin	原点
+Other	其他
+Outer diameter	外径
+Outer diameter:	外径:
+Oval slot	长圆槽
+Pad	焊盘
+Padstack	焊盘栈
+Padstack Editor	焊盘栈编辑器
+Padstack Errors	焊盘栈错误
+Padstack File Error	焊盘栈文件错误
+Padstack Library Browser	焊盘栈库浏览器
+Padstack Library Browser...	焊盘栈库浏览器...
+Padstack Rule Browser	焊盘栈规则浏览器
+Padstack Rule Editor	焊盘栈规则编辑器
+Padstack Summary	焊盘栈汇总
+Padstack Summary...	焊盘栈汇总
+Padstack Type	焊盘栈类型
+Padstack Usage	焊盘栈用途
+Padstack usage	焊盘栈用途
+Padstack usage:	焊盘栈用途:
+Paste	粘贴
+Pastemask clearance	钢网间距
+PASTEMASK_BOTTOM	底层钢网
+PASTEMASK_TOP	顶层钢网
+Pattern radius	排列半径
+Pattern radius:	排列半径:
+Pattern style	排列方式
+Pattern style:	排列方式:
+Photo imaging	光成像
+Pins	引脚
+Plasma	等离子
+Plated	金属化
+Plating	金属化
+Polar	极坐标
+Poly via	多边形过孔
+Preview	预览
+Print	打印
+Properties	属性
+Properties...	属性
+Punch	冲孔
+Recent File List	最近文件
+Recent Padstacks	最近使用的焊盘栈
+Rectangle	矩形
+Rectangular slot	矩形槽
+Regular Pad	常规焊盘
+Reports	报告
+Reset	重置
+Reset UI to Cadence default	恢复默认界面
+Reset UI to Cadence default...	恢复默认界面...
+Rounded Rectangle	圆角矩形
+Rounded rectangle	圆角矩形
+Rule	规则
+Rule:	规则:
+Save	保存
+Save As	另存为
+Save As...	另存为
+Save file name	保存文件名
+Save Padstack	保存焊盘栈
+Save to File	保存到文件
+Save warnings	保存警告
+Script	脚本
+Script...	脚本
+Secondary Drill	二次钻孔
+Select a pad symbol from the list	从列表选择焊盘符号
+Select a padstack from the list	从列表选择焊盘栈
+Select a padstack rule file to edit	选择要编辑的焊盘栈规则文件
+Select pad geometry	选择焊盘形状
+Select pad geometry:	选择焊盘形状:
+Select pad to change	选择要修改的焊盘
+Select padstack usage	选择焊盘栈用途
+Select padstack usage:	选择焊盘栈用途:
+Selected pad symbol	所选焊盘符号
+Selected padstack	选中焊盘栈
+Severity	严重程度
+Shape	形状
+Shape symbol	形状符号
+Shape Symbol Error	形状符号错误
+Shape symbol:	形状符号:
+Shapes	铜皮
+Show Instances	显示实例
+Show Instances...	显示实例...
+Side	侧视
+Single Layer	单层
+Slot	槽孔
+Slot type	槽孔类型
+Slot type:	槽孔类型:
+SMD Pin	贴片引脚
+SOLDERMASK	阻焊层
+Soldermask clearance	阻焊间距
+SOLDERMASK_BOTTOM	底层阻焊
+SOLDERMASK_TOP	顶层阻焊
+SOLDERPASTE	焊膏层
+SOLDERPASTE_BOTTOM	底层焊膏
+SOLDERPASTE_TOP	顶层焊膏
+Square	正方形
+Start	开始
+Start angle	起始角
+Start angle:	起始角:
+Stop	停止
+Summary	摘要
+Suppress unconnected internal pads; legacy artwork	抑制未连接内层焊盘（旧版光绘）
+Thermal Pad	热焊盘
+Thieving pads	补铜焊盘
+Through Pin	通孔引脚
+Thru Pin	通孔引脚
+Tooling Hole	工艺孔
+Top	顶视
+Training	培训
+Triangle	三角形
+Type filter	类型筛选
+Type filter:	类型筛选:
+Type of drill figure	钻孔图形类型
+Type of drill figure:	钻孔图形类型:
+Units	单位
+Units:	单位:
+Unknown	未知
+Update to Design	更新到设计
+Update to Design and Exit	更新到设计并退出
+Upper left	左上
+Upper right	右上
+Usage options	使用选项
+User defined mask	自定义掩膜
+Via	过孔
+Vias	过孔
+View	视图
+Warning	警告
+Web Collaboration	在线协作
+Web Resources	网络资源
+Wet/Dry etching	湿法/干法蚀刻
+Wet/dry etching	湿法/干法蚀刻
+Width	宽度
+Width:	宽度:
+X location	X 坐标
+X size	X 尺寸
+X size:	X 尺寸:
+X tolerance	X 公差
+Y location	Y 坐标
+Y size	Y 尺寸
+Y size:	Y 尺寸:
+Y tolerance	Y 公差
+Yes	是

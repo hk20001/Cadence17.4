@@ -1,0 +1,141 @@
+FILE_TYPE=FORM_DEFN VERSION=1
+FORM autogreytext
+FIXED
+PORT 29 13
+
+HEADER "Wire Bond Die Escape Generator Options"
+
+POPUP <bondfinger_subclass>"Top_Cond""Top_Cond".
+POPUP <via_subclass>"Bot_Cond""Bot_Cond".
+POPUP <via_list>"< VIA_WBU >""< VIA_WBU >".
+
+TILE DE_WB_MINI
+
+FIELD de_include_voltage_nets
+FLOC 1 1
+CHECKLIST "Generate Escapes for Voltage Nets"
+ENDFIELD
+
+TEXT "Distance To Escape From Outer-Most"
+FLOC 1 3
+ENDFIELD
+
+TEXT "Bond Fingers"
+FLOC 2 6
+ENDFIELD
+
+FIELD de_escape_distance
+FLOC 11 6
+STRFILLIN 8 12
+ENDFIELD
+
+TEXT "mm"
+FLOC 20 6
+INFO de_escape_distance_units 8
+ENDFIELD
+
+TEXT "Min Bend Distance From Escaping"
+FLOC 1 8
+ENDFIELD
+
+TEXT "键合指"
+FLOC 2 10
+ENDFIELD
+
+FIELD de_min_bend_bf_distance
+FLOC 11 10
+STRFILLIN 8 12
+ENDFIELD
+
+TEXT "mm"
+FLOC 20 10
+INFO de_min_bend_bf_distance_units 8
+ENDFIELD
+
+TEXT "Min Bend Distance From Escaping"
+FLOC 1 12
+ENDFIELD
+
+TEXT "过孔焊盘"
+FLOC 2 14
+ENDFIELD
+
+FIELD de_min_bend_distance
+FLOC 11 14
+STRFILLIN 8 12
+ENDFIELD
+
+TEXT "mm"
+FLOC 20 14
+INFO de_min_bend_distance_units 8
+ENDFIELD
+
+TEXT "Options for 'Add Via To Bond Finger'"
+FLOC 1 18
+ENDFIELD
+
+FIELD de_wb_bondfinger_subclass
+FLOC 2 20
+ENUMSET 12
+OPTIONS prettyprint ownerdrawn
+POP "bondfinger_subclass"
+ENDFIELD
+
+TEXT "键合指"
+FLOC 16 20
+ENDTEXT
+
+FIELD de_wb_via_subclass
+FLOC 2 22
+ENUMSET 12
+OPTIONS prettyprint ownerdrawn
+POP "via_subclass"
+ENDFIELD
+
+TEXT "引出"
+FLOC 16 22
+ENDTEXT
+
+FIELD de_wb_padstack
+FLOC 2 24
+ENUMSET 12
+OPTIONS prettyprint ownerdrawn
+POP "via_list"
+ENDFIELD
+
+TEXT "焊盘栈"
+FLOC 16 24
+ENDTEXT
+
+TEXT "Direction to advance after Add Via"
+FLOC 1 28
+ENDFIELD
+
+FIELD de_wb_advance_north
+FLOC 5 30
+CHECKLIST "北" "AdvanceDirection"
+ENDFIELD
+
+FIELD de_wb_advance_west
+FLOC 2 32
+CHECKLIST "西" "AdvanceDirection"
+ENDFIELD
+
+FIELD de_wb_advance_east
+FLOC 9 32
+CHECKLIST "东" "AdvanceDirection"
+ENDFIELD
+
+FIELD de_wb_advance_south
+FLOC 5 34
+CHECKLIST "南" "AdvanceDirection"
+ENDFIELD
+
+FIELD de_wb_advance_dummy
+FLOC 9 36
+CHECKLIST "Dummy" "AdvanceDirection"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

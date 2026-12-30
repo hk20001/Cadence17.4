@@ -1,0 +1,168 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 72 45
+HEADER "Create Surface Mounted Capacitor Temporary Package"
+
+ACTIVEFIELD "devtype"
+
+POPUP <devtypes>"0603""0603","其他""other".
+POPUP <pkgsides>"两者""Both","左侧""Left","右侧""Right".
+
+MESSAGE badentry 0 "%s"
+
+TILE
+
+FIELD package_bitmap
+THUMBNAIL
+FLOC 46 1
+FSIZE 45 14
+ENDFIELD
+
+TEXT "名称:"
+TLOC 2 1
+TGROUP
+ENDTEXT
+
+FIELD name
+FLOC 16 1
+STRFILLIN 24 32
+FGROUP 
+ENDFIELD
+
+TEXT "类型:"
+TLOC 2 3
+TGROUP
+ENDTEXT
+
+FIELD dev_type
+FLOC 16 3
+STRFILLIN 21 50
+POP "devtypes"
+FGROUP 
+ENDFIELD
+
+TEXT "长度:"
+TLOC 2 5
+TGROUP
+ENDTEXT
+
+FIELD length
+FLOC 16 5
+STRFILLIN 24 50
+FGROUP 
+ENDFIELD
+
+TEXT
+TLOC 16 5
+INFO length_info 24
+TGROUP
+ENDTEXT
+
+TEXT "宽度:"
+TLOC 2 7
+TGROUP
+ENDTEXT
+
+FIELD width
+FLOC 16 7
+STRFILLIN 24 50
+FGROUP 
+ENDFIELD
+
+TEXT
+TLOC 16 7
+INFO width_info 24
+TGROUP
+ENDTEXT
+
+TEXT "引脚宽度:"
+TLOC 2 9
+TGROUP
+ENDTEXT
+
+FIELD pin_width
+FLOC 16 9
+STRFILLIN 24 50
+FGROUP 
+ENDFIELD
+
+TEXT "过孔直径:"
+TLOC 2 11
+TGROUP
+ENDTEXT
+
+FIELD via_hole_size
+FLOC 16 11
+STRFILLIN 24 50
+FGROUP 
+ENDFIELD
+
+TEXT "布线宽度:"
+TLOC 2 13
+TGROUP
+ENDTEXT
+
+FIELD etch_width
+FLOC 16 13
+STRFILLIN 24 50
+FGROUP 
+ENDFIELD
+
+#############################################################################
+
+GROUP "引脚引出"
+FLOC 2 16
+FSIZE 69 16
+ENDGROUP
+
+GRID pq_temppkg_surfacemount_grid
+FLOC 3 19
+FSIZE 67 10
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+
+#GHEAD SIDE
+#HEADSIZE 3
+#OPTIONS 3D NUMBER
+#ENDGHEAD
+
+ENDGRID
+
+FIELD add_line
+FLOC 14 29
+FGROUP "Pin Escapes"
+MENUBUTTON "添加引脚引出" 20 3
+ENDFIELD
+
+FIELD delete_line
+FLOC 38 29
+MENUBUTTON "删除引脚引出" 20 3
+FGROUP "Pin Escapes"
+ENDFIELD
+
+#############################################################################
+
+FIELD done
+FLOC 3 34
+MENUBUTTON "完成" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 19 34
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 35 34
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

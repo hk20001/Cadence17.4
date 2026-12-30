@@ -1,0 +1,66 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 70 48
+HEADER "自定义变量"
+POPUP <current_group_popup> "1" "1","2" "2".
+POPUP <grid_popup> "添加行" "add_row","删除行" "delete_row".
+POPUP <layer_class> "1" "1".
+POPUP <PkgGeo> "1" "1".
+POPUP <BoardGeo> "1" "1".
+POPUP <Etch> "1" "1".
+POPUP <Mfg> "1" "1".
+POPUP <DrngFmt> "1" "1".
+POPUP <settings_popup> "保存" "save", "加载" "load".
+TILE
+
+GROUP "层映射"
+GLOC 1 1
+GSIZE 69 25
+ENDGROUP
+TEXT  "Placeholder"
+FLOC 2 3
+ENDTEXT
+FIELD current_group 
+FLOC  18 3
+ENUMSET 15
+POP "current_group_popup"
+ENDFIELD
+
+GRID grid
+FLOC 2 7
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 3
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD done
+FLOC 3 30
+MENUBUTTON "确定" 10 3
+ENDFIELD
+FIELD cancel
+FLOC 16 30
+MENUBUTTON "取消" 10 3
+ENDFIELD
+FIELD settings
+FLOC 31 30
+MENUBUTTON "设置" 13  2
+POP "settings_popup"
+ENDFIELD
+FIELD ptb_help
+FLOC 53 30
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

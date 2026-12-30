@@ -1,0 +1,71 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2013                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 42 8
+    HEADER "焊盘栈电镀材料"
+
+    ACTIVEFIELD Done
+    DEFAULT Done
+
+    TILE
+    
+    GROUP "" "PlatingMaterialGroup"
+        GLOC 1 0
+        GSIZE 41 33
+    ENDGROUP
+    
+    TEXT "名称过滤:"
+        TLOC 3 2
+    ENDTEXT
+    
+    POPUP <MaterialFilterPop>"""".
+    FIELD MaterialFilter
+        FLOC 13 2
+        STRFILLIN 20 48
+        POP "MaterialFilterPop"
+    ENDFIELD
+    
+    FIELD PlatingMaterialList
+        FLOC 3 5
+        LIST "" 37 14
+    ENDFIELD
+
+    FIELD Done
+        FLOC 1 34
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+    
+    FIELD Cancel
+        FLOC 12 34
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+    
+    FIELD Help
+        FLOC 32 34
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+
+    FLEXMODE EdgeGravity
+    FLEX PlatingMaterialGroup 0 0 1 1
+    FLEX MaterialFilter 0 0 1 0
+    FLEX PlatingMaterialList 0 0 1 1
+
+    ENDTILE
+ENDFORM

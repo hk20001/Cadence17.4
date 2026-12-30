@@ -1,0 +1,32 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "Align_Driver"
+
+TILE
+
+FIELD driver_unplace
+FLOC 1 3
+CHECKLIST "Unplace conflicting drivers"
+ENDFIELD
+
+FIELD driver_stretch
+FLOC 1 5
+CHECKLIST "À­Éì×ßÏß"
+ENDFIELD
+
+FIELD driver_align_group
+FLOC 1 7
+CHECKLIST "Align drivers as a group"
+ENDFIELD
+
+FIELD driver_align_ref_pick
+FLOC 3 9
+CHECKLIST "Select reference point for alignment"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

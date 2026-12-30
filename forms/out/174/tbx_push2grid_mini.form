@@ -1,0 +1,79 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "对齐到栅格"
+POPUP <angle_incr_popup>   "0"  "0", "45" "45", "90" "90", "135" "135", "180" "180", "225" "225", "270" "270", "315" "315".
+POPUP <dehighlight_popup>   "所有符号"  "all_symbols", "完整设计" "complete_design".
+TILE
+
+TEXT "常规"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+
+TEXT "全部网格"
+FLOC 3 3
+ENDTEXT
+FIELD grid_value
+FLOC 12 3
+STRFILLIN 12 15
+ENDFIELD
+
+TEXT "模式"
+FLOC 3 6
+ENDTEXT
+FIELD highlight_only
+FLOC 12 6
+CHECKLIST "仅高亮" "p2g" 
+ENDFIELD
+FIELD force2grid
+FLOC 12 9
+CHECKLIST "移至网格" "p2g" 
+ENDFIELD
+FIELD place_regular
+FLOC 12 12
+CHECKLIST "放置常规" "p2g" 
+ENDFIELD
+
+TEXT "选项"
+TLOC 1 16
+OPTIONS bold
+ENDTEXT
+FIELD exclude_mechanical
+FLOC 3 18
+CHECKLIST "排除机械符号" 
+ENDFIELD
+FIELD exclude_fixed
+FLOC 3 21
+CHECKLIST "排除固定符号" 
+ENDFIELD
+TEXT "旋转增量"
+FLOC 3 24
+ENDTEXT
+FIELD angle_incr
+FLOC 19 24
+STRFILLIN 5 12
+POP "angle_incr_popup"
+ENDFIELD
+
+TEXT "显示"
+TLOC 1 28
+OPTIONS bold
+ENDTEXT
+TEXT "高亮颜色"
+FLOC 3 30
+ENDTEXT
+FIELD highlight_color
+FLOC 17 30
+COLOR 2 2 
+ENDFIELD
+FIELD dehighlight
+FLOC 3 33
+MENUBUTTON "取消高亮" 19 2
+POP "dehighlight_popup"
+ENDFIELD
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,82 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 61 8
+HEADER "IPC2581 In"
+
+MESSAGE nexist 0 "You must enter a file name first."
+MESSAGE nerror 0 "Error occurred - Check logfile."
+MESSAGE ndone 0 "Translation complete."
+MESSAGE ndemo 0 "Cannot Run in Demo Mode."
+MESSAGE nfile 0 "The input file can not be found."
+
+TILE
+
+TEXT "IPC2581 File:"
+TLOC 2 1
+ENDTEXT
+
+FIELD file_name
+FLOC 12 1
+STRFILLIN 42 1024
+ENDFIELD
+
+FIELD browse
+FLOC 57 1
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "导入选项" "grp_func"
+GLOC 2 4
+GSIZE 45 6
+ENDGROUP
+
+FIELD layer_stackup
+FLOC 3 7
+CHECKLIST "层叠层"
+ENDFIELD
+
+FIELD layer_feature
+FLOC 19 7
+CHECKLIST "Layer features"
+ENDFIELD
+
+FIELD full_import
+FLOC 35 7
+CHECKLIST "完整导入"
+ENDFIELD
+
+FIELD purge
+FLOC 49 6
+MENUBUTTON "清理导入" 10 3
+ENDFIELD
+
+FIELD execute
+FLOC 2 11
+MENUBUTTON "导入" 10 3
+ENDFIELD
+
+FIELD compare
+FLOC 14 11
+MENUBUTTON "比较..." 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 26 11
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 38 11
+MENUBUTTON "查看日志" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 50 11
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

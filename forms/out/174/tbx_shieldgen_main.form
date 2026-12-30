@@ -1,0 +1,220 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 40 85
+HEADER "屏蔽生成器"
+POPUP <shield_mode_popup> "选择边界" "select_boundary","绘制矩形" "draw_rectangle","放置矩形" "place_rectangle", "Derive from Line" "derive_from_line", "剪切掩膜" "cut_mask", "删除屏蔽层"  "delete_shield", "添加屏蔽层过孔"  "add_shield_via",  "删除屏蔽层过孔"  "delete_shield_via".
+POPUP <direction_popup> "内部" "inside","外部" "outside","中心" "centric".
+POPUP <shape_type_popup>  "动态"  "dynamic", "静态" "static".
+POPUP <mask_side_popup>  "顶部"  "top", "底部" "bottom","两者" "both".
+POPUP <padstack_name_popup> "1" "1","2" "2".
+TILE
+
+GROUP "Shield Creation"
+GLOC 1 1
+GSIZE 39 10 
+ENDGROUP
+TEXT "模式" 
+TLOC 3 4
+ENDTEXT
+FIELD shield_mode
+FLOC 9 4
+ENUMSET 21
+POP shield_mode_popup
+ENDFIELD
+FIELD shield_mode_tip 
+FLOC 31 4
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "宽度"
+TLOC 3  7
+ENDTEXT
+FIELD rectangle_width
+FLOC 9 7
+REALFILLIN 7 12
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+TEXT "高度"
+TLOC 18  7
+ENDTEXT
+FIELD rectangle_height
+FLOC 23 7
+REALFILLIN 7 12
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+
+GROUP "屏蔽层设置"
+GLOC 1 11 
+GSIZE 39 34 
+ENDGROUP
+TEXT "方向" 
+TLOC 3 13
+ENDTEXT
+FIELD direction
+FLOC 15 13
+ENUMSET 15
+POP direction_popup
+ENDFIELD
+TEXT "偏移"
+TLOC 3  15
+ENDTEXT
+FIELD path_offset 
+FLOC 15 15
+REALFILLIN 15 10
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+FIELD path_offset_tip 
+FLOC 31 15
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "网络" 
+TLOC 3 17
+ENDTEXT
+FIELD net_name
+FLOC  15  17
+STRFILLIN 15 255
+ENDFIELD
+FIELD browse_net
+FLOC 31 17
+MENUBUTTON "..." 3  2
+ENDFIELD
+FIELD create_shapes 
+FLOC 3 20
+CHECKLIST "创建铜皮"
+ENDFIELD
+TEXT "宽度"
+TLOC 5  22
+ENDTEXT
+FIELD shape_width
+FLOC 15 22
+REALFILLIN 15 10
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+TEXT "类型"
+TLOC 5 24
+ENDTEXT
+FIELD shape_type
+FLOC 15 24
+ENUMSET 15
+POP "shape_type_popup"
+ENDFIELD
+TEXT "图层"
+TLOC 5 26
+ENDTEXT
+FIELD specify_layers 
+FLOC 15 26
+MENUBUTTON "指定" 15  2
+ENDFIELD
+FIELD create_vias 
+FLOC 3 29
+CHECKLIST "创建过孔"
+ENDFIELD
+TEXT "过孔间隙"
+TLOC 5  31
+ENDTEXT
+FIELD via_gap
+FLOC 15 31
+REALFILLIN 15 10
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+FIELD via_gap_tip 
+FLOC 31 31
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "中心偏移"
+TLOC 5 33
+ENDTEXT
+FIELD via_path_offset
+FLOC 15 33
+REALFILLIN 15 10
+DECIMAL 3
+ENDFIELD
+FIELD via_path_offset_tip 
+FLOC 31 33
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "初始偏移"
+TLOC 5 35
+ENDTEXT
+FIELD via_initial_offset
+FLOC 15 35
+REALFILLIN 15 10
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+FIELD via_initial_offset_tip 
+FLOC 31 35
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "焊盘栈"
+TLOC 5 37
+ENDTEXT
+FIELD via_name 
+FLOC  15  37
+STRFILLIN 15 255
+ENDFIELD
+FIELD browse_via
+FLOC 31 37
+MENUBUTTON "..." 3  2
+ENDFIELD
+FIELD create_mask
+FLOC 3 40
+CHECKLIST "创建掩膜"
+ENDFIELD
+TEXT "板面"
+TLOC 5 42
+ENDTEXT
+FIELD mask_side
+FLOC 15 42
+ENUMSET 15
+POP "mask_side_popup"
+ENDFIELD
+
+GROUP "其他"
+GLOC 1 45 
+GSIZE 39 7 
+ENDGROUP
+FIELD create_symbol
+FLOC 3 47
+CHECKLIST "创建封装符号"
+ENDFIELD
+FIELD create_symbol_tip 
+FLOC 31 47
+MENUBUTTON "?" 3  2
+ENDFIELD
+FIELD snap_grid
+FLOC 3 49
+CHECKLIST "吸附网格"
+ENDFIELD
+FIELD grid_value
+FLOC 15 49
+REALFILLIN 15 10
+MIN 0.0
+DECIMAL 3
+ENDFIELD
+
+FIELD done
+FLOC 3 52
+MENUBUTTON "确定" 7  2
+ENDFIELD
+FIELD apply 
+FLOC 13 52
+MENUBUTTON "应用" 12  2
+ENDFIELD
+FIELD cancel
+FLOC 26 52
+MENUBUTTON "取消" 10  2
+ENDFIELD
+FIELD ptb_help
+FLOC 26 52
+MENUBUTTON "帮助" 10  2
+ENDFIELD
+
+ENDTILE
+ENDFORM

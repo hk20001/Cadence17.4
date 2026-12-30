@@ -1,0 +1,28 @@
+dynshape_msm	Assign net name:	指定网络名:
+mini	Accordion	手风琴形
+mini	Allow DRCs	允许 DRC 违规
+mini	Auto Join (hold Ctrl to toggle)	自动连接（按住 Ctrl 切换）
+mini	Auto-blank other rats	自动隐藏其他飞线
+mini	Bubble:	自动避让:
+mini	Centered	居中
+mini	Clearance View(use Ctrl-Tab to toggle)	间隙视图（Ctrl-Tab 切换）
+mini	Clip dangling clines	剪除悬空走线
+mini	Corners:	拐角:
+mini	Enhanced Arc Support	增强圆弧支持
+mini	Extend Selection (hold Shift to toggle)	扩展选择（按住 Shift 切换）
+mini	Gap:	间距:
+mini	Gridless	无网格
+mini	Line lock:	方向锁定:
+mini	Line width:	线宽:
+mini	Min Arc Radius:	最小圆弧半径:
+mini	Min Corner Size:	最小拐角尺寸:
+mini	Optimize in channel	通道内优化
+mini	Replace etch	替换走线
+mini	Route offset:	布线偏移:
+mini	Sawtooth	锯齿形
+mini	Shove vias:	推挤过孔:
+mini	Smooth:	平滑:
+mini	Snap to connect point	吸附连接点
+mini	Style	样式
+mini	Trombone	长号形
+mini	Vertex Action:	顶点操作:

@@ -1,0 +1,55 @@
+# PTB 3  GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 85 48
+HEADER "Mfg Collector"
+POPUP <grid_popup> "添加行" "add_row","删除行" "delete_row".
+POPUP <mode_popup> "复制" "copy","移动" "move".
+POPUP <settings_popup> "保存" "save", "加载" "load".
+TILE
+
+GROUP "规则"
+GLOC 1 1
+GSIZE 84 28
+ENDGROUP
+GRID grid
+FLOC 2 3
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+POP "grid_popup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD define_variables
+FLOC  2 26
+MENUBUTTON "定义变量" 18 2
+ENDFIELD
+
+FIELD done
+FLOC 5 30
+MENUBUTTON "确定" 12 2
+ENDFIELD
+FIELD run 
+FLOC 20 30
+MENUBUTTON "运行" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 35 30
+MENUBUTTON "取消" 12 2
+ENDFIELD
+FIELD settings
+FLOC 50 30
+MENUBUTTON "设置" 14 2
+POP "settings_popup"
+ENDFIELD
+FIELD ptb_help
+FLOC 70 30
+MENUBUTTON "帮助" 12 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

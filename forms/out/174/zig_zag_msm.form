@@ -1,0 +1,53 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 12
+
+HEADER "Shape Edge Zigzag"
+
+POPUP <layerPopup> """".
+
+TILE
+
+FIELD add_zigzags
+FLOC 1 1
+MENUBUTTON "Generate zigzags" 20 2
+ENDFIELD
+
+FIELD delete_zigzags
+FLOC 23 1
+MENUBUTTON "Remove zigzags" 20 2
+ENDFIELD
+
+FIELD delete_pvs_markers
+FLOC 1 3
+CHECKLIST "删除已解决规则检查标记"
+ENDFIELD
+
+FIELD create_drcs
+FLOC 1 5
+CHECKLIST "Add DRC markers at blocked locations"
+ENDFIELD
+
+FIELD update_static_shapes
+FLOC 1 7
+CHECKLIST "更新静态铜皮"
+ENDFIELD
+
+GRID layer_grid
+FLOC 1 10
+FSIZE 43 56
+OPTIONS VLINES HLINES USERSIZE STRETCHLAST
+GHEAD TOP 
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD delete_drcs
+FLOC 1 68
+MENUBUTTON "Remove DRCs" 20 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

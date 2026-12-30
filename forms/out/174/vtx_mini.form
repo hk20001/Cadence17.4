@@ -1,0 +1,99 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/vtx_mini.form /main/11 08-Feb-06.19:14:52 amiles $
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 29 13
+
+HEADER "编辑顶点选项"
+
+POPUP <subclass>"子类""subclass".
+POPUP <vtx_bubble_space>"关闭""0","仅贴靠""5","优先贴靠""3","优先推挤""4".
+POPUP <vtx_shove_vias>"关闭""0","最小""1","完整""2".
+POPUP <vtx_smooth_level>"关闭""0","最小""1","完整""2".
+
+TILE VTX_MINI
+
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class
+FLOC 5 4
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 7
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "网络名:" GROUPNAME
+TLOC 1 10
+ENDTEXT
+
+TEXT
+TLOC 11 10
+INFO netname 32
+OPTIONS prettyprint
+ENDTEXT
+
+#TEXT "Bubble:"
+#TLOC 1 12
+#ENDTEXT
+
+#FIELD bubble_space
+#FLOC 11 12
+#ENUMSET 13
+#POP "bubble_space"
+#ENDFIELD
+
+#TEXT "Shove vias:"
+#FLOC 5 14
+#ENDFIELD
+
+#FIELD shove_vias
+#FLOC 14 14
+#ENUMSET 10
+#POP "shove_vias"
+#ENDFIELD
+
+#FIELD clip_dangling
+#FLOC 5 16
+#CHECKLIST "Clip dangling clines"
+#ENDFIELD
+
+#TEXT "Smooth:"
+#TLOC 5 18
+#ENDFIELD
+
+#FIELD smooth_level
+#FLOC 14 18
+#ENUMSET 10
+#POP "smooth_level"
+#ENDFIELD
+
+#FIELD DRC
+#FLOC 1 21
+#CHECKLIST "Allow DRCs"
+#ENDFIELD
+
+#FIELD GRID
+#FLOC 1 23
+#CHECKLIST "Allow gridless"
+#ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

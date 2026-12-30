@@ -1,0 +1,95 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "Move_Driver"
+
+POPUP <ROTATION_POPUP> "自动" "0", "保留当前" "5", "北" "1", "西" "2", "南" "3", "东" "4".
+POPUP <MIRROR_POPUP> "不更改" "0", "否" "1", "是" "2".
+POPUP <CURSOR_REF_POPUP> "选取点" "0", "驱动器原点" "1", "驱动器左上" "2", "驱动器顶部右侧" "3", "驱动器底部左侧" "4", "驱动器底部右侧" "5", "引脚原点" "6", "组左上" "7", "组顶部右侧" "8", "组底部左侧" "9", "组底部右侧" "10".
+## POPUP <SHOVE_POPUP> "Clockwise" "CW", "Counter-Clockwise" "CCW", "None" "None".
+
+TILE
+
+TEXT "移动驱动器选项"
+TLOC 6 1
+ENDTEXT
+
+FIELD driver_unplace
+FLOC 1 5
+CHECKLIST "Unplace conflicting drivers"
+ENDFIELD
+
+FIELD driver_reorient
+FLOC 1 7
+CHECKLIST "Reorient in place"
+ENDFIELD
+
+FIELD driver_stretch
+FLOC 1 9
+CHECKLIST "拉伸走线"
+ENDFIELD
+
+##  TEXT "Shove Direction:"
+##  TLOC 1 11
+##  ENDTEXT
+##  FIELD driver_push_shove
+##  FLOC 12 11
+##  ENUMSET 13
+##  POP "SHOVE_POPUP"
+##  ENDFIELD
+
+TEXT "驱动器旋转:"
+TLOC 1 13
+ENDTEXT
+FIELD driver_rot
+FLOC 14 13
+ENUMSET 15
+POP "ROTATION_POPUP"
+ENDFIELD
+
+TEXT "驱动器镜像:"
+TLOC 1 15
+ENDTEXT
+FIELD driver_mirror
+FLOC 14 15
+ENUMSET 15
+POP "MIRROR_POPUP"
+ENDFIELD
+
+TEXT "光标参考:"
+TLOC 1 17
+ENDTEXT
+FIELD driver_cursor_ref
+FLOC 14 17
+ENUMSET 15
+POP "CURSOR_REF_POPUP"
+ENDFIELD
+
+TEXT "X 偏移:"
+TLOC 1 19
+INFO driver_offset_x_label 10
+ENDTEXT
+FIELD driver_offset_x
+FLOC 14 19
+STRFILLIN 16 100
+ENDFIELD
+
+TEXT "Y 偏移:"
+TLOC 1 21
+INFO driver_offset_y_label 10
+ENDTEXT
+FIELD driver_offset_y
+FLOC 14 21
+STRFILLIN 16 100
+ENDFIELD
+
+FIELD driver_apply
+FLOC 1 26
+MENUBUTTON "Apply Reorient" 20 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

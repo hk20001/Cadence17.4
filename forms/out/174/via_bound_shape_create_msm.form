@@ -1,0 +1,123 @@
+FILE_TYPE=FORM_DEFN VERSION=3
+FORM
+FIXED
+PORT 50 90
+HEADER "Shape Overlay Creation"
+
+TILE
+
+POPUP <source_subclass_popup> """".
+POPUP <net_name_popup> """".
+POPUP <tree_action_popup>   "" "".
+POPUP <fill_type_popup> """".
+
+GROUP "对象选择"
+GLOC 1 1
+GSIZE 38 16
+ENDGROUP
+
+TEXT "Source Pad/Cline layer:"
+TLOC 3 4
+ENDTEXT
+
+FIELD pad_layer_sync
+FLOC 3 6
+#ifdef APD || SIP
+CHECKLIST "Sync with conductor layer"
+#else
+CHECKLIST "Sync with etch layer"
+#endif
+ENDFIELD
+
+FIELD pad_layer
+FLOC 5 8
+ENUMSET 0
+OPTIONS prettyprint ownerdrawn
+POP "source_subclass_popup"
+ENDFIELD
+
+FIELD group_by_net
+FLOC 3 12
+CHECKLIST "Select by net"
+ENDFIELD
+
+FIELD net_list
+FLOC 5 14
+ENUMSET 0
+POP "net_name_popup"
+ENDFIELD
+
+TEXT "选择复制目标子类:"
+TLOC 1 18
+ENDTEXT
+
+TEXT ""
+TLOC 25 18
+INFO class_sbclass_Count 14
+ENDTEXT
+
+FIELD layer_tree
+FLOC 1 20
+TREEVIEW 0 40
+POP "tree_action_popup"
+ENDFIELD
+
+FIELD reset_all
+FLOC 1 64
+MENUBUTTON "Reset All" 25 2
+ENDFIELD
+
+GROUP "铜皮选项"
+GLOC 1 66
+GSIZE 38 20
+ENDGROUP
+
+TEXT "类型:"
+TLOC 3 68
+ENDTEXT
+
+FIELD fill_type
+FLOC 8 68
+ENUMSET 0
+POP "fill_type_popup"
+ENDFIELD
+
+TEXT "最小区域:"
+TLOC 5 70
+ENDTEXT
+
+FIELD shape_min_area
+FLOC 13 70
+STRFILLIN 0 25
+ENDFIELD
+
+FIELD delete_existing
+FLOC 3 72
+CHECKLIST "重新生成铜皮"
+ENDFIELD
+
+FIELD assign_net
+FLOC 3 74
+CHECKLIST "Auto assign to net"
+ENDFIELD
+
+TEXT "Distance from Pad/Cline segment edge"
+TLOC 3 76
+ENDTEXT
+FIELD dist_from_pad
+FLOC 5 78
+STRFILLIN 0 128
+ENDFIELD
+
+FIELD max_sep_on
+FLOC 3 80
+CHECKLIST "Max separation of grouped items:"
+ENDFIELD
+FIELD max_separation
+FLOC 5 82
+STRFILLIN 0 128
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

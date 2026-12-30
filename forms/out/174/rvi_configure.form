@@ -1,0 +1,88 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 120 49
+
+HEADER "布线视图配置"
+
+TILE RVI_CONFIGURE
+
+GROUP ""
+FLOC 17 0
+INFO help_title 1
+FSIZE 131 19
+ENDFIELD
+
+# TEXT "Sample Description."
+TEXT
+FLOC 18 1
+INFO help_description 1
+FSIZE 130 18
+ENDFIELD
+
+FIELD help_graphic
+# THUMBNAIL rvi1.bmp
+THUMBNAIL
+FLOC 18 20
+# FSIZE 49 29
+FSIZE 130 90
+ENDFIELD
+
+FIELD parallel_gap_less_than_preferred
+FLOC 1 1
+CHECKLIST "Parallel Gap Less Than Preferred"
+ENDFIELD
+
+FIELD non_optimized_segs
+FLOC 1 3
+CHECKLIST "Non-Optimized Segs"
+ENDFIELD
+
+FIELD uncoupled_diff_pair_segs
+FLOC 1 5
+CHECKLIST "Uncoupled Diff-Pair Segs"
+ENDFIELD
+
+FIELD non_ideal_pad_entry
+FLOC 1 7
+CHECKLIST "Non-ideal Pad Entry"
+ENDFIELD
+
+FIELD ninety_degree_corners
+FLOC 1 9
+CHECKLIST "90度拐角"
+ENDFIELD
+
+FIELD min_corner_size
+FLOC 1 11
+CHECKLIST "Min Miter/Corner Size"
+ENDFIELD
+
+FIELD min_seg_arc_length
+FLOC 1 13
+CHECKLIST "Min Seg/Arc Length"
+ENDFIELD
+
+FIELD min_arc_radius
+FLOC 1 15
+CHECKLIST "最小圆弧半径"
+ENDFIELD
+
+FIELD non_arc_corners
+FLOC 1 17
+CHECKLIST "Non Arc Corners"
+ENDFIELD
+
+FIELD ok
+FLOC 1 111
+MENUBUTTON "确定" 6 2
+ENDFIELD
+
+FIELD cancel
+FLOC 8 111
+MENUBUTTON "取消" 6 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

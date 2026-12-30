@@ -1,0 +1,181 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 81 36
+HEADER "表头信息"
+
+POPUP <SYMDEFPOPUP>"""".
+
+TILE
+
+TEXT "Select the header and footer information you would like included in the text file for your component. The header, as it will look in the file, is previewed in the text window below."
+TLOC 1 0
+FSIZE 72 8
+ENDTEXT
+
+GROUP "基本"
+GLOC 1 10
+GSIZE 18 14
+ENDGROUP
+
+FIELD file_line
+FLOC 3 12
+CHECKLIST "文件名"
+ENDFIELD
+
+FIELD date_line
+FLOC 3 14
+CHECKLIST "Date/Time"
+ENDFIELD
+
+FIELD units_line
+FLOC 3 16
+CHECKLIST "设计单位"
+ENDFIELD
+
+TEXT "定义:"
+TLOC 3 21
+INFO symdef_label
+ENDTEXT
+
+FIELD symdef_list
+FLOC 6 21
+ENUMSET 12
+POP "SYMDEFPOPUP"
+ENDFIELD
+
+FIELD inst_as_def
+FLOC 3 19
+CHECKLIST "实例数据"
+ENDFIELD
+
+GROUP "封装"
+GLOC 21 10
+GSIZE 57 14
+ENDGROUP
+
+FIELD packname_line
+FLOC 23 12
+CHECKLIST "名称"
+ENDFIELD
+
+FIELD refdes_line
+FLOC 23 14
+CHECKLIST "位号"
+ENDFIELD
+
+FIELD defname_line
+FLOC 23 16
+CHECKLIST "DEF设计名称"
+ENDFIELD
+
+FIELD dietype_line
+FLOC 23 18
+CHECKLIST "裸片类型"
+ENDFIELD
+
+FIELD origin_line
+FLOC 43 12
+CHECKLIST "原点"
+ENDFIELD
+
+FIELD rotate_line
+FLOC 43 14
+CHECKLIST "旋转"
+ENDFIELD
+
+FIELD layer_line
+FLOC 43 16
+CHECKLIST "焊盘层"
+ENDFIELD
+
+FIELD dieorient_line
+FLOC 43 18
+CHECKLIST "裸片方向"
+ENDFIELD
+
+FIELD write_pads
+FLOC 63 12
+CHECKLIST "焊盘栈数据"
+ENDFIELD
+
+FIELD write_grids
+FLOC 63 14
+CHECKLIST "网格数据"
+ENDFIELD
+
+FIELD die_conductor
+FLOC 63 16
+CHECKLIST "裸片材料"
+ENDFIELD
+
+FIELD die_adhesive
+FLOC 63 18
+CHECKLIST "Die adhesive"
+ENDFIELD
+
+FIELD die_unscribed
+FLOC 63 20
+CHECKLIST "Unscribed size"
+ENDFIELD
+
+FIELD die_unshrunk
+FLOC 43 20
+CHECKLIST "Unshrunk size"
+ENDFIELD
+
+FIELD bbox_line
+FLOC 23 22
+CHECKLIST "图幅边界" "sizes_options"
+ENDFIELD
+
+FIELD size_line
+FLOC 43 22
+CHECKLIST "尺寸" "sizes_options"
+ENDFIELD
+
+FIELD nosize_line
+FLOC 63 22
+CHECKLIST "No size info" "sizes_options"
+ENDFIELD
+
+FIELD deselect_all
+FLOC 57 26
+MENUBUTTON "Deselect All Header Fields" 20 3
+ENDFIELD
+
+TEXT "文件名:"
+TLOC 1 28
+INFO file_name 65
+ENDGROUP
+
+GRID grid
+FLOC 1 30
+FSIZE 0 0
+OPTIONS CONTENTSIZE STRETCHLAST
+ENDGRID
+
+FIELD back
+FLOC 1 48
+MENUBUTTON "<上步" 9 2
+ENDFIELD
+
+FIELD next
+FLOC 11 48
+MENUBUTTON "下步>" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 22 48
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 68 48
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

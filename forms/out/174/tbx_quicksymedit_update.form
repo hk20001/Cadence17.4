@@ -1,0 +1,56 @@
+# PTB 5  GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 10
+HEADER "快速编辑符号"
+TILE
+
+GROUP "选项"
+GLOC 1 1
+GSIZE 29 24
+ENDGROUP
+
+FIELD sym_update
+FLOC 3 3
+CHECKLIST "更新符号"   "su" 
+ENDFIELD
+FIELD reset_text
+FLOC 6 5
+CHECKLIST "重置文字位置" 
+ENDFIELD
+FIELD reset_fanout
+FLOC 6 8
+CHECKLIST "Reset pin escapes (fanout)" 
+ENDFIELD
+FIELD refresh_padstack
+FLOC 6 11
+CHECKLIST "Refresh associated padstacks" 
+ENDFIELD
+FIELD reset_customizable_drill_data
+FLOC 6 14
+CHECKLIST "重置自定义钻孔数据" 
+ENDFIELD
+FIELD skip_sym_update
+FLOC 3 17
+CHECKLIST "Discard edits (Return only)" "su" 
+ENDFIELD
+TEXT ""
+TLOC 1 19
+ENDTEXT
+FIELD cleanup_local_files
+FLOC 3 21
+CHECKLIST "清理局部文件" 
+ENDFIELD
+
+FIELD return_to_layout
+FLOC 2 26
+MENUBUTTON "Return to Layout" 15  2
+ENDFIELD
+FIELD  cancel
+FLOC 19 26
+MENUBUTTON "取消" 9  2
+ENDFIELD
+
+ENDTILE
+ENDFORM

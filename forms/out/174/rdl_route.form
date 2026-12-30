@@ -1,0 +1,106 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 71 40
+
+HEADER "选择 RDL 布线参数"
+
+ACTIVEFIELD "execute"
+
+TILE
+
+TEXT "过孔尺寸" "rdlViaLabel"
+TLOC 2 1
+ENDTEXT 
+
+FIELD setup_rdlViaSize
+FLOC 15 1
+REALFILLIN 8 8
+ENDFIELD
+
+FIELD setup_rdlViaShapeSquare
+FLOC 27 1
+CHECKLIST "正方形"  "setup_rdlViaShape"
+ENDFIELD
+
+FIELD setup_rdlViaShapeRound
+FLOC 40 1
+CHECKLIST "圆形"  "setup_rdlViaShape"
+ENDFIELD
+
+TEXT "RDL 布线约束"
+TLOC 2 5
+ENDTEXT 
+
+FIELD setup_rdlUseExistingConstraints
+FLOC 27 5
+CHECKLIST "使用各层已有值"  "setup_rdlSpaceTrace"
+ENDFIELD
+
+FIELD setup_rdlSetNewConstraints
+FLOC 27 7
+CHECKLIST "为所有层设置新值"  "setup_rdlSpaceTrace"
+ENDFIELD
+
+
+
+GROUP "RDL 新值"
+GLOC 1 10
+GSIZE 56 7
+ENDGROUP
+
+TEXT "线宽" "rdlNewConstraintLabel1"
+TLOC 2 12
+ENDTEXT 
+
+FIELD setup_rdlLineSize
+FLOC 15 12
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "线间距" "rdlNewConstraintLabel2"
+TLOC 27 12
+ENDTEXT 
+
+FIELD setup_rdlLineLineSpace
+FLOC 40 12
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "线到焊盘间距" "rdlNewConstraintLabel3" 
+TLOC 2 14
+ENDTEXT 
+
+FIELD setup_rdlLinePadSpace
+FLOC 15 14
+REALFILLIN 8 8
+ENDFIELD
+
+TEXT "焊盘间距" "rdlNewConstraintLabel4" 
+TLOC 27 14
+ENDTEXT 
+
+FIELD setup_rdlPadPadSpace
+FLOC 40 14
+REALFILLIN 8 8
+ENDFIELD
+
+
+FIELD close
+FLOC 60 3
+MENUBUTTON "取消" 11 3
+ENDFIELD
+
+FIELD execute
+FLOC 60 6
+MENUBUTTON "下步" 11 4
+ENDFIELD
+
+
+FIELD help
+FLOC 60 10
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

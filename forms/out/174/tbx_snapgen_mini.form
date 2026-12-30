@@ -1,0 +1,184 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 34 13
+HEADER "吸附生成器"
+POPUP <padstack_popup> "焊盘形状" "pad_shape", "钻孔" "drill" . 
+POPUP <path_popup>     "中心路径" "center_path", "多边形路径" "poly_path" . 
+POPUP <shape_popup>    "边界" "boundary", "铜皮详情" "shape_details" . 
+POPUP <path_step_mode_popup>  "划分" "divide", "增量" "increment" . 
+POPUP <arc_step_mode_popup>   "划分" "divide", "增量" "increment" . 
+TILE
+GROUP "常规" 
+GLOC 1 1
+GSIZE 32 14
+ENDGROUP
+TEXT "层:"
+TLOC 3 2
+ENDTEXT
+FIELD class
+FLOC 6 4
+ENUMSET 27
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+FIELD subcolor
+FLOC 3 6
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+FIELD subclass
+FLOC 6  6
+ENUMSET 24
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+TEXT "标记大小:"
+FLOC 3 10
+ENDTEXT
+FIELD marker_size
+HELPTIP <body>Specifies marker diameter</body>
+FLOC 15  10
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "当前命令:"
+FLOC 3 12
+ENDTEXT
+TEXT
+FLOC 15 12
+INFO cur_command 15
+ENDTEXT
+
+GROUP "高级步进" 
+GLOC 1 15
+GSIZE 32 26
+ENDGROUP
+TEXT "图形线/走线"
+FLOC 3 17
+ENDTEXT
+TEXT "模式"
+FLOC 5 19
+ENDTEXT
+FIELD path_step_mode
+HELPTIP <body>Create step markers using <i>Divide</i> or <i>Incremental</i> option.<br>
+HELPTIP Pay attention to find filter:<br>
+HELPTIP When selecting (c)lines the whole path will be calculated.<br>
+HELPTIP When selecting line and arc segments each segment will be processed separately.<br></body>
+FLOC  15 19
+ENUMSET 16
+POP path_step_mode_popup
+ENDFIELD
+TEXT "数量"
+FLOC 5 21
+ENDTEXT
+FIELD path_step_quantity
+FLOC 15 21
+INTSLIDEBAR 10 4
+MIN 1
+MAX 255
+ENDFIELD
+TEXT "长度"
+FLOC 5 23
+ENDTEXT
+FIELD path_step_length
+FLOC 15 23
+REALFILLIN 10 5
+MIN 0.0
+ENDFIELD
+TEXT "偏移"
+FLOC 5 25
+ENDTEXT
+FIELD path_start_offset
+FLOC 15 25
+REALFILLIN 10 5
+MIN 0.0
+ENDFIELD
+
+TEXT "圆弧"
+FLOC 3 28
+ENDTEXT
+TEXT "模式"
+FLOC 5 30
+ENDTEXT
+FIELD arc_step_mode
+HELPTIP <body>Create step markers on angular basis using <i>Divide</i> or <i>Incremental</i> option.<br>
+HELPTIP Selection is restricted to arc segments only.</body>
+FLOC  15 30
+ENUMSET 16
+POP arc_step_mode_popup
+ENDFIELD
+TEXT "数量"
+FLOC 5 32
+ENDTEXT
+FIELD arc_step_quantity
+FLOC 15 32
+INTSLIDEBAR 10 4
+MIN 1
+MAX 255
+ENDFIELD
+TEXT "STEP角度"
+FLOC 5 34
+ENDTEXT
+FIELD arc_step_angle
+FLOC 15 34
+REALFILLIN 10 5
+MIN 0.0
+ENDFIELD
+TEXT "起始角"
+FLOC 5 36
+ENDTEXT
+FIELD arc_start_angle
+FLOC 15 36
+REALFILLIN 10 5
+MIN 0.0
+ENDFIELD
+
+GROUP "提取路径" 
+GLOC 1 41
+GSIZE 32 10
+ENDGROUP
+TEXT "焊盘栈"
+TLOC 3 43
+ENDTEXT
+FIELD padstack_mode
+HELPTIP <body>Used to create path from pad or drill hole of a pin/via.<br>
+HELPTIP In case of <i>Pad shape</i> the outline of all visible pad layers is calculated.<br>
+HELPTIP You may narrow down visibility accordingly.</body>
+FLOC 15 43
+ENUMSET 16
+POP padstack_popup
+ENDFIELD
+TEXT "图形线/走线"
+TLOC 3 45
+ENDTEXT
+FIELD path_mode
+HELPTIP <body>Used to create zero width path from an existing (c)line.<br>
+HELPTIP If <i>Poly Path</i> is selected, the path of the (c)line polygon will be calculated.<br>
+HELPTIP In this case width must be greater than 0.</body>
+FLOC 15 45
+ENUMSET 16
+POP path_popup
+ENDFIELD
+TEXT "铜皮"
+TLOC 3 47
+ENDTEXT
+FIELD shape_mode
+HELPTIP <body>Used to create path from an existing shape or polygon.<br>
+HELPTIP By default the boundary will be derived.<br>
+HELPTIP If <i>Shape details</i> is selected, auto shapes and voids are processed instead.</body>
+FLOC 15 47
+ENUMSET 16
+POP shape_popup
+ENDFIELD
+
+FIELD toggle_display
+FLOC 10  52
+MENUBUTTON "切换显示" 25 3
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

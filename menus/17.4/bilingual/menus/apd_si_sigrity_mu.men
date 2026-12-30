@@ -1,0 +1,329 @@
+////////////////////////////////////////////////////////////////////////////////
+// (c) Copyright 1997-2021 Cadence Design Systems, Inc.
+// All rights reserved worldwide.
+// 
+// This work may not be copied, modified, re-published, uploaded, executed,
+// or distributed in any way, in any medium, whether in whole or in part,
+// without prior written permission from Cadence Design Systems, Inc.
+////////////////////////////////////////////////////////////////////////////////
+
+// Loadable Menu File
+// This is the multi-user version of the apd_si_sigrity menu.
+// *******************  APD_SI_SIGRITY_MU  *******************************
+
+// Currently active tools:
+//   Allegro Sigrity SI          -- Signal Integrity Editor for Sigrity SI Base.
+//   Allegro Sigrity PI          -- Signal Integrity Editor for Sigrity PI Base.
+
+// ENVIRONMENT VARIABLES USED:
+//  _APD_ALLEGRO_SIGRITY_SI
+//  _APD_ALLEGRO_SIGRITY_PI
+//  _SIGRITYSI_OPTION_PKGASSESSMENT
+//  _SIGRITYSI_OPTION_SERIALLNKSI
+//  _SIGRITYSI_OPTION_PWRAWRSI
+//  _SIGRITYSI_OPTION_PISIGNOFF
+//  __unix
+
+apd_si_sigrity MENU DISCARDABLE
+BEGIN
+
+    // FILE MENU
+    POPUP "文件 (&File)"
+    BEGIN
+        MENUITEM "另存为 (Write &As...)",                "write"
+        MENUITEM "连接 Symphony (S&ymphony Connect...)",        "muconnect"
+        MENUITEM SEPARATOR
+        MENUITEM "查看日志 (&Viewlog...)",                 "viewlog -last"
+        MENUITEM "文件查看器 (&File Viewer...)",             "viewlog -browse"
+        MENUITEM "绘图设置 (Plot Set&up...)",              "plot setup"
+#ifndef __unix
+        MENUITEM "绘图预览 (Plot Previe&w...)",            "plot preview"
+#endif
+        MENUITEM "绘图输出 (&Plot...)",                    "plot"
+        MENUITEM "截取绘图区图像 (Capture &Canvas Image...)",    "capture image"
+        MENUITEM SEPARATOR
+        MENUITEM "脚本 (S&cript...)",                  "script"
+        MENUITEM SEPARATOR
+        MENUITEM "退出 (E&xit)",                       "exit"
+    END
+    // END of FILE MENU
+
+    // EDIT MENU.
+    POPUP "编辑 (&Edit)"
+    BEGIN
+        MENUITEM "撤销 (&Undo)",                       "undo"
+        MENUITEM "重做 (&Redo)",                       "redo"
+        MENUITEM SEPARATOR
+        MENUITEM "多用户锁定 (Multi-User &Lock)",            "mulock"
+        MENUITEM "多用户解锁 (Multi-User UnL&ock)",          "muunlock"
+        MENUITEM SEPARATOR
+        MENUITEM "移动 (&Move)",                       "move"
+        MENUITEM "复制 (&Copy)",                       "copy"
+        MENUITEM "镜像 (M&irror)",                     "mirror"
+        MENUITEM "旋转 (&Spin)",                       "spin"
+        MENUITEM "修改 (C&hange)",                     "change"
+        MENUITEM "删除 (&Delete)",                     "delete"
+        MENUITEM SEPARATOR
+        MENUITEM "跨层复制 (&Z-Copy)",                     "zcopy shape"
+        MENUITEM SEPARATOR
+        MENUITEM "顶点 (&Vertex)",                     "vertex"
+        MENUITEM "删除顶点 (Delete Verte&x)",              "delete vertex"
+        MENUITEM "文字 (&Text)",                       "text edit"
+        MENUITEM SEPARATOR
+        MENUITEM "属性 (P&roperties)",                 "property edit"
+    END
+    // END of EDIT MENU
+
+    // VIEW Menu
+    POPUP "视图 (&View)"
+    BEGIN
+        MENUITEM "按框缩放 (&Zoom By Points)",             "zoom points"
+        MENUITEM "缩放至全图 (Zoom &Fit)",                   "zoom fit"
+        MENUITEM "放大 (Zoom &In)",                    "zoom in"
+        MENUITEM "缩小 (Zoom &Out)",                   "zoom out"
+        MENUITEM "显示全图 (Zoom &World)",                 "zoom world"
+        MENUITEM "居中缩放 (Zoo&m Center)",                "zoom center"
+        MENUITEM "上一视图 (Zoom Pre&vious)",              "zoom previous"
+        MENUITEM SEPARATOR
+        MENUITEM "保存颜色视图 (Color View &Save)",            "colorview create"
+        MENUITEM "载入颜色视图 (Color View L&oad)",            "colorview load"
+        MENUITEM "恢复上次颜色视图 (Color View Restore &Last)",    "colorview restore"
+        MENUITEM SEPARATOR
+        MENUITEM "翻转设计视图 (Flip &Design)",                "flipdesign"
+        MENUITEM SEPARATOR
+        MENUITEM "重绘 (&Redraw)",                     "redraw"
+        POPUP "窗口 (Wi&ndows)"
+        BEGIN
+            MENUITEM "命令 (Command)",                 "showhide text"
+            MENUITEM "全局视图 (World View)",              "showhide view"
+            MENUITEM "选项 (Options)",                 "showhide options"
+            MENUITEM "查找 (Find)",                    "showhide find"
+            MENUITEM "可见性 (Visibility)",              "showhide vis"
+            MENUITEM "设计工作流程 (Design Workflow)",         "showhide_workflow"
+            MENUITEM "显示全部 (Show All)",                "show allpanes"
+        END
+        MENUITEM "自定义工具栏 (&Customize Toolbar...)",       "display toolbar param"
+        POPUP "界面设置 (UI Settings...)"
+        BEGIN
+            MENUITEM "恢复默认界面 (Reset UI to Default...)",  "reset dockwindows"
+            MENUITEM SEPARATOR
+            MENUITEM "最近设置 (Recent Settings...)",      "recent settings"
+            MENUITEM "管理设置 (Manage Settings...)",      "manage_settings"
+            MENUITEM "保存设置 (Save Settings...)",        "save_settings"
+        END
+    END
+    // END of VIEW MENU
+
+    // ADD MENU
+    POPUP "添加 (&Add)"
+    BEGIN
+        MENUITEM "直线 (&Line)",                       "add line"
+        MENUITEM "指定半径圆弧 (&Arc with Radius)",            "add rarc"
+        MENUITEM "三点圆弧 (&3pt Arc)",                    "add arc"
+        MENUITEM "圆 (&Circle)",                     "add circle"
+        MENUITEM "矩形 (&Rectangle)",                  "add rect"
+        MENUITEM "填充矩形 (&Frectangle)",                 "add frect"
+        MENUITEM "文字 (&Text)",                       "add text"
+    END
+    // END of ADD MENU
+
+    // DISPLAY MENU
+    POPUP "显示 (&Display)"
+    BEGIN
+        MENUITEM "颜色和可见性 (&Color/Visibility...)",        "color192"
+        MENUITEM "图层显示优先级 (&Layer Priority...)",          "layer priority"
+        MENUITEM SEPARATOR
+        MENUITEM "状态 (S&tatus)",                     "status"
+        MENUITEM "显示对象信息 (&Element)",                    "show element"
+        MENUITEM "测量 (&Measure)",                    "show measure"
+        MENUITEM "约束 (Constra&int)",                 "cns show"
+        POPUP "高亮跨越铜皮挖空区的走线段 (Segments Over &Voids)"
+        BEGIN
+            MENUITEM "高亮 (&Highlight)",              "highlight sov"
+            MENUITEM "取消高亮 (&Dehighlight)",            "highlight sov clear"
+        END
+        MENUITEM "属性 (P&roperty...)",                "show property"
+        MENUITEM SEPARATOR
+        MENUITEM "指定显示颜色 (&Assign Color)",               "assign color"
+        MENUITEM "取消指定颜色 (Deassi&gn Color)",             "deassign color"
+        MENUITEM "高亮 (&Highlight)",                  "hilight"
+        MENUITEM "取消高亮 (&Dehighlight)",                "dehilight"
+        MENUITEM "高级高亮 (Advanced Highlight...)",       "advanced highlight"
+        MENUITEM SEPARATOR
+        POPUP "豁免设计规则违规项 (&Waive DRCs)"
+        BEGIN
+            MENUITEM "显示已豁免的 DRC (&Show)",                   "show waived drcs"
+            MENUITEM "隐藏已豁免的 DRC (&Blank)",                  "blank waived drcs"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "按层显示飞线 (Rats by &Layer...)",           "rats layer"
+        POPUP "显示飞线 (&Show Rat Lines)"
+        BEGIN
+            MENUITEM "全部 (&All)",                    "rats all"
+            MENUITEM "元件 (&Components)",             "rats component"
+            MENUITEM "网络 (&Net)",                    "rats net"
+            MENUITEM "已选对象 (&Of Selection)",           "rats show"
+        END
+
+        POPUP "隐藏飞线 (&Blank Rat Lines)"
+        BEGIN
+            MENUITEM "全部 (&All)",                    "unrats all"
+            MENUITEM "元件 (&Components)",             "unrats component"
+            MENUITEM "网络 (&Nets)",                   "unrats net"
+            MENUITEM "已选对象 (&Of Selection)",           "rats blank"
+        END
+    END
+    // END of DISPLAY MENU
+
+    // SETUP (DRAWING) MENU
+    POPUP "设置 (Set&up)"
+    BEGIN
+        MENUITEM "设计参数 (Desi&gn Parameters...)",       "prmed"
+        MENUITEM "网格 (&Grids...)",                   "define grid"
+        POPUP "应用模式 (Applica&tion Mode)"
+        BEGIN
+            MENUITEM "常规编辑 (General Edit)",            "generaledit"
+            MENUITEM "布局编辑 (Placement Edit)",          "placementedit"
+            MENUITEM "布线编辑 (Etch Edit)",               "etchedit"
+            MENUITEM "铜皮编辑 (Shape Edit)",              "shapeedit"
+            MENUITEM "无 (None)",                    "noappmode"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "启用在线设计规则检查 (Enable On-Line D&RC)",         "cns onlinedrc"
+        MENUITEM "启用实时可制造性检查 (Enable On-Line DFM checks)",   "cns onlinedfmdrc"
+        MENUITEM "启用数据提示 (Enable Datatips)",             "datatips toggle"
+        POPUP "约束 (Co&nstraints)"
+        BEGIN
+            MENUITEM "电气规则 (&Electrical...)",          "cmgr_elec"
+            MENUITEM "物理规则 (&Physical...)",            "cmgr_phys"
+            MENUITEM "间距 (&Spacing...)",             "cmgr_spac"
+            MENUITEM "同网络间距 (Sa&me Net Spacing...)",    "cmgr_snspac"
+            MENUITEM "约束管理器 (&Constraint Manager...)",  "cmgr"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "定义列表 (Define &Lists...)",            "define list"
+        MENUITEM SEPARATOR
+        MENUITEM "自定义数据提示 (Datatip Customization...)",    "custom datatips"
+        MENUITEM "用户首选项 (&User Preferences...)",        "enved"
+    END
+    // END of SETUP MENU
+
+    // SHAPES MENU
+    POPUP "铜皮 (&Shape)"
+    BEGIN
+        MENUITEM "多边形 (&Polygon)",                    "shape add"
+        MENUITEM "矩形 (&Rectangular)",                "shape add rect"
+        MENUITEM "圆形 (&Circular)",                   "shape add circle"
+        MENUITEM SEPARATOR
+        MENUITEM "选择铜皮、挖空区或腔体 (&Select Shape or Void/Cavity)", "shape select"
+        MENUITEM SEPARATOR
+        POPUP "手动创建挖空区或腔体 (Manual &Void/Cavity)"
+        BEGIN
+            MENUITEM "多边形 (&Polygon)",                "shape void polygon"
+            MENUITEM "矩形 (&Rectangular)",            "shape void rectangle"
+            MENUITEM "圆形 (&Circular)",               "shape void circle"
+            MENUITEM "删除 (&Delete)",                 "shape void delete"
+            MENUITEM "按元素挖空 (&Element)",                "shape void element"
+            MENUITEM "移动 (&Move)",                   "shape void move"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "编辑边界 (Edit &Boundary)",              "shape edit boundary"
+        MENUITEM SEPARATOR
+        MENUITEM "合并铜皮 (&Merge Shapes)",               "shape merge shapes"
+        MENUITEM "检查 (Chec&k)",                      "shape check"
+    END
+    // END of SHAPES MENU
+
+    // PLACE MENU
+    POPUP "放置 (&Place)"
+    BEGIN
+        MENUITEM "手动放置 (&Manually...)",                "place manual"
+#ifndef disable_unsupported_menus
+        MENUITEM SEPARATOR
+        POPUP "未正式支持的原型功能 (&Unsupported Prototypes)"
+        BEGIN
+            MENUITEM "交换引脚 (S&wap Pins)",              "swap pins"
+            MENUITEM SEPARATOR
+            MENUITEM "未正式支持的工具帮助 (Help on Unsupported Utilities)", "helpcmd -unsupported"
+        END
+#endif // disable_unsupported_menus
+    END
+    // END of PLACE MENU
+
+    // ROUTE MENU
+    POPUP "布线 (&Route)"
+    BEGIN
+        MENUITEM "交互布线 (&Connect)",                    "add connect"
+        MENUITEM "滑移调整 (&Slide)",                      "slide"
+        MENUITEM SEPARATOR
+        MENUITEM "自定义平滑处理 (Cust&om Smooth)",              "custom smooth"
+        MENUITEM "延时调节 (Delay Tune)",                  "delay tune"
+        MENUITEM "相位调节 (P&hase Tune)",                 "phase_tune"
+        POPUP "调整线宽与间距 (Resize/Respace)"
+        BEGIN
+            MENUITEM "拉开走线间距 (Spread C&lines)",          "spread clines"
+        END
+    END
+    // END of ROUTE MENU
+
+    // REPORTS MENU
+    POPUP "报告 (&Reports)"
+    BEGIN
+#ifdef _APD_ALLEGRO_SIGRITY_SI
+        MENUITEM "网络延迟报告 (&Net Delay Report...)",        "net delay report"
+        MENUITEM "导体长度报告 (Conductor &Length Report...)", "cond length report"
+#endif
+        MENUITEM "报告 (&Reports...)",                 "reports"
+        POPUP "快速报告 (Quick Reports)"
+        BEGIN
+            MENUITEM "报告 (Reports...)",              "reports"
+        END
+    END
+    // END of REPORTS MENU
+
+    // TOOLS MENU
+    POPUP "工具 (&Tools)"
+    BEGIN
+        MENUITEM "更新设计规则检查 (&Update DRC)",                 "drc update"
+        MENUITEM "更新 DRC（含批量检查） (Update DRC (With Batch Checks))", "drc update -b"
+        MENUITEM "区域设计规则检查 (&Window DRC)",                 "drc window"
+        MENUITEM SEPARATOR
+        POPUP "实用工具 (Uti&lities)"
+        BEGIN
+            MENUITEM "文件管理器 (&File Manager...)",        "filemgr"
+            MENUITEM SEPARATOR
+            MENUITEM "环境变量 (&Env Variables...)",       "set"
+            MENUITEM "命令别名与功能键 (&Aliases/Function Keys...)", "alias"
+            MENUITEM "键盘命令 (&Keyboard Commands)",      "helpcmd"
+            MENUITEM "OpenGL 状态 (&OpenGL Status)",          "opengl report"
+            MENUITEM SEPARATOR
+            MENUITEM "已用许可证 (&Licenses Used...)",       "license_use"
+            MENUITEM "鼠标手势编辑器 (&Stroke Editor...)",       "stroke editor"
+        END
+    END
+    // END of TOOLS MENU
+
+    // HELP MENU
+    POPUP "帮助 (&Help)"
+    BEGIN
+        MENUITEM "文档 (&Documentation)",              "cdsdoc specctraquest HSmast"
+        MENUITEM "新增功能 (&What's New)",                 "cdsdoc sip sipPN"
+        MENUITEM "搜索 (&Search...)",                  "cdsdoc_search"
+        MENUITEM "消息详情 (&Message Detail)",             "smi_message_detail"
+        POPUP "网络资源 (&Web Resources)"
+        BEGIN
+            MENUITEM "在线支持 (&Online Support)",         "http http://support.cadence.com"
+            MENUITEM "用户社区 (&Community)",              "http http://community.cadence.com"
+            MENUITEM "在线协作 (&Web Collaboration)",      "http http://cdns.webex.com"
+            MENUITEM "培训 (&Training)",               "http http://www.cadence.com/training/pages/default.aspx"
+            MENUITEM "软件更新 (Software &Updates)",       "http http://downloads.cadence.com"
+            MENUITEM "设计社区 (&Design Communities)",     "http http://www.cadence.com/us/pages/default.aspx"
+            MENUITEM SEPARATOR
+            MENUITEM "IC 封装论坛 (&IC Packaging Forum)",     "http http://www.cadence.com/community/pcb"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "关于 (&About...)",                   "about"
+    END
+    // END of HELP MENU
+
+END

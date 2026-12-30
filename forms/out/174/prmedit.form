@@ -1,0 +1,3528 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 150 140
+HEADER "设计参数编辑器 (Design Parameter Editor)"
+
+
+POPUP <layer_mode>"备用子类""0","工作层""1".
+POPUP <linelock>"关闭""0","45""45","90""90".
+POPUP <lockmode>"直线""1","圆弧""0".
+POPUP <bubble_space>"关闭""0","仅贴靠""5","优先贴靠""3","优先推挤""4".
+POPUP <smooth1_level>"关闭""0","最小""1","完整""2".
+POPUP <smooth2_level>"关闭""0","最小""1","完整""2","超级""3".
+POPUP <corner_mode>"最小值""0","固定""1".
+POPUP <slide_corner>"""".
+POPUP <slide_mincornersize>"""".
+POPUP <slide_minarcradius>"""".
+POPUP <slide_vertexaction>"""".
+POPUP <sld_ext_sel_mode_pop>"线段""1","过孔""2","线段与过孔""3".
+POPUP <dtun_gap_vals>"三倍线宽""0"
+POPUP <dtun_corner_vals>"一倍线宽""0"
+POPUP <dtun_corner>"90""0","45""1","完整圆弧""3".
+POPUP <smooth_corner>"90""0","45""1","任意角度""2", "圆弧""3".
+POPUP <pad_entry>"矩形""0","全部""1","无""2".
+POPUP <corner_vals>"""".
+POPUP <width_vals>"""".
+POPUP <uu>"密尔 (mil)""1","英寸""2","微米""5","毫米""3","厘米""4".
+POPUP <text>"左对齐""1","居中""3","右对齐""2".
+POPUP <ang>"0""0","45""45","90""90","135""135","180""180","225""225","270""270","315""315".
+POPUP <rgeo>"折线""0","直线""1".
+POPUP <rpts>"最近端点""0","引脚到引脚""1".
+POPUP <size>"其他""5".
+POPUP <TEXT_POP>"a""a".
+POPUP <route_type>"手动""0","布到光标""1","布到选点""2".
+{Non-committed IFP functionality removed for Beta
+POPUP <elong_corner>"90""0","45""1","完整圆弧""3".
+ Replace with alternative that does not have FullArc }
+POPUP <elong_corner>"90""0","45""1".
+POPUP <elong_corner_size_vals>"一倍线宽""0".
+POPUP <elong_gap_vals>"三倍线宽""0".
+POPUP <elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <elong_max_amplitude_vals>"三倍线宽""0".
+POPUP <space_bundle_min_pop>"0""1".
+POPUP <space_bundle_max_pop>"0""1".
+POPUP <space_other_min_pop>"0""1".
+POPUP <space_other_max_pop>"0""1".
+POPUP <ifp_layer>"0""0".
+POPUP <pin_pop>"0""0".
+POPUP <angle_vals>"0""0".
+POPUP <tmode_pop>"DRC 时序""0","DRC 相位""1","智能时序""2","智能相位""3","关闭""4".
+POPUP <tmode_pop_no_goals>"DRC 时序""0","DRC 相位""1","关闭""4".
+POPUP <text_names>"""".
+POPUP <acon_clearance_mode>"间距约束""0","通道""1".
+
+# Convert Corner command related popups
+
+POPUP <cc_boolean>"是""0","否""1".
+POPUP <corner_type_vals>"圆弧""1","45""2","90""3".
+POPUP <corner_min_length_dbrep_vals>"0""0".
+POPUP <corner_max_length_dbrep_vals>"0""0".
+POPUP <corner_min_radius_dbrep_vals>"0""0".
+POPUP <corner_max_radius_dbrep_vals>"0""0".
+
+# AIAC popups
+POPUP <route_context_popup>"倒装芯片""0","引线键合""1".
+#,"RDL""2","General""3".
+POPUP <viastack_method_popup>"螺旋""0","交错""1","阶梯""2".
+
+# ADT command related popups
+# Note that pop-ups are shared if pop-up names are shared
+
+POPUP <boolean>"是""1","否""0".
+POPUP <adt_pattern>"手风琴形绕线""2","长号形绕线""1".
+POPUP <elong_corner_45_only>"45""1".
+POPUP <elong_corner_45_and_arc>"45""1","完整圆弧""3".
+POPUP <adt_ac_elong_gap_vals>"三倍线宽""0".
+POPUP <adt_ac_elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <adt_ac_elong_max_amplitude_vals>"三倍线宽""0".
+POPUP <adt_ac_elong_corner_size_vals>"一倍线宽""0".
+POPUP <adt_tr_elong_gap_vals>"三倍线宽""0".
+POPUP <adt_tr_elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <adt_tr_elong_corner_size_vals>"一倍线宽""0".
+
+# AIBT popups
+POPUP <aibt_layer_pop>"顶层导体""Top_Cond".
+POPUP <aibt_direction_pop>"最近一侧""1","北""2","南""3","东""4","西""5","东北""6","西北""7","东南""8","西南""9".
+POPUP <aibt_distance_pop>"""".
+
+#AIPT popups
+POPUP <aipt_location_pop>"任意""1","多引脚器件""2","少引脚器件""3".
+POPUP <aipt_height_vals_pop>"""".
+POPUP <aipt_max_height_vals_pop>"""".
+POPUP <aipt_length_vals_pop>"""".
+POPUP <aipt_ac_elong_gap_vals>"三倍线宽""0".
+POPUP <aipt_ac_elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <aipt_ac_elong_max_amplitude_vals>"三倍线宽""0".
+POPUP <aipt_ac_elong_corner_size_vals>"一倍线宽""0".
+
+POPUP <grid_pop>"水平""0","垂直""1","无偏好""2".
+    #ifdef APD || SIP
+POPUP <PTYPE>"元件：""1","机械""2","坐标格式""3","铜皮""4","闪光焊盘""7".
+    #else
+POPUP <PTYPE>"封装""1","机械""2","坐标格式""3","铜皮""4","闪光焊盘""7".
+    #endif
+
+POPUP <net_name_intensity>"低""1","默认""0","高""2".
+
+
+MESSAGE mustarc 3 "Lock fields must be set to Arc and not be Off."
+MESSAGE must45 3 "Lock fields must be set to Line and 45."
+
+
+MESSAGE START 1 "No changes made until 'OK'."
+MESSAGE W_ZERO 1 "Drawing width is zero."
+MESSAGE H_ZERO 1 "Drawing height is zero."
+MESSAGE ZERO_DIM 1 "Zero diminsion not supported."
+MESSAGE W_2_LARGE 1 "Drawing width is too large for this accuracy."
+MESSAGE H_2_LARGE 1 "Drawing height is too large for this accuracy."
+MESSAGE W_2_SMALL 1 "Drawing width is too small."
+MESSAGE H_2_SMALL 1 "Drawing height is too small."
+MESSAGE VALUE_2_LARGE 1 "Value(s) would be too large to process."
+MESSAGE REDUCE_LX 1 "Can't reduce lower X extent."
+MESSAGE REDUCE_LY 1 "Can't reduce lower Y extent."
+MESSAGE REDUCE_UX 1 "Can't reduce upper X extent."
+MESSAGE REDUCE_UY 1 "Can't reduce upper Y extent."
+MESSAGE NOT_DURING_INTER 1 "Not editable while in interactive command."
+MESSAGE PROCESS_OR_CLEAR 1 "Process current changes or clear the form."
+MESSAGE DRC_PROBLEM 1 "Problem running batch drc."
+MESSAGE CHG_ORIGIN 1 "Change origin error."
+MESSAGE CHG_SIZE 1 "Change drawing size error."
+MESSAGE AFFECTS_DB 3 "Change may cause round-off; run dbcheck."
+MESSAGE LIMIT_B 1 "Exceeds minimum allowed %s coordinate."
+MESSAGE LIMIT_T 1 "Exceeds maximum allowed %s coordinate."
+MESSAGE WORK 1 "Working..."
+MESSAGE SYM_TYPE 1 "Set symbol type then press 'OK'."
+MESSAGE NOT_ACTIVE_SHAPE 1 "Not editable while a SHAPE is active."
+MESSAGE READ_ONLY_MASTER 1 "Not editable with exported partitions."
+MESSAGE READ_ONLY_DPF 1 "Not editable within design partition."
+MESSAGE ORIGNMOVE 1 "Design Origin moved."
+MESSAGE CHG_LONG_NAME_SIZE 3 "Size cannot be decreased."
+
+TILE
+
+TABSET "tab_selector"
+FLOC 2 1
+TSSIZE 92 65
+
+#ifdef PRME_DISPLAY_TAB
+TAB "显示"
+
+GROUP "命令参数" 
+FLOC 1 0
+FSIZE 88 40
+ENDFIELD
+
+GROUP "显示"
+FLOC 5 2
+FSIZE 38 20
+ENDFIELD
+
+GROUP "参数说明"
+FLOC 1 42
+FSIZE 88 22
+ENDFIELD
+
+TEXT
+FLOC 2 42
+INFO view_info_string 1
+FSIZE 83 21
+ENDFIELD
+
+TEXT "连接点大小：" view_cpt_text
+TLOC 7 6
+ENDFIELD
+
+FIELD cpoint_size
+FLOC 25 6
+REALFILLIN 14 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "DRC 标记大小：" view_drc_text
+TLOC 7 8
+ENDFIELD
+
+FIELD drc_marker_size
+FLOC 25 8
+REALFILLIN 14 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "飞线 T 点大小：" view_ratt_text
+TLOC 7 10
+ENDFIELD
+
+FIELD rat_t_size
+FLOC 25 10
+REALFILLIN 14 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "最大动态飞线数：" view_rband_text
+TLOC 7 12
+ENDFIELD
+
+FIELD max_rubberband
+FLOC 25 12
+INTFILLIN 14 20
+MIN 0
+MAX 500
+ENDFIELD
+
+TEXT "飞线形态：" view_rgeo_text
+TLOC 7 14
+ENDFIELD
+
+FIELD ratsnest_display 
+FLOC 25 14
+ENUMSET 14
+POP "rgeo"
+ENDFIELD
+
+TEXT "飞线连接点：" view_rpts_text
+TLOC 7 16
+ENDFIELD
+
+FIELD ratsnest_distance
+FLOC 25 16
+ENUMSET 14
+POP "rpts"
+ENDFIELD
+
+GROUP "显示网络名称（仅 OpenGL）"
+FLOC 5 22
+FSIZE 38 17
+ENDFIELD
+
+FIELD display_embed_net_names
+FLOC 7 26
+CHECKLIST "走线"
+ENDFIELD
+
+FIELD display_embed_shape_net_names
+FLOC 7 28
+CHECKLIST "铜皮"
+ENDFIELD
+
+FIELD display_embed_pin_net_names
+FLOC 7 30
+CHECKLIST "引脚"
+ENDFIELD
+
+#Enable these when functionality is in place
+#TEXT "Brightness:" view_rpts_text
+#TLOC 25 24
+#ENDFIELD
+
+#FIELD embed_net_names_intensity
+#FLOC 25 26
+#ENUMSET 13
+#POP "net_name_intensity"
+#ENDFIELD
+
+#FIELD embed_shape_net_names_intensity
+#FLOC 25 28
+#ENUMSET 13
+#POP "net_name_intensity"
+#ENDFIELD
+
+#FIELD embed_pin_net_names_intensity
+#FLOC 25 30
+#ENUMSET 13
+#POP "net_name_intensity"
+#ENDFIELD
+
+GROUP "增强显示模式"
+FLOC 47 2
+FSIZE 38 32
+ENDFIELD
+
+FIELD display_plated_holes
+FLOC 49 4
+CHECKLIST "金属化孔"
+ENDFIELD
+
+FIELD display_backdrill_holes
+FLOC 49 6
+CHECKLIST "背钻孔"
+ENDFIELD
+
+
+FIELD display_non_plated_holes
+FLOC 49 8
+CHECKLIST "非金属化孔"
+ENDFIELD
+
+FIELD display_padless_holes
+FLOC 49 10
+CHECKLIST "无焊盘孔"
+ENDFIELD
+
+FIELD display_connect_points
+FLOC 49 12
+CHECKLIST "连接点"
+ENDFIELD
+
+FIELD display_enhance
+FLOC 49 14
+CHECKLIST "填充显示焊盘"
+ENDFIELD
+
+FIELD display_endcaps
+FLOC 49 16
+CHECKLIST "显示走线端帽"
+ENDFIELD
+
+FIELD display_thermal
+FLOC 49 18
+CHECKLIST "显示热焊盘"
+ENDFIELD
+
+FIELD display_fat_rats
+FLOC 49 20
+CHECKLIST "显示总线飞线"
+ENDFIELD
+
+FIELD waived_drc_on
+FLOC 49 22
+CHECKLIST "显示已豁免的 DRC 违规"
+ENDFIELD
+
+FIELD via_labels
+FLOC 49 24
+CHECKLIST "钻孔标注"
+ENDFIELD
+
+FIELD display_org
+FLOC 49 26
+CHECKLIST "设计原点"
+ENDFIELD
+
+FIELD dp_driver_pins
+FLOC 49 28
+CHECKLIST "显示差分对驱动端引脚"
+ENDFIELD
+
+FIELD secondary_step_model
+FLOC 49 30
+CHECKLIST "在三维视图使用备用 STEP 模型"
+ENDFIELD
+
+
+GROUP "栅格"
+FLOC 47 34
+FSIZE 38 5
+ENDFIELD
+
+FIELD display_grid
+FLOC  49 36
+CHECKLIST "显示栅格"
+ENDFIELD
+
+TEXT "设置栅格"
+TLOC 67 36
+ENDFIELD
+
+FIELD view_grids_button
+FLOC 78 36
+MENUBUTTON "..." 5 3
+ENDFIELD
+
+ENDTAB
+#endif
+
+#ifdef PRME_DESIGN_TAB
+TAB "Design"
+
+GROUP "命令参数" 
+FLOC 1 0
+FSIZE 88 40
+ENDFIELD
+
+GROUP "尺寸："
+FLOC 5 2
+FSIZE 39 12
+ENDFIELD
+
+GROUP "参数说明"
+FLOC 1 42
+FSIZE 88 22
+ENDFIELD
+
+TEXT
+FLOC 2 42
+INFO design_info_string 1
+FSIZE 83 21
+ENDFIELD
+
+TEXT "用户单位：" size_uu_text
+TLOC 7 3
+ENDFIELD
+
+FIELD units
+FLOC 20 3
+ENUMSET 10
+POP "uu"
+ENDFIELD
+
+TEXT "尺寸：" size_sz_text
+TLOC 7 5
+ENDTEXT
+
+FIELD size
+FLOC 20 5
+ENUMSET 10
+POP "size"
+ENDFIELD
+
+TEXT "精度：" size_acc_text
+TLOC 7 7
+ENDTEXT
+
+FIELD accuracy
+FLOC 20 7
+INTSLIDEBAR 3 3
+MIN 0
+MAX 5
+ENDFIELD
+
+TEXT
+TLOC 28 7
+INFO accuracy_or_dbuperuu 16
+ENDTEXT
+
+TEXT "长名称长度：" size_long_text
+TLOC 7 9
+ENDTEXT
+
+FIELD long_name_size
+FLOC 20 9
+INTFILLIN 3 3
+MIN 32
+MAX 255
+ENDFIELD
+
+TEXT "焊盘闪绘模式：" 
+TLOC 7 11
+ENDTEXT
+
+TEXT 
+TLOC 20 11
+INFO flash_mode 18
+ENDTEXT
+
+GROUP "图幅边界"
+FLOC 5 15
+FSIZE 39 8
+ENDFIELD
+
+TEXT "左边界 X：" size_lx_text
+TLOC 7 16
+ENDTEXT
+
+FIELD x
+FLOC 13 16
+REALFILLIN 9 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "下边界 Y：" size_ly_text
+TLOC 23 16
+ENDTEXT
+
+FIELD y
+FLOC 28 16
+REALFILLIN 15 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "宽度：" size_wd_text
+TLOC 7 18
+ENDTEXT
+
+FIELD width
+FLOC 13 18
+REALFILLIN 9 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "高度：" size_ht_text
+TLOC 23 18
+ENDTEXT
+
+FIELD height
+FLOC 28 18
+REALFILLIN 15 20
+DECIMAL 0
+ENDFIELD
+
+FIELD shrink_extents
+FLOC 7 20
+MENUBUTTON "按设计内容收缩边界" 30 2
+ENDFIELD
+
+GROUP "移动原点"
+FLOC 5 24
+FSIZE 39 6
+ENDFIELD
+
+TEXT "X:" move_xorg_text
+FLOC 7 25
+ENDFIELD 
+
+FIELD move_x
+FLOC 13 25
+REALFILLIN 9 20
+ENDFIELD
+
+TEXT " Y:" move_yorg_text
+FLOC 26 25
+ENDFIELD 
+
+FIELD move_y
+FLOC 28 25
+REALFILLIN 15 20
+ENDFIELD
+
+GROUP "线段锁定" 
+FLOC 47 2
+FSIZE 38 14
+ENDFIELD
+
+TEXT "锁定方向：" ll_dir_text
+TLOC 49 3
+ENDTEXT
+
+FIELD lock_direction
+FLOC 67 3
+ENUMSET 9
+POP "linelock"
+ENDFIELD
+
+TEXT "锁定模式：" ll_mode_text
+TLOC 49 5
+ENDTEXT
+
+FIELD lock_mode
+FLOC 67 5
+ENUMSET 9
+POP "lockmode"
+ENDFIELD
+
+TEXT "最小半径：" ll_rad_text
+TLOC 49 7
+ENDTEXT
+
+FIELD min_radius
+FLOC 67 7
+REALFILLIN 9 20
+DECIMAL 0
+ENDFIELD
+
+FIELD fixed_45
+FLOC 49 9
+CHECKLIST "固定 45° 段长："
+ENDFIELD
+
+FIELD length_45
+FLOC 67 9
+REALFILLIN 9 20
+DECIMAL 0
+ENDFIELD
+
+FIELD fixed_radius
+FLOC 49 11
+CHECKLIST "固定半径："
+ENDFIELD
+
+FIELD length_radius
+FLOC 67 11
+REALFILLIN 9 20
+DECIMAL 0
+ENDFIELD
+
+FIELD lock_tangent
+FLOC 49 13
+CHECKLIST "相切"
+ENDFIELD
+
+GROUP "符号"
+FLOC 47 17
+FSIZE 38 8
+ENDFIELD
+
+FIELD symbol_mirror
+FLOC 49 18
+CHECKLIST "镜像"
+ENDFIELD
+
+TEXT "角度："
+TLOC 49 20
+ENDTEXT
+FIELD symbol_angle
+FLOC 67 20
+REALFILLIN 12 20
+DECIMAL 3
+POP "ang"
+ENDFIELD
+
+TEXT "默认符号高度：" drc_height_text
+TLOC 49 22
+ENDTEXT
+
+FIELD drc_height
+FLOC 67 22
+REALFILLIN 12 20
+ENDFIELD
+
+GROUP "封装选项"
+FLOC 5 31
+FSIZE 39 6
+ENDFIELD
+
+TEXT "类型："
+TLOC 7 32
+ENDFIELD
+
+FIELD type
+FLOC 13 32
+ENUMSET 9
+POP "PTYPE"
+ENDFIELD
+
+TEXT
+TLOC 28 32
+INFO symbol 6
+ENDTEXT
+
+FIELD jumper
+FLOC 35 34
+CHECKLIST "跳线"
+ENDFIELD
+
+FIELD placebound
+FLOC 7 34
+CHECKLIST "自动创建放置边界"
+ENDFIELD
+
+ENDTAB
+#endif
+
+#ifdef PRME_TXT_TAB
+TAB "文字"
+
+GROUP "尺寸："
+FLOC 5 2
+FSIZE 38 15
+ENDFIELD
+
+GROUP "参数说明"
+FLOC 1 42
+FSIZE 88 22
+ENDFIELD
+
+TEXT
+FLOC 2 42
+INFO text_info_string 1
+FSIZE 83 21
+ENDFIELD
+
+TEXT "对齐方式：" text_just_text
+TLOC 7 5
+ENDTEXT
+
+FIELD text_justification
+FLOC 27 5
+ENUMSET 9
+POP "text"
+ENDFIELD
+
+TEXT "参数块：" text_block_text
+TLOC 7 7
+ENDTEXT
+
+FIELD text_block
+FLOC 27 7
+INTSLIDEBAR 9 9
+MIN 1
+MAX 64
+ENDFIELD
+
+TEXT "参数名称：" text_block_text
+TLOC 7 9
+ENDTEXT
+
+FIELD text_name
+FLOC 27 9
+STRFILLIN 9 14
+POP "text_names"
+ENDFIELD
+
+TEXT "文字标记大小：" text_marker_text
+TLOC 7 11
+ENDTEXT
+
+FIELD text_marker_size
+FLOC 27 11
+REALFILLIN 9 20
+DECIMAL 0
+ENDFIELD
+
+TEXT "设置文字尺寸" text_setup_button_text
+TLOC 7 14
+ENDTEXT
+
+FIELD text_setup_button
+FLOC 27 14 
+MENUBUTTON "..." 9 2
+ENDFIELD
+
+#ifdef specctraquest 
+GROUP "信号完整性文字尺寸"
+GLOC 5 17
+GSIZE 38 10
+ENDFIELD
+
+TEXT "位号："
+TLOC 7 20
+ENDTEXT
+
+TEXT "布局区域名称："
+TLOC 7 22
+ENDTEXT
+
+TEXT "备注："
+TLOC 7 24
+ENDTEXT
+
+FIELD reftext
+FLOC 27 20
+ENUMSET 12
+POP "TEXT_POP"
+ENDFIELD
+
+FIELD roomtext
+FLOC 27 22
+ENUMSET 12
+POP "TEXT_POP"
+ENDFIELD
+
+FIELD notetext
+FLOC 27 24
+ENUMSET 12
+POP "TEXT_POP"
+ENDFIELD
+
+#endif
+
+ENDTAB
+#endif	 PRME_TXT_TAB
+
+#ifdef PRME_SHAPES_TAB
+TAB "铜皮"
+
+GROUP "命令参数" 
+FLOC 1 0
+FSIZE 88 48
+ENDFIELD
+
+#ifndef _SYMBOL
+GROUP "动态铜皮"
+FLOC 3 3
+FSIZE 80 14
+ENDFIELD
+
+TEXT dynshp_string
+FLOC 5 6
+INFO dynshp_info_string
+FSIZE 73 7
+ENDFIELD
+
+FIELD dynshp_button
+FLOC 5 13
+MENUBUTTON "全局动态铜皮参数…" 30 3
+ENDFIELD 
+
+FIELD layershp_button
+FLOC 36 13
+MENUBUTTON "编辑层动态铜皮参数" 30 3
+ENDFIELD 
+#endif
+
+GROUP "静态铜皮"
+FLOC 3 18
+FSIZE 80 14
+ENDFIELD
+
+TEXT stshp_string
+FLOC 5 21
+INFO stshp_info_string
+FSIZE 73 7
+ENDFIELD
+
+FIELD stshp_button
+FLOC 5 28
+MENUBUTTON "静态铜皮参数…" 30 3
+ENDFIELD 
+
+#ifdef !ALLEGRO_PARTITION && !_SYMBOL
+GROUP "分割平面"
+FLOC 3 33
+FSIZE 80 13
+ENDFIELD
+
+TEXT split_string
+FLOC 5 36
+INFO split_info_string 1
+FSIZE 73 7
+ENDFIELD
+
+FIELD split_button
+FLOC 5 42
+MENUBUTTON "分割平面参数…" 30 3
+ENDFIELD 
+#endif
+
+ENDTAB
+#endif PRME_SHAPES_TAB
+
+#ifdef  PRME_FLOW_TAB
+TAB "布线规划"
+
+GROUP "类别"
+FLOC 1 1
+FSIZE 41 42
+ENDFIELD
+
+FIELD ifp_treelist
+FLOC 2 1
+TREEVIEW 39 40
+ENDFIELD
+
+FIELD ifp_clear_override
+FLOC 90 39
+MENUBUTTON "重置" 9 3
+ENDFIELD
+
+GROUP "命令参数" ifp_command
+FLOC 44 1
+FSIZE 58 42
+ENDFIELD
+
+GROUP "参数说明"
+FLOC 1 43
+FSIZE 101 22
+ENDFIELD
+
+TEXT
+FLOC 2 43
+INFO ifp_info_string 1
+FSIZE 83 21
+ENDFIELD
+
+GROUP "线束命名" bundle_naming
+FLOC 47 3
+FSIZE 51 8
+ENDFIELD
+
+TEXT "线束名称前缀：" bundle_name_prefix_label
+TLOC 50 6
+ENDTEXT
+
+FIELD bundle_name_prefix
+FLOC 69 6
+STRFILLIN 20 20
+ENDFIELD
+
+FIELD bundle_name_prompt
+FLOC 50 8
+CHECKLIST "提示输入名称"
+ENDFIELD
+
+GROUP "显示控制" display_controls
+GLOC 47 11
+GSIZE 51 12
+ENDFIELD
+
+TEXT "线束：" bundle_label
+TLOC 50 14
+ENDTEXT
+
+FIELD bundle_invis
+FLOC 69 14
+CHECKLIST "关闭" "bundle_visibility"
+ENDFIELD
+
+FIELD bundle_vis
+FLOC 80 14
+CHECKLIST "开启" "bundle_visibility"
+ENDFIELD
+
+TEXT "展开扇入段：" exp_rakes_label
+TLOC 52 16
+ENDTEXT
+
+FIELD exp_rakes_invis
+FLOC 69 16
+CHECKLIST "关闭" "exp_rakes_visibility"
+ENDFIELD
+
+FIELD exp_rakes_vis
+FLOC 80 16
+CHECKLIST "开启" "exp_rakes_visibility"
+ENDFIELD
+
+TEXT "规划：" plan_label
+TLOC 50 18
+ENDTEXT
+
+FIELD plan_d_invis
+FLOC 69 18
+CHECKLIST "关闭" "plan_d_visibility"
+ENDFIELD
+
+FIELD plan_d_vis
+FLOC 80 18
+CHECKLIST "开启" "plan_d_visibility"
+ENDFIELD
+
+TEXT "飞线：" rats_label
+TLOC 50 20
+ENDTEXT
+
+FIELD rats_invis
+FLOC 69 20
+CHECKLIST "关闭" "rats_visibility"
+ENDFIELD
+
+FIELD rats_vis
+FLOC 80 20
+CHECKLIST "开启" "rats_visibility"
+ENDFIELD
+
+TEXT "最少飞线数：" min_rat_count_label
+TLOC 46 3
+ENDTEXT
+
+FIELD min_rat_count
+FLOC 70 3
+INTFILLIN 8 8
+MIN 1
+ENDFIELD
+
+TEXT "引脚邻近度" pin_proximity_label
+TLOC 46 5
+ENDTEXT
+
+FIELD pin_proximity
+FLOC 70 5
+STRFILLIN 8 20
+POP pin_pop
+ENDFIELD
+
+FIELD same_bus
+FLOC 46 15
+CHECKLIST "成员须属于同一总线"
+ENDFIELD
+
+TEXT "成员须连接同一器件的位置：" members_label
+TLOC 46 8
+ENDTEXT
+
+FIELD one_end_check
+FLOC 51 10
+CHECKLIST "一端" "members"
+ENDFIELD
+
+FIELD both_end_check
+FLOC 51 12
+CHECKLIST "两端" "members"
+ENDFIELD
+
+{ Non-committed IFP functionality removed for Beta.
+FIELD neither_end_check
+FLOC 51 10
+CHECKLIST "两端均不" "members"
+ENDFIELD
+
+FIELD same_match_group
+FLOC 46 17
+CHECKLIST "成员须属于同一匹配组"
+ENDFIELD
+
+FIELD same_layer_set
+FLOC 46 19
+CHECKLIST "成员须使用相同的层集约束"
+ENDFIELD
+}
+
+TEXT "走向线相对宽度：" flow_line_label
+TLOC 46 3
+ENDTEXT
+
+FIELD flow_line_width_factor
+FLOC 70 3
+INTSLIDEBAR 3 3
+MIN 1
+MAX 300
+ENDFIELD
+
+TEXT "%" flow_line_width_percent
+TLOC 78 3
+ENDTEXT
+
+TEXT "走向过孔相对大小：" flow_via_label
+TLOC 46 5
+ENDTEXT
+
+FIELD flow_via_width_factor
+FLOC 70 5
+INTSLIDEBAR 3 5
+MIN 1
+MAX 300
+ENDFIELD
+
+TEXT "%" flow_via_width_percent
+TLOC 78 5
+ENDTEXT
+
+#ifdef _ALLEGRO_PCB_GXL || _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN
+GROUP "布线方案" router_plan
+FLOC 46 7
+FSIZE 54 9
+ENDFIELD
+
+TEXT "自动规划可见性：" auto_planvis_label
+TLOC 47 10
+ENDTEXT
+
+FIELD auto_planvis_off
+FLOC 69 10
+CHECKLIST "关闭" "auto_planvis"
+ENDFIELD
+
+FIELD auto_planvis_on
+FLOC 78 10
+CHECKLIST "开启" "auto_planvis"
+ENDFIELD
+
+TEXT "随机逻辑规划可见性：" rl_planvis_label
+TLOC 47 12
+ENDTEXT
+
+FIELD rl_planvis_off
+FLOC 69 12
+CHECKLIST "关闭" "randomlogic_planvis"
+ENDFIELD
+
+FIELD rl_planvis_on
+FLOC 78 12
+CHECKLIST "开启" "randomlogic_planvis"
+ENDFIELD
+
+FIELD flow_copy_when_split
+FLOC 46 17
+CHECKLIST "拆分线束时复制走向"
+ENDFIELD
+
+#endif {_ALLEGRO_PCB_GXL || _ALLEGRO_GRE_ALL || _ALLEGRO_GRE_PLAN}
+
+GROUP "终止控制" termination_control
+FLOC 47 3
+FSIZE 51 28
+ENDFIELD
+
+GROUP "物理与间距违规" p_and_s_errors
+FLOC 49 5
+FSIZE 45 10
+ENDFIELD
+
+FIELD plan_stop_unroutes
+FLOC 51 8
+CHECKLIST "未布线连接"
+ENDFIELD
+
+{Non-committed IFP functionality removed for Drop3.
+FIELD plan_stop_crossovers
+FLOC 51 10
+CHECKLIST "交叉错误"
+ENDFIELD
+
+FIELD plan_stop_spacing
+FLOC 51 12
+CHECKLIST "间距违规"
+ENDFIELD
+
+GROUP "电气违规：" elec_errors
+FLOC 49 15
+FSIZE 45 12
+ENDFIELD
+
+FIELD plan_stop_timing
+FLOC 51 18
+CHECKLIST "延时"
+ENDFIELD
+
+FIELD plan_stop_xtalk
+FLOC 51 20
+CHECKLIST "串扰"
+ENDFIELD
+
+FIELD plan_stop_diffpair
+FLOC 51 22
+CHECKLIST "差分对"
+ENDFIELD
+
+FIELD plan_stop_other
+FLOC 51 24
+CHECKLIST "其他"
+ENDFIELD
+
+FIELD plan_stop_intent
+FLOC 49 28
+CHECKLIST "设计意图错误"
+ENDFIELD
+}
+
+GROUP "物理约束" physical
+FLOC 48 2 
+FSIZE 50 10
+ENDFIELD
+
+FIELD pad_entry
+FLOC 50 5
+CHECKLIST "焊盘入口"
+ENDFIELD
+
+FIELD extra_clearance
+FLOC 50 7
+CHECKLIST "附加物理间距"
+ENDFIELD
+
+{Non-committed IFP functionality removed for Beta.
+GROUP "电气约束" electrical
+FLOC 48 13
+FSIZE 50 10
+ENDFIELD
+
+FIELD center_timing
+FLOC 50 16
+CHECKLIST "按延时约束居中"
+ENDFIELD
+
+FIELD reduce_crosstalk
+FLOC 50 18
+CHECKLIST "减少串扰"
+ENDFIELD
+}
+
+TEXT "导电铜皮：" etch_shapes_label
+TLOC 47 2
+ENDTEXT
+
+FIELD etch_shapes_ignore_all
+FLOC 59 2
+CHECKLIST "穿过" "etch_shapes"
+ENDFIELD
+
+FIELD etch_shapes_ignore_none
+FLOC 73 2
+CHECKLIST "绕行" "etch_shapes"
+ENDFIELD
+
+GROUP "绕线加长控制" bndl_elongation_control
+FLOC 47 4
+FSIZE 51 21
+ENDFIELD
+
+TEXT "允许在约束区内：" bndl_elong_cns_area_label
+TLOC 48 6
+ENDTEXT
+
+FIELD bndl_elong_cns_area_ok
+FLOC 79 6
+ENUMSET 8
+POP boolean
+ENDFIELD
+
+TEXT "调长样式：" bndl_elong_pattern_label
+TLOC 48 8
+ENDTEXT
+
+FIELD bndl_tuning_pattern
+FLOC 79 8
+ENUMSET 8
+POP adt_pattern
+ENDFIELD
+
+FIELD bndl_elong_pattern_thumb
+THUMBNAIL dtun_acc.bmp
+FLOC 91 8
+FSIZE 4 2
+ENDFIELD
+
+{
+TEXT "允许在约束区内：" elong_cns_area_label
+TLOC 48 6
+ENDTEXT
+
+FIELD elong_cns_area_ok
+FLOC 79 6
+CHECKLIST "是" "elong_cns_area"
+ENDFIELD
+
+FIELD elong_cns_area_not_ok
+FLOC 88 6
+CHECKLIST "否" "elong_cns_area"
+ENDFIELD
+
+TEXT "精确规划时禁用压缩：" elong_pack_label
+TLOC 48 20
+ENDTEXT
+
+FIELD elong_no_pack
+FLOC 79 20
+CHECKLIST "是" "elong_pack_checklist"
+ENDFIELD
+
+FIELD elong_pack
+FLOC 88 20
+CHECKLIST "否" "elong_pack_checklist"
+ENDFIELD
+}
+{Non-committed IFP functionality removed for Beta.
+TEXT "位置：" elong_location_label
+TLOC 48 17
+ENDTEXT
+
+FIELD elong_source
+FLOC 59 17
+CHECKLIST "信号源" "elong_location"
+ENDFIELD
+
+FIELD elong_middle
+FLOC 68 17
+CHECKLIST "中间" "elong_location"
+ENDFIELD
+
+FIELD elong_load
+FLOC 77 17
+CHECKLIST "加载" "elong_location"
+ENDFIELD
+
+FIELD elong_anywhere
+FLOC 85 17
+CHECKLIST "任意位置" "elong_location"
+ENDFIELD
+
+#elong_under_comp field stolen to use for elong_in_cns_area
+TEXT "允许在器件下方：" elong_comp_label
+TLOC 48 19
+ENDTEXT
+
+FIELD elong_comp_ok
+FLOC 68 19
+CHECKLIST "是" "elong_under_comp"
+ENDFIELD
+
+FIELD elong_comp_not_ok
+FLOC 77 19
+CHECKLIST "否" "elong_under_comp"
+ENDFIELD
+}
+
+GROUP "手风琴形绕线" bndl_accordion_control
+GLOC 48 11
+GSIZE 24 13
+ENDFIELD
+
+TEXT "间隙：" bndl_ac_gap_label
+TLOC 49 13
+ENDTEXT
+
+FIELD bndl_ac_elong_gap
+FLOC 59 13
+STRFILLIN 11 20
+POP elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅：" bndl_ac_min_amp_label
+TLOC 49 15
+ENDTEXT
+
+FIELD bndl_ac_elong_min_amplitude
+FLOC 59 15
+STRFILLIN 11 20
+POP elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "最大振幅：" bndl_ac_max_amp_label
+TLOC 49 17
+ENDTEXT
+
+FIELD bndl_ac_elong_max_amplitude
+FLOC 59 17
+STRFILLIN 11 20
+POP elong_max_amplitude_vals
+ENDFIELD
+
+TEXT "拐角类型：" bndl_ac_corner_type_label
+TLOC 49 19
+ENDTEXT
+
+FIELD bndl_ac_elong_corner_type
+FLOC 59 19
+ENUMSET 11
+POP "elong_corner"
+ENDFIELD
+
+TEXT "倒角尺寸：" bndl_ac_corner_size_label
+TLOC 49 21
+ENDTEXT
+
+FIELD bndl_ac_elong_corner_size
+FLOC 59 21
+STRFILLIN 11 20
+POP elong_corner_size_vals
+ENDFIELD
+
+
+
+GROUP "长号形绕线" bndl_trombone_control
+GLOC 73 11
+GSIZE 24 13
+ENDFIELD
+
+TEXT "间隙：" bndl_tr_gap_label
+TLOC 74 13
+ENDTEXT
+
+FIELD bndl_tr_elong_gap
+FLOC 84 13
+STRFILLIN 11 20
+POP elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅：" bndl_tr_min_amp_label
+TLOC 74 15
+ENDTEXT
+
+FIELD bndl_tr_elong_min_amplitude
+FLOC 84 15
+STRFILLIN 11 20
+POP elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "最大层级数：" bndl_tr_max_levels_label
+TLOC 74 17
+ENDTEXT
+
+FIELD bndl_tr_elong_max_levels
+FLOC 84 17
+INTSLIDEBAR 11 3
+MIN 1
+MAX 9999
+ENDFIELD
+
+TEXT "拐角类型：" bndl_tr_corner_type_label
+TLOC 74 19
+ENDTEXT
+
+FIELD bndl_tr_elong_corner_type
+FLOC 84 19
+ENUMSET 11
+POP "elong_corner"
+ENDFIELD
+
+TEXT "倒角尺寸：" bndl_tr_corner_size_label
+TLOC 74 21
+ENDTEXT
+
+FIELD bndl_tr_elong_corner_size
+FLOC 84 21 
+STRFILLIN 11 20
+POP elong_corner_size_vals
+ENDFIELD
+
+
+{
+FIELD elong_trombone_thumb
+THUMBNAIL dtun_trom.bmp
+FLOC 49 8
+FSIZE 3 2
+ENDFIELD
+
+FIELD elong_trombone
+FLOC 53 8
+CHECKLIST "长号形绕线" "elong_pattern"
+ENDFIELD
+
+FIELD elong_accordion_thumb
+THUMBNAIL dtun_acc.bmp
+FLOC 49 10
+FSIZE 3 2
+ENDFIELD
+
+FIELD elong_accordion
+FLOC 53 10
+CHECKLIST "手风琴形绕线" "elong_pattern"
+ENDFIELD
+
+FIELD elong_sawtooth_thumb
+THUMBNAIL dtun_saw.bmp
+FLOC 49 12
+FSIZE 3 2
+ENDFIELD
+
+FIELD elong_sawtooth
+FLOC 53 12
+CHECKLIST "锯齿形绕线" "elong_pattern"
+ENDFIELD
+}
+{Non-committed IFP functionality removed for Beta.
+FIELD elong_meander
+FLOC 53 12
+CHECKLIST "蛇形绕线" "elong_pattern"
+ENDFIELD
+}
+
+
+GROUP "线束设置" spacing_controls
+FLOC 47 25
+FSIZE 51 12
+ENDFIELD
+
+TEXT "线束内间距：" space_bundle_label
+TLOC 48 28
+ENDTEXT
+
+FIELD space_bundle_off
+FLOC 65 28
+CHECKLIST "默认" "packing"
+ENDFIELD
+
+FIELD space_bundle_on
+FLOC 78 28
+CHECKLIST "最小 DRC 间距" "packing"
+ENDFIELD
+
+{Non-committed IFP functionality removed for Beta.
+TEXT "最小值" min_label
+TLOC 80 24
+ENDTEXT
+
+TEXT "最大值" max_label
+TLOC 90 24
+ENDTEXT
+
+FIELD space_bundle_on
+FLOC 65 26
+CHECKLIST "最小 DRC 间距加余量" "packing"
+ENDFIELD
+
+FIELD space_bundle_min
+FLOC 79 26
+STRFILLIN 4 10
+POP space_bundle_min_pop
+ENDFIELD
+
+FIELD space_bundle_max
+FLOC 88 26
+STRFILLIN 4 10
+POP space_bundle_max_pop
+ENDFIELD
+
+TEXT "与其他对象间距：" space_other_label
+TLOC 48 28
+ENDTEXT
+
+FIELD space_other_off
+FLOC 65 28
+CHECKLIST "默认" "interbundle_packing"
+ENDFIELD
+
+FIELD space_other_on
+FLOC 65 30
+CHECKLIST "最小 DRC 间距加余量" "interbundle_packing"
+ENDFIELD
+
+FIELD space_other_min
+FLOC 79 30
+STRFILLIN 4 10
+POP space_other_min_pop
+ENDFIELD
+
+FIELD space_other_max
+FLOC 88 30
+STRFILLIN 4 10
+POP space_other_max_pop
+ENDFIELD
+}
+
+{ use these field name when the time comes although the location might move
+TEXT "调整差分对静态相位：" static_phase_label
+TLOC 48 31
+ENDTEXT
+
+FIELD static_phase_on
+FLOC 78 31
+CHECKLIST "是" "static_phase_checklist"
+ENDFIELD
+
+FIELD static_phase_off
+FLOC 87 31
+CHECKLIST "否" "static_phase_checklist"
+ENDFIELD
+}
+
+TEXT "最大换层次数：" max_trans_label
+TLOC 48 33
+ENDTEXT
+
+FIELD max_trans_nolimit
+FLOC 65 33
+CHECKLIST "无限制" "max_trans"
+ENDFIELD
+
+FIELD max_trans_limit
+FLOC 78 33
+CHECKLIST "限制为" "max_trans"
+ENDFIELD
+
+FIELD max_trans_value
+FLOC 87 33
+INTFILLIN 7 8
+MIN 0
+ENDFIELD
+
+TEXT "层匹配：" layer_match_label
+TLOC 48 35
+ENDTEXT
+
+FIELD layer_match_off
+FLOC 65 35
+CHECKLIST "关闭" "layer_matching"
+ENDFIELD
+
+FIELD layer_match_on
+FLOC 78 35
+CHECKLIST "同层布线" "layer_matching"
+ENDFIELD
+
+{Non-committed IFP functionality removed for Beta
+TEXT "层启用范围：" layer_enable_label 
+TLOC 47 26
+ENDTEXT
+
+FIELD layer_random
+FLOC 66 26
+CHECKLIST "随机逻辑" "layer_appl"
+ENDFIELD
+
+FIELD layer_bundles
+FLOC 66 28
+CHECKLIST "线束" "layer_appl"
+ENDFIELD
+
+FIELD layer_all
+FLOC 66 30
+CHECKLIST "全部" "layer_appl"
+ENDFIELD
+}
+
+GRID layer_usage_grid
+FLOC 47 3
+FSIZE 0 34
+OPTIONS HLINES VLINES USERSIZE
+POP "ifp_layer"
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+ENDTAB
+#endif
+
+#ifdef PRME_EE_TAB
+TAB "布线"
+
+GROUP "命令"
+FLOC 1 1
+FSIZE 42 52
+ENDFIELD
+
+FIELD ee_treelist
+FLOC 2 1
+TREEVIEW 40 51
+ENDFIELD
+
+GROUP "命令参数" ee_command
+FLOC 44 1
+FSIZE 58 52
+ENDFIELD
+
+GROUP "参数说明"
+FLOC 1 53
+FSIZE 101 12
+ENDFIELD
+
+TEXT
+FLOC 2 54
+INFO ee_info_string 1
+FSIZE 83 10
+ENDFIELD
+
+# parameters for Create Fanout
+TEXT create_fanout_str
+FLOC 45 5
+INFO create_fanout_info_string 45
+FSIZE 56 10
+ENDFIELD
+
+FIELD create_fanout_button
+FLOC 50 16
+MENUBUTTON "扇出参数…" 46 2
+ENDFIELD
+# end parameters for Create Fanout
+
+# parameters for Gloss
+TEXT gloss_str
+FLOC 45 5
+INFO gloss_info_string 45
+FSIZE 56 10
+ENDFIELD
+
+FIELD gloss_button
+FLOC 50 16
+MENUBUTTON "布线优化参数…" 46 2
+ENDFIELD 
+# end parameters for Gloss
+
+# parameters for TimingEnvironment
+
+#TEXT "Fake Start:" tenv_fake_start
+#TLOC 35 37
+#ENDTEXT
+
+#if the following GLOC is at 3 rather than 4 or more the Show button
+# display gets broken
+GROUP "显示控制" tenv_display_control_group
+GLOC 48 4
+GSIZE 44 21
+ENDFIELD
+
+TEXT "样式：" tenv_style_label
+TLOC 51 6
+ENDTEXT
+
+FIELD tenv_style_solid
+FLOC 56 6
+CHECKLIST "不透明" "tenv_ds"
+ENDFIELD
+
+FIELD tenv_style_candycane
+FLOC 64 6
+CHECKLIST "条纹" "tenv_ds"
+ENDFIELD
+
+TEXT "颜色：" tenv_colors_label
+TLOC 51 8
+ENDTEXT
+
+FIELD tenv_good_color_chooser
+FLOC 53 10
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "满足时序要求" tenv_good_color_label
+TLOC 56 10
+ENDTEXT
+
+FIELD tenv_short_color_chooser
+FLOC 53 12
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "短于要求值" tenv_short_color_label
+TLOC 56 12
+ENDTEXT
+
+FIELD tenv_short1_color_chooser
+FLOC 57 14
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "略短" tenv_short1_color_label
+TLOC 60 14
+ENDTEXT
+
+FIELD tenv_long_color_chooser
+FLOC 53 16
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "长于要求值" tenv_long_color_label
+TLOC 56 16
+ENDTEXT
+
+FIELD tenv_long1_color_chooser
+FLOC 57 18
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "略长" tenv_long1_color_label
+TLOC 60 18
+ENDTEXT
+
+FIELD tenv_target_pattern_chooser
+FLOC 70 21
+MENUBUTTON "" 2 2
+BITMAP cvf_square.bmp
+ENDFIELD
+
+TEXT "关键信号图案：" tenv_target_pattern_label
+TLOC 51 21
+ENDTEXT
+
+TEXT "时序模式：" tenv_timing_mode_label
+GLOC 49 27
+ENDFIELD
+
+FIELD tenv_timing_vision_mode
+FLOC 61 27
+ENUMSET 13
+POP "tmode_pop_no_goals"
+ENDFIELD
+
+TEXT "智能目标计算下限（占总长百分比）：" tenv_proportion_label
+TLOC 49 30
+ENDFIELD
+
+FIELD tenv_proportion
+FLOC 81 30
+INTFILLIN 3 3
+MIN 0
+MAX 100
+ENDFIELD
+
+FIELD tenv_match_group_mode_val
+FLOC 49 33
+CHECKLIST
+ENDFIELD
+
+TEXT "匹配组选择模式" tenv_match_group_mode_label
+TLOC 52 33
+ENDTEXT
+
+FIELD tenv_xnet_mode_val
+FLOC 49 35
+CHECKLIST
+ENDFIELD
+
+TEXT "XNet 选择模式" tenv_xnet_mode_label
+TLOC 52 35
+ENDTEXT
+
+#TEXT "Fake End:" tenv_fake_end
+#TLOC 35 39
+#ENDTEXT
+
+# end parameters for TimingEnvironment
+
+# parameters for Auto Delay Tune
+
+TEXT "覆盖线束级参数：" adt_override_bundle_params
+TLOC 48 2
+ENDTEXT
+
+FIELD adt_elong_bundle_prop_ok
+FLOC 79 2
+ENUMSET 12
+POP boolean
+ENDFIELD
+
+TEXT "允许穿越动态铜皮布线：" adt_allow_routing_over_dyn_shapes_label
+TLOC 48 4
+ENDTEXT
+
+TEXT "（试验功能）" adt_allow_routing_over_dyn_shapes_label2
+TLOC 92 4
+ENDTEXT
+
+FIELD adt_allow_routing_over_dyn_shapes
+FLOC 79 4
+ENUMSET 12
+POP boolean
+ENDFIELD
+
+
+TEXT "允许在约束区内：" adt_elong_cns_area_label
+TLOC 48 6
+ENDTEXT
+
+FIELD adt_elong_cns_area_ok
+FLOC 79 6
+ENUMSET 12
+POP boolean
+ENDFIELD
+
+TEXT "排除智能关键网络：" adt_skip_smart_criticals_label
+TLOC 48 8
+ENDTEXT
+
+FIELD adt_skip_smart_criticals
+FLOC 79 8
+ENUMSET 12
+POP boolean
+ENDFIELD
+
+TEXT "调长样式：" adt_elong_pattern_label
+TLOC 48 10
+ENDTEXT
+
+FIELD adt_elong_tuning_pattern
+FLOC 79 10
+ENUMSET 12
+POP adt_pattern
+ENDFIELD
+
+FIELD adt_elong_pattern_thumb
+THUMBNAIL dtun_acc.bmp
+FLOC 92 10
+FSIZE 4 2
+ENDFIELD
+
+GROUP "手风琴形绕线" adt_accordion_group
+GLOC 47 12
+GSIZE 54 12
+ENDFIELD
+
+FIELD adt_elong_accordion_thumb
+THUMBNAIL dtun_acc.bmp
+FLOC 49 14
+FSIZE 4 2
+ENDFIELD
+
+TEXT "间隙：" adt_ac_gap_label
+TLOC 74 17
+ENDTEXT
+
+FIELD adt_ac_elong_gap
+FLOC 86 17
+STRFILLIN 12 20
+POP adt_ac_elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅：" adt_ac_min_amp_label
+TLOC 49 19
+ENDTEXT
+
+FIELD adt_ac_elong_min_amplitude
+FLOC 61 19
+STRFILLIN 12 20
+POP adt_ac_elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "最大振幅：" adt_ac_max_amp_label
+TLOC 74 19
+ENDTEXT
+
+FIELD adt_ac_elong_max_amplitude
+FLOC 86 19
+STRFILLIN 12 20
+POP adt_ac_elong_max_amplitude_vals
+ENDFIELD
+
+TEXT "拐角类型：" adt_ac_corner_type_label
+TLOC 49 21
+ENDTEXT
+
+FIELD adt_ac_elong_corner_type
+FLOC 61 21
+ENUMSET 12
+POP "elong_corner_45_and_arc"
+ENDFIELD
+
+TEXT "倒角尺寸：" adt_ac_corner_size_label
+TLOC 74 21
+ENDTEXT
+
+FIELD adt_ac_elong_corner_size
+FLOC 86 21
+STRFILLIN 12 20
+POP adt_ac_elong_corner_size_vals
+ENDFIELD
+
+GROUP "长号形绕线" adt_trombone_group
+GLOC 47 25
+GSIZE 54 12
+ENDFIELD
+
+FIELD adt_elong_trombone_thumb
+THUMBNAIL dtun_trom.bmp
+FLOC 49 27
+FSIZE 4 2
+ENDFIELD
+
+TEXT "最大层级数：" adt_tr_max_levels_label
+TLOC 74 32
+ENDTEXT
+
+FIELD adt_tr_max_levels
+FLOC 86 32
+INTSLIDEBAR 12 3
+MIN 1
+MAX 9999
+ENDFIELD
+
+TEXT "间隙：" adt_tr_gap_label
+TLOC 74 30
+ENDTEXT
+
+FIELD adt_tr_elong_gap
+FLOC 86 30
+STRFILLIN 12 20
+POP adt_tr_elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅：" adt_tr_min_amp_label
+TLOC 49 32
+ENDTEXT
+
+FIELD adt_tr_elong_min_amplitude
+FLOC 61 32
+STRFILLIN 12 20
+POP adt_tr_elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "拐角类型：" adt_tr_corner_type_label
+TLOC 49 34
+ENDTEXT
+
+FIELD adt_tr_elong_corner_type
+FLOC 61 34
+ENUMSET 12
+POP "elong_corner_45_only"
+ENDFIELD
+
+TEXT "倒角尺寸：" adt_tr_corner_size_label
+TLOC 74 34
+ENDTEXT
+
+FIELD adt_tr_elong_corner_size
+FLOC 86 34
+STRFILLIN 12 20
+POP adt_tr_elong_corner_size_vals
+ENDFIELD
+
+# end parameters for Auto Delay Tune
+
+# parameters for AIBT (Breakout)
+
+TEXT "允许穿越动态铜皮布线（试验）" aibt_allow_routing_over_dyn_shapes_label
+TLOC 48 4
+ENDTEXT
+
+FIELD aibt_allow_routing_over_dyn_shapes_yes
+FLOC 81 4
+CHECKLIST "是" "aibt_allow_routing_over_dyn_shapes"
+ENDFIELD
+
+FIELD aibt_allow_routing_over_dyn_shapes_no
+FLOC 91 4
+CHECKLIST "否" "aibt_allow_routing_over_dyn_shapes"
+ENDFIELD
+
+TEXT "拆除已有走线：" aibt_ripup_existing_label
+TLOC 48 6
+ENDTEXT
+
+FIELD aibt_ripup_existing_yes
+FLOC 81 6
+CHECKLIST "是" "aibt_ripup_existing"
+ENDFIELD
+
+FIELD aibt_ripup_existing_no
+FLOC 91 6
+CHECKLIST "否" "aibt_ripup_existing"
+ENDFIELD
+
+TEXT "允许线束走线交错：" aibt_intermix_bundle_routes_label
+TLOC 48 8
+ENDTEXT
+
+FIELD aibt_intermix_bundle_routes_yes
+FLOC 81 8
+CHECKLIST "是" "aibt_intermix_bundle_routes"
+ENDFIELD
+
+FIELD aibt_intermix_bundle_routes_no
+FLOC 91 8
+CHECKLIST "否" "aibt_intermix_bundle_routes"
+ENDFIELD
+
+# end parameters for  AIBT (Breakout)
+
+# parameters for AITR (Trunk Route)
+
+TEXT "允许穿越动态铜皮布线（试验）" aitr_allow_routing_over_dyn_shapes_label
+TLOC 48 4
+ENDTEXT
+
+FIELD aitr_allow_routing_over_dyn_shapes_yes
+FLOC 81 4
+CHECKLIST "是" "aitr_allow_routing_over_dyn_shapes"
+ENDFIELD
+
+FIELD aitr_allow_routing_over_dyn_shapes_no
+FLOC 91 4
+CHECKLIST "否" "aitr_allow_routing_over_dyn_shapes"
+ENDFIELD
+
+TEXT "拆除已有走线：" aitr_ripup_existing_label
+TLOC 48 6
+ENDTEXT
+
+FIELD aitr_ripup_existing_yes
+FLOC 81 6
+CHECKLIST "是" "aitr_ripup_existing"
+ENDFIELD
+
+FIELD aitr_ripup_existing_no
+FLOC 91 6
+CHECKLIST "否" "aitr_ripup_existing"
+ENDFIELD
+
+TEXT "压缩：" aitr_compress_label
+TLOC 48 8
+ENDTEXT
+
+FIELD aitr_compress_yes
+FLOC 81 8
+CHECKLIST "是" "aitr_compress"
+ENDFIELD
+
+FIELD aitr_compress_no
+FLOC 91 8
+CHECKLIST "否" "aitr_compress"
+ENDFIELD
+
+TEXT "严格遵循走向（试验）" aitr_strictflow_label
+TLOC 48 10
+ENDTEXT
+
+FIELD aitr_strictflow_yes
+FLOC 81 10
+CHECKLIST "是" "aitr_strictflow"
+ENDFIELD
+
+FIELD aitr_strictflow_no
+FLOC 91 10
+CHECKLIST "否" "aitr_strictflow"
+ENDFIELD
+
+# end parameters for  AITR (Trunk Route)
+
+# parameters for AIAC (Auto Connect)
+
+TEXT "允许穿越动态铜皮布线（试验）" aiac_allow_routing_over_dyn_shapes_label
+TLOC 48 2
+ENDTEXT
+
+FIELD aiac_allow_routing_over_dyn_shapes_yes
+FLOC 85 2
+CHECKLIST "是" "aiac_allow_routing_over_dyn_shapes"
+ENDFIELD
+
+FIELD aiac_allow_routing_over_dyn_shapes_no
+FLOC 95 2
+CHECKLIST "否" "aiac_allow_routing_over_dyn_shapes"
+ENDFIELD
+
+TEXT "仅限单层：" aiac_one_layer_only_label
+TLOC 48 50
+ENDTEXT
+
+FIELD aiac_one_layer_only_yes
+FLOC 85 50
+CHECKLIST "是" "aiac_one_layer_only"
+ENDFIELD
+
+FIELD aiac_one_layer_only_no
+FLOC 95 50
+CHECKLIST "否" "aiac_one_layer_only"
+ENDFIELD
+
+GRID aiac_layer_usage_grid
+FLOC 48 4
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+#ifdef APR_SIP_MCM
+TEXT "布线环境：" aiac_route_context_label
+TLOC 48 23
+ENDTEXT
+
+FIELD aiac_route_context
+FLOC 60 23
+ENUMSET 8
+POP route_context_popup
+ENDFIELD
+
+GROUP "过孔堆叠方式：" aiac_viastack_method_label
+FLOC 48 25
+FSIZE 51 5
+ENDFIELD
+
+TEXT "裸片" aiac_die_viastack_method_label
+TLOC 49 27
+ENDTEXT
+
+FIELD aiac_die_viastack_method
+FLOC 53 27
+ENUMSET 8
+POP viastack_method_popup
+ENDFIELD
+
+TEXT "BGA" aiac_bga_viastack_method_label
+TLOC 65 27
+ENDTEXT
+
+FIELD aiac_bga_viastack_method
+FLOC 69 27
+ENUMSET 8
+POP viastack_method_popup
+ENDFIELD
+
+TEXT "布线" aiac_route_viastack_method_label
+TLOC 81 27
+ENDTEXT
+
+FIELD aiac_route_viastack_method
+FLOC 87 27
+ENUMSET 8
+POP viastack_method_popup
+ENDFIELD
+
+TEXT "拆除已有走线" aiac_ripup_existing_label
+TLOC 53 31
+ENDTEXT
+
+FIELD aiac_ripup_existing
+FLOC 48 31
+CHECKLIST ""
+ENDFIELD
+
+TEXT "允许非标准角度走线" aiac_allow_off_angle_label
+TLOC 53 33
+ENDTEXT
+
+FIELD aiac_allow_off_angle
+FLOC 48 33
+CHECKLIST ""
+ENDFIELD
+
+TEXT "允许扇出以外的布线过孔" aiac_allow_routing_vias_label
+TLOC 53 35
+ENDTEXT
+
+FIELD aiac_allow_routing_vias
+FLOC 48 35
+CHECKLIST ""
+ENDFIELD
+
+TEXT "允许在分立器件下布线" aiac_allow_routing_under_label
+TLOC 53 37
+ENDTEXT
+
+FIELD aiac_allow_routing_under
+FLOC 48 37
+CHECKLIST ""
+ENDFIELD
+
+TEXT "布设电源网络" aiac_route_voltage_net_label
+TLOC 53 39
+ENDTEXT
+
+FIELD aiac_route_voltage_net
+FLOC 48 39
+CHECKLIST ""
+ENDFIELD
+
+TEXT "尽量多用焊球过孔" aiac_maximize_ball_vias_label
+TLOC 53 41
+ENDTEXT
+
+FIELD aiac_maximize_ball_vias
+FLOC 48 41
+CHECKLIST ""
+ENDFIELD
+
+TEXT "电源/地核心过孔数" aiac_core_via_count_label
+TLOC 73 41
+ENDTEXT
+
+FIELD aiac_core_via_count
+FLOC 93 41
+INTFILLIN 3 3
+MIN 0
+#MAX 100
+ENDFIELD
+#endif
+# end parameters for  AIAC (Auto Connect)
+
+# parameters for AIPT (Phase tuning)
+
+TEXT "允许穿越动态铜皮布线" aipt_allow_routing_over_dyn_shapes_label
+TLOC 48 2
+ENDTEXT
+
+TEXT "（试验功能）" aipt_allow_routing_over_dyn_shapes_label2
+TLOC 92 2
+ENDTEXT
+
+FIELD aipt_allow_routing_over_dyn_shapes
+FLOC 73 2
+ENUMSET 15
+POP boolean
+ENDFIELD
+
+TEXT "补偿位置" aipt_compensation_location_label
+TLOC 48 4
+ENDTEXT
+
+FIELD aipt_compensation_location
+FLOC 73 4
+ENUMSET 15
+POP "aipt_location_pop"
+ENDFIELD
+
+GROUP "补偿方式" aipt_compensation_techniques
+GLOC 47 6
+GSIZE 54 15
+ENDFIELD
+
+FIELD aipt_pad_entry_shortening_yes
+FLOC 49 8
+CHECKLIST 
+ENDFIELD
+
+TEXT "焊盘入口缩短" aipt_pad_entry_shortening_label
+TLOC 53 8
+ENDTEXT
+
+FIELD aipt_pad_entry_lengthening_yes
+FLOC 49 10
+CHECKLIST
+ENDFIELD
+
+TEXT "焊盘入口加长" aipt_pad_entry_lengthening_label
+TLOC 53 10
+ENDTEXT
+
+
+FIELD aipt_allow_off_angle_yes
+FLOC 53 12
+CHECKLIST 
+ENDFIELD
+
+TEXT "允许非标准角度走线" aipt_allow_off_angle_label
+TLOC 57 12
+ENDTEXT
+
+FIELD aipt_allow_gather_movement_yes
+FLOC 75 12
+CHECKLIST 
+ENDFIELD
+
+TEXT "允许移动汇聚段" aipt_allow_gather_movement_label
+TLOC 79 12
+ENDTEXT
+
+FIELD aipt_uncoupled_bump_creation_yes
+FLOC 49 14
+CHECKLIST 
+ENDFIELD
+
+TEXT "创建非耦合调长段" aipt_uncoupled_bump_creation_label
+TLOC 53 14
+ENDTEXT
+
+FIELD aipt_sawtooth_bump_creation_yes
+FLOC 75 18
+CHECKLIST 
+ENDFIELD
+
+TEXT "锯齿形调长" aipt_sawtooth_bump_creation_label
+TLOC 79 18
+ENDTEXT
+
+FIELD aipt_accordion_bump_creation_yes
+FLOC 53 18
+CHECKLIST 
+ENDFIELD
+
+TEXT "手风琴形调长" aipt_accordion_bump_creation_label
+TLOC 57 18
+ENDTEXT
+
+
+FIELD aipt_allow_lldrc_yes
+FLOC 75 16
+CHECKLIST 
+ENDFIELD
+
+TEXT "允许 DRC 违规（试验）" aipt_allow_lldrc_label
+TLOC 79 16
+ENDTEXT
+
+TEXT "拐角类型：" aipt_ac_corner_type_label
+TLOC 53 16
+ENDTEXT
+
+FIELD aipt_ac_elong_corner_type
+FLOC 63 16
+ENUMSET 7
+POP "elong_corner_45_and_arc"
+ENDFIELD
+
+GROUP "锯齿形绕线参数" aipt_sawtooth_param_group
+GLOC 47 21
+GSIZE 25 10
+ENDFIELD
+
+FIELD aipt_sawtooth_pattern_thumb
+THUMBNAIL dtun_saw.bmp
+FLOC 49 22
+FSIZE 4 2
+ENDFIELD
+
+TEXT "最小高度 (H)：" aipt_bump_height_label
+TLOC 49 24
+ENDTEXT
+
+FIELD aipt_bump_height
+FLOC 61 24
+STRFILLIN 10 20
+POP aipt_height_vals_pop
+ENDFIELD
+
+
+TEXT "最大高度 (H)：" aipt_max_bump_height_label
+TLOC 49 26
+ENDTEXT
+
+FIELD aipt_max_bump_height
+FLOC 61 26
+STRFILLIN 10 20
+POP aipt_max_height_vals_pop
+ENDFIELD
+
+TEXT "长度 (L)：" aipt_bump_length_label
+TLOC 49 28
+ENDTEXT
+
+FIELD aipt_bump_length
+FLOC 61 28
+STRFILLIN 10 20
+POP aipt_length_vals_pop
+ENDFIELD
+
+FIELD aipt_sawtooth_detail_bitmap
+THUMBNAIL dptune_line
+FLOC 73 21
+FSIZE 28 10
+ENDFIELD
+
+GROUP "手风琴形绕线参数" aipt_accordion_param_group
+GLOC 47 31
+GSIZE 54 10
+ENDFIELD
+
+FIELD aipt_accordion_pattern_thumb
+THUMBNAIL dtun_acc.bmp
+FLOC 49 34
+FSIZE 4 2
+ENDFIELD
+
+TEXT "间隙：" aipt_ac_gap_label
+TLOC 73 36
+ENDTEXT
+
+FIELD aipt_ac_elong_gap
+FLOC 85 36
+STRFILLIN 10 20
+POP aipt_ac_elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅：" aipt_ac_min_amp_label
+TLOC 49 36
+ENDTEXT
+
+FIELD aipt_ac_elong_min_amplitude
+FLOC 61 36
+STRFILLIN 10 20
+POP aipt_ac_elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "最大振幅：" aipt_ac_max_amp_label
+TLOC 49 38
+ENDTEXT
+
+FIELD aipt_ac_elong_max_amplitude
+FLOC 61 38
+STRFILLIN 10 20
+POP aipt_ac_elong_max_amplitude_vals
+ENDFIELD
+
+TEXT "倒角尺寸：" aipt_ac_corner_size_label
+TLOC 73 38
+ENDTEXT
+
+FIELD aipt_ac_elong_corner_size
+FLOC 85 38
+STRFILLIN 10 20
+POP aipt_ac_elong_corner_size_vals
+ENDFIELD
+
+
+# end parameters for  AIPT (Phase tuning)
+
+# parameters for Convert Corner
+
+TEXT "转换类型：" cc_type_label
+FLOC 48 4
+ENDFIELD
+
+FIELD cc_convert_type
+FLOC 70 4
+ENUMSET 20
+POP "corner_type_vals"
+ENDFIELD
+
+TEXT "允许在约束区内：" cc_region_exclusion_label
+TLOC 48 6
+ENDTEXT
+
+FIELD cc_region_exclusion
+FLOC 70 6
+ENUMSET 20
+POP cc_boolean
+ENDFIELD
+
+TEXT "首选半径：" cc_preferred_radius_size_label
+FLOC 48 9 
+ENDFIELD
+
+TEXT "最小半径：" cc_min_radius_size_label
+FLOC 48 11 
+ENDFIELD
+
+TEXT "首选拐角尺寸：" cc_preferred_corner_size_label
+FLOC 48 15 
+ENDFIELD
+
+TEXT "最小拐角尺寸："  cc_min_corner_size_label
+FLOC 48 17
+ENDFIELD
+
+FIELD cc_corner_max_radius
+FLOC 70 9
+STRFILLIN 20 8
+POP "corner_max_radius_dbrep_vals"
+ENDFIELD
+
+FIELD cc_corner_min_radius
+FLOC 70 11
+STRFILLIN 20 8
+POP "corner_min_radius_dbrep_vals"
+ENDFIELD
+
+FIELD cc_corner_max_length
+FLOC 70 15
+STRFILLIN 20 8
+POP "corner_max_length_dbrep_vals"
+ENDFIELD
+
+FIELD cc_corner_min_length
+FLOC 70 17
+STRFILLIN 20 8
+POP "corner_min_length_dbrep_vals"
+ENDFIELD
+
+FIELD cc_allow_drc_errors
+FLOC 48 19
+CHECKLIST "允许 DRC 违规"
+ENDFIELD
+
+# end parameters for Convert Corner
+
+
+# common parameters for add connect, delay tune, edit vertex, and Slide
+FIELD show_button
+FLOC 46 2 
+MENUBUTTON "显示" 6 3
+ENDFIELD
+
+GROUP "" show_group
+FLOC 45 2
+FSIZE 8 40
+ENDFIELD
+
+TEXT "参数" param_str
+TLOC 56 2
+OPTIONS bold
+ENDFIELD
+
+TEXT "值：" val_str
+TLOC 78 2
+OPTIONS bold
+ENDFIELD
+
+FIELD ee_restore
+FLOC 91 37
+MENUBUTTON "重置" 10 3
+ENDFIELD
+# end parameters for add connect, delay tune, edit vertex, and Slide
+
+# parameters for Add Connect
+TEXT "层选择模式" acon_layer_mode_label
+TLOC 56 5
+ENDTEXT
+
+FIELD acon_layer_mode
+FLOC 73 5
+ENUMSET 14
+POP "layer_mode"
+ENDFIELD
+
+TEXT "布线模式" acon_routemode_label
+TLOC 56 7
+ENDTEXT
+
+FIELD acon_routemode_manual
+FLOC 73 7
+CHECKLIST "" "route_mode_radio"
+ENDFIELD
+
+TEXT "手动" acon_routemode_manual_label
+TLOC 76 7
+ENDTEXT
+
+FIELD acon_routemode_auto
+FLOC 84 7
+CHECKLIST "" "route_mode_radio"
+ENDFIELD
+
+TEXT "自动" acon_routemode_auto_label
+TLOC 87 7
+ENDTEXT
+
+FIELD acon_linelock_check
+FLOC 48 9
+CHECKLIST
+ENDFIELD
+
+TEXT "线段锁定" acon_linelock_label
+TLOC 56 9
+ENDTEXT
+
+FIELD acon_lockmode
+FLOC 73 9
+ENUMSET 14
+POP "lockmode"
+ENDFIELD
+
+FIELD acon_linelock
+FLOC 90 9
+ENUMSET 4
+POP "linelock"
+ENDFIELD
+
+FIELD acon_offset_angle_check
+FLOC 48 11
+CHECKLIST
+ENDFIELD
+
+TEXT "布线偏移" acon_offset_label
+TLOC 56 11
+ENDTEXT
+
+FIELD acon_offset_ena
+FLOC 73 11
+CHECKLIST
+ENDFIELD
+
+FIELD acon_offset_angle
+FLOC 75 11
+REALFILLIN 12 20
+DECIMAL 2
+POP "angle_vals"
+ENDFIELD
+
+FIELD acon_corner_check
+FLOC 48 13
+CHECKLIST
+ENDFIELD
+
+TEXT "倒角/半径" acon_corner_label
+TLOC 56 13
+ENDTEXT
+
+FIELD acon_corner_vals
+FLOC 73 13
+STRFILLIN 14 20
+POP "corner_vals"
+ENDFIELD
+
+FIELD acon_corner_mode
+FLOC 90 13
+ENUMSET 4
+POP "corner_mode"
+ENDFIELD
+
+FIELD acon_linewidth_check
+FLOC 48 15
+CHECKLIST
+ENDFIELD
+
+TEXT "线宽" acon_linewidth_label
+TLOC 56 15
+ENDTEXT
+
+TEXT "颈缩线宽" acon_neckwidth_label
+TLOC 56 15
+ENDTEXT
+
+FIELD acon_width_vals
+FLOC 73 15
+STRFILLIN 14 20
+POP "width_vals"
+ENDFIELD
+
+TEXT
+TLOC 73 15
+INFO acon_neck_width 7
+ENDTEXT
+
+FIELD acon_style_check
+FLOC 48 18
+CHECKLIST
+ENDFIELD
+
+GROUP "样式" acon_style_group
+FLOC 54 17
+FSIZE 47 13
+ENDFIELD
+
+TEXT "推挤" acon_bubble_label
+TLOC 56 19
+ENDTEXT
+
+FIELD acon_bubble_space
+FLOC 73 19
+ENUMSET 14
+POP "bubble_space"
+ENDFIELD
+
+TEXT "推挤过孔" acon_shove_label
+TLOC 58 21
+ENDTEXT
+
+FIELD acon_shove_vias
+FLOC 73 21
+ENUMSET 14
+POP "smooth1_level"
+ENDFIELD
+
+TEXT "无栅格" acon_gridless_label
+TLOC 58 23
+ENDTEXT
+
+FIELD acon_gridless_val
+FLOC 73 23
+CHECKLIST 
+ENDFIELD
+
+TEXT "裁去悬空走线" acon_clip_label
+TLOC 58 25
+ENDTEXT
+
+FIELD acon_clip_dangling
+FLOC 73 25
+CHECKLIST
+ENDFIELD
+
+TEXT "平滑" acon_smooth_label
+TLOC 58 27
+ENDTEXT
+
+FIELD acon_smooth_level
+FLOC 73 27
+ENUMSET 14
+POP "smooth2_level"
+ENDFIELD
+
+TEXT "全面清理" acon_fullclean_label
+TLOC 58 29
+ENDTEXT
+
+FIELD acon_fullclean
+FLOC 73 29
+CHECKLIST
+ENDFIELD
+
+FIELD acon_snap_check
+FLOC 48 30
+CHECKLIST
+ENDFIELD
+
+TEXT "吸附到连接点" acon_snap_label
+TLOC 56 30
+ENDTEXT
+
+FIELD acon_snap_cpt
+FLOC 73 30
+CHECKLIST
+ENDFIELD
+
+FIELD acon_replace_check
+FLOC 48 32
+CHECKLIST
+ENDFIELD
+
+#ifdef APD_SIP_MCM
+TEXT "替换导体" acon_replace_label
+#else
+TEXT "替换原走线" acon_replace_label
+#endif
+TLOC 56 32
+ENDTEXT
+
+FIELD acon_replace_etch
+FLOC 73 32
+CHECKLIST
+ENDFIELD
+
+FIELD acon_blankrats_check
+FLOC 48 34
+CHECKLIST
+ENDFIELD
+
+TEXT "自动隐藏其他飞线" acon_blankrats_label
+TLOC 56 34
+ENDTEXT
+
+FIELD acon_blankrats_val
+FLOC 73 34
+CHECKLIST
+ENDFIELD
+
+FIELD acon_optimize_in_channel_check
+FLOC 48 36
+CHECKLIST
+ENDFIELD
+
+TEXT "在通道内优化" acon_optimize_in_channel_label
+TLOC 56 36
+ENDTEXT
+
+FIELD acon_optimize_in_channel_val
+FLOC 73 36
+CHECKLIST
+ENDFIELD
+
+FIELD acon_optimize_in_channel_options_button
+FLOC 75 36
+MENUBUTTON "选项" 14 2
+ENDFIELD
+
+FIELD acon_clearance_view_check
+FLOC 48 38
+CHECKLIST
+ENDFIELD
+
+TEXT "间距视图：" acon_clearance_view_label
+TLOC 56 38
+ENDTEXT
+
+FIELD acon_clearance_view_enable
+FLOC 73 38
+CHECKLIST
+ENDFIELD
+
+FIELD acon_clearance_view_mode
+FLOC 75 38
+ENUMSET 14
+POP "acon_clearance_mode"
+ENDFIELD
+
+
+#ifdef APD_SIP_MCM
+FIELD acon_auto_check
+FLOC 48 40 
+CHECKLIST 
+ENDFIELD
+
+FIELD acon_auto_assign
+FLOC 56 40 
+CHECKLIST "自动分配未用引脚" 
+ENDFIELD
+#endif	APD_SIP_MCM
+
+FIELD acon_route_check
+#ifdef APD_SIP_MCM
+FLOC 48 43
+#else 
+FLOC 48 41 
+#endif
+CHECKLIST
+ENDFIELD
+
+TEXT "布线方式"  acon_route_label
+#ifdef APD_SIP_MCM
+TLOC 56 43
+#else 
+TLOC 56 41 
+#endif
+INFO acon_route_label 12
+ENDTEXT
+
+FIELD acon_route_type
+#ifdef APD_SIP_MCM
+FLOC 73 43
+#else
+FLOC 73 41 
+#endif
+ENUMSET 13
+POP "route_type"
+ENDFIELD
+
+FIELD acon_minmax_check
+#ifdef APD_SIP_MCM
+FLOC 48 45
+#else 
+FLOC 48 43
+#endif
+CHECKLIST
+ENDFIELD
+
+TEXT 
+#ifdef APD_SIP_MCM
+TLOC 56 45
+#else 
+TLOC 56 43
+#endif
+INFO acon_minmax_label 20
+ENDTEXT
+
+FIELD acon_max45_len
+#ifdef APD_SIP_MCM
+FLOC 73 45
+#else
+FLOC 73 43
+#endif
+REALFILLIN 14 7
+DECIMAL 5
+ENDFIELD
+
+FIELD acon_maxarc_rad
+#ifdef APD_SIP_MCM
+FLOC 73 45
+#else
+FLOC 73 43
+#endif
+REALFILLIN 14 7
+DECIMAL 5
+ENDFIELD
+
+FIELD acon_min45_len
+#ifdef APD_SIP_MCM
+FLOC 73 45
+#else 
+FLOC 73 43
+#endif
+REALFILLIN 14 7
+DECIMAL 5
+ENDFIELD
+
+FIELD acon_minarc_rad
+#ifdef APD_SIP_MCM
+FLOC 73 45
+#else
+FLOC 73 43
+#endif
+REALFILLIN 14 7
+DECIMAL 5
+ENDFIELD
+
+FIELD acon_drc_check
+#ifdef APD_SIP_MCM
+FLOC 48 47
+#else
+FLOC 48 45
+#endif
+CHECKLIST
+ENDFIELD
+
+TEXT "允许 DRC 违规"  acon_drc_label
+#ifdef APD_SIP_MCM
+TLOC 56 47
+#else
+TLOC 56 45
+#endif
+ENDFIELD
+
+FIELD acon_all_drc
+#ifdef APD_SIP_MCM
+FLOC 73 47
+#else
+FLOC 73 45
+#endif
+CHECKLIST
+ENDFIELD
+# end parameters for Add connect
+
+# parameters for Delay Tune
+FIELD dtun_style_check
+FLOC 48 5
+CHECKLIST 
+ENDFIELD
+
+GROUP "样式" dtun_style_group
+FLOC 54 4
+FSIZE 47 17
+ENDFIELD
+
+TEXT "手风琴形绕线" dtun_accordion_label
+TLOC 56 6
+ENDTEXT
+
+FIELD dtun_accordion_thumb
+THUMBNAIL
+FLOC 65 6
+FSIZE 3 2
+ENDFIELD
+
+FIELD dtun_accordion_style
+FLOC 78 6
+CHECKLIST "" "aaa"
+ENDFIELD
+
+TEXT "锯齿形绕线" dtun_sawtooth_label
+TLOC 56 8
+ENDTEXT
+
+FIELD dtun_sawtooth_thumb
+THUMBNAIL
+FLOC 65 8
+FSIZE 3 2
+ENDFIELD
+
+FIELD dtun_sawtooth_style
+FLOC 78 8
+CHECKLIST "" "aaa"
+ENDFIELD
+
+TEXT "长号形绕线" dtun_trombone_label
+TLOC 56 10
+ENDTEXT
+
+FIELD dtun_trombone_thumb
+THUMBNAIL
+FLOC 65 10
+FSIZE 3 2
+ENDFIELD
+
+FIELD dtun_trombone_style
+FLOC 78 10
+CHECKLIST "" "aaa"
+ENDFIELD
+
+TEXT "居中" dtun_center_label
+TLOC 56 12
+ENDTEXT
+
+FIELD dtun_center
+FLOC 78 12
+CHECKLIST
+ENDFIELD
+
+TEXT "间隙：" dtun_gap_label
+TLOC 56 14
+ENDTEXT
+
+FIELD dtun_gap
+FLOC 78 14
+STRFILLIN 13 20
+POP "dtun_gap_vals"
+ENDFIELD
+
+TEXT "拐角" dtun_corner_label
+TLOC 56 16
+ENDTEXT
+
+FIELD dtun_corner
+FLOC 78 16
+ENUMSET 13
+POP "dtun_corner"
+ENDFIELD
+
+TEXT "倒角尺寸" dtun_miter_label
+TLOC 56 18 
+ENDTEXT
+
+FIELD dtun_miter
+FLOC 78 18
+ENUMSET 13
+STRFILLIN 13 20
+POP "dtun_corner_vals"
+ENDFIELD
+
+FIELD dtun_drc_check
+FLOC 48 22
+CHECKLIST
+ENDFIELD
+
+TEXT "允许 DRC 违规" dtun_drc_label
+TLOC 56 22
+ENDTEXT
+
+FIELD dtun_all_drc
+FLOC 78 22
+CHECKLIST
+ENDFIELD
+# end parameters Delay Tune
+
+# parameters for Edit Vertex
+FIELD vtx_style_check
+FLOC 48 6
+CHECKLIST
+ENDFIELD
+
+GROUP "样式" vtx_style_group
+FLOC 54 5
+FSIZE 47 11
+ENDFIELD
+
+TEXT "推挤" vtx_bubble_label
+FLOC 56 7
+ENDTEXT
+
+FIELD vtx_bubble
+FLOC 78 7
+ENUMSET 13
+POP "bubble_space"
+ENDFIELD
+
+TEXT "推挤过孔" vtx_shv_label
+FLOC 58 9
+ENDTEXT
+
+FIELD vtx_shv_vias
+FLOC 78 9
+ENUMSET 13
+POP "smooth1_level"
+ENDFIELD
+
+TEXT "修剪悬空走线" vtx_clip_label
+FLOC 58 11
+ENDTEXT
+
+FIELD vtx_clip_dangling
+FLOC 78 11
+CHECKLIST
+ENDFIELD
+
+TEXT "平滑" vtx_smooth_label
+FLOC 58 13
+ENDTEXT
+
+FIELD vtx_smooth
+FLOC 78 13
+ENUMSET 13
+POP "smooth1_level"
+ENDFIELD
+
+FIELD vtx_drc_check
+FLOC 48 17
+CHECKLIST
+ENDFIELD
+
+TEXT "允许 DRC 违规" vtx_drc_label
+FLOC 56 17
+ENDTEXT
+
+FIELD vtx_all_drc
+FLOC 78 17
+CHECKLIST
+ENDFIELD
+
+FIELD vtx_gridless_check
+FLOC 48 19
+CHECKLIST
+ENDFIELD
+
+TEXT "允许无栅格" vtx_gridless_label
+FLOC 56 19
+ENDTEXT
+
+FIELD vtx_gridless_val
+FLOC 78 19
+CHECKLIST
+ENDFIELD
+
+FIELD vtx_snap45_check
+FLOC 48 21
+CHECKLIST
+ENDFIELD
+
+TEXT "吸附到 45°" vtx_snap45_label
+FLOC 56 21
+ENDTEXT
+
+FIELD vtx_snap45_val
+FLOC 78 21
+CHECKLIST
+ENDFIELD
+
+# end parameters Edit Vertex
+
+# parameters for Slide
+
+FIELD sld_mincornersize_check
+FLOC 48 5
+CHECKLIST
+ENDFIELD
+
+TEXT "最小拐角尺寸：" sld_mincornersize_label
+TLOC 56 5
+ENDTEXT
+
+FIELD sld_mincornersize_vals
+FLOC 78 5
+STRFILLIN 15 20
+POP "slide_mincornersize"
+ENDFIELD
+
+FIELD sld_minarcradius_check
+FLOC 48 7
+CHECKLIST
+ENDFIELD
+
+TEXT "最小圆弧半径" sld_minarcradius_label
+TLOC 56 7
+ENDTEXT
+
+FIELD sld_minarcradius_vals
+FLOC 78 7
+STRFILLIN 15 20
+POP "slide_minarcradius"
+ENDFIELD
+
+FIELD sld_vertexaction_check
+FLOC 48 9
+CHECKLIST
+ENDFIELD
+
+TEXT "顶点操作" sld_vertexaction_label
+TLOC 56 9
+ENDTEXT
+
+FIELD sld_vertexaction_vals
+FLOC 78 9
+ENUMSET 15
+POP "slide_vertexaction"
+ENDFIELD
+
+FIELD sld_corner_check
+FLOC 48 11
+CHECKLIST
+ENDFIELD
+
+TEXT "新线段角度"
+TLOC 56 11
+INFO sld_corner_label 18
+ENDTEXT
+
+FIELD sld_corner_vals
+FLOC 78 11
+ENUMSET 15
+POP "slide_corner"
+ENDFIELD
+
+FIELD sld_max45_check
+FLOC 48 7
+CHECKLIST
+ENDFIELD
+
+TEXT 
+TLOC 56 7
+INFO min_max_text 20
+ENDTEXT
+
+FIELD sld_max45_vals
+FLOC 78 7
+REALFILLIN 15 7
+POP "corner_vals"
+DECIMAL 5
+ENDFIELD
+
+FIELD sld_maxarc
+FLOC 78 7
+REALFILLIN 15 7
+DECIMAL 5
+ENDFIELD
+
+GROUP "样式" sld_style_group
+FLOC 54 13
+FSIZE 47 11
+ENDFIELD
+
+FIELD sld_style_check
+FLOC 48 14
+CHECKLIST
+ENDFIELD
+
+TEXT "推挤" sld_bubble_label
+TLOC 56 15
+ENDTEXT
+
+FIELD sld_bubble_space
+FLOC 78 15
+ENUMSET 15
+POP "bubble_space"
+ENDFIELD
+
+TEXT "推挤过孔" sld_shv_label
+TLOC 58 17
+ENDTEXT
+
+FIELD sld_shv_vias
+FLOC 78 17
+ENUMSET 15
+POP "smooth1_level"
+ENDFIELD
+
+TEXT "修剪悬空走线" sld_clip_label
+TLOC 58 19
+ENDTEXT
+
+FIELD sld_clip_dangling
+FLOC 78 19
+CHECKLIST
+ENDFIELD
+
+TEXT "平滑" sld_smooth_label
+TLOC 58 21
+ENDTEXT
+
+FIELD sld_smooth_level
+FLOC 78 21
+ENUMSET 15
+  #ifdef APD || SIP
+POP "smooth2_level"
+  #else
+POP "smooth1_level"
+  #endif
+ENDFIELD
+
+FIELD sld_arcs_from_arcs_check
+FLOC 48 25
+CHECKLIST
+ENDFIELD
+
+TEXT "增强圆弧支持" sld_arcs_from_arcs_label
+TLOC 56 25
+ENDTEXT
+
+FIELD sld_arcs_from_arcs_val
+FLOC 78 25
+CHECKLIST
+ENDFIELD
+
+
+FIELD sld_drc_check
+FLOC 48 27
+CHECKLIST
+ENDFIELD
+
+TEXT "允许 DRC 违规" sld_drc_label
+TLOC 56 27
+ENDTEXT
+
+FIELD sld_all_drc
+FLOC 78 27
+CHECKLIST
+ENDFIELD
+
+FIELD sld_gridless_check
+FLOC 48 29
+CHECKLIST
+ENDFIELD
+
+TEXT "无栅格" sld_gridless_label
+TLOC 56 29
+ENDTEXT
+
+FIELD sld_gridless_val
+FLOC 78 29
+CHECKLIST
+ENDFIELD
+
+FIELD sld_add_check
+FLOC 48 31
+CHECKLIST
+ENDFIELD
+
+# start of new slide fields overlapping old slide fields
+FIELD sld_autojoin_check
+FLOC 48 31
+CHECKLIST
+ENDFIELD
+
+TEXT "自动连接" sld_autojoin_label
+TLOC 56 31
+ENDTEXT
+
+FIELD sld_autojoin_val
+FLOC 78 31
+CHECKLIST
+ENDFIELD
+
+FIELD sld_extendselection_check
+FLOC 48 33
+CHECKLIST
+ENDFIELD
+
+TEXT "扩展选择" sld_extendselection_label
+TLOC 56 33
+ENDTEXT
+
+FIELD sld_extendselection_val
+FLOC 78 33
+CHECKLIST
+ENDFIELD
+
+FIELD sld_extendselection_mode
+FLOC 81 33
+ENUMSET 12
+POP "sld_ext_sel_mode_pop"
+ENDFIELD
+
+# end of new slide fields overlapping old slide fields
+
+TEXT "在最大处添加" sld_add_label
+TLOC 43 27
+ENDTEXT
+
+FIELD sld_add
+FLOC 65 27
+CHECKLIST
+ENDFIELD
+
+FIELD sld_viasegs_check
+FLOC 35 29
+CHECKLIST
+ENDFIELD
+
+TEXT "过孔及相连线段" sld_viasegs_label
+TLOC 43 29
+ENDTEXT
+
+FIELD sld_viasegs
+FLOC 65 29
+CHECKLIST
+ENDFIELD
+
+FIELD sld_tsegs_check
+FLOC 35 31
+CHECKLIST
+ENDFIELD
+
+TEXT "T 接点及相连线段" sld_tsegs_label
+TLOC 43 31
+ENDTEXT
+
+FIELD sld_tsegs
+FLOC 65 31
+CHECKLIST
+ENDFIELD
+
+FIELD sld_arcsegs_check
+FLOC 35 33
+CHECKLIST
+ENDFIELD
+
+TEXT "圆弧及相连线段" sld_arcsegs_label
+TLOC 43 33
+ENDTEXT
+
+FIELD sld_arcsegs
+FLOC 65 33
+CHECKLIST
+ENDFIELD
+# end parameters Slide
+
+ENDTAB
+#endif PRME_EE_TAB
+
+#ifdef PRME_MANF_TAB
+TAB "制造应用"
+
+GROUP "命令参数" command
+FLOC 1 0
+FSIZE 88 48
+ENDFIELD
+
+GROUP "测试准备"
+FLOC 3 3
+FSIZE 80 10
+ENDFIELD
+
+TEXT test_string
+FLOC 5 6
+INFO test_info_string
+FSIZE 73 7
+ENDFIELD
+
+FIELD testprep_button
+FLOC 5 10
+MENUBUTTON "编辑测试点参数" 6 3
+ENDFIELD 
+
+GROUP "工艺补铜"
+FLOC 3 14
+FSIZE 80 11
+ENDFIELD
+
+TEXT thv_string
+FLOC 5 17
+INFO thv_info_string 1
+FSIZE 73 7
+ENDFIELD
+
+FIELD thieving_button
+FLOC 5 22
+MENUBUTTON "编辑平衡铜参数" 6 3
+ENDFIELD 
+
+#ifndef ALLEGRO_PARTITION
+GROUP "丝印"
+FLOC 3 26
+FSIZE 80 10
+ENDFIELD
+
+TEXT silk_string
+FLOC 5 29
+INFO silk_info_string 1
+FSIZE 73 7
+ENDFIELD
+
+FIELD silkscreen_button
+FLOC 5 33
+MENUBUTTON "编辑丝印参数" 6 3
+ENDFIELD 
+
+GROUP "制图"
+FLOC 3 37
+FSIZE 80 10
+ENDFIELD
+
+TEXT draft_string
+FLOC 5 40
+INFO draft_info_string 1
+FSIZE 73 7
+ENDFIELD
+
+FIELD draft_button
+FLOC 5 44
+MENUBUTTON "编辑制图参数" 6 3
+ENDFIELD 
+#endif ALLEGRO_PARTITION
+
+ENDTAB
+#endif PRME_MANF_TAB
+
+ENDTABSET
+
+FIELD done
+FLOC 2 66
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 66
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD apply
+FLOC 24 66
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 84 66
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+FLEXMODE FIXEDSIZE
+
+ENDTILE
+
+ENDFORM

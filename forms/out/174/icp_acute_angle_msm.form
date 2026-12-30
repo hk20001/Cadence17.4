@@ -1,0 +1,103 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 29 12
+
+HEADER "Acute Angle Cover"
+POPUP <cornerPopup> "圆弧""ARC", "倒角""CHAMFER".
+
+TILE
+
+TEXT "Elements to process:"
+TLOC 1 1
+ENDTEXT
+
+FIELD adrc_full_design
+FLOC 3 3
+CHECKLIST "完整设计" "adrc_mode"
+ENDFIELD
+FIELD adrc_window
+FLOC 3 5
+CHECKLIST "可见窗口" "adrc_mode"
+ENDFIELD
+
+FIELD fix_shapes
+FLOC 1 9
+CHECKLIST "Generate route keepouts to trim static shape corners"
+ENDFIELD
+
+FIELD update_static_shapes
+FLOC 3 11
+CHECKLIST "Update static shape outlines immediately"
+ENDFIELD
+
+FIELD allow_drcs
+FLOC 1 13
+CHECKLIST "Allow DRC creation"
+ENDFIELD
+
+#ifdef ACUTE_ANGLE_ADVANCED_OPTIONS
+FIELD allow_grouping
+FLOC 1 15
+CHECKLIST "Group small sets of pads to improve connectivity"
+ENDFIELD
+
+FIELD allow_widen
+FLOC 1 17
+CHECKLIST "Widen traces to improve connectivity"
+ENDFIELD
+#endif
+
+GRID layer_grid
+FLOC 1 19
+FSIZE 0 15
+OPTIONS VLINES HLINES USERSIZE STRETCHLAST
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+TEXT "Spacing Constraint Object Priority Order:"
+TLOC 1 63
+HELPTIP <body>Spacing constraint priority determines the object type the fixing shape should be considered as during dynamic shape voiding and DRC calculations. 
+HELPTIP Frequently, these fixes will between clines or pads and other objects. If voided to shape spacing constraints, surrounding shapes may pull back farther than 
+HELPTIP desired.<br><br>Based on the two objects forming the acute angle, the object type higher in this list will be assigned to the fixer shape.</body>
+ENDTEXT
+
+FIELD priority_list
+FLOC 1 63
+LIST "" 25 6
+HELPTIP <body>Spacing constraint priority determines the object type the fixing shape should be considered as during dynamic shape voiding and DRC calculations. 
+HELPTIP Frequently, these fixes will between clines or pads and other objects. If voided to shape spacing constraints, surrounding shapes may pull back farther than 
+HELPTIP desired.<br><br>Based on the two objects forming the acute angle, the object type higher in this list will be assigned to the fixer shape.</body>
+ENDFIELD
+
+FIELD move_up
+FLOC 35 68
+MENUBUTTON "向上" 5 2
+ENDFIELD
+
+FIELD move_down
+FLOC 35 70
+MENUBUTTON "向下" 5 2
+ENDFIELD
+
+FIELD update_adrc
+FLOC 1 80
+MENUBUTTON "Update DRCs" 30 2
+ENDFIELD
+
+FIELD cover_angles
+FLOC 1 82
+MENUBUTTON "Fix Issues" 30 2
+ENDFIELD
+
+FIELD delete_fixes
+FLOC 1 84
+MENUBUTTON "Delete existing fixes" 30 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

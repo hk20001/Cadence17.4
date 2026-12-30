@@ -1,0 +1,192 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 36 13
+HEADER "拉伸挠性板PCB"
+POPUP <etch_layer_popup> "1"  "1", "2" "2".
+POPUP <pattern_popup> "1"  "1", "2" "2", "3" "3".
+POPUP <connect_point_type_popup>  "默认" "default", "Donut shape" "donut_shape", "Donut via" "donut_via".
+TILE
+GROUP "常规"
+GLOC 1 1 
+GSIZE 35 17 
+ENDGROUP
+TEXT "当前子类"
+FLOC 3 3
+ENDTEXT
+FIELD etch_layer
+FLOC 20 3
+ENUMSET 15
+POP etch_layer_popup
+ENDFIELD
+TEXT "连接点类型"
+FLOC 3 6
+ENDTEXT
+FIELD connect_point_type
+HELPTIP <body>Specifies the type of connection where cline intersects with selected boundary.<br>
+HELPTIP Only applies to region, zone or clip window selection.<br>
+HELPTIP By default a small shape will be created.</body>
+FLOC 20 6
+ENUMSET 16
+POP connect_point_type_popup
+ENDFIELD
+TEXT "焊盘尺寸"
+FLOC 6 8
+ENDTEXT
+FIELD donut_pad_size
+HELPTIP <body>Size of the donut pad</body>
+FLOC 20  8
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "孔尺寸"
+FLOC 6 10
+ENDTEXT
+FIELD donut_hole_size
+HELPTIP <body>Donut hole size</body>
+FLOC 20  10
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "起始偏移"
+FLOC 3 12
+ENDTEXT
+FIELD start_offset
+HELPTIP <body>Minimum distance from region/zone shape intersection point to pattern start.</body>
+FLOC 20  12
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "结束偏移"
+FLOC 3 14
+ENDTEXT
+FIELD end_offset
+HELPTIP <body>Minimum distance from pattern end to region/zone shape intersection point.</body>
+FLOC 20  14
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+
+GROUP "图案参数"
+GLOC 1 19
+GSIZE 35  32
+ENDGROUP
+TEXT "类型"
+FLOC 3 21
+ENDTEXT
+FIELD pattern
+FLOC 12 21
+ENUMSET 16
+POP pattern_popup
+ENDFIELD
+FIELD pattern_image
+THUMBNAIL tbx_sflex_full_arc.svg
+FLOC 6 24
+FSIZE 15 15
+ENDFIELD
+TEXT "线宽(W):"  line_width_label
+FLOC 3 40
+ENDTEXT
+FIELD line_width
+HELPTIP <body>Specifes line width.</body>
+FLOC 20  40 
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "Gap (G):"  gap_label
+FLOC 3 42
+ENDTEXT
+FIELD gap
+HELPTIP <body>Specifes the main gap between two points on the center path of selected cline.</body>
+FLOC 20  42 
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "高度(H):" height_label 
+FLOC 3 44
+ENDTEXT
+FIELD height
+HELPTIP <body>Specifies the amplitude (height) for triangular and square pattern.</body>
+FLOC 20  44 
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "角度跨度(A):"  angle_span_label
+FLOC 3 44
+ENDTEXT
+FIELD angle_span
+HELPTIP <body>Specifies the angle span for snake pattern. Value can range from 60.0 to 300 degrees.</body>
+FLOC 20  44 
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "Offset (N):"  normal_offset_label
+FLOC 3 44
+ENDTEXT
+FIELD normal_offset
+HELPTIP <body>Specifies the normal offset (height) for full arc pattern.</body>
+FLOC 20  44 
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "顶点半径(R):"  vertex_radius_label
+TLOC 3  46
+ENDTEXT
+FIELD vertex_radius
+HELPTIP <body>Corner radius for triangular pattern.</body>
+FLOC  20 46
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+TEXT "线间距(S):"  line_spacing_label
+TLOC 3  46
+ENDTEXT
+FIELD line_spacing
+HELPTIP <body>Spacing between the two lines.</body>
+FLOC  20 46
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+TEXT "桥接角度跨度(B):"  angle_span_bridge_label
+TLOC 3  48
+ENDTEXT
+FIELD  angle_span_bridge
+HELPTIP <body>Specifies the angle span for connecting bridge. Value must be smaller than main anlge span.</body>
+FLOC  20 48
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+GROUP "高级"
+GLOC 1 52
+GSIZE 35  10
+ENDGROUP
+TEXT "顶点圆形"
+FLOC 3 54
+ENDTEXT
+FIELD post_smooth_radius
+HELPTIP <body>Radius used for post processing of acute and obtuse angles in the pattern. A value of 0.0 indicates no rounding.</body>
+FLOC 20  54
+REALFILLIN 15 15
+MIN 0.0
+ENDFIELD
+TEXT "路径平滑"
+FLOC 3 56
+ENDTEXT
+FIELD pre_smooth_radius
+HELPTIP <body>Radius used for preprocessing of acute and obtuse angles in the original cline path. A value of 0.0 indicates no rounding.</body>
+FLOC 20  56
+REALFILLIN 15 15
+MIN 0.0
+MAX 10.0
+ENDFIELD
+FIELD  save_on_commit
+HELPTIP <body>When checked the previous selected cline path will be saved to disk. Useful for backup/restore purposes.</body>
+FLOC 3 58
+CHECKLIST "Save previous pattern on commit"
+ENDFIELD
+ENDTILE
+ENDFORM
+

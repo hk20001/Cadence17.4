@@ -1,0 +1,116 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+#VARIABLE
+PORT 80 36
+HEADER "表头信息"
+
+TILE
+
+TEXT "Select the header information you would like included in the text file for your die."
+TLOC 3 1
+ENDTEXT
+
+TEXT "The header, as it will look in the file, is previewed in the text window below."
+TLOC 3 3
+ENDTEXT
+
+GROUP "基本"
+GLOC 3 5
+GSIZE 18 10
+ENDGROUP
+
+FIELD file_line
+FLOC 5 7
+CHECKLIST "文件名"
+ENDFIELD
+
+FIELD date_line
+FLOC 5 9
+CHECKLIST "Date/Time"
+ENDFIELD
+
+FIELD units_line
+FLOC 5 11
+CHECKLIST "设计单位"
+ENDFIELD
+
+FIELD instruction_line
+FLOC 5 13
+CHECKLIST "说明"
+ENDFIELD
+
+GROUP "裸片"
+GLOC 23 5
+GSIZE 55 10
+ENDGROUP
+
+FIELD packname_line
+FLOC 25 7
+CHECKLIST "名称"
+ENDFIELD
+
+FIELD refdes_line
+FLOC 25 9
+CHECKLIST "位号"
+ENDFIELD
+
+FIELD origin_line
+FLOC 45 7
+CHECKLIST "原点"
+ENDFIELD
+
+FIELD rotate_line
+FLOC 45 9
+CHECKLIST "方向"
+ENDFIELD
+
+FIELD bbox_line
+FLOC 65 7
+CHECKLIST "图幅边界" "sizes_options"
+ENDFIELD
+
+FIELD size_line
+FLOC 65 9
+CHECKLIST "尺寸" "sizes_options"
+ENDFIELD
+
+FIELD nosize_line
+FLOC 65 11
+CHECKLIST "No size info" "sizes_options"
+ENDFIELD
+
+TEXT "文件名:"
+TLOC 3 16
+INFO file_name 55
+ENDGROUP
+
+GRID grid
+FLOC 3 18
+FSIZE 75 13
+ENDGRID
+
+FIELD back
+FLOC 3 32
+MENUBUTTON "<上步" 9 3
+ENDFIELD
+
+FIELD next
+FLOC 13 32
+MENUBUTTON "下步>" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 24 32
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 69 32
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

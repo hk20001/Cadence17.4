@@ -1,0 +1,232 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 78 26
+HEADER "介质生成"
+
+#
+# Popup menu definitions.  These are defined to be blank here, since they are populated at runtime.
+# These popups should NOT be filled in by dummy item names, since that would add junk into our user
+# interface list of English strings for translation, and we must not do that.
+POPUP <LAYER_POPUP>"""".
+
+POPUP <DEFAULT_POPUP>"""".
+
+POPUP <NOT_USED_POPUP>"""".
+
+
+TILE
+TEXT "走线层:"
+TLOC 30 4
+TGROUP "Parameter Set for Trace Layer"
+ENDTEXT
+
+TEXT "当前参数设置:"
+TLOC 4 5
+TGROUP "Table of Contents"
+ENDTEXT
+
+TEXT
+TLOC 5 7
+INFO curr_parm_set 18
+TGROUP "Table of Contents"
+ENDTEXT
+
+TEXT "跨接层层:"
+TLOC 30 7
+TGROUP "Parameter Set for Trace Layer"
+ENDTEXT
+
+TEXT "首个介质层:"
+TLOC 30 9
+TGROUP "Parameter Set for Trace Layer"
+ENDTEXT
+
+TEXT "参数集合"
+TLOC 7 10
+ENDTEXT
+
+TEXT "第二介质层:"
+TLOC 30 11
+TGROUP "Parameter Set for Trace Layer"
+ENDTEXT
+
+TEXT "for Trace Layer:"
+TLOC 6 12
+ENDTEXT
+
+TEXT "尺寸:"
+TLOC 35 19
+TGROUP "First Dielectric"
+ENDTEXT
+
+TEXT "X:"
+TLOC 41 19
+TGROUP "First Dielectric"
+ENDTEXT
+
+TEXT "Y:"
+TLOC 57 19
+TGROUP "First Dielectric"
+ENDTEXT
+
+TEXT "尺寸:"
+TLOC 35 28
+TGROUP "Second Dielectric"
+ENDTEXT
+
+TEXT "X:"
+TLOC 41 28
+TGROUP "Second Dielectric"
+ENDTEXT
+
+TEXT "Y:"
+TLOC 57 28
+TGROUP "Second Dielectric"
+ENDTEXT
+
+TEXT "Pick to Add Parameter Set"
+TLOC 2 37
+ENDTEXT
+
+TEXT "for Trace Layer:"
+TLOC 6 39
+ENDTEXT
+
+FIELD trace_layer
+FLOC 55 4
+FGROUP "Parameter Set for Trace Layer"
+ENUMSET 20
+POP "DEFAULT_POPUP"
+ENDFIELD
+
+FIELD xovr_layer
+FLOC 55 7
+FGROUP "Parameter Set for Trace Layer"
+ENUMSET 20
+POP "NOT_USED_POPUP"
+ENDFIELD
+
+FIELD dielect1_layer
+FLOC 55 9
+FGROUP "Parameter Set for Trace Layer"
+ENUMSET 20
+POP "NOT_USED_POPUP"
+ENDFIELD
+
+FIELD dielect2_layer
+FLOC 55 11
+FGROUP "Parameter Set for Trace Layer"
+ENUMSET 20
+POP "NOT_USED_POPUP"
+ENDFIELD
+
+FIELD first_dielectric_x
+FLOC 44 19
+FGROUP "First Dielectric"
+REALFILLIN 10 10
+REALMIN 0.000000
+REALMAX 32767.000000
+DECIMAL 2
+ENDFIELD
+
+FIELD first_dielectric_y
+FLOC 60 19
+FGROUP "First Dielectric"
+REALFILLIN 10 10
+REALMIN 0.000000
+REALMAX 32767.000000
+DECIMAL 2
+ENDFIELD
+
+FIELD first_incremental
+FLOC 32 21
+FGROUP "First Dielectric"
+CHECKLIST "增量"
+ENDFIELD
+
+FIELD secnd_dielectric_x
+FLOC 44 28
+FGROUP "Second Dielectric"
+REALFILLIN 10 10
+REALMIN 0.000000
+REALMAX 32767.000000
+DECIMAL 2
+ENDFIELD
+
+FIELD secnd_dielectric_y
+FLOC 60 28
+FGROUP "Second Dielectric"
+REALFILLIN 10 10
+REALMIN 0.000000
+REALMAX 32767.000000
+DECIMAL 2
+ENDFIELD
+
+FIELD toc_name
+FLOC 5 14
+FGROUP "Table of Contents"
+LIST "" 18 9
+ENDFIELD
+
+FIELD second_incremental
+FLOC 32 30
+FGROUP "Second Dielectric"
+CHECKLIST "增量"
+ENDFIELD
+
+FIELD toc_delete
+FLOC 3 33
+MENUBUTTON "删除参数设置" 22 2
+ENDFIELD
+
+FIELD merge_shapes
+FLOC 32 34
+CHECKLIST "合并介质铜皮"
+ENDFIELD
+
+FIELD use_defaults
+FLOC 30 41
+MENUBUTTON "复制模板" 15 2
+ENDFIELD
+
+FIELD toc_add_layer
+FLOC 5 41
+FGROUP "Table of Contents"
+ENUMSET 16
+POP "LAYER_POPUP"
+ENDFIELD
+
+FIELD Done
+FLOC 1 47
+MENUBUTTON "完成" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 66 47
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "首个介质"
+GLOC 31 16
+GSIZE 43 8
+ENDGROUP
+
+GROUP "第二介质"
+GLOC 31 25
+GSIZE 43 8
+ENDGROUP
+
+GROUP "Parameter Set for Trace Layer"
+GLOC 29 1
+GSIZE 47 44
+ENDGROUP
+
+GROUP "目录"
+GLOC 1 1
+GSIZE 27 44
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

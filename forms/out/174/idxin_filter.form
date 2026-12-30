@@ -1,0 +1,116 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 85 80
+HEADER "IDX 机电交换流程管理器导入"
+
+POPUP <right_mouse> "默认""Default".
+POPUP <select_popup> "全选""Select All".
+
+MESSAGE idxin_filter_ready 0 "Ready."
+
+
+TILE
+
+GRID idxin_filter_grid
+FLOC 1 0
+FSIZE 79 20
+OPTIONS HLINES VLINES USERSIZE
+POP "right_mouse"
+
+GHEAD TOP
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD idxin_filter_prev
+FLOC 81 3
+MENUBUTTON "<--" 4 3
+ENDFIELD
+
+FIELD idxin_filter_next
+FLOC 81 6
+MENUBUTTON "-->" 4 3
+ENDFIELD
+
+TEXT "全局注释:" idxin_filter_note_label
+TLOC 1 20
+FSIZE 50 3
+ENDTEXT
+
+FIELD idxin_mcad_comment
+FLOC 58 20
+MENUBUTTON "打开MCAD全局注释" 6 3
+ENDFIELD
+
+FIELD idxin_filter_note
+FLOC 1 22
+STRFILLIN 40 10240
+FSIZE 79 7
+ENDFIELD
+
+#----------
+FIELD idxin_query
+FLOC 1 30
+MENUBUTTON "?" 3 3
+ENDFIELD
+
+TEXT "IDX response file:"
+TLOC 1 30
+INFO idxin_response_file_label
+ENDTEXT
+
+FIELD idxin_response_file_name
+FLOC 13 30
+STRFILLIN 62 256
+ENDFIELD
+
+FIELD idxin_browse
+FLOC 77 30
+MENUBUTTON "..." 3 3
+ENDFIELD
+#-------
+
+FIELD idxin_filter_import_all
+FLOC 3 34
+CHECKLIST "全选"
+ENDFIELD
+
+FIELD idxin_filter_zp_zoom
+FLOC 15 34
+CHECKLIST "Roam and Zoom"
+ENDFIELD
+
+FIELD idxin_filter_ok
+FLOC 35 34
+MENUBUTTON "完成" 8 3
+ENDFIELD
+
+FIELD idxin_filter_cancel
+FLOC 44 34
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+FIELD idxin_filter_reset
+FLOC 53 34
+MENUBUTTON "重置" 8 3
+ENDFIELD
+
+FIELD help
+FLOC 62 34
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+FLEXMODE edgegravity
+FLEX idxin_filter_grid    0   0   1 1
+FLEX idxin_filter_note    0   1   1 1
+FLEX idxin_response_file_name 0   1   1 1
+
+
+ENDTILE
+
+
+ENDFORM
+

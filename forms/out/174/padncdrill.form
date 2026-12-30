@@ -1,0 +1,133 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 33 15
+HEADER ""
+
+POPUP <PENCPLATPOP>"金属化""1","非金属化""2","可选""3".
+
+POPUP <PENCFIGPOP>"无""0","圆""2","正方形""5","横向六边形""15",\
+"纵向六边形""16","八边形""3","十字""4","菱形排列""7",\
+"三角形""18","横向长圆""11","纵向长圆""12","矩形""6".
+
+MESSAGE ROUNDED 1 "Drill Size Value Rounded Off."
+
+TILE
+TEXT "电镀类型:"
+TLOC 2 4
+TGROUP "Drill Hole"
+ENDTEXT
+
+TEXT "尺寸:"
+TLOC 2 6
+TGROUP "Drill Hole"
+ENDTEXT
+
+TEXT "偏移:"
+TLOC 2 8
+TGROUP "Drill Hole"
+ENDTEXT
+
+TEXT "X:"
+TLOC 12 8
+TGROUP "Drill Hole"
+ENDTEXT
+
+TEXT "Y:"
+TLOC 12 10
+TGROUP "Drill Hole"
+ENDTEXT
+
+TEXT "图形:"
+TLOC 2 17
+TGROUP "Drill Symbol"
+ENDTEXT
+
+TEXT "字符:"
+TLOC 2 19
+TGROUP "Drill Symbol"
+ENDTEXT
+
+TEXT "宽度:"
+TLOC 2 21
+TGROUP "Drill Symbol"
+ENDTEXT
+
+TEXT "高度:"
+TLOC 2 23
+TGROUP "Drill Symbol"
+ENDTEXT
+
+FIELD plating
+FLOC 16 4
+FGROUP "Drill Hole"
+ENUMSET 10
+POP "PENCPLATPOP"
+ENDFIELD
+
+FIELD size
+FLOC 16 6
+FGROUP "Drill Hole"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD x_offset
+FLOC 16 8
+FGROUP "Drill Hole"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD y_offset
+FLOC 16 10
+FGROUP "Drill Hole"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD figure
+FLOC 14 17
+FGROUP "Drill Symbol"
+ENUMSET 12
+POP "PENCFIGPOP"
+ENDFIELD
+
+FIELD character
+FLOC 16 19
+FGROUP "Drill Symbol"
+STRFILLIN 1 1
+ENDFIELD
+
+FIELD width
+FLOC 16 21
+FGROUP "Drill Symbol"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD height
+FLOC 16 23
+FGROUP "Drill Symbol"
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD done
+FLOC 1 27
+MENUBUTTON "完成" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 21 27
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "钻孔"
+GLOC 1 1
+GSIZE 29 12
+ENDGROUP
+
+GROUP "钻孔符号"
+GLOC 1 14
+GSIZE 29 12
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

@@ -1,0 +1,589 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 72 32
+HEADER  "筛选选项" 
+
+POPUP <LEFMAXNUMBEROFPINS>"1""".
+POPUP <LEFMAXNUMBEROFCPTS>"1""".
+POPUP <LAYERPOPUP>"""".
+POPUP <LAYER_BACKSIDE_POPUP>"""".
+POPUP <MACRO_OPTION_POPUP>"""".
+POPUP <MACRO_PIN_TYPE_POPUP>"""".
+POPUP <MACRO_POPUP_LIST>"""".
+POPUP <PINS_POPUP_LIST>"""".
+POPUP <HEADER_POPUP>"""".
+
+TILE
+
+TEXT "元件库文件:"
+TLOC 1 0
+ENDTEXT
+
+TEXT ""
+TLOC 11 0
+INFO lefFilePath 50
+ENDTEXT
+
+TABSET "tab"
+OPTIONS tabSetDispatch
+FLOC 2 2
+FSIZE 70 51
+
+
+# ************  Tab 1. **************************
+#           File Options
+# ************  Tab 1. **************************
+
+TAB "文件"
+
+GROUP " Load option settings from CML file"
+GLOC 2 3
+GSIZE 66 12
+ENDGROUP
+
+TEXT "当前目录:"
+TLOC 4 6
+ENDTEXT
+
+TEXT "C:\data"
+TLOC 14 6
+INFO libFileDir 40
+ENDTEXT
+
+TEXT "文件名:"
+TLOC 4 9
+ENDTEXT
+
+FIELD libFilePath
+FLOC 14 9
+STRFILLIN 42 33
+ENDFIELD
+
+FIELD cmlBrowseBtn
+FLOC  57 9
+MENUBUTTON "..." 10 2
+ENDFIELD
+
+FIELD loadDefaultSBtn
+FLOC 14 12
+MENUBUTTON "&Load defaults" 10 2
+ENDFIELD
+
+ENDTAB
+
+# ************  Tab 2. **************************
+#           General / Statistics Options
+# ************  Tab 2. **************************
+TAB "常规"
+TEXT "摘要统计"
+TLOC 0 0
+ENDTEXT
+
+GROUP " 宏 "
+GLOC 2 2
+GSIZE 32 26
+ENDGROUP
+
+GRID gridStatMacros
+FLOC 3 4
+FSIZE 0 18
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+#POP "PTOP"
+ENDGHEAD
+
+#GHEAD SIDE
+#OPTIONS 3D NUMBER 
+#HEADSIZE 4
+#ENDGHEAD
+
+ENDGRID
+
+TEXT "总编号:"
+TLOC 4 22
+ENDTEXT
+
+TEXT ""
+TLOC 20 22
+INFO totalNumberOfMacrosStat 20
+ENDTEXT
+
+# END GROUP
+
+GROUP " 宏引脚 "
+GLOC 35 2
+GSIZE  34 26
+ENDGROUP
+
+GRID gridStatPins
+FLOC 36 4
+FSIZE 0 18
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+#POP "PTOP"
+ENDGHEAD
+
+#GHEAD SIDE
+#OPTIONS 3D NUMBER 
+#HEADSIZE 4
+#ENDGHEAD
+
+ENDGRID
+
+TEXT "Total number of unique names:"
+TLOC 37 22
+ENDTEXT
+
+TEXT ""
+TLOC 62 22
+INFO totalNumberOfUniquePinNamesStat 4
+ENDTEXT
+
+TEXT "最大尺寸:"
+TLOC 37 24
+ENDTEXT
+
+TEXT ""
+TLOC 50 24
+INFO maxPinSizeStat 20
+ENDTEXT
+
+TEXT "微米"
+TLOC 63 24
+ENDTEXT
+
+TEXT "最小尺寸:"
+TLOC 37 26
+ENDTEXT
+
+TEXT ""
+TLOC 50 26
+INFO minPinSizeStat 20
+ENDTEXT
+
+TEXT "微米"
+TLOC 63 26
+ENDTEXT
+
+# END GROUP
+
+GROUP " IC图层 "
+GLOC 2 28
+GSIZE 67 20
+ENDGROUP
+
+GRID gridStatLayers
+FLOC 4 30
+FSIZE 0 16
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "LAYERPOPUP"
+ENDGHEAD
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "LAYER_BACKSIDE_POPUP"
+ENDGHEAD
+
+#GHEAD SIDE
+#OPTIONS 3D NUMBER 
+#HEADSIZE 4
+#ENDGHEAD
+
+ENDGRID
+
+
+TEXT ""
+TLOC 4 46
+INFO isPassivation 40
+ENDTEXT
+
+ENDTAB
+
+# ************  Tab 3. **************************
+#           Die Pins, Connection points  Options
+# ************  Tab 4. **************************
+TAB "引脚" Die_Pins
+
+TEXT
+FLOC 1 0
+FSIZE 65 4
+INFO diePinInfoMultiline
+ENDTEXT
+
+#-------Pin size group----
+
+GROUP " 引脚尺寸筛选 "
+GLOC 2 5
+GSIZE 66 19
+ENDGROUP
+
+TEXT "最小裸片引脚尺寸"
+TLOC 4 7
+ENDTEXT
+
+TEXT "宽度:"
+TLOC 4 9
+ENDTEXT
+
+FIELD pinsMinWidth
+FLOC 13 9
+STRFILLIN 15 17
+ENDFIELD
+
+
+TEXT "高度:"
+TLOC 38 9
+ENDTEXT
+
+FIELD pinsMinHeight
+FLOC 47 9
+STRFILLIN 15 17
+ENDFIELD
+
+TEXT "裸片引脚:"
+TLOC 4 14
+ENDTEXT
+#------All available die pin based on pin size filter-----
+FIELD pinsTabDiePinNames
+FLOC 13 14
+LIST "" 0 5
+OPTIONS sort
+ENDFIELD
+
+#------Pin Name Filter Group------
+
+GROUP " 引脚名称筛选"
+GLOC 2 24
+GSIZE 66 24
+ENDGROUP
+
+GRID pinNameOverrideGrid
+FLOC 4 27
+FSIZE 0 20
+OPTIONS HLINES VLINES USERSIZE MULTISELROW
+ 
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "HEADER_POPUP"
+ENDGHEAD
+
+ENDGRID
+
+# END GROUP
+
+
+ENDTAB
+
+    # ************  Tab 4. **************************
+    #           Auto Pads Options
+    # ************  Tab 6. **************************
+
+#ifdef LEFDEF_CUSTOM_PINS
+
+    TAB "自定义裸片引脚" Auto_Pads
+    TEXT "Auto creation options for die pins"
+    TLOC 2 1
+    ENDTEXT
+
+    GROUP " 宏引脚 "
+    GLOC 2 3
+    GSIZE 50 21
+    ENDGROUP
+
+    TEXT "可用:"
+    TLOC 4 5
+    ENDTEXT
+
+    FIELD padsAvailableCpts
+    FLOC 4 7
+    LIST "" 0 8
+    OPTIONS sort
+    ENDFIELD
+
+    FIELD moveAutoPadsToSelectedList
+    FLOC 25 11
+    MENUBUTTON ">>" 3 2
+    ENDFIELD
+
+
+    FIELD moveAutoPadsToAvailableList
+    FLOC 25 13
+    MENUBUTTON "<<" 3 2
+    ENDFIELD
+
+    TEXT "Auto create die pins for:"
+    TLOC 30 5
+    ENDTEXT
+
+    FIELD cptsWithPads
+    FLOC 30 7
+    LIST "" 0 8
+    OPTIONS sort
+    ENDFIELD
+
+    # END GROUP
+
+    GROUP " 裸片引脚尺寸 "
+    GLOC 2 25
+    GSIZE 50 6
+    ENDGROUP
+
+    TEXT "宽度:"
+    TLOC 4 28
+    ENDTEXT
+
+    FIELD padsWidth
+    FLOC 11 28
+    STRFILLIN 13 17
+    ENDFIELD
+
+    TEXT "高度:"
+    TLOC 29 28
+    ENDTEXT
+
+    FIELD padsHeight
+    FLOC 36 28
+    STRFILLIN 13 17
+    ENDFIELD
+
+
+    # END GROUP
+
+    GROUP " Offset of die pin from macro pin"
+    GLOC 2 31
+    GSIZE 50 6
+    ENDGROUP
+
+    TEXT "X 偏移:"
+    TLOC 4 34
+    ENDTEXT
+
+    FIELD padsOffsetX
+    FLOC 11 34
+    STRFILLIN 13 17
+    ENDFIELD
+
+    TEXT "Y 偏移:"
+    TLOC 29 34
+    ENDTEXT
+
+    FIELD padsOffsetY
+    FLOC 36 34
+    STRFILLIN 13 17
+    ENDFIELD
+
+    # END GROUP
+
+    FIELD AUTO_PADS_APPLY
+    FLOC 4 44
+    MENUBUTTON "应用更改(&A)" 46 2
+    ENDFIELD
+
+
+    ENDTAB
+
+#endif
+
+
+
+
+# ************  Tab 5. **************************
+#           Macro Options
+# ************  Tab 5. **************************
+
+    TAB "宏"
+
+   GROUP " 宏引脚设置 "
+    GLOC 1 0
+    GSIZE 68 48
+    ENDGROUP
+
+    GROUP " 宏 "
+    GLOC 2 31
+    GSIZE 66 8
+    ENDGROUP
+
+    TEXT "宏名称:"
+    TLOC 3 33
+    ENDTEXT
+
+    TEXT ""
+    TLOC 14 33
+    INFO macrosMacroName 30
+    ENDTEXT
+    
+    TEXT "宏类:"
+    TLOC 3 35
+    ENDTEXT
+
+    TEXT ""
+    TLOC 14 35
+    INFO macrosMacroClassName 16
+    ENDTEXT
+      
+
+    TEXT "宏尺寸:"
+    TLOC  42 35
+    ENDTEXT
+
+    TEXT ""
+    TLOC 52 35
+    INFO macrosMacroSize 12
+    ENDTEXT
+           
+    TEXT "引脚数量:"
+    TLOC 42 33
+    ENDTEXT
+
+    TEXT ""
+    TLOC 56 33
+    INFO macrosMaxNumberOfPins 3
+    ENDTEXT
+        
+      
+        
+      TEXT ""
+      TLOC 3 37
+      INFO macrosMacroStaggerBump 12
+      ENDTEXT
+        
+        
+# #############################################
+        # END GROUP
+       GROUP " 引脚 "
+       GLOC 2 38
+       GSIZE 66 10
+       ENDGROUP
+
+        GRID macroPinsOverrideGrid
+        FLOC 2 2
+        FSIZE 0 29
+        OPTIONS HLINES VLINES USERSIZE MULTISELROW
+
+        GHEAD TOP 
+        HEADSIZE 2
+        OPTIONS 3D 
+        POP "HEADER_POPUP"
+        ENDGHEAD
+        
+        POP "MACRO_PIN_TYPE_POPUP"
+        POP "MACRO_POPUP_LIST"
+        POP "PINS_POPUP_LIST"
+             
+        ENDGRID
+        
+        TEXT "引脚名称:"
+        TLOC 3 40
+        ENDTEXT
+
+        TEXT ""
+        TLOC 15 40
+        INFO macrosPinName 20
+        ENDTEXT
+        
+       
+        TEXT "引脚尺寸:"
+        TLOC 42 40
+        ENDTEXT
+
+        TEXT ""
+        TLOC 52 40
+        INFO macrosPinSize 10
+        ENDTEXT
+
+        TEXT "位置:"
+        TLOC 3 42
+        ENDTEXT
+
+        TEXT ""
+        TLOC 15 42
+        INFO macrosPinOffset 10
+        ENDTEXT
+
+        TEXT "引脚用途:"
+        TLOC 42 42
+        ENDTEXT
+
+        TEXT ""
+        TLOC 52 42
+        INFO macrosPinUse 10
+        ENDTEXT
+
+        TEXT "层:"
+        TLOC 3 44
+        ENDTEXT
+
+        TEXT ""
+        TLOC 15 44
+        INFO macrosPinsLayer 10
+        ENDTEXT
+       
+       TEXT "端口类:"
+       TLOC 42 44
+       ENDTEXT
+
+       TEXT ""
+       TLOC 52 44
+       INFO macrosPinPortClass 10
+       ENDTEXT
+
+
+       TEXT ""
+       TLOC 3 46
+       INFO macrosPinStagger 40
+       ENDTEXT
+        
+      # END GROUP
+
+   
+    # END GROUP
+
+    ENDTAB
+
+# ************  End of tab set **************************
+#               End of tab set
+# ************  End of tab set **************************
+
+ENDTABSET
+
+# *******************************************************
+#                          BUTTONS
+# *******************************************************
+
+
+FIELD DONE
+FLOC 5 54
+MENUBUTTON "&OK" 10 2
+ENDFIELD
+
+FIELD CANCEL
+FLOC 18 54
+MENUBUTTON "取消(&C)" 10 2
+ENDFIELD
+ 
+FIELD HELP
+FLOC 49 54
+MENUBUTTON "帮助(&H)" 10 2
+ENDFIELD
+
+FIELD saveAsDefaultCmlBtn
+FLOC 31 54
+MENUBUTTON "&Save as default" 12 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

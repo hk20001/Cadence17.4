@@ -1,0 +1,71 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 20
+HEADER "多线布线"
+
+POPUP <quantity_vals>"10""10".
+POPUP <line_width_dbrep_vals>"5""5".
+POPUP <line_to_line_space_dbrep_vals>"5""5".
+POPUP <ctrl_trace_orientation>"居中""0","在左侧""-1","在右侧""1".
+
+TILE
+
+TEXT "数量"
+FLOC 1 1
+ENDTEXT
+
+FIELD quantity
+FLOC 15 1
+STRFILLIN 5 6
+POP "quantity_vals"
+ENDFIELD
+
+TEXT "线宽"
+FLOC 1 3
+ENDTEXT
+
+FIELD line_width
+FLOC 15 3
+STRFILLIN 5 6
+POP "line_width_dbrep_vals"
+ENDFIELD
+
+TEXT "线间距"
+FLOC 1 5
+ENDTEXT
+
+FIELD line_to_line_space
+FLOC 15 5
+STRFILLIN 5 6
+POP "line_to_line_space_dbrep_vals"
+ENDFIELD
+
+TEXT "控制走线"
+FLOC 1 7
+INFO control_trace_label 13
+ENDTEXT
+
+FIELD control_trace_orientation
+FLOC 15 7
+ENUMSET 8
+POP "ctrl_trace_orientation"
+ENDFIELD
+
+FIELD ok
+FLOC 1 10
+MENUBUTTON "确定" 6 3
+ENDFIELD
+
+FIELD cancel
+FLOC 10 10
+MENUBUTTON "取消" 6 3
+ENDFIELD
+
+FIELD help
+FLOC 20 10
+MENUBUTTON "帮助" 6 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,137 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 42 20
+HEADER "信号分析仿真首选项"
+
+POPUP <NeighborSwitchMode>"奇数""Odd","偶数""Even","奇/偶""Odd/Even".
+
+
+ACTIVEFIELD "NeighborSwitchMode"
+
+TILE
+TEXT "脉冲时钟频率"
+TLOC 2 4
+TGROUP "Pulse Stimuli"
+ENDTEXT
+
+TEXT "脉冲占空比"
+TLOC 2 6
+TGROUP "Pulse Stimuli"
+ENDTEXT
+
+TEXT "脉冲/阶跃偏移"
+TLOC 2 8
+TGROUP "Pulse Stimuli"
+ENDTEXT
+
+TEXT "邻近切换模式"
+TLOC 2 21
+TGROUP "Crosstalk"
+ENDTEXT
+
+TEXT "波形分辨率"
+TLOC 2 32
+TGROUP "Waveforms"
+ENDTEXT
+
+FIELD PulseClockFrequency
+FLOC 28 4
+FGROUP "Pulse Stimuli"
+STRFILLIN 8 20
+ENDFIELD
+
+FIELD PulseDutyCycle
+FLOC 28 6
+FGROUP "Pulse Stimuli"
+STRFILLIN 8 20
+ENDFIELD
+
+FIELD PulseStepOffset
+FLOC 28 8
+FGROUP "Pulse Stimuli"
+STRFILLIN 8 20
+ENDFIELD
+
+FIELD UseTimingWindows
+FLOC 2 15
+FGROUP "Crosstalk"
+CHECKLIST "使用时序窗口"
+ENDFIELD
+
+FIELD XtalkEachPrimary
+FLOC 2 17
+FGROUP "Crosstalk"
+CHECKLIST "Test Each Driver on Primary Net"
+ENDFIELD
+
+FIELD XtalkEachNDrvr
+FLOC 2 19
+FGROUP "Crosstalk"
+CHECKLIST "Stimulate All Neighbor Net Drivers"
+ENDFIELD
+
+FIELD NeighborSwitchMode
+FLOC 28 21
+FGROUP "Crosstalk"
+ENUMSET 8
+POP "NeighborSwitchMode"
+ENDFIELD
+
+FIELD SaveCktWaveFiles
+FLOC 2 28
+FGROUP "Waveforms"
+CHECKLIST "Save Circuit and Waveform Files"
+ENDFIELD
+
+FIELD FixedDuration
+FLOC 2 30
+FGROUP "Waveforms"
+CHECKLIST "固定时长"
+ENDFIELD
+
+FIELD FixedDurationTime
+FLOC 28 30
+FGROUP "Waveforms"
+STRFILLIN 8 20
+ENDFIELD
+
+FIELD WaveFormResolution
+FLOC 28 32
+FGROUP "Waveforms"
+STRFILLIN 8 20
+ENDFIELD
+
+FIELD OK
+FLOC 2 36
+MENUBUTTON "确定" 11 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 15 36
+MENUBUTTON "取消" 11 3
+ENDFIELD
+
+FIELD help
+FLOC 28 36
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+GROUP "Pulse Stimuli"
+GLOC 1 1
+GSIZE 40 10
+ENDGROUP
+
+GROUP "串扰"
+GLOC 1 12
+GSIZE 40 12
+ENDGROUP
+
+GROUP "波形"
+GLOC 1 25
+GSIZE 40 10
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

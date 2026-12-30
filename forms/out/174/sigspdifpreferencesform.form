@@ -1,0 +1,179 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2012                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM AUTOGREYTEXT
+    FIXED
+    PORT 60 0
+    HEADER "SPDIF Preferences"
+
+    ACTIVEFIELD Done
+    DEFAULT Done
+
+    TILE
+
+    FIELD Done
+        FLOC 1 44
+        MENUBUTTON "确定" 10 3
+    ENDFIELD
+
+    FIELD Cancel
+        FLOC 12 44
+        MENUBUTTON "取消" 10 3
+    ENDFIELD
+
+    FIELD Restore
+        FLOC 39 44
+        MENUBUTTON "还原设置" 20 3
+    ENDFIELD
+
+    GROUP "设置" "SettingsGroup"
+        GLOC 1 0
+        GSIZE 58 43
+    ENDGROUP
+
+    TEXT "Translate MIXED Layer to:"
+        TLOC 2 2
+    ENDTEXT
+ 
+    POPUP <TranslateMixedLayerPopup>"平面层""Plane","信号""Signal","Plane or Signal""PlaneOrSignal".
+    FIELD TranslateMixedLayer
+        TLOC 36 2
+        STRFILLIN 15 15
+        POP "TranslateMixedLayerPopup"
+    ENDFIELD    
+    
+    TEXT "Create bumps for mcm|sip design:"
+        TLOC 2 4
+    ENDTEXT
+    
+    POPUP <CreateBumpsPopup>"无""0","By design""1","始终""2".
+    FIELD CreateBumps
+        TLOC 36 4
+        STRFILLIN 15 9
+        POP "CreateBumpsPopup"
+    ENDFIELD
+
+    FIELD IncludeElemWithNoNetNames
+        FLOC 2 7
+        CHECKLIST "Include elements with no net names"
+    ENDFIELD
+
+    FIELD RemoveNonFunctionPads
+        FLOC 2 9
+        CHECKLIST "Remove non functional pads"
+    ENDFIELD
+
+    FIELD TranslateOnlyVoltageNet
+        FLOC 2 11
+        CHECKLIST "Translate only Voltage nets"
+    ENDFIELD
+    
+    FIELD UseVolProp
+        FLOC 2 13
+        CHECKLIST "Use voltage property to classify power/ground nets"
+    ENDFIELD
+    
+    FIELD TranslateComOutline
+        FLOC 2 15
+        CHECKLIST "转换元件外框"
+    ENDFIELD
+    
+    FIELD TranslateAntipadsAsVoids
+        FLOC 2 17
+        CHECKLIST "Translate antipads as voids"
+    ENDFIELD
+    
+    FIELD TreatPadOnDieAsDri
+        FLOC 2 19
+        CHECKLIST "Treat pad on dielectirc layer as drill"
+    ENDFIELD
+    
+    FIELD UseBrdGeoOutline
+        FLOC 2 21
+        CHECKLIST "Use board geometry > design outline for outline"
+    ENDFIELD
+    
+    FIELD GenViaIfZeroDrill
+        FLOC 2 23
+        CHECKLIST "Generate via padstack drill size is zero"
+    ENDFIELD
+    
+    FIELD MetalLayerThickness
+        FLOC 2 25
+        CHECKLIST "Metal layer thickness as plating thickness"
+    ENDFIELD
+    
+    FIELD ConvertStaticShape
+        FLOC 2 27
+        CHECKLIST "Convert static shape to mutiple positive segments"
+    ENDFIELD
+    
+    FIELD IgnCompValue
+        FLOC 2 29
+        CHECKLIST "忽略元件值"
+    ENDFIELD
+
+     FIELD CreatePartialCktNames
+        FLOC 2 31
+        CHECKLIST "Create component model names based upon component part number"
+    ENDFIELD
+    
+    
+    TEXT "单位:"
+        TLOC 2 34
+    ENDTEXT
+
+    POPUP <UnitPopup>"mm""mm","mil""mil".
+    FIELD Unit
+        TLOC 36 34
+        STRFILLIN 15 8
+        POP "UnitPopup"
+    ENDFIELD    
+
+    TEXT "电镀厚度:" "PlatThickNessTitle"
+        TLOC 2 36
+    ENDTEXT    
+    
+    FIELD PlatThickNess
+        TLOC 36 36
+        REALFILLIN 20 16
+        MIN 0
+    ENDFIELD
+    
+    TEXT "Unionize traces shorter than:" "UnionizeTracesThreshTitle"
+        TLOC 2 38
+    ENDTEXT
+    
+    FIELD UnionizeTracesThresh
+        TLOC 36 38
+        REALFILLIN 20 16
+        MIN 0
+    ENDFIELD
+    
+    TEXT "Maximum arc length replaced by line segments:" "MaxArcLengthTitle"
+        TLOC 2 40
+    ENDTEXT
+    
+    FIELD MaxArcLength
+        TLOC 36 40
+        REALFILLIN 20 16
+        MIN 0
+    ENDFIELD
+    
+    ENDTILE
+ENDFORM

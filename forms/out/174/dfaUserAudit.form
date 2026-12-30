@@ -1,0 +1,152 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 12
+HEADER "DFA用户审核"
+
+POPUP <ptype>"主体""1","引脚""2","属性""3".
+POPUP <p_name>"逻辑""1","物理""2".
+POPUP <pglobal>"Can""1","Be""2","Seen""3","任意位置""4","放大""5","网格""6",\
+        "主体""7".
+POPUP <penum>"字符串""String","数字""Numeric","数字列表""Numeric List","数字对""Numeric Pair","数字对列表""Numeric Pair List".
+POPUP <ptop>"顶部""1","Of""2","表头""3","弹出菜单""4".
+POPUP <pside>"板面""1","Of""2","表头""3","弹出菜单""4".
+
+POPUP <MY_POP>" "" ".
+
+TILE
+
+GRID grid1
+
+FLOC 4 19
+FSIZE 48 10
+OPTIONS HLINES VLINES 
+POP "pglobal"
+
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "ptop"
+ENDGHEAD
+
+GHEAD SIDE
+HEADSIZE 0
+ENDGHEAD
+
+ENDGRID
+
+
+TEXT "审核名称:"
+TLOC 4 2
+ENDTEXT
+
+FIELD AuditName
+FLOC 14 2
+STRFILLIN 28 100
+POP MY_POP
+ENDFIELD
+
+FIELD Browse
+FLOC 47 2
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+FIELD HierarchyToggle
+FLOC 4 5
+CHECKLIST "层次" 
+ENDFIELD
+
+TEXT "名称:"
+TLOC 6 9
+ENDTEXT  
+ 
+FIELD ComponentObject
+FLOC 10 11 
+FGROUP "Selection Settings"  
+CHECKLIST "元件"  "ComponentObject"
+ENDFIELD 
+
+ 
+FIELD HoleObject
+FLOC 25 11
+FGROUP "Selection Settings"  
+CHECKLIST "孔"  "HoleObject"
+ENDFIELD 
+
+ 
+FIELD NoObject
+FLOC 38 11
+FGROUP "Selection Settings"  
+CHECKLIST "无"  "NoObject"
+ENDFIELD 
+
+TEXT "选择数量:" 
+TLOC 6 13 
+ENDTEXT   
+
+FIELD OneSelectorToggle
+FLOC 10 15
+FGROUP "Selection Settings"
+CHECKLIST "One "  "OneSelectorToggle"
+ENDFIELD
+
+FIELD TwoSelectorToggle
+FLOC 25 15
+FGROUP "Selection Settings"
+CHECKLIST "Two " "TwoSelectorToggle"
+ENDFIELD
+
+
+FIELD Add
+FLOC 53 23
+FGROUP ""
+MENUBUTTON "添加" 5 2
+ENDFIELD
+
+FIELD Delete
+FLOC 53 25
+FGROUP ""
+MENUBUTTON "删除" 5 2
+ENDFIELD
+
+FIELD Edit
+FLOC 33 30
+FGROUP ""
+MENUBUTTON "编辑审核..." 15 3
+ENDFIELD
+
+FIELD NewPred
+FLOC 8 30
+FGROUP ""
+MENUBUTTON "Edit Predicate..." 15 3
+ENDFIELD
+
+FIELD done
+FLOC 3 34 
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 15 34
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 48 34
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+GROUP "选择设置"
+GLOC 4 7
+GSIZE 47 10
+ENDGROUP
+
+GROUP ""
+GLOC 2 0
+GSIZE 57 33
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

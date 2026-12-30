@@ -1,0 +1,84 @@
+FILE_TYPE=FORM_DEFN VERSION=1
+FORM autogreytext
+FIXED
+PORT 29 13
+
+HEADER "转换拐角"
+POPUP <boolean>"是""0","否""1".
+POPUP <corner_type_vals>"圆弧""1","45""2","90""3".
+POPUP <corner_min_length_dbrep_vals>"0""0".
+POPUP <corner_max_length_dbrep_vals>"0""0".
+POPUP <corner_min_radius_dbrep_vals>"0""0".
+POPUP <corner_max_radius_dbrep_vals>"0""0".
+
+TILE CONVERT_CORNER_MINI
+
+TEXT "转换类型:"
+FLOC 1 1
+ENDFIELD
+
+FIELD convert_type
+FLOC 23 1
+ENUMSET 11
+POP "corner_type_vals"
+ENDFIELD
+
+TEXT "允许在约束区内:" region_exclusion_label
+TLOC 1 3
+ENDTEXT
+
+FIELD region_exclusion
+FLOC 23 3
+ENUMSET 11
+POP boolean
+ENDFIELD
+
+TEXT "首选半径:"
+FLOC 1 6 
+ENDFIELD
+
+TEXT "最小半径:"
+FLOC 1 8
+ENDFIELD
+
+
+TEXT "首选拐角尺寸:"
+FLOC 1 12 
+ENDFIELD
+
+TEXT "最小拐角尺寸:"
+FLOC 1 14
+ENDFIELD
+
+FIELD corner_max_radius
+FLOC 23 6
+STRFILLIN 11 11
+POP "corner_max_radius_dbrep_vals"
+ENDFIELD
+
+FIELD corner_min_radius
+FLOC 23 8
+STRFILLIN 11 11
+POP "corner_min_radius_dbrep_vals"
+ENDFIELD
+
+FIELD corner_max_length
+FLOC 23 12
+STRFILLIN 11 11
+POP "corner_max_length_dbrep_vals"
+ENDFIELD
+
+FIELD corner_min_length
+FLOC 23 14
+STRFILLIN 11 11
+POP "corner_min_length_dbrep_vals"
+ENDFIELD
+
+FIELD allow_drc_errors
+FLOC 1 16
+CHECKLIST "允许 DRC 违规"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

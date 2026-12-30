@@ -1,0 +1,155 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "跨设计复制"
+POPUP <class_popup> "布线" "ETCH".
+POPUP <subclass_popup> "顶部" "TOP".
+POPUP <shape_mode_popup> "填充铜皮" "fill_shape","未填充铜皮" "unfill_shape","分解" "decompose_shape".
+POPUP <void_mode_popup> "包含挖空" "include_voids","排除挖空" "exclude_voids".
+POPUP <pad_mode_popup> "仅PADS" "pad_only","Pads and Holes" "pad_and_hole","仅孔" "hole_only", "测试点图形" "testpoint_figure".
+POPUP <figure_boundary_popup> "填充铜皮" "fill_shape","未填充铜皮" "unfill_shape".
+POPUP <merge_polys_popup> "无"  "no_merge",  "全部" "merge_all","By net" "merge_by_net".
+POPUP <etch_subclass_popup> "1" "1","2" "2".
+POPUP <endcap_type_popup> "圆形" "ROUND","八边形" "OCTAGON","正方形" "SQUARE".
+POPUP <poly_expand_type_popup> "无" "none","Acu Arc" "acu_arc", "Acu Blunt" "acu_blunt", "All Arc" "all_arc".
+TILE
+
+TEXT "常规"
+FLOC 1 1
+OPTIONS bold
+ENDTEXT
+TEXT "Destination class/subclass:"
+TLOC 1 3
+ENDTEXT
+
+FIELD class
+FLOC 4 5
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+# option
+FIELD subcolor
+FLOC 1 7
+COLOR 2 1
+ENDFIELD
+
+FIELD subclass
+FLOC 4 7
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD delete
+FLOC 4 9
+CHECKLIST "删除原始对象"
+ENDFIELD
+
+TEXT "处理"
+FLOC 1 13
+OPTIONS bold
+ENDTEXT
+
+TEXT "铜皮:"
+TLOC 1 15
+ENDTEXT
+FIELD shape_mode
+FLOC 8 15
+ENUMSET 13
+POP "shape_mode_popup"
+ENDFIELD
+FIELD void_mode
+FLOC 8 17
+ENUMSET 13
+POP "void_mode_popup"
+ENDFIELD
+FIELD promote_to_boundary
+FLOC 8 19
+CHECKLIST "Promote boundary"
+ENDFIELD
+FIELD promote_mini_help
+FLOC 22 19
+MENUBUTTON "?" 1 3
+ENDFIELD
+TEXT "(C)lines:"
+TLOC 1 22
+ENDTEXT
+FIELD convert_to_shape
+FLOC 8 22
+CHECKLIST "Convert to shape"
+ENDFIELD
+TEXT "Cap"
+TLOC 8 24
+ENDTEXT
+FIELD endcap_type
+FLOC  14 24
+ENUMSET 7
+POP "endcap_type_popup"
+ENDFIELD
+TEXT "Pins/vias:"
+TLOC 1 27
+ENDTEXT
+FIELD pad_mode
+FLOC 8 27
+ENUMSET 13
+POP "pad_mode_popup"
+ENDFIELD
+FIELD pad_mini_help
+FLOC 22 27
+MENUBUTTON "?" 1 3
+ENDFIELD
+TEXT "图形:"
+TLOC 1 30
+ENDTEXT
+FIELD figure_boundary
+FLOC 8 30
+ENUMSET 13
+POP "figure_boundary_popup"
+ENDFIELD
+FIELD figure_mini_help
+FLOC 22 30
+MENUBUTTON "?" 1 3
+ENDFIELD
+
+TEXT "高级"
+FLOC 1 34
+OPTIONS bold
+ENDTEXT
+TEXT "合并" 
+FLOC 1 36
+ENDTEXT
+FIELD merge_polys
+FLOC 10 36
+ENUMSET 8
+POP "merge_polys_popup"
+ENDFIELD
+FIELD advanced_mini_help
+FLOC 22 36
+MENUBUTTON "?" 1 3
+ENDFIELD
+TEXT "加大量" 
+FLOC 1 38
+ENDTEXT
+FIELD poly_expand_offset
+FLOC 10 38
+REALFILLIN 9 7
+ENDFIELD
+TEXT "展开类型" 
+FLOC 1 40
+ENDTEXT
+FIELD poly_expand_type
+FLOC 10 40
+ENUMSET 8
+POP "poly_expand_type_popup"
+ENDFIELD
+
+FIELD toggle_destination_layer
+FLOC 3 44
+MENUBUTTON "切换图层" 20 3
+ENDFIELD
+ENDTILE
+ENDFORM

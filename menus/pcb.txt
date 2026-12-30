@@ -1,0 +1,51 @@
+add teardrops|添加泪滴
+delete teardrops|删除泪滴
+add tapered traces|添加渐变线宽走线
+delete tapered traces|删除渐变线宽走线
+iinterface planning|接口规划
+board|电路板
+copy shape|复制铜皮
+drc view all|查看全部 DRC
+padstack summary|焊盘堆叠汇总
+command reference|命令参考
+outside partition|分区外
+export ipf|导出 IPF 文件
+export annotations|导出批注
+import annotations|导入批注
+unfilled shapes|未填充铜皮
+leaders|引线标注
+export image|导出图像
+z scale|Z 轴缩放
+dynamic layer visibilty|动态图层可见性
+step models|STEP 模型
+hide assembly and enclosure parts|隐藏装配件和外壳件
+solid assembly and enclosure parts|实体显示装配件和外壳件
+show design stackup|显示设计叠层
+hide components|隐藏元件
+hide etch|隐藏走线
+no shape fill|不填充铜皮
+hide pads|隐藏焊盘
+hide drill holes|隐藏钻孔
+hide internal layers|隐藏内层
+show bounding box|显示包围盒
+model colors|模型颜色
+camera|相机
+front|正面
+back|背面
+model|模型
+wireframe|线框
+rats by layer|按层显示飞线
+update to design|更新到设计
+update to design and exit|更新到设计并退出
+save to file|保存到文件
+show instances|显示实例
+recent padstacks|最近使用的焊盘堆叠
+remove zigzag pattern|移除锯齿图案
+crosstalk table|串扰表
+partitions|分区
+about allegro partition|关于 Allegro 分区编辑器
+education services|培训服务
+write as|另存为
+multi-user lock|多用户锁定
+multi-user unlock|多用户解锁
+update drc (with batch checks)|更新 DRC（含批量检查）

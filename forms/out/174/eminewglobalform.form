@@ -1,0 +1,75 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 93 35
+    HEADER "EMC新增全局参数"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done
+
+    TILE
+
+    POPUP <NewGlobalParamListType> "字符串""String","字符串列表""String List","数字""Numeric","数字列表""Numeric List".
+
+    GROUP ""
+        GLOC 1 0
+        GSIZE 92 31
+    ENDGROUP
+    
+    FIELD Done
+        FLOC 3 32
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 76 32
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+
+    GRID NewGlobalParameterGrid
+    FLOC 2 2
+    FSIZE 90 26
+    OPTIONS HLINES VLINES USERSIZE
+
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D
+    ENDGHEAD
+
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD    
+    ENDGRID 
+
+    FIELD NewGlobalAdd
+        FLOC 3 28
+        MENUBUTTON "添加" 15 3
+    ENDFIELD
+
+    FIELD NewGlobalDelete
+        FLOC 21 28 
+        MENUBUTTON "删除" 15 3
+    ENDFIELD
+
+    ENDTILE
+ENDFORM

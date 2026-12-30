@@ -1,0 +1,62 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED    
+PORT 58 14
+HEADER "Backdrill Pairs Question"
+
+POPUP <layerList1>" "" ".
+POPUP <layerList2>" "" ".
+
+
+TILE
+
+ACTIVEFIELD "option_label"
+TEXT "Please specify the deepest layer to initialize the backdrill layer pairs:"
+TLOC 2 1
+ENDTEXT
+
+
+#-----------------------------------
+ACTIVEFIELD "max_toplayer_label"
+TEXT "Deepest backdrill layer from top layer:"
+TLOC 2 4
+ENDTEXT
+
+FIELD q_max_toplayer
+FLOC 30 4
+ENUMSET 20
+POP "layerList1"
+ENDFIELD
+
+ACTIVEFIELD "max_botlayer_label"
+TEXT "Deepest backdrill layer from bottom layer:"
+TLOC 2 6
+ENDTEXT
+
+FIELD q_max_botlayer
+FLOC 30 6
+ENUMSET 20
+POP "layerList2"
+ENDFIELD
+#-----------------------------------
+FIELD q_ok
+FLOC 2 10
+MENUBUTTON "È·¶¨" 9 3
+ENDFIELD
+
+
+FIELD q_cancel
+FLOC 12 10
+MENUBUTTON "Ìø¹ý" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 44 10
+MENUBUTTON "°ïÖú" 9 3
+ENDFIELD
+
+
+ENDTILE
+
+ENDFORM
+

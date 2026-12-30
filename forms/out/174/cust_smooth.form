@@ -1,0 +1,54 @@
+# $Header: /net/wicked/pcs/data/cuiforms/cust_smooth.form,v 1.4 1902/01/11 16:35:42 fxf Exp $
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 12
+HEADER "平滑选项"
+
+POPUP <corner_type>"90""_SmoothCorner90","45""_SmoothCorner45","任意角度""_SmoothCornerAnyAngle","圆弧""_SmoothCornerArc".
+POPUP <pad_entry>"矩形""_SmoothPadEntryRect","全部""_SmoothPadEntryAll","无""_SmoothPadEntryNone".
+POPUP <sort_direction>"无""_SmoothSortNone","北""_SmoothSortN","东北""_SmoothSortNE","东""_SmoothSortE","东南""_SmoothSortSE","南""_SmoothSortS","西南""_SmoothSortSW","西""_SmoothSortW","西北""_SmoothSortNW".
+
+TILE
+
+TEXT "拐角类型:"
+TLOC 1 2 
+ENDTEXT
+
+FIELD corner_type
+FLOC 16 2 
+ENUMSET 12
+POP "corner_type"
+ENDFIELD
+
+TEXT "Restrict seg entry for pads of type:"
+TLOC 1 6
+ENDTEXT
+
+FIELD pad_entry
+FLOC 16 8
+ENUMSET 12
+POP "pad_entry"
+ENDFIELD
+
+TEXT "最小焊盘入口长度:"
+TLOC 1 10
+ENDTEXT
+
+FIELD min_pad_entry
+FLOC 16 12
+REALFILLIN 12 16
+ENDFIELD
+
+TEXT "最大迭代次数:"
+TLOC 1 16
+ENDTEXT
+
+FIELD max_iterations
+FLOC 16 16
+INTFILLIN 12 12
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

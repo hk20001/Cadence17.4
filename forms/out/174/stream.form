@@ -1,0 +1,124 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 48 8
+HEADER "Stream In"
+
+POPUP <originPop>"Stream Origin""FILE_ORIGIN","Lower-Left Corner""LOWER_LEFT","居中""CENTER".
+
+TILE
+
+GROUP "Stream data"
+GLOC 2 1
+GSIZE 46 10
+ENDGROUP
+
+TEXT "Stream file:"
+TGROUP "Stream data"
+TLOC 3 4
+ENDTEXT
+
+FIELD StreamFile
+FLOC 19 4
+FGROUP "Stream data"
+STRFILLIN 22 1024
+ENDFIELD
+
+FIELD BrowseSFile
+FLOC 43 4
+FGROUP "Stream data"
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD ViewData
+FLOC 35 8
+MENUBUTTON "视图数据..." 10 3
+ENDFIELD
+
+GROUP "转换配置"
+GLOC 2 12
+GSIZE 46 18
+ENDGROUP
+
+TEXT "层转换文件:"
+TGROUP "Conversion profile"
+TLOC 3 24
+ENDTEXT
+
+FIELD LayerCnvFile
+FLOC 19 24
+FGROUP "Conversion profile"
+STRFILLIN 22 1024
+ENDFIELD
+
+FIELD BrowseLCFile
+FGROUP "Conversion profile"
+FLOC 43 24
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD EditLayerMap
+FGROUP "Conversion profile"
+FLOC 32 27
+MENUBUTTON "层映射..." 13 3
+ENDFIELD
+
+TEXT "比例系数:"
+TGROUP "Conversion profile"
+TLOC 3 15
+ENDTEXT
+
+FIELD ScaleFactor
+FGROUP "Conversion profile"
+FLOC 19 15
+REALFILLIN 15 50
+DECIMAL 4
+ENDFIELD
+
+TEXT "光标原点:"
+TGROUP "Conversion profile"
+TLOC 3 17
+ENDTEXT
+FIELD DataOrigin
+FGROUP "Conversion profile"
+FLOC 19 17
+ENUMSET 15
+POP "originPop"
+ENDFIELD
+
+TEXT "布局旋转:"
+TGROUP "Conversion profile"
+TLOC 3 19
+ENDTEXT
+FIELD DataRotation
+FGROUP "Conversion profile"
+FLOC 19 19
+REALFILLIN 15 50
+DECIMAL 3
+MIN 0.0
+MAX 360.0
+ENDFIELD
+
+FIELD DataMirror
+FGROUP "Conversion profile"
+FLOC 19 21
+CHECKLIST "Mirror around origin"
+ENDFIELD
+
+FIELD Import
+FLOC 2 32
+MENUBUTTON "导入" 10 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 21 32
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD Help
+FLOC 38 32
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

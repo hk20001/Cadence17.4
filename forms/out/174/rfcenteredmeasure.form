@@ -1,0 +1,109 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 20
+HEADER "RF居中测量"
+
+POPUP <frequnits>"Hz""1","KHz""1000","MHz""1000000","GHz""1000000000".
+POPUP <electricallengthunitenum>"度""degree","弧度""radian","lambda""lambda".
+
+TILE
+
+TEXT "测量类型:"
+TLOC 1 1
+ENDTEXT
+
+FIELD exact
+FLOC 2 3
+CHECKLIST "常规测量" "MeasurementType"
+ENDFIELD
+
+FIELD segment
+FLOC 2 5
+CHECKLIST "线段测量" "MeasurementType"
+ENDFIELD
+
+FIELD trace
+FLOC 2 7
+CHECKLIST "走线测量" "MeasurementType"
+ENDFIELD
+
+FIELD spacing
+FLOC 2 9
+CHECKLIST "居中间距" "MeasurementType"
+ENDFIELD
+
+TEXT "测量结果:"
+TLOC 1 12
+ENDTEXT
+
+TEXT "物理长度:"
+TLOC 2 14
+ENDTEXT
+
+FIELD length
+FLOC 2 16
+REALFILLIN 15 15
+DECIMAL 4
+ENDFIELD
+
+TEXT "平行布线间距:"
+TLOC 2 18
+ENDTEXT
+
+FIELD xspacing
+FLOC 2 20
+REALFILLIN 15 15
+DECIMAL 4
+ENDFIELD
+
+TEXT "Perpendicular spacing:"
+TLOC 2 22
+ENDTEXT
+
+FIELD yspacing
+FLOC 2 24
+REALFILLIN 15 15
+DECIMAL 4
+ENDFIELD
+
+TEXT "虚拟电气参数:"
+TLOC 1 27
+ENDTEXT
+
+TEXT "工作频率:"
+TLOC 2 29
+ENDTEXT
+
+FIELD frequency
+FLOC 2 31
+REALFILLIN 15 32
+REALMIN 0.0
+DECIMAL 4
+ENDFIELD
+
+FIELD frequnit
+FLOC 19 31
+ENUMSET 6
+POP "frequnits"
+ENDFIELD
+
+TEXT "电气长度:"
+TLOC 2 33
+ENDTEXT
+
+FIELD electricallength
+FLOC 2 35
+REALFILLIN 15 15
+DECIMAL 4
+ENDTEXT
+
+FIELD electricallengthunits
+TLOC 19 35
+ENUMSET 6
+POP "electricallengthunitenum"
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

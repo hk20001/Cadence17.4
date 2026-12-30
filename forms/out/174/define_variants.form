@@ -1,0 +1,220 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 77 35
+
+HEADER "设计装配变体"
+
+POPUP <VARIANT_POPUP>"""".
+POPUP <SELECT_POPUP>"""".
+POPUP <LAYER_TYPE_POPUP> "*" "*", "导体层" "Conductor", "裸片堆叠" "Diestack", "介质层" "Dielectric", "平面层" "Plane"
+
+TILE
+
+TEXT "变体:"
+TLOC 1 1
+ENDTEXT
+FIELD variantList
+FLOC 8 1
+ENUMSET 20
+POP "VARIANT_POPUP"
+ENDFIELD
+
+FIELD add
+FLOC 36 1
+MENUBUTTON "添加" 9 3
+ENDFIELD
+
+FIELD copy
+FLOC 46 1
+MENUBUTTON "复制" 9 3
+ENDFIELD
+
+FIELD rename
+FLOC 56 1
+MENUBUTTON "重命名" 9 3
+ENDFIELD
+
+FIELD delete
+FLOC 66 1
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+GROUP "元件" 
+INFO  components_group 40
+GLOC 1 3
+GSIZE 75 22
+ENDGROUP
+
+GRID componentsGrid
+FLOC 2 5
+FSIZE 73 20
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "SELECT_POPUP"
+ENDGHEAD
+
+ENDGRID
+
+GROUP "图层"
+INFO layers_group 40
+GLOC 1 25
+GSIZE 75 28
+ENDGROUP
+
+GRID layersGrid
+FLOC 2 27
+FSIZE 73 20
+OPTIONS HLINES VLINES USERSIZE 
+
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+ENDGHEAD
+
+ENDGRID
+
+FIELD hide_dielecttric
+FLOC 2 47
+CHECKLIST "Hide Unnamed Dielectric Layers"
+ENDFIELD
+
+
+TEXT "钻孔最小:" drill_hole_min_label
+FLOC 30 47
+ENDTEXT
+
+FIELD drill_hole_min
+FLOC 40 47
+STRFILLIN 10 10
+ENDFIELD
+
+
+TEXT "钻孔最大:" drill_hole_max_label
+FLOC 53 47
+ENDTEXT 
+
+FIELD drill_hole_max
+FLOC 63 47
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD clearAll
+FLOC 34 50
+MENUBUTTON "Clear Biasing Values" 20 3
+ENDFIELD
+
+FIELD clearOverrides
+FLOC 55 50
+MENUBUTTON "Clear Biasing Overrides" 20 3
+ENDFIELD
+
+
+
+GROUP "Export database for variant(s):"
+INFO generate_db_group 40
+GLOC 1 52
+GSIZE 75 9
+ENDGROUP
+
+
+FIELD generate_variant_db
+FLOC 2 55
+MENUBUTTON "当前变体" 18 3
+ENDFIELD
+
+FIELD generate_all_variants_db
+FLOC 2 57
+MENUBUTTON "All Variants" 18 3
+ENDFIELD
+
+FIELD update_drc
+FLOC 25 55
+CHECKLIST "Update DRCs (batch)"
+ENDFIELD
+
+FIELD lock_comps
+FLOC 25 57
+CHECKLIST "Add FIXED property to components"
+ENDFIELD
+
+FIELD bias_text
+FLOC 25 59
+CHECKLIST "Create biasing text chart"
+ENDFIELD
+
+
+
+FIELD gen_designed
+FLOC 54 55
+CHECKLIST "As Designed"
+ENDFIELD
+
+FIELD gen_min
+FLOC 54 57
+CHECKLIST "包含最小DB"
+ENDFIELD
+
+FIELD gen_max
+FLOC 54 59
+CHECKLIST "包含最大DB"
+ENDFIELD
+
+FIELD open_new_db
+FLOC 2 59
+CHECKLIST "Open in a new window"
+ENDFIELD
+
+FIELD done
+FLOC 1 62
+MENUBUTTON "确定" 12 3
+ENDFIELD
+
+FIELD cancel
+FLOC 15 62
+MENUBUTTON "取消" 12 3
+ENDFIELD
+
+FIELD apply
+FLOC 29 62
+MENUBUTTON "应用" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 64 62
+MENUBUTTON "帮助" 12 3
+ENDFIELD
+
+FLEXMODE    edgegravity
+FLEX        variantList         0   0   0   0
+FLEX        add                 1   0   0   0
+FLEX        copy                1   0   0   0
+FLEX        delete              1   0   0   0
+FLEX        rename              1   0   0   0
+FLEX        components_group    0   0   1   0.5
+FLEX        componentsGrid      0   0   1   1
+FLEX        layers_group        0   0.5 1   0.5
+FLEX        layersGrid          0   0   1   1
+FLEX        generate_db_group   0   1   1   0
+FLEX        generate_variant_db 0   0   0   0
+FLEX        generate_all_variants_db 0  0   0   0
+FLEX        open_new_db         0   0   0   0
+FLEX        update_drc          0   0   0   0
+FLEX        lock_comps          0   0   0   0
+FLEX        drill_hole_min_label 1  1   0   0
+FLEX        drill_hole_min      1   1   0   0
+FLEX        drill_hole_max_label 1  1   0   0
+FLEX        drill_hole_max      1   1   0   0
+FLEX        clearAll            1   1   0   0
+FLEX        clearOverrides      1   1   0   0
+FLEX        done                0   1   0   0
+FLEX        cancel              0   1   0   0
+FLEX        apply               0   1   0   0
+FLEX        help                1   1   0   0
+
+ENDTILE
+ENDFORM

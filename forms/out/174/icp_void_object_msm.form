@@ -1,0 +1,55 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 12
+
+HEADER "ICP Void Object"
+
+TILE
+
+FIELD same_layer_only
+FLOC 1 1
+CHECKLIST "Create voids only if layer matches"
+ENDFIELD
+
+FIELD void_same_net
+FLOC 1 3
+CHECKLIST "Create voids in shapes on same net"
+ENDFIELD
+
+TEXT "Selected item(s) layers are shown as blue in grid."
+FLOC 1 6
+FSIZE 50 5
+ENDTEXT
+
+TEXT "挖空设置:"
+TLOC 1 12
+ENDTEXT
+
+FIELD clearance_settings
+FLOC 3 14
+CHECKLIST "间距" "mode"
+ENDFIELD
+
+FIELD merge_settings
+FLOC 15 14
+CHECKLIST "合并选项" "mode"
+ENDFIELD
+
+GRID layer_grid
+FLOC 2 16
+FSIZE 0 0
+OPTIONS VLINES HLINES USERSIZE
+GHEAD TOP 
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD create
+FLOC 1 48
+MENUBUTTON "创建挖空" 41 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

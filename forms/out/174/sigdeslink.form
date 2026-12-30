@@ -1,0 +1,188 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 94 23
+HEADER "系统配置编辑器"
+
+POPUP <DesignNamesPop>"""".
+
+ACTIVEFIELD "Cancel"
+
+TILE
+TEXT "系统配置:"
+TLOC 2 1
+ENDTEXT
+
+TEXT
+TLOC 26 1
+INFO DesignLink 32
+ENDTEXT
+
+TEXT "连接"
+TLOC 48 8
+TGROUP "Connections"
+ENDTEXT
+
+TEXT "Wire(s)"
+TLOC 2 29
+TGROUP "Connection PinMap"
+ENDTEXT
+
+FIELD AddDesignFile
+FLOC 2 5
+FGROUP "Drawings"
+MENUBUTTON "添加文件" 15 3
+ENDFIELD
+
+FIELD AddDesignBoardModel
+FLOC 18 5
+FGROUP "Drawings"
+MENUBUTTON "Add BoardModel" 15 3
+ENDFIELD
+
+FIELD RemoveDesign
+FLOC 36 5
+FGROUP "Drawings"
+MENUBUTTON "移除" 9 3
+ENDFIELD
+
+FIELD AddConnection
+FLOC 48 5
+FGROUP "Connections"
+MENUBUTTON "添加" 8 3
+ENDFIELD
+
+FIELD RemoveConnection
+FLOC 57 5
+FGROUP "Connections"
+MENUBUTTON "移除" 8 3
+ENDFIELD
+
+
+FIELD CopyConnection
+FLOC 67 5
+FGROUP "Connections"
+MENUBUTTON "复制" 8 3
+ENDFIELD
+
+FIELD SetDesignName
+FLOC 2 8
+FGROUP "Drawings"
+MENUBUTTON "设置设计名称" 19 3
+ENDFIELD
+
+FIELD SetDrawingPath
+FLOC 22 8
+FGROUP "Drawings"
+MENUBUTTON "设置图纸路径" 18 3
+ENDFIELD
+
+FIELD SetConnLength
+FLOC 60 8
+FGROUP "Connections"
+MENUBUTTON "设置长度" 12 3
+ENDFIELD
+
+FIELD SetConnRLGC
+FLOC 73 8
+FGROUP "Connections"
+MENUBUTTON "Set Cable Model" 17 3
+ENDFIELD
+
+FIELD DesignDrawings
+FLOC 2 11
+FGROUP "Drawings"
+LIST "" 43 5
+ENDFIELD
+
+FIELD Connections
+FLOC 48 11
+FGROUP "Connections"
+LIST "" 43 5
+ENDFIELD
+
+TEXT "System Xnets Names From Design:"
+TLOC 2 22
+ENDTEXT
+
+FIELD SXnetNameFromDesign
+FLOC 34 22
+STRFILLIN 10 24
+POP "DesignNamesPop"
+ENDFIELD
+
+FIELD AddPin
+FLOC 2 26
+FGROUP "Connection PinMap"
+MENUBUTTON "添加导线" 9 3
+ENDFIELD
+
+FIELD RemovePin
+FLOC 16 26
+FGROUP "Connection PinMap"
+MENUBUTTON "移除导线" 9 3
+ENDFIELD
+
+FIELD FullConnection
+FLOC 33 26
+FGROUP "Connection PinMap"
+MENUBUTTON "Connect by Component" 9 3
+ENDFIELD
+
+FIELD TextEditPinMap
+FLOC 74 26
+FGROUP "Connection PinMap"
+MENUBUTTON "TextEdit PinMap" 17 3
+ENDFIELD
+
+FIELD SetFromPins
+FLOC 18 29
+FGROUP "Connection PinMap"
+MENUBUTTON "Set From Pin(s)" 17 3
+ENDFIELD
+
+FIELD SetToPins
+FLOC 52 29
+FGROUP "Connection PinMap"
+MENUBUTTON "Set To Pin(s)" 17 3
+ENDFIELD
+
+FIELD ConnectedPins
+FLOC 2 32
+FGROUP "Connection PinMap"
+LIST "" 89 7
+ENDFIELD
+
+FIELD OK
+FLOC 1 47
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 11 47
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 84 47
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "图纸"
+GLOC 1 3
+GSIZE 45 18
+ENDGROUP
+
+GROUP "连接"
+GLOC 47 3
+GSIZE 46 18
+ENDGROUP
+
+GROUP "Connection PinMap"
+GLOC 1 24
+GSIZE 92 22
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

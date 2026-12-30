@@ -1,0 +1,76 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 70  50 
+HEADER "V-Score Fabrication Details"
+POPUP <param_name_popup> "角度" "angle",  "厚度"  "thickness", "偏移" "offset".
+TILE
+GROUP Parameters
+GLOC 1 1 
+GSIZE 68  24
+ENDGROUP
+TEXT "名称"
+TLOC 3  3
+ENDTEXT
+FIELD param_name
+FLOC  16 3
+ENUMSET 12
+POP  param_name_popup
+ENDFIELD
+
+FIELD vscore_fab_details_image
+THUMBNAIL tbx_ncedit_vscore
+FLOC 32 3
+FSIZE 37 19
+ENDFIELD
+
+TEXT "值"
+TLOC 3  6
+ENDTEXT
+FIELD param_value
+FLOC  16 6
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+TEXT "Minus tolerance"
+TLOC 3  8
+ENDTEXT
+FIELD minus_tol
+FLOC  16 8
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+TEXT "Plus tolerance"
+TLOC 3  10
+ENDTEXT
+FIELD plus_tol
+FLOC  16 10
+REALFILLIN 12 15
+MIN 0.0
+ENDFIELD
+
+TEXT
+FLOC 3 13
+INFO ipc_info 1
+FSIZE 27 9
+ENDTEXT
+
+FIELD done
+FLOC 2 26
+MENUBUTTON "关闭" 12 2
+ENDFIELD
+FIELD cancel
+FLOC 16 26
+MENUBUTTON "取消" 12 2
+ENDFIELD
+
+FIELD ptb_help
+FLOC 46 26
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

@@ -1,0 +1,55 @@
+////////////////////////////////////////////////////////////////////////////////
+// (c) Copyright 1997-2021 Cadence Design Systems, Inc.
+// All rights reserved worldwide.
+// 
+// This work may not be copied, modified, re-published, uploaded, executed,
+// or distributed in any way, in any medium, whether in whole or in part,
+// without prior written permission from Cadence Design Systems, Inc.
+////////////////////////////////////////////////////////////////////////////////
+
+// File Type:  loadable menu file
+// File Name:  padlaystn.men
+//
+// Abstract:
+//  This is the Allegro padstack editor menu file.
+//
+
+padlayout MENU DISCARDABLE
+BEGIN
+    POPUP "文件 (&File)"
+    BEGIN
+        MENUITEM "新建 (&New...)",                     "pse_new"
+        MENUITEM SEPARATOR
+        MENUITEM "更新到设计 (&Update to Design)",           "pse_update"
+        MENUITEM "更新到设计并退出 (&Update to Design and Exit)",  "pse_update_exit"
+        MENUITEM "保存到文件 (&Save to File)",               "pse_save"
+        MENUITEM "另存为 (Save &As...)",                 "pse_save_as"
+        MENUITEM SEPARATOR
+        MENUITEM "检查 (&Check)",                      "pse_check"
+        MENUITEM "属性 (&Properties...)",              "pse_prop_form"
+        MENUITEM SEPARATOR
+        MENUITEM "脚本 (S&cript...)",                  "pse_script"
+        MENUITEM SEPARATOR
+        MENUITEM "关闭 (C&lose)",                      "pse_exit"
+    END
+    POPUP "报告 (&Reports)"
+    BEGIN
+        MENUITEM "焊盘栈汇总 (&Padstack Summary...)",        "pse_summary"
+        MENUITEM "显示实例 (&Show Instances...)",          "pse_instances"
+        MENUITEM "库钻孔报告 (&Library Drill Report...)",    "pse_drillreport"
+    END
+    POPUP "帮助 (&Help)"
+    BEGIN
+        MENUITEM "文档 (&Documentation)",              "cdsdoc allegro allegrolaunch"
+        MENUITEM SEPARATOR
+        POPUP "网络资源 (&Web Resources)"
+        BEGIN
+            MENUITEM "在线支持 (&Online Support)",         "http http://support.cadence.com"
+            MENUITEM "用户社区 (&Community)",              "http http://community.cadence.com"
+            MENUITEM "在线协作 (&Web Collaboration)",      "http http://cdns.webex.com"
+            MENUITEM "培训 (&Training)",               "http http://www.cadence.com/training/pages/default.aspx"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "命令参考 (&Command Reference)",          "cdsdoc algcmdref DEFAULT"
+    END
+END

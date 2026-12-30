@@ -1,0 +1,113 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 88 25
+    HEADER "EMC系统目录"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+
+    
+    POPUP <EMCLocalRunDirList> """"
+    
+    GROUP ""
+        GLOC 2 1
+        GSIZE 85 13
+    ENDGROUP
+
+    TEXT "系统配置文件"
+        TLOC 3 4
+        TGROUP ""
+    ENDTEXT
+
+    FIELD SystemConfigurationFile
+        FLOC 22 4
+        STRFILLIN 62 256
+        FGROUP ""
+    ENDFIELD
+
+    TEXT "局部配置文件"
+        TLOC 3 7
+        TGROUP ""
+    ENDTEXT
+
+    FIELD LocalConfigurationFile
+        FLOC 22 7
+        STRFILLIN 62 256
+        FGROUP ""
+    ENDFIELD
+
+    TEXT "EMC运行目录"
+        TLOC 3 10
+        TGROUP ""
+    ENDTEXT
+
+    FIELD EMCRunDirectory
+        FLOC 22 10
+        STRFILLIN 34 120
+        FGROUP ""
+    ENDFIELD
+
+    FIELD EMCRunDirBrowse
+        FLOC 59 10
+        FGROUP " "
+        MENUBUTTON "..." 5 3
+    ENDFIELD
+
+    TEXT 
+        TLOC 65 10
+        INFO EMCDesignName 40
+    ENDTEXT
+
+    FIELD EMCLocalRunDirectory
+        FLOC 78 10
+        INTFILLIN 3 3
+        MIN 0
+        MAX 999
+        POP "EMCLocalRunDirList"
+        FGROUP ""
+    ENDFIELD
+    
+    FIELD Done
+        FLOC 3 15
+        MENUBUTTON "确定" 15 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Cancel
+        FLOC 21 15
+        MENUBUTTON "取消" 15 3
+        FGROUP ""
+    ENDFIELD        
+
+    FIELD Help
+        FLOC 71 15
+        MENUBUTTON "帮助" 15 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+
+

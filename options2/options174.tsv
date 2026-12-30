@@ -1,0 +1,51 @@
+dptune_mini	Bump Height (H)	绕线高度 (H)
+dptune_mini	Bump Length (L)	绕线长度 (L)
+dptune_mini	Bump Size (S)	绕线尺寸 (S)
+dptune_mini	Lead Length (L)	引出长度 (L)
+dynshape_msm	% of Short Edge	短边占比 %
+dynshape_msm	Assign net name:	指定网络名:
+dynshape_msm	Assign to Keepout Group:	指定禁止区组:
+dynshape_msm	Assign to Region:	指定区域:
+mini	Accordion	手风琴形
+mini	Allow DRCs	允许 DRC 违规
+mini	Arcs with segments	含线段的圆弧
+mini	Auto Join (hold Ctrl to toggle)	自动连接（按住 Ctrl 切换）
+mini	Auto assign unused pins:	自动分配未用引脚:
+mini	Auto-blank other rats	自动隐藏其他飞线
+mini	Bubble:	自动避让:
+mini	Centered	居中
+mini	Clearance View(use Ctrl-Tab to toggle)	间隙视图（Ctrl-Tab 切换）
+mini	Clip dangling clines	剪除悬空走线
+mini	Corners:	拐角:
+mini	Enhanced Arc Support	增强圆弧支持
+mini	Extend Selection (hold Shift to toggle)	扩展选择（按住 Shift 切换）
+mini	Full Clean	完全清理
+mini	Gap:	间距:
+mini	Gridless	无网格
+mini	Inside 45 len:	内侧45度长度:
+mini	Inside arc rad:	内侧弧半径:
+mini	Line lock:	方向锁定:
+mini	Line width:	线宽:
+mini	Max 45 len:	最大45度长度:
+mini	Max arc rad:	最大弧半径:
+mini	Min Arc Radius:	最小圆弧半径:
+mini	Min Corner Size:	最小拐角尺寸:
+mini	Miter:	倒角:
+mini	Neck width:	缩颈线宽:
+mini	New Seg Angle:	新线段角度:
+mini	Optimize in channel	通道内优化
+mini	Options...	选项...
+mini	Radius:	半径:
+mini	Replace etch	替换走线
+mini	Route Mode:	布线模式:
+mini	Route offset:	布线偏移:
+mini	Route type:	布线方式:
+mini	Sawtooth	锯齿形
+mini	Shove vias:	推挤过孔:
+mini	Smooth:	平滑:
+mini	Snap to connect point	吸附连接点
+mini	Style	样式
+mini	Trombone	长号形
+mini	Ts with segments	含线段的T形分支
+mini	Vertex Action:	顶点操作:
+mini	Vias with segments	含线段的过孔

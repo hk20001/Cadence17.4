@@ -1,0 +1,305 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 94 26
+HEADER "裸片元件库"
+
+POPUP <TYPEP>"引线键合""w","倒装芯片""f","选项卡""t".
+
+POPUP <dieMatPopup>"硅""silicon","gaas""gaas".
+
+POPUP <padMatPopup>"焊料""solder","铜""copper","镍""nickel","金""gold",\
+"钛""titanium","钼""molybdenum".
+
+
+TILE
+TEXT "名称"
+TLOC 3 4
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "说明"
+TLOC 3 7
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "最大电源"
+TLOC 3 10
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "类型"
+TLOC 52 10
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "Min Temp"
+TLOC 3 13
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "Max Temp"
+TLOC 52 13
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "Pad Count"
+TLOC 3 16
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "文字高度"
+TLOC 52 16
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "材料"
+TLOC 20 18
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "X"
+TLOC 40 18
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "Y"
+TLOC 57 18
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "Z"
+TLOC 73 18
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "裸片"
+TLOC 3 20
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "原点"
+TLOC 3 22
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "参考"
+TLOC 3 24
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "焊盘"
+TLOC 3 26
+TGROUP "Die Information"
+ENDTEXT
+
+TEXT "封装电导率"
+TLOC 40 33
+TGROUP "Thermal Resistances"
+ENDTEXT
+
+TEXT "裸片电阻"
+TLOC 3 36
+TGROUP "Thermal Resistances"
+ENDTEXT
+
+TEXT "Die to Substrate Resistance"
+TLOC 40 36
+TGROUP "Thermal Resistances"
+ENDTEXT
+
+FIELD name
+FLOC 21 4
+FGROUP "Die Information"
+STRFILLIN 20 100
+ENDFIELD
+
+FIELD desc
+FLOC 21 7
+FGROUP "Die Information"
+STRFILLIN 49 100
+ENDFIELD
+
+FIELD power
+FLOC 21 10
+FGROUP "Die Information"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD type
+FLOC 63 10
+FGROUP "Die Information"
+ENUMSET 20
+POP "TYPEP"
+ENDFIELD
+
+FIELD minTemp
+FLOC 21 13
+FGROUP "Die Information"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD maxTemp
+FLOC 69 13
+FGROUP "Die Information"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD nPins
+FLOC 21 16
+FGROUP "Die Information"
+INTFILLIN 14 50
+ENDFIELD
+
+FIELD textH
+FLOC 69 16
+FGROUP "Die Information"
+STRFILLIN 14 50
+ENDFIELD
+
+FIELD packageMat
+FLOC 16 20
+FGROUP "Die Information"
+STRFILLIN 13 50
+POP "dieMatPopup"
+ENDFIELD
+
+FIELD packageX
+FLOC 36 20
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD packageY
+FLOC 53 20
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD packageZ
+FLOC 70 20
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD originX
+FLOC 36 22
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD originY
+FLOC 53 22
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD refX
+FLOC 36 24
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD refY
+FLOC 53 24
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD pinMat
+FLOC 16 26
+FGROUP "Die Information"
+STRFILLIN 13 50
+POP "padMatPopup"
+ENDFIELD
+
+FIELD pinX
+FLOC 36 26
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD pinY
+FLOC 53 26
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD pinZ
+FLOC 70 26
+FGROUP "Die Information"
+STRFILLIN 13 50
+ENDFIELD
+
+FIELD calcDieModel
+FLOC 3 33
+FGROUP "Thermal Resistances"
+MENUBUTTON "计算裸片模型" 24 3
+ENDFIELD
+
+FIELD pkgCond
+FLOC 71 33
+FGROUP "Thermal Resistances"
+STRFILLIN 12 50
+ENDFIELD
+
+FIELD tInt
+FLOC 20 36
+FGROUP "Thermal Resistances"
+STRFILLIN 12 50
+ENDFIELD
+
+FIELD tcbPin
+FLOC 71 36
+FGROUP "Thermal Resistances"
+STRFILLIN 12 50
+ENDFIELD
+
+FIELD find
+FLOC 2 41
+MENUBUTTON "查找" 9 3
+ENDFIELD
+
+FIELD create
+FLOC 15 41
+MENUBUTTON "创建" 9 3
+ENDFIELD
+
+FIELD modify
+FLOC 28 41
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD delete
+FLOC 41 41
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+FIELD done
+FLOC 2 44
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 15 44
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 74 44
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "裸片信息"
+GLOC 2 1
+GSIZE 86 28
+ENDGROUP
+
+GROUP "Thermal Resistances"
+GLOC 2 30
+GSIZE 86 9
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

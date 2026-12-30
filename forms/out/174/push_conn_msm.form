@@ -1,0 +1,35 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 36
+HEADER "推挤连接性"
+
+TILE
+
+GROUP "常规选项:"
+GLOC 1 0
+GSIZE 30 8
+ENDGROUP
+
+FIELD enable_advance_selection
+FLOC 2 1
+CHECKLIST "Enable advance selection"
+ENDFIELD
+
+FIELD ignore_fixed_net
+FLOC 2 3
+CHECKLIST "Ignore fixed property on net"
+ENDFIELD
+
+FIELD purge_unused_net
+FLOC 2 5
+CHECKLIST "Run purge unused nets on done"
+ENDFIELD
+
+TEXT ""
+TLOC 1 8
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

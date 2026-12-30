@@ -1,0 +1,224 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+VARIABLE
+PORT 60 15
+HEADER "定义属性"
+
+POPUP <data_type> "字符串""20","整数""18","实部""19","DESIGN_UNITS""17",\
+"布尔运算""16","高度""1","电容""2","距离""3",\
+"ELEC_CONDUCTIVITY""4","FAILURE_RATE""5","LAYER_THICKNESS""6","阻抗""7",\
+"电感""8","PROP_DELAY""9","电阻""10","温度""11",\
+"THERM_CONDUCTANCE""12","THERM_CONDUCTIVITY""13","电压""14","NOISE_VOLTAGE""24",\
+"速度""15".
+
+MESSAGE minmorethanmax 0 "Min range value %f cannot be greater than max range value."
+MESSAGE maxlessthanmin 0 "Max range value %f cannot be less than min range value."
+MESSAGE noelemtypes    0 "Property is not defined for any element types."
+MESSAGE nodatatype     0 "Property does not have a data type."
+
+TILE buttons
+TPANEL 2
+
+FIELD apply
+FLOC 1 1
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD reset
+FLOC 12 1
+MENUBUTTON "重置" 9 2
+ENDFIELD
+
+TEXT
+TLOC 23 1 
+INFO prop_in_use 45
+ENDTEXT
+
+ENDTILE
+
+TILE header
+TPANEL 1
+TEXT "属性定义"
+TLOC 17 1
+ENDTEXT
+
+TEXT "名称:"
+TLOC 1 3
+ENDTEXT
+
+TEXT ""
+TLOC 7 3 
+INFO prop_name 31
+ENDTEXT
+
+TEXT "状态:"
+TLOC 39 3
+ENDTEXT
+
+TEXT ""
+TLOC 47 3
+INFO prop_status 10
+ENDTEXT
+ENDTILE
+
+TILE data_elements
+TPANEL 1
+GROUP "数据元素"
+GLOC 1 0
+GSIZE 56 11
+ENDGROUP
+
+#ifdef PROP_BOARD
+FIELD nets_elem
+FLOC 2 2
+CHECKLIST "网络"
+ENDFIELD
+
+FIELD refdes_elem
+FLOC 13 2
+CHECKLIST "元件"
+ENDFIELD
+
+FIELD funcdes_elem
+FLOC 26 2
+CHECKLIST "功能"
+ENDFIELD
+#endif
+
+FIELD pins_elem
+FLOC 38 2
+CHECKLIST "引脚"
+ENDFIELD
+
+FIELD vias_elem
+FLOC 48 2
+CHECKLIST "过孔"
+ENDFIELD
+
+FIELD shapes_elem
+FLOC 2 4
+CHECKLIST "铜皮"
+ENDFIELD
+
+#ifdef PROP_BOARD
+FIELD symbols_elem
+FLOC 13 4
+CHECKLIST "符号"
+ENDFIELD
+#endif
+
+FIELD clines_elem
+FLOC 26 4
+CHECKLIST "走线"
+ENDFIELD
+
+FIELD lines_elem
+FLOC 38 4
+CHECKLIST "图形线"
+ENDFIELD
+
+FIELD figures_elem
+FLOC 48 4
+CHECKLIST "图形"
+ENDFIELD
+
+FIELD voids_elem
+FLOC 2 6
+CHECKLIST "挖空"
+ENDFIELD
+
+FIELD layout_elem
+FLOC 13 6
+CHECKLIST "设计"
+ENDFIELD
+
+FIELD padstack_elem
+FLOC 26 6
+CHECKLIST "焊盘栈"
+ENDFIELD
+
+FIELD xsection_elem
+FLOC 38 6
+CHECKLIST "截面"
+ENDFIELD
+
+FIELD text_elem
+FLOC 48 6
+CHECKLIST "文字"
+ENDFIELD
+
+#ifdef PROP_BOARD
+FIELD comp_def_elem
+FLOC 2 8
+CHECKLIST "元件DEF"
+ENDFIELD
+
+FIELD pin_def_elem
+FLOC 13 8
+CHECKLIST "引脚DEF"
+ENDFIELD
+
+FIELD func_def_elem
+FLOC 26 8
+CHECKLIST "功能DEF"
+ENDFIELD
+#endif
+
+SPACER
+FLOC 1 10
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE data_type
+TPANEL 1
+TEXT "数据类型:"
+TLOC 1 0
+ENDTEXT
+
+FIELD data_type
+FLOC 12 0
+ENUMSET 20
+POP "data_type"
+ENDFIELD
+
+ENDTILE
+
+TILE range
+TPANEL 1
+TEXT "范围:"
+TLOC 1 0
+ENDTEXT
+
+TEXT "-"
+TLOC 25 0
+ENDTEXT
+
+FIELD low_range_val
+FLOC 12 0
+REALFILLIN 10 10
+ENDFIELD
+
+FIELD high_range_val
+FLOC 27 0
+REALFILLIN 10 10
+ENDFIELD
+
+TEXT "单位:"
+TLOC 1 2
+ENDTEXT
+
+FIELD units
+FLOC 12 2
+STRFILLIN 20 31
+ENDFIELD
+
+SPACER
+FLOC 1 4
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+ENDFORM

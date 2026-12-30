@@ -1,0 +1,67 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+#VARIABLE
+FIXED
+PORT 66 8
+HEADER "FSP 工具加载数据库"
+
+MESSAGE database_same 1 "New database specified is already loaded."
+MESSAGE fsp_load_database_read_only 1 "Database specified is read only."
+MESSAGE fsp_load_database_not_found 1 "Database specified was not found."
+MESSAGE no_new_design "No new design specified.  Click Cancel to keep current."
+
+TILE LOAD_TILE
+
+TEXT "FSP 工具数据库路径"
+TLOC 1 1
+ENDTEXT
+
+TEXT "电流: "
+TLOC 2 4
+ENDTEXT
+
+FIELD current_database_label
+FLOC 8 4
+STRFILLIN 55 1024
+ENDFIELD
+
+TEXT "新建: "
+TLOC 2 8
+INFO new_label
+ENDTEXT
+
+FIELD new_database_str
+FLOC 8 8
+STRFILLIN 47 1024
+ENDFIELD
+
+FIELD browse
+FLOC 59 8
+MENUBUTTON "..." 6 3
+ENDFIELD
+
+FIELD ok
+FLOC 1 11
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 11
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 25 11
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+FLEXMODE EdgeGravityOne
+FLEX browse 1 0 1 1
+FLEX current_database_label 0 0 1 1
+FLEX new_database_str 0 0 1 1
+FLEX new_label 0 0 1 1
+
+ENDTILE
+
+ENDFORM
+

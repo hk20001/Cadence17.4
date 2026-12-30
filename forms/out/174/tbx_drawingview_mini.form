@@ -1,0 +1,151 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "图纸视图管理器"
+POPUP <angle_popup>   "0"  "0", "45" "45", "90" "90", "135" "135", "180" "180", "225" "225", "270" "270", "315" "315".
+POPUP <block_name_popup>   "1"  "1", "2" "2".
+TILE
+TEXT "图纸视图项目"
+TLOC 2 1
+OPTIONS bold
+ENDTEXT
+TEXT ""
+TLOC 33 3
+ENDTEXT
+FIELD view_items
+FLOC 2 3
+LIST "" 0 0 
+OPTIONS sort
+ENDFIELD
+
+TEXT "说明:"
+TLOC 2 25
+ENDTEXT
+
+TEXT 
+FLOC 2 27
+INFO view_title 1
+FSIZE 0  4
+ENDTEXT
+
+FIELD add_new
+FLOC 2 31
+MENUBUTTON "新建"  10  2
+ENDFIELD
+FIELD capture
+FLOC 13 31
+MENUBUTTON "原理图"  10  2
+ENDFIELD
+FIELD delete
+FLOC 24 31
+MENUBUTTON "删除"  10  2
+ENDFIELD
+
+GROUP "参数"
+GLOC 1 34
+GSIZE 31 22
+ENDGROUP
+FIELD draw_rectangle
+FLOC 3 35
+CHECKLIST "矩形"  "drw"
+ENDFIELD
+FIELD draw_circle
+FLOC 15 35
+CHECKLIST "圆"  "drw"
+ENDFIELD
+FIELD snap_grid
+FLOC 25 35
+CHECKLIST "吸附网格"
+ENDFIELD
+TEXT "层:"
+TLOC 3 38
+ENDTEXT
+FIELD class
+FLOC 6 40
+ENUMSET 27
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+FIELD subcolor
+FLOC 3 42
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+FIELD subclass
+FLOC 6  42
+ENUMSET 24
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+TEXT "比例系数:"
+TLOC 3 45
+ENDTEXT
+FIELD scale
+FLOC 20 45
+REALFILLIN 8 11
+ENDFIELD
+TEXT "角度:"
+TLOC 3 47
+ENDTEXT
+FIELD angle
+FLOC 20 47
+STRFILLIN 8 11
+POP angle_popup
+ENDFIELD
+FIELD mirror
+FLOC 3 49
+CHECKLIST "镜像图形"
+ENDFIELD
+FIELD retain_text
+FLOC 3 51 
+CHECKLIST "Retain searchable text"
+ENDFIELD
+FIELD save_data_layers_only
+FLOC 3 53
+CHECKLIST "Store layers from visible objects only"
+ENDFIELD
+
+GROUP "显示"
+GLOC 1 57
+GSIZE 31 8 
+ENDGROUP
+FIELD show_title
+FLOC 3 58
+CHECKLIST "显示标题"
+ENDFIELD
+TEXT "块:"
+TLOC 15 58
+ENDTEXT
+FIELD block_number
+FLOC 20 58
+INTSLIDEBAR  8 2
+MIN 1
+MAX 64
+ENDFIELD
+TEXT "名称:"
+TLOC 15 60
+ENDTEXT
+FIELD block_name
+FLOC 20 60
+STRFILLIN 8 31
+POP  block_name_popup
+ENDFIELD
+
+FIELD show_scale
+FLOC 3 60
+CHECKLIST "显示缩放比例"
+ENDFIELD
+FIELD show_boundaries
+FLOC 3 62
+CHECKLIST "Show detail boundaries"
+ENDFIELD
+
+FIELD update_all
+FLOC 10 66
+MENUBUTTON "全部更新"  20 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

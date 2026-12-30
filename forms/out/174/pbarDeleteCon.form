@@ -1,0 +1,50 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 40 20
+
+#ifdef PKG_EDGE_CONNECTOR
+HEADER "删除边缘连接器"
+#else
+HEADER "Delete Plating Bar"
+#endif
+
+TILE
+
+TEXT "Delete Highlighted Component?"
+TLOC 2 1
+ENDTEXT
+
+FIELD trim_clines
+FLOC 4 4
+CHECKLIST "Trim clines to package edge" "trim"
+ENDFIELD
+
+FIELD delete_clines
+FLOC 4 6
+CHECKLIST "Trim clines to package pin" "trim"
+ENDFIELD
+
+FIELD save_clines
+FLOC 4 8
+CHECKLIST "Leave clines unchanged" "trim"
+ENDFIELD
+
+FIELD OK
+FLOC 2 11
+MENUBUTTON "确定" 10 3
+ENDFIELD
+ 
+FIELD cancel
+FLOC 13 11
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 28 11
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+ 
+ENDTILE
+
+ENDFORM

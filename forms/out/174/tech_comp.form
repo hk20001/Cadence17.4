@@ -1,0 +1,59 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 54 8
+HEADER "工艺文件比较"
+
+
+MESSAGE ndiffs 0 "Differences found"
+MESSAGE nexist 0 "Enter a tech file."
+MESSAGE nerror 0 "A problem occurred, check the logfile (using Viewlog)."
+MESSAGE ndone 0 "Tech file compare complete."
+MESSAGE ndemo 0 "Cannot Run in Demo Mode."
+
+ACTIVEFIELD "techfile"
+
+TILE
+
+TEXT "工艺文件:"
+TLOC 2 2
+ENDTEXT
+
+FIELD techfile
+FLOC 9 2
+STRFILLIN 30 1023
+ENDFIELD
+
+FIELD browse
+FLOC 43 2
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+FIELD libbrowse
+FLOC 43 5
+MENUBUTTON "元件库..." 10 3
+ENDFIELD
+
+FIELD execute
+FLOC 18 5
+MENUBUTTON "比较" 14 3
+ENDFIELD
+
+FIELD cancel
+FLOC 2 10
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 18 10
+MENUBUTTON "查看日志" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 43 10
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

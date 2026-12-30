@@ -1,0 +1,77 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2015                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 60 40
+    HEADER "报告"
+
+    ACTIVEFIELD Done
+    DEFAULT Done
+
+    TILE
+
+    TEXT "Available Reports (Double click to select):"
+        TLOC 1 0
+    ENDTEXT
+
+    FIELD ReportInfoList
+        FLOC 2 2
+        LIST "" 56 7
+    ENDFIELD
+
+    TEXT "PowerDC result file:"
+        TLOC 2 16
+    ENDTEXT
+
+    FIELD PDCResultFile
+        FLOC 2 18
+        STRFILLIN 46 1024
+    ENDFIELD
+
+    FIELD Browse
+        FLOC 50 18
+        MENUBUTTON "浏览..." 8 2
+    ENDFIELD
+
+    TEXT "Selected Reports (Double click to remove):"
+        TLOC 1 21
+    ENDTEXT
+
+    FIELD ReportSelectedList
+        FLOC 2 23
+        LIST "" 56 6
+    ENDFIELD
+
+    FIELD ReportView
+        FLOC 1 38
+        MENUBUTTON "报告" 8 2
+    ENDFIELD
+
+    FIELD Done
+        FLOC 12 38
+        MENUBUTTON "关闭" 8 2
+    ENDFIELD
+
+    FIELD Help
+        FLOC 50 38
+        MENUBUTTON "帮助" 8 2
+    ENDFIELD
+
+    ENDTILE
+ENDFORM

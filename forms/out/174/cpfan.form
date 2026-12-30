@@ -1,0 +1,26 @@
+FILE_TYPE=FORM_DEFN VERSION=1
+FORM autogreytext
+FIXED
+PORT 29 50
+
+HEADER "复制扇出参数"
+
+TILE CPFAN
+
+TEXT "Copy Fanout to"
+FLOC 1 2
+ENDTEXT
+
+FIELD cpfan_to_same_device_types_only
+FLOC 2 4
+CHECKLIST "同一器件类型" "ActionOnPick"
+ENDFIELD
+
+FIELD cpfan_across_same_package_names
+FLOC 2 6
+CHECKLIST "同一封装名称" "ActionOnPick"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

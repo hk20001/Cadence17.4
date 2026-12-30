@@ -1,0 +1,149 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+FLEXMODE StandButtons
+PORT 100 1
+HEADER "DXF In Edit/View Layers"
+
+POPUP <allClasses>""""
+POPUP <popSubClass>""""
+POPUP <layerFilters>"格式""1","封装""2","机械""3","过孔""4".
+
+POPUP <Analysis>""""
+POPUP <AntiEtch>""""
+POPUP <Boundary>""""
+POPUP <BrdGeo>""""
+POPUP <Cavity>""""
+POPUP <CompVal>""""
+POPUP <ConsRegion>""""
+POPUP <DevType>""""
+POPUP <DrcErr>""""
+POPUP <DrngFmt>""""
+POPUP <EmbGeo>""""
+POPUP <Etch>""""
+POPUP <Mfg>""""
+POPUP <Pin>""""
+POPUP <PkgGeo>""""
+POPUP <PkgKpIn>""""
+POPUP <PkgKpOut>""""
+POPUP <Plan>""""
+POPUP <RefDes>""""
+POPUP <RigFlex>""""
+POPUP <RtKpIn>""""
+POPUP <RtKpOut>""""
+POPUP <SurfFin>""""
+POPUP <Toler>""""
+POPUP <UsrPrtNum>""""
+POPUP <Via>""""
+POPUP <ViaKpOut>""""
+POPUP <dummyPop>""""
+
+TILE
+
+FIELD SelectAll
+FLOC 2 2
+CHECKLIST "全选"
+ENDFIELD
+
+FIELD View
+FLOC 15 2
+MENUBUTTON "视图已选图层" 13 2
+ENDFIELD
+
+TEXT "DXF层筛选:"
+TLOC 35 2
+ENDTEXT
+
+FIELD LayerFilter
+FLOC 50 2
+ENUMSET 7
+FSIZE  19 19
+POP "layerFilters"
+STRFILLIN 19 19
+ENDFIELD
+
+GRID MappingGrid
+
+FLOC 2 5
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+GROUP "映射已选项目"
+GLOC 2 23
+GSIZE 98 14
+ENDGROUP
+
+FIELD UseSubclassName
+FLOC 4 26
+CHECKLIST "Use DXF layer as subclass name"
+ENDFIELD
+
+TEXT "类:"
+TLOC 4 29
+TGROUP "Map selected items" 
+ENDTEXT
+
+TEXT "子类:"
+TLOC 36 29
+TGROUP "Map selected items"
+ENDTEXT
+
+FIELD ClassEnum
+FLOC 9 29
+ENUMSET 7
+FSIZE  25 2
+FGROUP "Map selected items"
+POP "allClasses"
+ENDFIELD
+
+FIELD SubClassEnum
+FLOC 46 29
+ENUMSET 7
+FSIZE  35 2
+FGROUP "Sub Class"
+POP "popSubClass"
+ENDFIELD
+
+FIELD Map
+FLOC 9 33
+MENUBUTTON "映射" 10 2
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD UnMap
+FLOC 24 33
+MENUBUTTON "取消映射" 10 2
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD NewSubclass
+FLOC 46 33
+MENUBUTTON "新子类" 13 2
+FGROUP "Map selected items"
+ENDFIELD
+
+FIELD Done
+FLOC 2 38
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD Cancel
+FLOC 15 38
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD Help
+FLOC 84 38
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

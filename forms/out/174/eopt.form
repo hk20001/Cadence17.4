@@ -1,0 +1,39 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 32 3
+HEADER "通道空气间隙"
+
+POPUP <airgap>"0.000""0"
+
+TILE
+
+TEXT "通道空气间隙"
+FLOC 1 1
+ENDTEXT
+
+FIELD channel_airgap
+FLOC 15 1
+STRFILLIN 5 8
+POP "airgap"
+ENDFIELD
+
+FIELD ok
+FLOC 1 4
+MENUBUTTON "确定" 7 3
+ENDFIELD
+
+FIELD cancel
+FLOC 9 4
+MENUBUTTON "取消" 7 3
+ENDFIELD
+
+# form is now blocking; remove apply button
+#
+# FIELD apply
+# FLOC 17 4
+# MENUBUTTON "Apply" 6 3
+# ENDFIELD
+
+ENDTILE
+ENDFORM

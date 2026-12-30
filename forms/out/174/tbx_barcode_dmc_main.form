@@ -1,0 +1,118 @@
+# PTB 3 GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 52 65
+HEADER "Barcode Generator DataMatrix"
+POPUP <class_popup>    "1" "1", "2" "2".
+POPUP <subclass_popup> "1" "1", "2" "2".
+POPUP <size_popup>     "1" "1", "2" "2".
+POPUP <encoding_popup> "1" "1", "2" "2".
+TILE
+GROUP "常规"
+GLOC 1 1
+GSIZE 51 16
+ENDGROUP
+FIELD text_by_form
+FLOC 3 3
+CHECKLIST "输入文字手动放置" "data" 
+ENDFIELD
+FIELD text_value
+FLOC 6 5
+STRFILLIN 43 255
+ENDFIELD
+FIELD text_by_file
+FLOC 3 8
+CHECKLIST "Read from file" "data" 
+ENDFIELD
+FIELD text_file_path
+FLOC 6 10
+STRFILLIN 39 1024
+ENDFIELD
+FIELD browse_file
+FLOC 47 10
+MENUBUTTON "..." 3 2
+ENDFIELD
+TEXT "类/子类"
+TLOC 3 12
+ENDTEXT
+FIELD class_name
+FLOC 6 14
+ENUMSET 17
+POP "class_popup"
+ENDFIELD
+TEXT "/"
+TLOC 25 14
+ENDTEXT
+FIELD subclass_name
+FLOC 27 14
+ENUMSET 17 
+POP "subclass_popup"
+ENDFIELD
+
+GROUP "选项"
+GLOC 1 18
+GSIZE 51 8
+ENDGROUP
+TEXT "尺寸"
+TLOC 3 20 
+ENDTEXT
+FIELD size
+FLOC 12 20
+ENUMSET 10
+POP "size_popup"
+ENDFIELD
+FIELD process_tilde
+FLOC 29 20 
+CHECKLIST "Process tilde"
+ENDFIELD
+TEXT "编码"
+TLOC 3 23
+ENDTEXT
+FIELD encoding 
+FLOC 12 23
+ENUMSET 10
+POP "encoding_popup"
+ENDFIELD
+
+GROUP "图纸"
+GLOC 1 27
+GSIZE 51 8
+ENDGROUP
+TEXT "单位尺寸"
+TLOC 3 29
+ENDTEXT
+FIELD unit_size
+FLOC 12 29
+REALFILLIN 6 32
+ENDFIELD
+TEXT "裕量"
+TLOC 3 32
+ENDTEXT
+FIELD margin
+FLOC 12 32
+REALFILLIN 6 32
+ENDFIELD
+FIELD invert_structure
+FLOC 29 29
+CHECKLIST "反转结构"
+ENDFIELD
+FIELD merge_shapes
+FLOC 29 32
+CHECKLIST "合并铜皮"
+ENDFIELD
+FIELD done
+FLOC 4 36
+MENUBUTTON "确定" 9 2
+ENDFIELD
+FIELD place
+FLOC 20 36
+MENUBUTTON "放置" 11 2
+ENDFIELD
+FIELD ptb_help
+FLOC 38 36
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

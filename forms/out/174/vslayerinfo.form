@@ -1,0 +1,74 @@
+FILE_TYPEt=FORM_DEFN VERSION=2
+FORM
+FIXED
+#VARIABLE
+PORT 50 44
+HEADER "Via structure Text in layer alignment"
+
+POPUP <HEADER_POPUP>"""".
+
+TILE
+
+TEXT "The current design has more layers than the via structure source design. Set top or bottom layer as your preference in layer alignment. Note the alignment is based on the via structure source design not the source via structure. The green color marks the via structure start layer. Cancel will stop the importing."
+TLOC 3 1
+FSIZE 46 14
+ENDTEXT
+
+GRID grid
+FLOC 3 16
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D 
+POP "HEADER_POPUP"
+ENDGHEAD
+
+GHEAD SIDE
+OPTIONS 3D NUMBER 
+HEADSIZE 4
+ENDGHEAD
+
+ENDGRID
+
+FIELD align_to_top
+FLOC 2 32
+CHECKLIST "Align to top layer" "select"
+ENDFIELD
+
+FIELD align_to_bottom
+FLOC 2 34
+CHECKLIST "Align to bottom layer" "select"
+ENDFIELD
+
+FIELD align_from_top_to_bottom
+FLOC 2 36
+CHECKLIST "Align from top to bottom layer" "select"
+ENDFIELD
+
+TEXT "Note: The yellow color marks the layers that default internal pad values are used to maintain through vias."
+TLOC 4 38
+FSIZE 46 6
+ENDTEXT
+
+FIELD ok
+FLOC 3 46
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD cancel
+FLOC 20 46
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 37 46
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+

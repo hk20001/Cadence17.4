@@ -1,0 +1,64 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 35 70
+HEADER "Nonstandard wirebond"
+
+POPUP <groupPopup>"""".
+POPUP <profilePopup>"""".
+POPUP <padstackPopup>"""".
+POPUP <xOffsetPopup>"居中""Center","原点""Origin","东边缘""East Edge","西边缘""West Edge".
+POPUP <yOffsetPopup>"居中""Center","原点""Origin","北边缘""North Edge","南边缘""South Edge".
+
+TILE
+
+FIELD wire_snap
+FLOC 1 1
+CHECKLIST "Snap to pad origin"
+ENDFIELD
+
+FIELD wire_snap_shape
+FLOC 1 3
+CHECKLIST "Snap to shape center line"
+ENDFIELD
+
+TEXT "配置:"
+TLOC 1 5
+ENDTEXT
+FIELD wire_profile
+FLOC 3 7
+STRFILLIN 20 20
+POP "profilePopup"
+ENDFIELD
+
+TEXT "Padstack for cline connections:"
+TLOC 1 9
+ENDTEXT
+FIELD cline_padstack
+FLOC 3 11
+STRFILLIN 20 20
+POP "padstackPopup"
+ENDFIELD
+
+FIELD multi_wire
+FLOC 1 14
+CHECKLIST "Multi-wire pattern"
+ENDFIELD
+
+GRID multi_wire_grid
+FLOC 1 16
+FSIZE 0 0
+OPTIONS VLINES HLINES USERSIZE
+GHEAD TOP 
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+TEXT
+TLOC 1 80
+ENDTEXT
+
+ENDTILE
+
+ENDFORM

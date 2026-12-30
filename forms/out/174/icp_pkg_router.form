@@ -1,0 +1,177 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 90 45
+HEADER "¸ß¼¶·â×°²¼ÏßÆ÷"
+
+POPUP <DETOUR_TYPE_POPUP> "±ÈÀý" "RATIO", "³¤¶È" "LENGTH".
+POPUP <VIA_METHOD_POPUP> "ÂÝÐý" "SPIRAL", "½»´í" "STAGGER", "½×ÌÝ" "STAIRCASE".
+POPUP <ROUTING_GOAL_POPUP> "100% Completion" "COMPLETE", "½ö¹ÀËã" "ESTIMATE", "Fan-out Only" "FANOUT", "Maximum Passes" "PASSES".
+POPUP <ROUTING_PRIORITY_POPUP> "Maximize for completion" "COMPLETION", "Maximize for flow" "FLOW", "Allow routing vias other then escapes" “MULTI_LAYER”.
+POPUP <NET_FILTERING_POPUP> "ËùÓÐÍøÂç" "ALL", "ÐÅºÅÍøÂç" "SIGNALS", "ÒÑÑ¡ÍøÂç" "SELECTED", "Non-selected nets" "NONSELECTED".
+
+TILE
+
+TEXT "Detour type:"
+TLOC 2 3
+ENDTEXT
+FIELD detour_type
+FLOC 12 3
+ENUMSET 15
+POP "DETOUR_TYPE_POPUP"
+ENDFIELD
+
+GROUP " ²¼ÏßÍ¼²ã "
+GLOC 1 1
+GSIZE 50 15
+ENDGROUP
+GRID layer_grid
+FLOC 5 5
+FSIZE  46 11
+OPTIONS VLINES HLINES
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+FIELD all_layers_checkbox
+FLOC 2 5
+CHECKLIST ""
+ENDFIELD
+
+GROUP " Ñ¡Ïî "
+GLOC 52 1
+GSIZE 37 26
+ENDGROUP
+TEXT "¹ý¿×·½·¨:"
+TLOC 54 3
+ENDTEXT
+FIELD via_method
+FLOC 64 3
+ENUMSET 21
+POP "VIA_METHOD_POPUP"
+ENDFIELD
+FIELD max_core_vias
+FLOC 54 6
+CHECKLIST "¾¡Á¿¶àÓÃº¸Çò¹ý¿×"
+ENDFIELD
+TEXT "Power/Ground core via count:"
+TLOC 54 8
+ENDTEXT
+FIELD core_via_count
+FLOC 76 8
+INTFILLIN 4 10
+MAX 2
+MIN 1
+ENDFIELD
+FIELD length_tuning
+FLOC 53 14
+CHECKLIST "Length tuning"
+ENDFIELD
+FIELD only_tandem
+FLOC 54 16
+CHECKLIST "Only tandem tuning of pairs allowed"
+ENDFIELD
+TEXT "¼äÏ¶:" gap_txt
+TLOC 54 18
+ENDTEXT
+FIELD gap_value
+FLOC 66 18
+STRFILLIN 15 20
+ENDFIELD
+TEXT "×î´óÕñ·ù:" max_amp_txt
+TLOC 54 20
+ENDTEXT
+FIELD max_amp_value
+FLOC 66 20
+STRFILLIN 15 20
+ENDFIELD
+TEXT "×îÐ¡Õñ·ù:" min_amp_txt
+TLOC 54 22
+ENDTEXT
+FIELD min_amp_value
+FLOC 66 22
+STRFILLIN 15 20
+ENDFIELD
+TEXT "ÇÐ½Ç:" miter_txt
+TLOC 54 24
+ENDTEXT
+FIELD miter_value
+FLOC 66 24
+STRFILLIN 15 20
+ENDFIELD
+
+GROUP " ²¼ÏßÑ¡Ïî "
+GLOC 1 17
+GSIZE 48 7
+ENDGROUP
+TEXT "Routing goal:"
+TLOC 3 19
+ENDTEXT
+FIELD routing_goal
+FLOC 16 19
+ENUMSET 22
+POP "ROUTING_GOAL_POPUP"
+ENDFIELD
+FIELD routing_passes
+FLOC 41 19
+INTFILLIN 4 10
+ENDFIELD
+TEXT "²ßÂÔ:"
+TLOC 3 21
+ENDTEXT
+FIELD routing_priority
+FLOC 16 21
+ENUMSET 28
+POP "ROUTING_PRIORITY_POPUP"
+ENDFIELD
+FIELD routing_discrete_keepout
+FLOC 54 10
+CHECKLIST "ÔÊÐíÔÚ·ÖÁ¢Æ÷¼þÏÂ²¼Ïß"
+ENDFIELD
+
+GROUP " ÍøÂçÑ¡Ïî "
+GLOC 1 26
+GSIZE 88 21
+ENDGROUP
+TEXT "Nets to route:"
+TLOC 3 28
+ENDTEXT
+FIELD net_filter
+FLOC 16 28
+ENUMSET 31
+POP "NET_FILTERING_POPUP"
+ENDFIELD 
+TEXT "¿ÉÑ¡ÍøÂç:"
+TLOC 5 30
+ENDTEXT
+FIELD available_nets
+FLOC 7 32
+LIST "" 35 7
+ENDFIELD
+TEXT "ÒÑÑ¡ÍøÂç:"
+TLOC 48 30
+ENDTEXT
+FIELD selected_nets
+FLOC 50 32
+LIST "" 35 7
+ENDFIELD
+
+FIELD route
+FLOC 1 48
+MENUBUTTON "²¼Ïß" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 12 48
+MENUBUTTON "È¡Ïû" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 80 48
+MENUBUTTON "°ïÖú" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

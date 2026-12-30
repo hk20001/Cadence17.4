@@ -1,0 +1,126 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 11
+HEADER "禁止区"
+
+TILE
+
+FIELD fpBkCreate
+FLOC 2 2
+CHECKLIST "创建" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBkEdit
+FLOC 14 2
+CHECKLIST "编辑" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBkMove
+FLOC 26 2
+CHECKLIST "移动" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+FIELD fpBkDelete
+FLOC 38 2
+CHECKLIST "删除" "Mode"
+FGROUP "Command Operations"
+ENDFIELD
+
+GROUP "命令操作"
+GLOC 1 0
+GSIZE 48 4
+ENDGROUP
+
+FIELD fpBkTop
+FLOC 2 6
+CHECKLIST "顶部" "Layer"
+FGROUP "Side of Board"
+ENDFIELD
+ 
+FIELD fpBkBottom
+FLOC 2 8
+CHECKLIST "底部" "Layer"
+FGROUP "Side of Board"
+ENDFIELD
+ 
+FIELD fpBkBoth
+FLOC 2 10
+CHECKLIST "两者" "Layer"
+FGROUP "Side of Board"
+ENDFIELD
+
+GROUP "Side of Board"
+GLOC 1 4
+GSIZE 48 8
+ENDGROUP
+
+FIELD fpBkDrawRect
+FLOC 2 14
+CHECKLIST "绘制矩形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+FIELD fpBkPlaceRect
+FLOC 2 16
+CHECKLIST "放置矩形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+FIELD fpBkDrawPoly
+FLOC 2 18
+CHECKLIST "绘制多边形" "Shape"
+FGROUP "Create Options"
+ENDFIELD
+
+GROUP "创建选项"
+GLOC 1 12
+GSIZE 48 8
+ENDGROUP
+
+TEXT
+TLOC 20 15
+INFO fpBkWdtLabel 4
+ENDTEXT
+
+FIELD fpBkPlaceWdt
+FLOC 28 15
+STRFILLIN 16 30
+ENDFIELD
+
+TEXT
+TLOC 20 17
+INFO fpBkHgtLabel 4
+ENDTEXT
+
+FIELD fpBkPlaceHgt
+FLOC 28 17
+STRFILLIN 16 30
+ENDFIELD
+
+FIELD Done
+FLOC 1 21
+MENUBUTTON "确定" 9 2
+ENDFIELD
+ 
+FIELD Apply
+FLOC 11 21
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD Cancel
+FLOC 21 21
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 40 21
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

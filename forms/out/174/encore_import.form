@@ -1,0 +1,162 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 72 31
+HEADER "SPD2 / NA2 Import"
+
+TILE
+
+GROUP "设计文件数据"
+GLOC 1 1
+GSIZE 70 9
+ENDFIELD
+
+TEXT "源文件: "
+TLOC 4 3
+ENDTEXT
+
+FIELD srcName
+FLOC 18 3
+STRFILLIN 40 1024
+ENDFIELD
+
+FIELD srcBrowse
+FLOC 60 3
+MENUBUTTON "浏览..." 8 3
+ENDFIELD
+
+#ifdef APD
+TEXT "New MCM file:"
+#else
+TEXT "新增SiP文件:"
+#endif
+TLOC 4 5
+ENDTEXT
+
+FIELD mcmName
+FLOC 18 5
+STRFILLIN 40 1024
+ENDFIELD
+
+FIELD mcmBrowse
+FLOC 60 5
+MENUBUTTON "浏览..." 8 3
+ENDFIELD
+
+FIELD syntax
+FLOC 4 7
+CHECKLIST "Perform syntax check of source file only (no database modification)"
+ENDFIELD
+
+GROUP "导入数据"
+GLOC 1 10
+GSIZE 70 20
+ENDFIELD
+
+FIELD logic
+FLOC 4 12
+CHECKLIST "逻辑连接性"
+ENDFIELD
+
+FIELD padstacks
+FLOC 4 14
+CHECKLIST "焊盘栈定义"
+ENDFIELD
+
+FIELD physConstraints
+FLOC 4 16
+CHECKLIST "物理约束"
+ENDFIELD
+
+FIELD dies
+FLOC 30 12
+CHECKLIST "裸片"
+ENDFIELD
+
+FIELD bgas
+FLOC 30 14
+CHECKLIST "BGAs"
+ENDFIELD
+
+FIELD discretes
+FLOC 30 16
+CHECKLIST "分立器件"
+ENDFIELD
+
+FIELD platingBar
+FLOC 30 18
+CHECKLIST "Plating bar"
+ENDFIELD
+
+FIELD wirebonds
+FLOC 50 12
+CHECKLIST "Wire bonds"
+ENDFIELD
+
+FIELD routing
+FLOC 50 14
+CHECKLIST "封装布线"
+ENDFIELD
+
+FIELD shapes
+FLOC 50 16
+CHECKLIST "Shapes / Planes"
+ENDFIELD
+
+FIELD etchBack
+FLOC 50 18
+CHECKLIST "布线背面"
+ENDFIELD
+
+#ifdef APD
+TEXT "* For new designs, cross-section information will be read. For incremental updates, cross-section data must match between SPD2 / NA2 and MCM databases."
+#else
+TEXT "* For new designs, cross-section information will be read. For incremental updates, cross-section data must match between SPD2 / NA2 and SIP databases."
+#endif
+TLOC 4 20
+FSIZE 60 10
+ENDTEXT
+
+GROUP "选项"
+GLOC 1 31
+GSIZE 70 9
+ENDFIELD
+
+FIELD cleanup
+FLOC 4 33
+CHECKLIST "Post-process cleanup (Derive connectivity)"
+ENDFIELD
+
+FIELD purge
+FLOC 4 35
+CHECKLIST "清理未用项网络"
+ENDFIELD
+
+FIELD batchDRC
+FLOC 4 37
+CHECKLIST "批量 DRC更新"
+ENDFIELD
+
+FIELD import
+FLOC 1 41
+MENUBUTTON "导入" 8 3
+ENDFIELD
+
+FIELD cancel
+FLOC 10 41
+MENUBUTTON "关闭" 8 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 22 41
+MENUBUTTON "查看日志..." 8 3
+ENDFIELD
+
+FIELD help
+FLOC 63 41
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

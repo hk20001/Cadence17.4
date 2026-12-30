@@ -1,0 +1,64 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 20
+HEADER "射频编辑"
+
+TILE
+
+TEXT "位号:"
+TLOC 1 1
+ENDTEXT
+
+TEXT
+TLOC 8 1
+INFO refdes 22
+ENDTEXT
+
+TEXT "缩放系数:"
+TLOC 1 4
+ENDTEXT
+
+FIELD scalefactor
+FLOC 12 4
+REALFILLIN 6 6
+ENDFIELD
+
+FIELD zoomselection
+FLOC 1 7
+CHECKLIST "Zoom to selected symbol"
+ENDFIELD
+
+FIELD autoshove
+FLOC 1 10
+CHECKLIST "AutoShove Connected Objects"
+ENDFIELD
+
+FIELD enablerotate
+FLOC 1 13
+CHECKLIST "启用符号旋转"
+ENDFIELD
+
+FIELD enabledrccheck
+FLOC 1 16
+CHECKLIST "启用 DRC 检查"
+ENDFIELD
+
+FIELD Clearance
+FLOC 1 19
+CHECKLIST "净距"
+ENDFIELD
+
+FIELD clearancedefault
+FLOC 2 21
+CHECKLIST "将避让铜皮恢复为默认" 1 
+ENDFIELD
+
+FIELD clearanceretain
+FLOC 2 23
+CHECKLIST "保留避让铜皮" 1
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

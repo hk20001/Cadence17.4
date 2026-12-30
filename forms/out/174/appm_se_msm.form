@@ -1,0 +1,213 @@
+#
+# Ministatus form for the Shape Edit application mode 
+#
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "铜皮编辑"
+
+#popup lists
+
+POPUP <segment_click_action_list>"添加缺口" "0", "移动" "1", "滑移" "2", "移除/延伸" "3", "无" "10".
+POPUP <segment_drag_action_list>"移动" "0", "滑移" "1", "无" "10".
+
+POPUP <vertex_click_action_list>"移动" "0", "倒角/圆角" "1", "删除" "2", "无" "10".
+POPUP <vertex_drag_action_list>"移动" "0", "无" "10".
+POPUP <add_notch_angle_list>"45.000""45.000","90.000""90.000","135.000""135.000".
+#POPUP <mode_action_list>"Shape" "0", "Zone" "1".
+
+TILE
+
+TPANEL 1
+TEXT "当前类与子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD class
+FLOC 5 4
+ENUMSET 19
+OPTIONS prettyprint
+POP "class"
+ENDFIELD
+
+FIELD subcolor
+FLOC 2 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 7
+ENUMSET 19
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD edit_mode
+FLOC 1 11
+CHECKLIST "启用区域边界编辑"
+ENDFIELD
+
+#TEXT "Mode:"
+#TLOC 3 11
+#ENDTEXT
+
+#FIELD mode_action
+#FLOC 10 11
+#ENUMSET 14
+#POP "mode_action_list"
+#ENDFIELD
+
+GROUP "线段命令"
+GLOC 1 14
+GSIZE 32 8
+ENDGROUP
+
+TEXT "单击:"
+TLOC 3 16
+ENDTEXT
+
+FIELD segment_click_action
+FLOC 10 16
+ENUMSET 14
+POP "segment_click_action_list"
+ENDFIELD
+
+TEXT "拖动:"
+TLOC 3 19
+ENDTEXT
+
+FIELD segment_drag_action
+FLOC 10 19
+ENUMSET 14
+POP "segment_drag_action_list"
+ENDFIELD
+
+GROUP "顶点命令"
+GLOC 1 22
+GSIZE 32 8
+ENDGROUP
+
+TEXT "单击:"
+TLOC 3 24
+ENDTEXT
+
+FIELD vertex_click_action
+FLOC 10 24
+ENUMSET 14
+POP "vertex_click_action_list"
+ENDFIELD
+
+TEXT "拖动:"
+TLOC 3 27
+ENDTEXT
+
+FIELD vertex_drag_action
+FLOC 10 27
+ENUMSET 14
+POP "vertex_drag_action_list"
+ENDFIELD
+
+GROUP "滑移"
+GLOC 1 30
+GSIZE 32 8
+ENDGROUP
+
+FIELD segment_extend_sel
+FLOC 3 32
+CHECKLIST "扩展选择（按 Shift 切换）"
+ENDFIELD
+
+FIELD segment_auto_join
+FLOC 3 35
+CHECKLIST "自动连接（按 Ctrl 切换）"
+ENDFIELD
+
+GROUP "移动"
+GLOC 1 38
+GSIZE 32 5
+ENDGROUP
+
+FIELD vertex_break_angle
+FLOC 3 40
+CHECKLIST "自由顶点"
+ENDFIELD
+
+GROUP "添加缺口"
+GLOC 1 43
+GSIZE 32 5
+ENDGROUP
+
+TEXT "角度:"
+TLOC 3 45
+ENDTEXT
+
+FIELD add_notch_angle
+FLOC 10 45
+REALFILLIN 8 8
+POP "add_notch_angle_list"
+DECIMAL 3
+ENDFIELD
+
+GROUP "拐角"
+GLOC 1 48
+GSIZE 32 22
+ENDGROUP
+
+FIELD trim_type_ch
+FLOC 5 50
+CHECKLIST "倒角" "corners"
+ENDFIELD
+
+FIELD trim_type_rd
+FLOC 15 50
+CHECKLIST "圆形" "corners"
+ENDFIELD
+
+FIELD vtx_drawing
+THUMBNAIL
+FLOC 4 52
+FSIZE 25 9
+ENDFIELD
+
+FIELD trim_action
+CHECKLIST "修剪(T):" "action"
+FLOC 3 62
+ENDFIELD
+
+FIELD trim_size_val
+FLOC 15 62
+REALFILLIN 12 9
+REALMIN 0.0001
+REALMAX 999999.9999
+#DECIMAL 5
+ENDFIELD
+
+FIELD chamfer_action
+CHECKLIST "倒角(C):" "action"
+FLOC 3 64
+ENDFIELD
+
+FIELD round_action
+CHECKLIST "半径(R):" "action"
+FLOC 3 64
+ENDFIELD
+
+FIELD ch_rd_size_val
+FLOC 15 64
+REALFILLIN 12 9
+REALMIN 0.0001
+REALMAX 999999.9999
+#DECIMAL 5
+ENDFIELD
+
+FIELD trim_by_cursor
+FLOC 3 67
+CHECKLIST "用光标指定裁剪尺寸"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

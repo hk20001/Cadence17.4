@@ -1,0 +1,253 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 90 64
+HEADER "DesignTrue 可制造性检查向导"
+
+POPUP <STRING>"allrules.csv""0".
+
+
+TILE
+
+GROUP "Wizard Flow"
+FLOC 1 1
+FSIZE 30 60
+ENDGROUP
+
+TEXT "> Welcome" wlcm
+FLOC 4 3
+ENDTEXT
+
+TEXT "> Verify Stackup Name(s)" vstknm
+FLOC 4 8
+ENDTEXT
+
+TEXT "> Define Stackup Type" defStkTyp
+FLOC 4 13
+ENDTEXT
+
+TEXT "> Define DFM Options" dfmOpt
+FLOC 4 18
+ENDTEXT
+
+TEXT "> Finish" dfmFinish
+FLOC 4 23
+ENDTEXT
+
+
+GROUP "信息"
+FLOC 32 1
+FSIZE 58 60
+ENDGROUP
+
+TEXT
+FLOC 33 3
+INFO wlcmMsg 1
+FSIZE 56 30
+OPTIONS BOLD
+ENDTEXT
+
+TEXT
+FLOC 33 36
+INFO warningMsg 1
+FSIZE 15 2
+ENDTEXT
+
+TEXT
+FLOC 33 39
+INFO warningMsgDetails 1
+FSIZE 55 20
+ENDTEXT
+
+TEXT
+FLOC 33 5
+INFO dffMsg 1
+FSIZE 50 2
+ENDTEXT
+
+TEXT
+FLOC 36 7
+INFO dffSheetMsg 1
+FSIZE 50 9
+
+ENDTEXT
+
+TEXT
+FLOC 33 16
+INFO dfaMsg 1
+FSIZE 50 2
+
+ENDTEXT
+
+TEXT
+FLOC 36 18
+INFO dfaSheetMsg 1
+FSIZE 50 8
+ENDTEXT
+
+TEXT
+FLOC 33 26
+INFO dftMsg 1
+FSIZE 50 1
+ENDTEXT
+
+TEXT
+FLOC 36 27
+INFO dftSheetMsg 1
+FSIZE 50 5
+
+ENDTEXT
+
+FIELD checkboxDrcUpdate
+FLOC 33 33
+CHECKLIST "Update Analysis Modes after selecting Finish"
+ENDFIELD
+
+FIELD checkboxNoDrcUpdate
+FLOC 33 35
+CHECKLIST "Run DRC Update after selecting Finish"
+ENDFIELD
+
+FIELD checkboxDff
+FLOC 33 7
+CHECKLIST "Design For Fabrication Rules"
+ENDFIELD
+
+FIELD dffRuleTemplate
+FLOC 34 9
+STRFILLIN 50 1024
+ENDFIELD
+
+FIELD dffBrowse
+FLOC 85 9
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT
+FLOC 36 11
+INFO dffDescript 1
+FSIZE 50 2
+ENDTEXT
+
+FIELD checkboxDffDelete
+FLOC 36 13
+CHECKLIST "Delete all existing Fabrication rules"
+ENDFIELD
+
+FIELD checkboxDfa
+FLOC 33 16
+CHECKLIST "Design For Assembly Rules"
+ENDFIELD
+
+FIELD dfaRuleTemplate
+FLOC 34 18
+STRFILLIN 50 1024
+ENDFIELD
+
+FIELD dfaBrowse
+FLOC 85 18
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT
+FLOC 36 20
+INFO dfaDescript 1
+FSIZE 50 2
+ENDTEXT
+
+FIELD checkboxDfaDelete
+FLOC 36 22
+CHECKLIST "Delete all existing Assembly rules"
+ENDFIELD
+
+FIELD checkboxDft
+FLOC 33 25
+CHECKLIST "Design For Test Rules"
+ENDFIELD
+
+FIELD dftRuleTemplate
+FLOC 34 27
+STRFILLIN 50 1024
+ENDFIELD
+
+FIELD dftBrowse
+FLOC 85 27
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT
+FLOC 36 29
+INFO dftDescript 1
+FSIZE 50 2
+ENDTEXT
+
+FIELD checkboxDftDelete
+FLOC 36 31
+CHECKLIST "Delete all existing Test rules"
+ENDFIELD
+
+FIELD checkboxAllowLockedDelete
+FLOC 33 34
+CHECKLIST "Allow modification and deletion of Locked CSETS"
+ENDFIELD
+
+TEXT
+FLOC 33 60
+INFO nxtStp 1
+FSIZE 24 1
+ENDTEXT
+
+TEXT
+FLOC 33 34
+INFO stkTypText
+FSIZE 16 3
+ENDTEXT
+
+FIELD stktypRigid
+FLOC 54 34 
+CHECKLIST "刚性" "rgdflx"
+ENDFIELD
+
+FIELD stktypFlex
+FLOC 64 34
+CHECKLIST "挠性板" "rgdflx"
+ENDFIELD
+
+FIELD bck
+FLOC 3 62
+MENUBUTTON "<< Back" 10 3
+ENDFIELD
+
+FIELD bckStk
+FLOC 3 62
+MENUBUTTON "<< Back" 10 3
+ENDFIELD
+
+FIELD nxt
+FLOC 15 62
+MENUBUTTON "下一组 >>" 10 3
+ENDFIELD
+
+FIELD nxtStk
+FLOC 15 62
+MENUBUTTON "下一组 >>" 10 3
+ENDFIELD
+
+FIELD finish
+FLOC 27 62
+MENUBUTTON "结束" 10 3
+ENDFIELD
+
+FIELD close
+FLOC 27 62
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD hlp
+FLOC 39 62
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

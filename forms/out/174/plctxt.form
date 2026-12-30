@@ -1,0 +1,104 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 43 30
+HEADER "放置"
+
+MESSAGE nidone 0 "Import completed."
+MESSAGE nxdone 0 "Export completed."
+MESSAGE nerror 0 "A problem occurred, check the logfile (using Viewlog)."
+ACTIVEFIELD "cancel"
+
+TILE
+
+TEXT "布局文件:"
+TLOC 1 1
+ENDTEXT
+
+FIELD filename
+FLOC 1 3
+STRFILLIN 35 128
+ENDFIELD 
+
+FIELD browse
+FLOC 38 3
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+GROUP "布局原点"
+GLOC   1 6 
+GSIZE   27 11
+ENDGROUP
+
+FIELD symbol_origin
+FLOC 3 8
+CHECKLIST "封装原点" "DFormat"
+ENDFIELD
+
+FIELD body_center
+FLOC 3 10
+CHECKLIST "主体中心" "DFormat"
+ENDFIELD
+
+FIELD pin_1
+FLOC 3 12
+CHECKLIST "引脚1" "DFormat"
+ENDFIELD
+
+FIELD version_2
+FLOC 3 14
+CHECKLIST "Version 2 format (post-16.3)"
+ENDFIELD
+
+#---------------
+GROUP "布局选项" "place_options"
+GLOC   1 18
+GSIZE   27 13
+ENDGROUP
+
+FIELD add_unplaced_comp
+FLOC 3 20
+CHECKLIST "添加未放置器件" "PMode"
+ENDFIELD
+
+FIELD add_and_move
+FLOC 3 22
+CHECKLIST "Add and move" "PMode"
+ENDFIELD
+
+FIELD ignore_fix
+FLOC 5 25
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD comp_symbol
+FLOC 3 28
+CHECKLIST "Place by component's symbol"
+ENDFIELD
+
+
+#---------------
+
+SPACER
+FLOC 3 32
+FSIZE 1 0
+ENDSPACER
+
+FIELD execute
+FLOC 30 7
+MENUBUTTON "运行" 11 3
+ENDFIELD
+
+FIELD cancel
+FLOC 30 10 
+MENUBUTTON "关闭" 11 3
+ENDFIELD
+
+FIELD help
+FLOC 30 13
+MENUBUTTON "帮助" 11 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

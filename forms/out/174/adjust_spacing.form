@@ -1,0 +1,36 @@
+# $Header: 
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 28 25
+HEADER "Adjust Spacing"
+
+POPUP <aicmp_spacing_pop>"最小DRC""0".
+
+TILE
+
+TEXT "输入间距:"
+TLOC 3 2
+ENDTEXT
+
+FIELD aicmp_spacing
+FLOC 14 2
+STRFILLIN 8 20
+POP aicmp_spacing_pop
+ENDFIELD
+
+FIELD done
+FLOC 3 7
+MENUBUTTON "确定" 10 4
+ENDFIELD
+
+FIELD cancel
+FLOC 15 7
+MENUBUTTON "取消" 10 4
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+

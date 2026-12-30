@@ -1,0 +1,213 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+#ifdef __unix
+PORT 140 80
+#else
+PORT 120 80
+#endif
+FLEXMODE FIXEDSIZE
+HEADER "显示属性"
+
+POPUP <SORTBY>"元素""1","属性""2".
+
+POPUP <FILTERP>"defined in sp_main.c""0".
+
+POPUP <SUBCLASSP>"""0".
+
+POPUP <TEXT_NAMES>"""".
+
+MESSAGE invalprop 0 "Unknown property: %s."
+MESSAGE nopropselect 0 "Property has not been selected."
+MESSAGE badvalue 0 "'%s' - illegal value."
+MESSAGE bool_expected 0 " "
+MESSAGE string_expected 0 "Value is a string."
+MESSAGE enum_expected 0 "Value is a string."
+MESSAGE num_expected 0 "Value is numeric."
+MESSAGE numrng_expected 0 "Value range: %.*f-%.*f %s"
+MESSAGE numgre_expected 0 "Value range: > %.*f %s"
+MESSAGE numles_expected 0 "Value range: < %.*f %s"
+MESSAGE text_created 0 "Added %d text instance(s)."
+MESSAGE text_deleted 0 "Deleted %d text instance(s)."
+
+TILE
+
+TABSET "tabs"
+FLOC 1 1
+TSSIZE 73 31
+
+TAB "信息"
+
+GROUP "可选属性"
+GLOC 3 1
+GSIZE 44 24
+ENDGROUP
+
+FIELD proplist
+FLOC 4 4
+LIST "" 42 0
+OPTIONS sort prettyprint
+ENDFIELD
+
+FIELD filter
+FLOC 15 22
+MENUBUTTON "筛选" 20 2
+POP "FILTERP"
+ENDFIELD
+
+TEXT "名称:"
+TLOC 50 1
+ENDTEXT
+
+FIELD name
+FLOC 56 1
+STRFILLIN 22 31
+ENDFIELD
+
+TEXT "值:"
+TLOC 50 3
+ENDTEXT
+
+FIELD value
+FLOC 56 3
+STRFILLIN 22 50
+ENDFIELD
+
+TEXT "类型:"
+TLOC 50 5
+ENDTEXT
+
+TEXT
+TLOC 56 5
+INFO type 25
+ENDTEXT
+
+TEXT "排序依据:"
+TLOC 50 8
+ENDTEXT
+
+FIELD sortmethod
+FLOC 56 8
+ENUMSET 22
+POP "SORTBY"
+ENDFIELD
+
+FIELD show
+FLOC 56 10
+MENUBUTTON "显示值" 10 2
+ENDFIELD
+
+FIELD show_def
+FLOC 69 10
+MENUBUTTON "显示定义" 10 2
+ENDFIELD
+
+FIELD reset
+FLOC 63 12
+MENUBUTTON "重置" 9 2
+ENDFIELD
+
+ENDTAB
+
+TAB "图形"
+
+GROUP "可选属性"
+GLOC 1 1
+GSIZE 45 24
+ENDGROUP
+
+FIELD proplist2
+FLOC 3 4
+LIST "" 42 0
+OPTIONS sort prettyprint
+ENDFIELD
+
+FIELD filter2
+FLOC 15 22
+MENUBUTTON "筛选" 20 2
+POP "FILTERP"
+ENDFIELD
+
+GROUP "已选属性"
+GLOC 50 1
+GSIZE 34 24
+ENDGROUP
+
+FIELD showprops
+FLOC 53 4
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+TEXT "子类:"
+TLOC 53 13
+ENDTEXT
+
+FIELD subclass
+FLOC 61 13
+STRFILLIN 16 31
+POP "SUBCLASSP"
+ENDFIELD
+
+TEXT "文字块:"
+TLOC 53 16
+ENDTEXT
+
+FIELD text_block
+FLOC 61 16
+INTSLIDEBAR 2 2
+MIN 1
+MAX 64
+ENDFIELD
+
+FIELD propname
+FLOC 69 16
+CHECKLIST "属性名"
+ENDFIELD
+
+TEXT "文字名:"
+TLOC 53 19
+ENDTEXT
+
+FIELD text_name
+FLOC 61 19
+STRFILLIN 6 14
+POP "TEXT_NAMES"
+ENDFIELD
+
+FIELD clear
+FLOC 53 22
+MENUBUTTON "重置" 9 2
+ENDFIELD
+
+FIELD create
+FLOC 63 22
+MENUBUTTON "创建" 9 2
+ENDFIELD
+
+FIELD delete
+FLOC 73 22
+MENUBUTTON "删除" 9 2
+ENDFIELD
+
+TEXT "将属性文字分配到子类会删除该层已有文字"
+TLOC 4 26
+ENDTEXT
+
+ENDTAB
+
+ENDTABSET
+
+FIELD done
+FLOC 3 33
+MENUBUTTON "完成" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 75 33
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

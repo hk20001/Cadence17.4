@@ -1,0 +1,68 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 40 10
+HEADER "刷新焊盘栈"
+
+ACTIVEFIELD "cancel"
+DEFAULT execute
+
+MESSAGE nfile 3 "You must enter a list file first."
+MESSAGE nerror 3 "A problem occurred, check the logfile."
+MESSAGE ndone 0 "Padstacks refreshed."
+MESSAGE ndemo 2 "Cannot Run in Demo Mode."
+
+
+TILE
+TEXT "Padstacks to refresh:"
+TLOC 1 2
+ENDTEXT
+
+FIELD all_padstacks
+FLOC 2 	 4
+CHECKLIST "Refresh all padstacks" rf
+ENDFIELD
+
+FIELD padstack_list
+FLOC 2 6
+CHECKLIST "焊盘栈列表" rf
+ENDFIELD
+
+FIELD listfile
+FLOC 4 9
+STRFILLIN 26 127
+ENDFIELD
+
+FIELD browse
+FLOC 33 9
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD reset_drill_data
+FLOC 2 12
+CHECKLIST "重置自定义钻孔数据"
+ENDFIELD
+
+FIELD execute
+FLOC 2 15
+MENUBUTTON "刷新" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 16 15
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 27 4
+MENUBUTTON "查看日志..." 9 3
+ENDFIELD
+
+FIELD help
+FLOC 31 15
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

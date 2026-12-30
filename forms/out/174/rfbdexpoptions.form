@@ -1,0 +1,144 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 32
+HEADER "RFIFF 格式导出选项"
+
+POPUP <comptransfmodes>"元件""Component", "铜皮""Shape", "边界""Boundary".
+POPUP <shapetransfmodes>"铜皮""Shape", "边界""Boundary".
+POPUP <linetransfmodes>"铜皮""Shape", "直线""Line".
+POPUP <viatransfmodes>"元件""Component", "铜皮""Shape".
+POPUP <CompGridHeadPopup>"""".
+POPUP <ShapeGridHeadPopup>"""".
+POPUP <LineGridHeadPopup>"""".
+POPUP <ViaGridHeadPopup>"""".
+
+MESSAGE errormessage 2 "%s"
+
+TILE EXPOPTIONS
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 2 1
+FSIZE 48 18
+
+TAB "元件"
+GRID compexp_grid
+
+FLOC 2 1
+FSIZE 44 14
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+POP "CompGridHeadPopup"
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+TAB "铜皮"
+GRID shapeexp_grid
+
+FLOC 2 1
+FSIZE 44 14
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D
+POP "ShapeGridHeadPopup"
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+TAB "图形线"
+GRID lineexp_grid
+
+FLOC 2 1
+FSIZE 44 14
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D
+POP "LineGridHeadPopup"
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+TAB "过孔"
+GRID viaexp_grid
+
+FLOC 2 1
+FSIZE 44 14
+OPTIONS HLINES VLINES USERSIZE 
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D
+POP "ViaGridHeadPopup"
+ENDGHEAD
+
+ENDGRID
+
+ENDTAB
+
+ENDTABSET
+
+FIELD mute
+FLOC 2 20
+CHECKLIST "No prompt when changing transfer mode"
+ENDFIELD
+
+FIELD expstaticshape
+FLOC 2 22
+CHECKLIST "导出静态铜皮"
+ENDFIELD
+
+TEXT "圆弧分辨率:"
+TLOC 2 24
+ENDTEXT
+
+FIELD resolution
+FLOC 12 24
+REALFILLIN 10 10
+ENDFIELD
+
+TEXT "度"
+TLOC 24 24
+ENDTEXT
+
+TEXT "过孔组名称:"
+TLOC 2 26
+ENDTEXT
+
+FIELD viaGroupName
+FLOC 15 26
+STRFILLIN 16 512
+ENDFIELD
+
+FIELD done
+FLOC 2 29
+MENUBUTTON "完成" 7 3
+ENDFIELD 
+ 
+FIELD cancel
+FLOC 12 29
+MENUBUTTON "取消" 7 3
+ENDFIELD 
+
+FIELD help
+FLOC 42 29
+MENUBUTTON "帮助" 7 3
+ENDFIELD 
+
+ENDTILE
+ENDFORM
+

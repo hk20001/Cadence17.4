@@ -1,0 +1,59 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 44 6
+HEADER "导入参数文件"
+
+MESSAGE nexist 0 "Enter a parameter file."
+MESSAGE nerror 0 "A problem occurred; check the logfile."
+MESSAGE ndone 0 "Parameter file read completed."
+MESSAGE ndemo 0 "Cannot Run in Demo Mode."
+MESSAGE ncancel 0 "Parameter file read canceled."
+
+ACTIVEFIELD "parmfile"
+TILE
+TEXT "输入参数文件:"
+TLOC 1 1
+ENDTEXT
+
+FIELD parmfile
+FLOC 3 3
+STRFILLIN 35 512
+ENDFIELD
+
+FIELD browse
+FLOC 41 3
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD libbrowse
+FLOC 34 6
+MENUBUTTON "元件库..." 10 3
+ENDFIELD
+
+FIELD viewlog
+FLOC 25 9
+MENUBUTTON "查看日志" 9 3
+ENDFIELD
+
+FIELD execute
+FLOC 1 9
+MENUBUTTON "导入" 9 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 9
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 36 9
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+
+
+

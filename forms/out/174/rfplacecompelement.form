@@ -1,0 +1,128 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 59
+HEADER "添加RF元素"
+
+POPUP <subclass>"子类""subclass".
+
+TILE
+
+TEXT "Active layer:"
+TLOC 1 1
+ENDTEXT
+
+FIELD activelayer
+FLOC 3 3
+ENUMSET 20
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "元件类别:"
+TLOC 1 5
+ENDTEXT
+
+FIELD radio1
+FLOC 3 7
+CHECKLIST "微带线" "rg"
+ENDFIELD
+
+FIELD radio2
+FLOC 15 7
+CHECKLIST "带状线" "rg"
+ENDFIELD
+
+FIELD radio3
+FLOC 3 9
+CHECKLIST "Multi-layer" "rg"
+ENDFIELD
+
+FIELD radio4
+FLOC 15 9
+CHECKLIST "PCB" "rg"
+ENDFIELD
+
+FIELD radio5
+FLOC 3 11
+CHECKLIST "波导" "rg"
+ENDFIELD
+
+FIELD radio6
+FLOC 15 11
+CHECKLIST "其他" "rg"
+ENDFIELD
+
+FIELD radio7
+FLOC 3 13
+CHECKLIST "集总" "rg"
+ENDFIELD
+
+FIELD radio8
+FLOC 15 13
+CHECKLIST "特殊过孔" "rg"
+ENDFIELD
+
+TEXT "元素类型:"
+TLOC 1 15
+INFO liblabel 25
+ENDTEXT
+
+FIELD element_list
+FLOC 3 17
+LIST "" 0 0
+ENDFIELD
+
+FIELD adslib
+FLOC 1 36
+CHECKLIST "Show ADS compatible"
+ENDFIELD
+
+FIELD mwolib
+FLOC 1 38
+CHECKLIST "Show MWO compatible"
+ENDFIELD
+
+FIELD snaptoconnect
+FLOC 1 40
+CHECKLIST "吸附连接点"
+ENDFIELD
+
+FIELD snaptopadedge
+FLOC 3 42
+CHECKLIST "吸附焊盘边缘"
+ENDFIELD
+
+TEXT "至连接点的偏移:"
+TLOC 1 44
+ENDTEXT
+
+FIELD offset
+FLOC 3 46
+REALFILLIN 12 32
+ENDFIELD
+
+FIELD enableinsertion
+FLOC 3 48
+CHECKLIST "启用插入"
+ENDFIELD
+
+FIELD enabledrccheck
+FLOC 1 50
+CHECKLIST "启用 DRC 检查"
+ENDFIELD
+
+FIELD acinit
+FLOC 1 52
+CHECKLIST "初始化净距"
+ENDFIELD
+
+FIELD addassembly
+FLOC 3 54
+CHECKLIST "添加到已有装配"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

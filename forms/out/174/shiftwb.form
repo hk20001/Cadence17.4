@@ -1,0 +1,31 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 20
+HEADER "状态栏"
+
+TILE 
+
+GROUP "网络分配"
+FLOC 1 4
+FSIZE 27 9
+ENDGROUP
+
+FIELD use_diepad_net
+FLOC 2 6
+CHECKLIST "使用裸片焊盘网络名" "rg"
+ENDFIELD
+
+FIELD use_bondpad_net
+FLOC 2 8
+CHECKLIST "使用键合指网络名" "rg"
+ENDFIELD
+
+FIELD do_not_allow
+FLOC 2 10
+CHECKLIST "Do not allow net reassignment" "rg"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

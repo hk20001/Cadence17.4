@@ -1,0 +1,137 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 27 36
+HEADER "过孔阵列"
+
+POPUP <netslist>"""".
+POPUP <padstacklist>"""".
+POPUP <avpthcpop>"正交""1","对角""0","全连接""2","八向连接""3", "无""4".
+
+TILE
+
+GROUP "常规选项:"
+GLOC 1 0
+GSIZE 26 10
+ENDGROUP
+
+FIELD enabledrc
+FLOC 2 2
+CHECKLIST "启用 DRC 检查"
+ENDFIELD
+
+FIELD enablesndrc
+FLOC 2 4
+CHECKLIST "启用同网络 DRC 检查"
+ENDFIELD
+FIELD groupmode
+FLOC 2 6
+CHECKLIST "启用分组"
+ENDFIELD
+
+FIELD enablepreview
+FLOC 2 8
+CHECKLIST "启用预览"
+ENDFIELD
+
+GROUP "操作模式:"
+GLOC 1 10
+GSIZE 26 8
+ENDGROUP
+
+FIELD board
+FLOC 2 12
+CHECKLIST "整板模式" "opmodes"
+ENDFIELD
+
+FIELD bbox
+FLOC 2 14
+CHECKLIST "区域模式" "opmodes"
+ENDFIELD
+
+FIELD shape
+FLOC 2 16
+CHECKLIST "铜皮模式" "opmodes"
+ENDFIELD
+
+GROUP "过孔网络和焊盘栈:"
+GLOC 1 18
+GSIZE 26 11
+ENDGROUP
+
+TEXT "过孔网络:"
+TLOC 2 20
+ENDTEXT
+
+FIELD availablenetslist
+FLOC 2 22
+STRFILLIN 16 36
+POP "netslist"
+ENDFIELD
+
+FIELD netbrowser
+FLOC 23 22
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "焊盘栈:"
+TLOC 2 24
+ENDTEXT
+
+FIELD availablepadstackslist
+FLOC 2 26
+STRFILLIN 19 36
+POP "padstacklist"
+ENDFIELD
+
+GROUP "矩阵参数"
+GLOC 1 29
+GSIZE 26 17
+ENDGROUP
+
+FIELD staggeredarray
+FLOC 2 31
+CHECKLIST "交错过孔"
+ENDFIELD
+
+TEXT "过孔到边界偏移:"
+TLOC 2 33
+ENDTEXT
+
+FIELD voffset
+FLOC 3 35
+REALFILLIN 10 128
+ENDFIELD
+
+TEXT "水平孔间距:"
+TLOC 2 37
+ENDTEXT
+
+FIELD hvvgap
+FLOC 3 39
+REALFILLIN 9 128
+ENDFIELD
+
+TEXT "垂直孔间距:"
+TLOC 2 41
+ENDTEXT
+
+FIELD vvvgap
+FLOC 3 43
+REALFILLIN 9 128
+ENDFIELD
+
+GROUP "热焊盘连接"
+GLOC 1 46
+GSIZE 26 5
+ENDGROUP
+
+FIELD thermconnects
+FLOC 2 48
+ENUMSET 16
+POP "avpthcpop"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

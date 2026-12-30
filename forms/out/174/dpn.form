@@ -1,0 +1,176 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 12
+
+HEADER "Display Pinnumber Netname"
+
+POPUP <class_popup> "元件几何形状" "COMPONENT GEOMETRY".
+POPUP <subclass_popup> "Pin_Number" "PIN_NUMBER".
+POPUP <mode_popup> "封装引脚编号" "PACKAGE PIN", "封装引脚名" "PACKAGE PIN NAME", "封装端口名称" "PACKAGE PORT NAME", "裸片引脚编号" "DIE PAD", "裸片引脚名" "DIE PAD NAME", "裸片端口名称" "DIE PORT NAME", "键合指" "BOND FINGER", "网络名" "NETNAME", "LVS Descriptor" "LVS", "LVS端口" "LVSPORT", "LVS电阻" "LVSRES".
+POPUP <textrotation_popup> "0" "0", "90" "90", "270" "270", \
+                           "对齐" "ALIGN", "对齐顺时针" "ALIGN CW", "对齐逆时针" "ALIGN CCW".
+POPUP <textjust_popup> "左侧" "LEFT", "居中" "CENTER", "右侧" "RIGHT".
+POPUP <textjustv_popup> "顶部" "TOP", "居中" "CENTER", "底部" "BOTTOM".
+POPUP <textoffset_popup> "原点" "ORIGIN", "居中" "CENTER", "近端结束" "NEAR", "Far End" "FAR".
+POPUP <textname_popup> """".
+
+TILE
+
+FIELD refresh_data
+FLOC 1 0
+MENUBUTTON "Refresh All Labels" 30 3
+ENDFIELD
+
+FIELD copy_from_reference
+FLOC 1 3
+CHECKLIST "复制参考文字配置"
+ENDFIELD
+
+TEXT "模式:"
+TLOC 1 5
+ENDTEXT
+
+FIELD dpmode
+FLOC 8 5
+ENUMSET 19
+POP "mode_popup"
+ENDFIELD
+
+FIELD include_refdes
+FLOC 1 7
+CHECKLIST "包含位号"
+ENDFIELD
+
+FIELD single_string_only
+FLOC 1 9
+CHECKLIST "仅显示单文字名"
+ENDFIELD
+
+FIELD first_alphabetically
+FLOC 3 11
+CHECKLIST "Use first label alphabetically"
+ENDFIELD
+
+FIELD single_finger_label
+FLOC 1 13
+CHECKLIST "Single label for merged fingers"
+ENDFIELD
+
+FIELD append_to_existing
+FLOC 1 15
+CHECKLIST "Append to existing label"
+ENDFIELD
+
+
+FIELD update_selected
+FLOC 1 17
+MENUBUTTON "已更新已选对象" 20 3
+ENDFIELD
+
+TEXT "Text on Class and Subclass:"
+TLOC 1 21
+ENDTEXT
+
+FIELD dpclass
+FLOC 3 23
+ENUMSET 21
+POP "class_popup"
+ENDFIELD
+
+FIELD dpsubclass
+FLOC 3 25
+ENUMSET 21
+POP "subclass_popup"
+ENDFIELD
+
+
+GROUP "文字参数"
+GLOC 1 27
+GSIZE 27 19
+ENDGROUP
+
+TEXT "块编号:"
+TLOC 3 29
+ENDTEXT
+
+TEXT "块名称:"
+TLOC 3 31
+ENDTEXT
+
+TEXT "旋转:"
+TLOC 3 33
+ENDTEXT
+
+TEXT "对齐方式:"
+TLOC 3 35
+ENDTEXT
+
+TEXT "Offset Ref:"
+TLOC 3 39
+ENDTEXT
+
+TEXT "X:"
+TLOC 5 41
+ENDTEXT
+
+TEXT "Y:"
+TLOC 5 43
+ENDTEXT
+
+FIELD textblock
+FLOC 14 29
+INTSLIDEBAR 2 2
+MIN 1
+MAX 64
+ENDFIELD
+
+FIELD textname
+FLOC 14 31
+STRFILLIN 6 14
+POP "textname_popup"
+ENDFIELD
+
+FIELD textrotation
+FLOC 14 33
+ENUMSET 10
+POP "textrotation_popup"
+ENDFIELD
+
+FIELD textjust
+FLOC 14 35
+ENUMSET 10
+POP "textjust_popup"
+ENDFIELD
+
+FIELD textjustv
+FLOC 14 37
+ENUMSET 10
+POP "textjustv_popup"
+ENDFIELD
+
+FIELD textoffset_origin
+FLOC 14 39
+ENUMSET 10
+POP "textoffset_popup"
+ENDFIELD
+
+FIELD textoffsetx
+FLOC 14 41
+REALFILLIN 8 8
+DECIMAL 5
+ENDFIELD
+
+FIELD textoffsety
+FLOC 14 43
+REALFILLIN 8 8
+DECIMAL 5
+ENDFIELD
+
+FIELD top_level_text
+FLOC 1 46
+CHECKLIST "Add text at top level"
+ENDFIELD
+
+ENDTILE
+ENDFORM

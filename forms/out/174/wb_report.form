@@ -1,0 +1,116 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 44 35
+
+HEADER "Wire Bond Reporting"
+
+POPUP <sort_pop> "" "".
+POPUP <grid_pop> "" "".
+
+TILE
+
+TEXT "文件名:"
+TLOC 1 2
+ENDTEXT
+FIELD report_name
+FLOC 11 2
+STRFILLIN 25 128
+ENDFIELD
+FIELD report_browse
+FLOC 38 2
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+TEXT "文件类型:"
+TLOC 1 4
+ENDTEXT
+FIELD rpt_report
+FLOC 11 4
+CHECKLIST "RPT" "file_type"
+ENDFIELD
+FIELD txt_report
+FLOC 19 4
+CHECKLIST "TXT" "file_type"
+ENDFIELD
+FIELD html_report
+FLOC 26 4
+CHECKLIST "HTML" "file_type"
+ENDFIELD
+
+
+TEXT "排序列:"
+TLOC 1 7
+ENDTEXT
+FIELD sort_field
+FLOC 11 7
+ENUMSET 28
+POP "sort_pop"
+ENDFIELD
+FIELD show_totals
+FLOC 1 9
+CHECKLIST "Show wire length totals"
+ENDFIELD
+
+TEXT "报告字段:"
+TLOC 1 12
+ENDTEXT
+
+FIELD load_columns
+FLOC 11 12
+MENUBUTTON "加载报告配置" 15 3
+ENDFIELD
+
+FIELD save_columns
+FLOC 27 12
+MENUBUTTON "保存报告配置" 15 3
+ENDFIELD
+
+GRID columns_grid
+FLOC 1 15
+FSIZE  41 18
+OPTIONS VLINES HLINES USERSIZE CONTENTSIZE STRETCHLAST
+ENDGRID
+
+FIELD default_columns
+FLOC 1 33
+MENUBUTTON "默认列" 12 3
+ENDFIELD
+
+FIELD add_all_columns
+FLOC 14 33
+MENUBUTTON "Add all columns" 12 3
+ENDFIELD
+
+FIELD del_all_columns
+FLOC 27 33 
+MENUBUTTON "Remove all columns" 12 3
+ENDFIELD
+
+FIELD write_report
+FLOC 1 36
+CHECKLIST "写入报告"
+ENDFIELD
+
+FIELD view_report
+FLOC 17 36
+CHECKLIST "查看报告"
+ENDFIELD
+
+FIELD report
+FLOC 1 39
+MENUBUTTON "报告" 9 3
+ENDFIELD
+
+FIELD close
+FLOC 11 39
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 34 39
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+ENDFORM

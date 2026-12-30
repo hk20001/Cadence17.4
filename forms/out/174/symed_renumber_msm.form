@@ -1,0 +1,47 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "Pin Renumbering"
+
+TILE
+
+#####################################
+# Configuration modes (add pin only)
+#####################################
+
+TEXT "Òý½Å±àºÅ:"
+TLOC 1 1
+ENDTEXT
+FIELD pin_number
+FLOC 12 1
+STRFILLIN 16 1024
+ENDFIELD
+
+TEXT "ÔöÁ¿:"
+TLOC 1 3
+ENDTEXT
+FIELD increment
+FLOC 12 3
+STRFILLIN 16 1024
+ENDFIELD
+
+FIELD auto_update
+FLOC 1 5
+CHECKLIST "Auto resequence conflicting pins"
+ENDFIELD
+
+FIELD auto_dehighlight
+FLOC 1 7
+CHECKLIST "Dehighlight pins once renumbered"
+ENDFIELD
+
+TEXT "Note: Pins belonging to an auto-numbered pin grid may not be manually renumbered. To renumber these pins, change the grid pin numbering scheme to customized."
+TLOC 1 10
+FSIZE 30 9
+ENDTEXT 
+
+ENDTILE
+
+ENDFORM
+

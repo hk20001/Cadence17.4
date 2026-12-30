@@ -1,0 +1,37 @@
+[
+  {
+    "version": "166",
+    "path": "share/orResources/OrCAD_Capture/XML/ENU/OrCAD_Capture.xml",
+    "sha256_before": "93518a8e1592237651dd7c9fe93edf3707724ff1dc7d917be85498ea3574f22b",
+    "sha256_after": "e5938015dab1f4fc59f4fcf22cee5a40afe118701acb9ecbd5a5b72bc5547c0a",
+    "counts": {
+      "statusMsg": 327,
+      "tooltip": 134
+    },
+    "candidate": false
+  },
+  {
+    "version": "174",
+    "path": "share/orResources/OrCAD_Capture/XML/ENU/OrCAD_Capture.xml",
+    "sha256_before": "3518093aacd38ae4ef8acd39409c5017fa33309e0273643ec4bb5eb1d1184563",
+    "sha256_after": "0c19147615ec2e4f85643dedef97b8a8ac9a9c2621c2f031e9047380b0e47c65",
+    "counts": {
+      "statusMsg": 335,
+      "tooltip": 126,
+      "altlabel": 26
+    },
+    "candidate": false
+  },
+  {
+    "version": "174",
+    "path": "share/orResources/OrCAD_CaptureTIPSpice/XML/ENU/OrCAD_Capture.xml",
+    "sha256_before": "8123df7ce3a0977e65752e43a7be63ec00c3201faa07e282e8504c0e66ab52fc",
+    "sha256_after": "1bace2f2f4ee91a23a434676b6a8635c98baa90dc5275e77fd69da546261c9c2",
+    "counts": {
+      "statusMsg": 254,
+      "tooltip": 79,
+      "altlabel": 13
+    },
+    "candidate": false
+  }
+]

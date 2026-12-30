@@ -1,0 +1,119 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 40 19
+HEADER "报告"
+
+POPUP <sortBy_pop>"位号""Ref Des","电源""Power","温度""Junction Temperature",\
+"最大温度""Maximum Temperature","DRC""DRC".
+
+
+TILE
+TEXT "排序依据"
+TLOC 1 1
+ENDTEXT
+
+FIELD sortBy
+FLOC 17 1
+ENUMSET 19
+POP "sortBy_pop"
+ENDFIELD
+
+FIELD short
+FLOC 3 7
+FGROUP "Design"
+CHECKLIST "短路"
+ENDFIELD
+
+FIELD long
+FLOC 22 7
+FGROUP "Design"
+CHECKLIST "长"
+ENDFIELD
+
+FIELD pkgXSectDes
+FLOC 3 9
+FGROUP "Design"
+CHECKLIST "封装叠层"
+ENDFIELD
+
+FIELD boundary
+FLOC 3 15
+FGROUP "Boundary Condition"
+CHECKLIST "Boundary Condition"
+ENDFIELD
+
+FIELD dieLib
+FLOC 3 21
+FGROUP "Library"
+CHECKLIST "裸片"
+ENDFIELD
+
+FIELD material
+FLOC 22 21
+FGROUP "Library"
+CHECKLIST "材料"
+ENDFIELD
+
+FIELD air  
+FLOC 3 27
+FGROUP "Result"
+CHECKLIST "空气"
+ENDFIELD
+
+FIELD board
+FLOC 3 29
+FGROUP "Result"
+CHECKLIST "板"
+ENDFIELD
+
+FIELD pkgXSectRes
+FLOC 23 27
+FGROUP "Result"
+CHECKLIST "封装叠层"
+ENDFIELD
+
+FIELD dieRes
+FLOC 23 29
+FGROUP "Result"
+CHECKLIST "裸片"
+ENDFIELD
+
+FIELD done
+FLOC 2 34
+MENUBUTTON "关闭" 10 3
+ENDFIELD
+
+FIELD generate
+FLOC 15 34
+MENUBUTTON "生成" 10 3
+ENDFIELD
+
+FIELD Help
+FLOC 28 34
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+GROUP "设计"
+GLOC 1 4
+GSIZE 38 7
+ENDGROUP
+
+GROUP "Boundary Condition"
+GLOC 1 12
+GSIZE 38 5
+ENDGROUP
+
+GROUP "元件库"
+GLOC 1 18
+GSIZE 38 5
+ENDGROUP
+
+GROUP "结果"
+GLOC 1 24
+GSIZE 38 7
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

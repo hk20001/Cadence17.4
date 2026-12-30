@@ -1,0 +1,154 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 79 6
+HEADER "Place Driver(s)"
+
+POPUP <ROTATION_POPUP> "自动" "0", "北" "1", "西" "2", "南" "3", "东" "4".
+POPUP <MIRROR_POPUP> "否" "0", "是" "1".
+POPUP <CURSOR_REF_POPUP> "驱动器原点" "1", "驱动器左上" "2", "驱动器顶部右侧" "3", "驱动器底部左侧" "4", "驱动器底部右侧" "5", "引脚原点" "6", "组左上" "7", "组顶部右侧" "8", "组底部左侧" "9", "组底部右侧" "10".
+POPUP <CURSOR_BUILD_DIR_POPUP> "Left to Right" "1", "Bottom to Top" "2", "Right to Left" "3", "Top to Bottom" "4".
+## POPUP <SHOVE_POPUP> "Clockwise" "CW", "Counter-Clockwise" "CCW", "None" "None".
+
+TILE
+
+TEXT "驱动器旋转:"
+TLOC 2 4
+ENDTEXT
+FIELD driver_rot
+FLOC 13 4
+ENUMSET 13
+POP "ROTATION_POPUP"
+ENDFIELD
+
+TEXT "驱动器镜像:"
+TLOC 2 6
+ENDTEXT
+FIELD driver_mirror
+FLOC 13 6
+ENUMSET 13
+POP "MIRROR_POPUP"
+ENDFIELD
+
+FIELD driver_unplace
+FLOC 2 8
+CHECKLIST "Unplace conflicting drivers"
+ENDFIELD
+
+TEXT "光标构建方向:"
+TLOC 33 4
+ENDTEXT
+FIELD driver_cursor_build_dir
+FLOC 51 4
+ENUMSET 15
+POP "CURSOR_BUILD_DIR_POPUP"
+ENDFIELD
+
+TEXT "光标参考:"
+TLOC 33 6
+ENDTEXT
+FIELD driver_cursor_ref
+FLOC 51 6
+ENUMSET 15
+POP "CURSOR_REF_POPUP"
+ENDFIELD
+
+## FIELD driver_stretch
+## FLOC 33 6
+## CHECKLIST "Stretch routing"
+## ENDFIELD
+
+##  TEXT "Shove Direction:"
+##  TLOC 1 9
+##  ENDTEXT
+##  FIELD driver_push_shove
+##  FLOC 12 7
+##  ENUMSET 13
+##  POP "SHOVE_POPUP"
+##  ENDFIELD
+
+GROUP "选项" g0
+FLOC 1 1
+FSIZE 78 10
+ENDGROUP
+
+FIELD unplaced_drivers_list
+FLOC 2 14
+LIST "" 30 9
+OPTIONS sort
+# OPTIONS alphanumsort prettyprint
+ENDFIELD
+
+FIELD selected_drivers_list
+FLOC 36 14
+LIST "" 30 9
+# OPTIONS ALPHANUMSORT
+ENDFIELD
+
+FIELD done
+FLOC 1 33
+MENUBUTTON "完成" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 12 33
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD hide
+FLOC 23 33
+MENUBUTTON "Hide Form" 10 3
+ENDFIELD
+
+## FIELD apply
+## FLOC 34 33
+## MENUBUTTON "Apply" 10 3
+## ENDFIELD
+
+## FIELD oops
+## FLOC 45 33
+## MENUBUTTON "Oops" 10 3
+## ENDFIELD
+
+## FIELD help
+## FLOC 63 33
+## MENUBUTTON "Help" 10 3
+## ENDFIELD
+
+GROUP "Unplaced Drivers" g1
+FLOC 1 12
+FSIZE 32 20
+ENDGROUP
+ 
+GROUP "已选驱动器" g2
+FLOC 35 12
+FSIZE 32 20
+ENDGROUP
+
+FIELD moveup
+FLOC 69 16
+MENUBUTTON "向上" 9 3
+ENDFIELD
+
+FIELD movedown
+FLOC 69 20
+MENUBUTTON "向下" 9 3
+ENDFIELD
+
+## FIELD deselect
+## FLOC 69 24
+## MENUBUTTON "Deselect" 9 3
+## ENDFIELD
+
+## TEXT "Size:"
+## TLOC 1 15
+## ENDTEXT
+## TEXT "100um x 500um"
+## TLOC 10 10
+## INFO driver_size 15 256
+## ENDTEXT
+
+ENDTILE
+
+ENDFORM
+

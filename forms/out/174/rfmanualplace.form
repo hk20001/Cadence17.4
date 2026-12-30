@@ -1,0 +1,63 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 60
+HEADER "RF手动放置"
+
+POPUP <rotate>"0""0.000","45""45.000","90""90.000".
+
+TILE
+
+GROUP "布局参数" generallabel
+GLOC 1 1
+GSIZE 29 80
+ENDGROUP
+
+FIELD zoomselection
+FLOC 2 3
+CHECKLIST "Zoom to selected symbols"
+ENDFIELD
+
+FIELD enablesnap
+FLOC 2 5
+CHECKLIST "Enable snap / snap to pad edge"
+ENDFIELD
+
+FIELD autoshove
+FLOC 2 7
+CHECKLIST "Enable auto-shove"
+ENDFIELD
+
+FIELD initclearance
+FLOC 2 9
+CHECKLIST "初始化净距"
+ENDFIELD
+
+FIELD mergetoassembly
+FLOC 2 11
+CHECKLIST "Merge into clearance assembly"
+ENDFIELD
+
+TEXT "锁定旋转:" locklabel
+TLOC 2 13
+ENDTEXT
+
+FIELD angle
+FLOC 15 13
+REALFILLIN 13 10
+POP "rotate"
+ENDFIELD
+
+TEXT "Components to place/update:" placemsg
+TLOC 2 16
+ENDTEXT
+
+FIELD manualplacecomplist
+FLOC 2 18
+TREEVIEW 0 0
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

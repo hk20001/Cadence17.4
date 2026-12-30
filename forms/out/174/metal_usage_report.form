@@ -1,0 +1,92 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 38 37
+
+HEADER "金属用量报告"
+
+POPUP <sort_pop> "" "".
+POPUP <grid_pop> "" "".
+
+TILE
+
+TEXT "文件名:"
+TLOC 1 2
+ENDTEXT
+FIELD report_name
+FLOC 11 2
+STRFILLIN 20 128
+ENDFIELD
+FIELD report_browse
+FLOC 33 2
+MENUBUTTON "..." 4 3
+ENDFIELD
+
+FIELD select_design
+FLOC 3 5
+#ifdef APD || ALLEGRO_MCM || SIP
+CHECKLIST "Use substrate outline" "selection_type"
+#else
+CHECKLIST "使用板框" "selection_type"
+#endif
+ENDFIELD
+
+FIELD select_window
+FLOC 3 7
+CHECKLIST "选择窗口区域" "selection_type"
+ENDFIELD
+
+FIELD select_symbol
+FLOC 3 9
+CHECKLIST "选择符号" "selection_type"
+ENDFIELD
+
+FIELD select_shape
+FLOC 3 11
+CHECKLIST "选择铜皮" "selection_type"
+ENDFIELD
+
+FIELD ratio_table
+FLOC 1 14
+CHECKLIST "Include ratio table for selected layers"
+ENDFIELD
+
+GRID grid
+FLOC 1 16
+FSIZE  36 18
+OPTIONS VLINES HLINES USERSIZE CONTENTSIZE STRETCHLAST
+ENDGRID
+
+FIELD report_du
+FLOC 1 34
+CHECKLIST "Report in design units"
+ENDFIELD
+
+FIELD write_report
+FLOC 1 37
+CHECKLIST "写入报告"
+ENDFIELD
+
+FIELD view_report
+FLOC 17 37
+CHECKLIST "查看报告"
+ENDFIELD
+
+FIELD report
+FLOC 1 40
+MENUBUTTON "报告" 9 3
+ENDFIELD
+
+FIELD close
+FLOC 11 40
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 28 40
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+
+ENDTILE
+ENDFORM

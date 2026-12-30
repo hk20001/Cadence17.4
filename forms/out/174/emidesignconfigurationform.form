@@ -1,0 +1,87 @@
+# $Header:  Frank Zhou (HSTC)$
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2002                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM NODEFAULTBUTTON
+    FIXED
+    PORT 32 28
+    HEADER "EMC设计配置"
+
+    ACTIVEFIELD "Done"  
+    DEFAULT Done       
+
+    TILE   
+   
+    GROUP ""
+        GLOC 1 0
+        GSIZE 31 20
+    ENDGROUP
+    
+    FIELD PowerGndPlane
+        FLOC 4 2
+        MENUBUTTON "Power/Gnd Plane" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD PowerGndMatch
+        FLOC 4 5
+        MENUBUTTON "Power/Gnd Net Match" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+
+    FIELD AutoProperty
+        FLOC 4 8
+        MENUBUTTON "自动属性" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD ManualProperty
+        FLOC 4 11
+        MENUBUTTON "手动属性" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD SaveProperty
+        FLOC 4 14
+        MENUBUTTON "保存属性" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD LoadProperty
+        FLOC 4 17
+        MENUBUTTON "加载属性" 25 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Done
+        FLOC 4 21
+        MENUBUTTON "确定" 10 3
+        FGROUP ""
+    ENDFIELD     
+
+    FIELD Help
+        FLOC 18 21
+        MENUBUTTON "帮助" 10 3
+        FGROUP ""
+    ENDFIELD       
+    
+    ENDTILE
+ENDFORM
+

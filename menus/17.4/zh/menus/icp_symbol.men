@@ -1,0 +1,346 @@
+////////////////////////////////////////////////////////////////////////////////
+// (c) Copyright 1997-2021 Cadence Design Systems, Inc.
+// All rights reserved worldwide.
+// 
+// This work may not be copied, modified, re-published, uploaded, executed,
+// or distributed in any way, in any medium, whether in whole or in part,
+// without prior written permission from Cadence Design Systems, Inc.
+////////////////////////////////////////////////////////////////////////////////
+
+// Loadable Menu File
+// *******************  IC PACKAGE SYMBOL EDITOR (SIP and APD tools) **********************
+
+icp_symbol MENU DISCARDABLE
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "新建(&N)...",                     "new"
+        MENUITEM "打开(&O)...",                    "open"
+        POPUP "最近设计(&D)"
+        BEGIN
+            MENUITEM "最近文件",        "|mru"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "保存(&S)",                       "save"
+        MENUITEM "另存为(&A)...",                 "save_as"
+        MENUITEM "创建封装符号(&C)...",           "create symbol"
+        MENUITEM "创建器件...",            "create device"
+        MENUITEM SEPARATOR
+        POPUP "导入(&I)"
+        BEGIN
+            MENUITEM "版图数据流(&S)...",                  "load stream"
+            MENUITEM "光绘(&A)...",                 "load gerber"
+            MENUITEM "IPF 绘图数据(&P)...",                     "load plot"
+            MENUITEM SEPARATOR
+            MENUITEM "DXF 图形交换(&D)...",                     "dxf in"
+            MENUITEM "IDF 机电交换(&I)...",                     "idf in"
+            MENUITEM SEPARATOR
+            MENUITEM "局部图形(&u)...",             "clppaste"
+            MENUITEM "CSV 引脚文件(&C)...",            "csvpin in"
+            MENUITEM SEPARATOR
+            MENUITEM "标志(&L)",                       "import logo"
+            MENUITEM "参数(&e)...",              "param in"
+            MENUITEM "工艺文件(&T)...",                "techfile in"
+            MENUITEM SEPARATOR
+            MENUITEM "D.I.E. 格式(&F)...",           "die in"
+        END
+        POPUP "导出(&E)"
+        BEGIN
+            MENUITEM "DXF 图形交换(&X)...",                     "dxf out"
+            MENUITEM "IDF 机电交换(&I)...",                     "idf out"
+            MENUITEM "版图数据流(&S)...",                  "stream out"
+            MENUITEM "PDF 文档...",                      "pdf out"
+            MENUITEM SEPARATOR
+            MENUITEM "局部图形(&u)...",             "clpcopy"
+            MENUITEM "CSV 引脚文件(&C)...",            "csvpin out"
+            MENUITEM SEPARATOR
+            MENUITEM "IPF 绘图数据(&P)...",                     "create plot"
+            MENUITEM "参数(&e)...",              "param out"
+            MENUITEM "工艺文件(&T)...",                "techfile out"
+            MENUITEM "另存为旧版设计...",           "downrev"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "查看日志(&V)...",                 "viewlog -last"
+        MENUITEM "文件查看器(&F)...",             "viewlog -browse"
+        MENUITEM "绘图设置...",               "plot setup"
+#ifndef __unix
+        MENUITEM "绘图预览(&w)...",            "plot preview"
+#endif
+        MENUITEM "绘图输出(&l)...",                    "plot"
+        MENUITEM "截取绘图区图像(&C)...",    "capture image"
+        MENUITEM SEPARATOR
+        MENUITEM "属性(&r)...",              "file_property"
+        MENUITEM "脚本(&r)...",                  "script"
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&x)",                       "exit"
+    END
+    POPUP "编辑(&E)"
+    BEGIN
+        MENUITEM "撤销(&U)",                       "undo"
+        MENUITEM "重做(&R)",                       "redo"
+        MENUITEM SEPARATOR
+        MENUITEM "移动(&M)",                       "move"
+        MENUITEM "复制(&C)",                       "copy"
+        MENUITEM "镜像(&i)",                     "mirror"
+        MENUITEM "旋转(&S)",                       "spin"
+        MENUITEM "修改(&h)",                     "change"
+        MENUITEM "删除(&D)",                     "delete"
+        MENUITEM SEPARATOR
+        MENUITEM "跨层复制铜皮(&Z)",               "zcopy shape"
+        MENUITEM SEPARATOR
+        MENUITEM "顶点(&V)",                     "vertex"
+        MENUITEM "删除顶点(&x)",              "delete vertex"
+        MENUITEM "文字(&T)",                       "text edit"
+        MENUITEM SEPARATOR
+        MENUITEM "属性(&P)",                 "property edit"
+    END
+    POPUP "视图(&V)"
+    BEGIN
+        MENUITEM "按框缩放(&Z)",             "zoom points"
+        MENUITEM "缩放至全图(&F)",                   "zoom fit"
+        MENUITEM "放大(&I)",                    "zoom in"
+        MENUITEM "缩小(&O)",                   "zoom out"
+        MENUITEM "显示全图(&W)",                 "zoom world"
+        MENUITEM "居中缩放(&m)",                "zoom center"
+        MENUITEM "上一视图(&v)",              "zoom previous"
+        MENUITEM SEPARATOR
+        MENUITEM "保存颜色视图(&S)",            "colorview create"
+        MENUITEM "载入颜色视图(&o)",            "colorview load"
+        MENUITEM "恢复上次颜色视图(&L)",    "colorview restore"
+        MENUITEM SEPARATOR
+        MENUITEM "翻转设计视图(&D)",                "flipdesign"
+        MENUITEM SEPARATOR
+        MENUITEM "重绘(&R)",                     "redraw"
+        POPUP "窗口(&n)"
+        BEGIN
+            MENUITEM "命令",                 "showhide text"
+            MENUITEM "全局视图",              "showhide view"
+            MENUITEM "选项",                 "showhide options"
+            MENUITEM "查找",                    "showhide find"
+            MENUITEM "可见性",              "showhide vis"
+            MENUITEM "设计工作流程",         "showhide_workflow"
+            MENUITEM "显示全部",                "show allpanes"
+        END
+        MENUITEM "自定义工具栏(&C)...",       "display toolbar param"
+        POPUP "界面设置..."
+        BEGIN
+            MENUITEM "恢复默认界面...",  "reset dockwindows"
+            MENUITEM SEPARATOR
+            MENUITEM "最近设置...",      "recent settings"
+            MENUITEM "管理设置...",      "manage_settings"
+            MENUITEM "保存设置...",        "save_settings"
+        END
+    END
+    POPUP "添加(&A)"
+    BEGIN
+        MENUITEM "直线(&L)",                       "add line"
+        MENUITEM "指定半径圆弧(&A)",            "add rarc"
+        MENUITEM "三点圆弧(&3)",                    "add arc"
+        MENUITEM "圆(&C)",                     "add circle"
+        MENUITEM "矩形(&R)",                  "add rect"
+        MENUITEM "填充矩形(&F)",                 "add frect"
+        MENUITEM "文字(&T)",                       "add text"
+        MENUITEM "闪光焊盘(&F)",                      "add flash"
+    END
+    POPUP "显示(&D)"
+    BEGIN
+        MENUITEM "颜色和可见性(&C)...",        "color192"
+        MENUITEM "图层显示优先级(&L)...",          "layer priority"
+        MENUITEM SEPARATOR
+        MENUITEM "状态(&t)...",                  "status"
+        MENUITEM "显示对象信息(&E)",                    "show element"
+        MENUITEM "测量(&M)",                    "show measure"
+        MENUITEM "约束(&i)",                 "cns show"
+        MENUITEM "属性(&r)...",                "show property"
+        POPUP "豁免设计规则违规项(&W)"
+        BEGIN
+            MENUITEM "豁免违规项(&W)",                  "waive drc"
+            MENUITEM "显示已豁免的 DRC(&S)",                   "show waived drcs"
+            MENUITEM "隐藏已豁免的 DRC(&B)",                  "blank waived drcs"
+            MENUITEM "还原(&R)",                "restore waived drc"
+            MENUITEM "全部恢复(&R)",            "restore waived drcs"
+        END
+    END
+    POPUP "设置(&u)"
+    BEGIN
+        MENUITEM "设计参数(&g)...",       "prmed"
+        MENUITEM "修改绘图原点(&h)",      "chg origin"
+        MENUITEM "网格(&G)...",                   "define grid"
+        MENUITEM "子层(&S)...",              "define subclass"
+        MENUITEM "叠层设置(&C)...",           "xsection"
+        MENUITEM "材料(&M)...",               "define materials"
+        POPUP "应用模式(&t)"
+        BEGIN
+            MENUITEM "常规编辑",            "generaledit"
+            MENUITEM "布线编辑",               "etchedit"
+            MENUITEM "铜皮编辑",              "shapeedit"
+            MENUITEM "无",                    "noappmode"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "启用在线设计规则检查(&R)",         "cns onlinedrc"
+        POPUP "约束(&n)"
+        BEGIN
+            MENUITEM "检查模式(&M)...",               "cns cmmodesv2"
+            MENUITEM "物理规则(&P)...",            "cmgr_phys"
+            MENUITEM "间距(&S)...",             "cmgr_spac"
+            MENUITEM "同网络间距(&m)...",    "cmgr_snspac"
+            MENUITEM "约束管理器(&C)...",  "cmgr"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "属性定义(&P)...",    "define property"
+        MENUITEM SEPARATOR
+        POPUP "区域(&A)"
+        BEGIN
+            MENUITEM "布线允许区(&R)",           "keepin router"
+            MENUITEM "布线禁止区(&K)",          "keepout router"
+            MENUITEM SEPARATOR
+            MENUITEM "导线禁止区(&W)",           "keepout wire"
+            MENUITEM "过孔禁止区(&V)",            "keepout via"
+            MENUITEM "铜皮禁止区(&S)",          "keepout shape"
+            MENUITEM SEPARATOR
+            MENUITEM "零件允许放置区(&P)",            "keepin package"
+            MENUITEM "零件禁放区(&a)",           "keepout package"
+            MENUITEM "零件高度(&H)",            "package_height"
+            MENUITEM SEPARATOR
+            MENUITEM "零件边界(&B)",          "package bound"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "自定义数据提示...",    "custom datatips"
+        MENUITEM "用户首选项(&U)...",        "enved"
+    END
+    POPUP "铜皮(&S)"
+    BEGIN
+        MENUITEM "填充铜皮(&F)",               "add fshape"
+        MENUITEM "多边形(&P)",                    "shape add"
+        MENUITEM "矩形(&R)",                "shape add rect"
+        MENUITEM "圆形(&C)",                   "shape add circle"
+        MENUITEM SEPARATOR
+        MENUITEM "选择铜皮或挖空(&S)",       "shape select"
+        MENUITEM SEPARATOR
+        POPUP "手动挖空(&V)"
+        BEGIN
+            MENUITEM "多边形(&P)",                "shape void polygon"
+            MENUITEM "矩形(&R)",            "shape void rectangle"
+            MENUITEM "圆形(&C)",               "shape void circle"
+            MENUITEM "删除(&D)",                 "shape void delete"
+            MENUITEM "按元素挖空(&E)",                "shape void element"
+            MENUITEM "移动(&M)",                   "shape void move"
+            MENUITEM "复制(&C)",                   "shape void copy"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "编辑边界(&B)",              "shape edit boundary"
+//        MENUITEM "Mi&ter Corners",            "shape miter corners"
+        MENUITEM SEPARATOR
+        MENUITEM "合并铜皮(&M)",               "shape merge shapes"
+        MENUITEM SEPARATOR
+        MENUITEM "合成铜皮(&o)",              "compose shape"
+        MENUITEM "分解铜皮(&e)",            "decompose shape"
+    END
+    POPUP "布局(&L)"
+    BEGIN
+        MENUITEM "引脚(&P)",                       "add pin"
+        MENUITEM "引脚重新编号(&R)",            "rpn"
+        MENUITEM SEPARATOR
+        MENUITEM "连接(&C)",                "add connect"
+        MENUITEM "滑移调整(&S)",                      "slide"
+        MENUITEM SEPARATOR
+        MENUITEM "创建扇出",               "create fanout librarian"
+        POPUP "过孔结构(&V)"
+        BEGIN
+            MENUITEM "定义(&D)...",              "define via structure librarian"
+            MENUITEM "删除(&e)...",              "delete_via_structure"
+        END
+        MENUITEM SEPARATOR
+        POPUP "标签(&L)"
+        BEGIN
+            MENUITEM "元件位号(&R)",                 "label refdes"
+            MENUITEM "器件(&D)",                 "label device"
+            MENUITEM "数值(&V)",                  "label value"
+            MENUITEM "容差(&T)",              "label tolerance"
+            MENUITEM "物料编号(&P)",            "label part"
+        END
+    END
+    POPUP "尺寸标注和制图(&i)"
+    BEGIN
+        MENUITEM "尺寸标注环境(&D)",      "dimension edit"
+        MENUITEM SEPARATOR
+        MENUITEM "线型(&L)",                   "linefont"
+        MENUITEM SEPARATOR
+        MENUITEM "倒角(&m)",                    "draft chamfer"
+        MENUITEM "圆角(&F)",                     "draft fillet"
+        MENUITEM SEPARATOR
+        MENUITEM "创建局部详图(&t)",              "create detail"
+        MENUITEM SEPARATOR
+        MENUITEM "延伸线段(&E)",            "extend segments"
+        MENUITEM "修剪线段(&T)",              "trim segments"
+        MENUITEM "连接线段(&C)",              "connect lines"
+        MENUITEM SEPARATOR
+        MENUITEM "添加平行线(&P)",          "add parallel line"
+        MENUITEM "添加垂线(&A)",     "add perp line"
+        MENUITEM "添加切线(&g)",           "add tangent line"
+        MENUITEM "沿线删除(&L)",             "delete by line"
+        MENUITEM "按矩形区域删除(&R)",        "delete by rectangle"
+        MENUITEM SEPARATOR
+        MENUITEM "偏移复制(&C)",                "offset copy"
+        MENUITEM "偏移移动(&M)",                "offset move"
+        MENUITEM "相对复制",               "relative copy"
+        MENUITEM "相对移动",               "relative move"
+    END
+    POPUP "工具(&T)"
+    BEGIN
+        POPUP "焊盘栈(&P)"
+        BEGIN
+            MENUITEM "修改设计内焊盘栈(&D)...", "padeditdb"
+            MENUITEM "修改库焊盘栈(&L)...", "padeditlib"
+            MENUITEM "替换焊盘栈(&R)...",             "replace padstack"
+            MENUITEM "编辑组(&G)...",          "multpadedit"
+            MENUITEM "刷新(&f)...",             "refresh padstack"
+            MENUITEM "库钻孔报告(&p)...", "padstack drillreport"
+        END
+        MENUITEM SEPARATOR
+    MENUITEM "光绘(&A)...",            "artwork"
+        MENUITEM "推导连接关系(&D)...",     "derive connectivity"
+        MENUITEM "报告(&R)...",                 "reports"
+        MENUITEM "比较工艺文件(&T)...", "techfile compare"
+        MENUITEM "更新封装(&U)...",          "refresh symbol"
+        MENUITEM SEPARATOR
+        MENUITEM "数据库检查(&C)...",          "dbdoctor"
+        MENUITEM "更新设计规则检查(&U)",                 "drc update"
+        MENUITEM "区域设计规则检查(&W)",                 "drc window"
+        MENUITEM SEPARATOR
+        POPUP "实用工具(&l)"
+        BEGIN
+            MENUITEM "文件管理器(&F)...",        "filemgr"
+            MENUITEM SEPARATOR
+            MENUITEM "环境变量(&E)...",       "set"
+            MENUITEM "命令别名与功能键(&A)...", "alias"
+            MENUITEM "键盘命令(&K)",      "helpcmd"
+            MENUITEM "OpenGL 状态(&O)",          "opengl report"
+            MENUITEM SEPARATOR
+            MENUITEM "已用许可证(&L)...",       "license_use"
+            MENUITEM "鼠标手势编辑器(&S)...",       "stroke editor"
+        END
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+#ifdef SIP
+        MENUITEM "文档(&D)",              "cdsdoc sip siplaunch"
+        MENUITEM "消息详情(&M)",             "smi_message_detail"
+#endif
+#ifndef SIP
+        MENUITEM "文档(&D)",              "cdsdoc allegro apdlaunch"
+        MENUITEM "消息详情(&M)",             "smi_message_detail"
+#endif
+        POPUP "网络资源(&W)"
+        BEGIN
+#ifdef SIP
+#endif
+            MENUITEM "在线支持(&O)",         "http http://support.cadence.com"
+            MENUITEM "用户社区(&C)",              "http http://community.cadence.com"
+            MENUITEM "在线协作(&W)",      "http http://cdns.webex.com"
+            MENUITEM "培训(&T)",               "http http://www.cadence.com/training/pages/default.aspx"
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "封装符号信息(&A)...",            "about"
+    END
+END

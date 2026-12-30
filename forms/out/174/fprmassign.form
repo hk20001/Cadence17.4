@@ -1,0 +1,225 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 78 17
+HEADER "分区分配"
+
+POPUP <fpRaPopup1> """".
+POPUP <fpRaPopup2> """".
+
+TILE
+
+GROUP "元件分配"
+GLOC 1 0
+GSIZE 80 25
+ENDGROUP
+
+TEXT "分区:"
+TLOC 2 2
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaRoom1
+FLOC 17 2
+STRFILLIN 12 31
+POP "fpRaPopup1"
+FGROUP "Component Assignment"
+ENDFIELD
+
+TEXT "位号过滤:"
+TLOC 2 4
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaRefdes1
+FLOC 17 4
+STRFILLIN 12 31
+ENDFIELD
+
+TEXT "器件过滤:"
+TLOC 2 6
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaDevice1
+FLOC 17 6
+STRFILLIN 12 31
+FGROUP "Component Assignment"
+ENDFIELD
+
+FIELD fpRaHigh1
+FLOC 3 8
+CHECKLIST "高亮:" "Highlight"
+FGROUP "Component Assignment"
+ENDFIELD
+ 
+TEXT
+TLOC 17 8
+INFO "fpRaHigh1Info" 10
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaList1
+FLOC 2 10
+LIST "" 27 6
+FGROUP "Component Assignment"
+ENDFIELD
+
+TEXT "Available Area Used:"
+TLOC 2 22
+TGROUP "Component Assignment"
+ENDTEXT
+
+TEXT
+TLOC 24 22
+INFO "fpRaRoom1Percent" 10
+TGROUP "Component Assignment"
+ENDTEXT
+
+TEXT "分区:"
+TLOC 44 2
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaRoom2
+FLOC 65 2
+STRFILLIN 12 31
+POP "fpRaPopup2"
+FGROUP "Component Assignment"
+ENDFIELD
+
+TEXT "位号过滤:"
+TLOC 44 4
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaRefdes2
+FLOC 65 4
+STRFILLIN 12 31
+FGROUP "Component Assignment"
+ENDFIELD
+
+TEXT "器件过滤:"
+TLOC 44 6
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaDevice2
+FLOC 65 6
+STRFILLIN 12 31
+FGROUP "Component Assignment"
+ENDFIELD
+
+FIELD fpRaHigh2
+FLOC 45 8
+CHECKLIST "高亮:" "Highlight"
+FGROUP "Component Assignment"
+ENDFIELD
+ 
+TEXT
+TLOC 59 8
+INFO "fpRaHigh2Info" 10
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaList2
+FLOC 44 10
+LIST "" 27 6
+FGROUP "Component Assignment"
+ENDFIELD
+
+TEXT "Available Area Used:"
+TLOC 44 22
+TGROUP "Component Assignment"
+ENDTEXT
+
+TEXT
+TLOC 67 22
+INFO "fpRaRoom2Percent" 4
+TGROUP "Component Assignment"
+ENDTEXT
+
+TEXT "排序依据:"
+TLOC 32 8
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaRefButton
+FLOC 32 10
+CHECKLIST "位号" "Sort by"
+FGROUP "Component Assignment"
+ENDFIELD
+ 
+FIELD fpRaDevButton
+FLOC 32 12
+CHECKLIST "器件" "Sort by"
+FGROUP "Component Assignment"
+ENDFIELD
+ 
+TEXT "移动:"
+TLOC 32 14
+TGROUP "Component Assignment"
+ENDTEXT
+
+FIELD fpRaAllTo2Button
+FLOC 32 16
+MENUBUTTON "全部 →" 10 2
+FGROUP "Component Assignment"
+ENDFIELD
+ 
+FIELD fpRaAllTo1Button
+FLOC 32 18
+MENUBUTTON "← 全部" 10 2
+FGROUP "Component Assignment"
+ENDFIELD
+ 
+GROUP "定位元件"
+GLOC 1 25
+GSIZE 80 6
+ENDGROUP
+
+TEXT "位号:"
+TLOC 2 27
+TGROUP "Locate Component"
+ENDTEXT
+
+FIELD fpRaComponent
+FLOC 17 27
+STRFILLIN 10 31
+FGROUP "Locate Component"
+ENDFIELD
+
+TEXT "分区:"
+TLOC 44 27
+TGROUP "Locate Component"
+ENDTEXT
+
+TEXT
+TLOC 67 27
+INFO "fpRaCompRoom" 21
+TGROUP "Locate Component"
+ENDTEXT
+
+FIELD Done
+FLOC 1 32
+MENUBUTTON "完成" 10 2
+ENDFIELD
+ 
+FIELD Apply
+FLOC 12 32
+MENUBUTTON "应用" 10 2
+ENDFIELD
+
+FIELD Cancel
+FLOC 23 32
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 71 32
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

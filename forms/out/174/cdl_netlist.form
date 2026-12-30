@@ -1,0 +1,122 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+#ifdef CDL_OUT_OLD
+PORT 60 62
+#else
+PORT 180 62
+#endif
+
+HEADER "CDL Netlist Out"
+
+POPUP <LAYERPOP>"""".
+POPUP <PORTNAMEPOP>"""".
+
+MESSAGE illegalname  3 "Subclass name contains illegal char. Please re-enter."
+MESSAGE setportname  0 "Set default port name style for 'Port Signal' and 'Port P/G'."
+
+TILE
+TEXT "文件名:"
+TLOC 1 2
+ENDTEXT
+FIELD file_name
+FLOC 11 2
+STRFILLIN 42 128
+ENDFIELD
+FIELD file_browse
+FLOC 55 2
+MENUBUTTON "..." 4 2
+ENDFIELD
+
+#ifdef CDL_OUT_OLD
+
+FIELD write_hcell
+FLOC 1 5
+CHECKLIST "Generate hcell"
+ENDFIELD
+
+FIELD write_blackbox
+FLOC 1 7
+CHECKLIST "Generate blackbox"
+ENDFIELD
+
+FIELD insert_resistors
+FLOC 1 9
+CHECKLIST "Create resistor elements for pins/vias:"
+ENDFIELD
+
+FIELD top_level_resistors
+FLOC 3 11
+CHECKLIST "Place resistors at top level"
+ENDFIELD
+
+GRID grid
+FLOC 3 13
+FSIZE 0 0
+OPTIONS VLINES HLINES USERSIZE
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD write
+FLOC 1 60
+MENUBUTTON "生成" 9 2
+ENDFIELD
+
+FIELD close
+FLOC 11 60
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 50 60
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+#else
+
+FIELD add_label
+FLOC 1 5
+CHECKLIST "Add port label on Component Geometry"
+ENDFIELD
+
+FIELD add_shape
+FLOC 1 7
+CHECKLIST "Add port pad (shape) on Component Geometry"
+ENDFIELD
+
+TEXT "Create resistor elements for pins/vias:"
+TLOC 1 9
+ENDTEXT
+
+GRID grid
+FLOC 3 12
+FSIZE 0 0
+OPTIONS VLINES HLINES USERSIZE
+GHEAD TOP 
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD write
+FLOC 1 60
+MENUBUTTON "生成" 9 2
+ENDFIELD
+
+FIELD close
+FLOC 11 60
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 170 60
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+#endif
+
+ENDTILE
+ENDFORM

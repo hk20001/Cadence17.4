@@ -1,0 +1,95 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 6
+HEADER "走线转铜皮"
+
+TILE
+
+POPUP <class_popup> "" "".
+POPUP <subclass_popup> "" "".
+POPUP <endcap_popup> "" "".
+
+FIELD remove
+FLOC 1 1
+CHECKLIST "移除已转换的对象"
+ENDFIELD
+
+FIELD retain_net
+FLOC 1 3
+CHECKLIST "保留铜皮网络"
+ENDFIELD 
+
+FIELD dynamic_shape
+FLOC 1 5
+CHECKLIST "创建动态铜皮"
+ENDFIELD 
+
+TEXT "端头样式:"
+TLOC 1 8
+ENDTEXT
+FIELD end_caps
+FLOC 12 8
+ENUMSET 10
+POP "endcap_popup"
+ENDFIELD
+
+FIELD filter_width
+FLOC 1 11
+CHECKLIST "按线宽过滤"
+ENDFIELD 
+TEXT "最小:"
+TLOC 3 13
+ENDTEXT
+FIELD min_width
+FLOC 12 13
+STRFILLIN 12 1024
+ENDFIELD
+TEXT "最大:"
+TLOC 3 15
+ENDTEXT
+FIELD max_width
+FLOC 12 15
+STRFILLIN 12 1024
+ENDFIELD
+
+FIELD user_layer
+FLOC 1 18
+CHECKLIST "在原图形线或走线层创建铜皮"
+ENDFIELD
+FIELD dest_class
+FLOC 3 20
+ENUMSET 21
+POP "class_popup"
+ENDFIELD
+FIELD dest_subclass
+FLOC 3 22
+ENUMSET 21
+POP "subclass_popup"
+ENDFIELD
+
+#ifdef ICP_CLINE_SLOTTING_BETA
+FIELD slot_clines
+FLOC 1 25
+CHECKLIST "给铜皮开槽"
+ENDFIELD 
+TEXT "宽度:"
+TLOC 3 27
+ENDTEXT
+FIELD slot_width
+FLOC 12 27
+STRFILLIN 12 1024
+ENDFIELD
+TEXT "间距:"
+TLOC 3 29
+ENDTEXT
+FIELD slot_space
+FLOC 12 29
+STRFILLIN 12 1024
+ENDFIELD
+#endif
+
+ENDTILE
+
+ENDFORM
+

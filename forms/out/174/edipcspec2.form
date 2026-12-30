@@ -1,0 +1,81 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+VARIABLE
+PORT 52 14
+HEADER "Edit IPC2581 Spec"
+
+POPUP <SHOW>"按对象排序""1","关闭显示""2".
+
+#-----------
+TILE standard_tile
+TPANEL 2
+FIELD reset
+FLOC 1 1
+MENUBUTTON "重置" 9 2
+ENDFIELD
+
+FIELD apply
+FLOC 11 1
+MENUBUTTON "应用" 9 2
+ENDFIELD
+
+FIELD show
+FLOC 21 1
+MENUBUTTON "显示" 9 2
+#POP "SHOW"
+ENDFIELD
+
+ENDTILE
+
+#-----------
+TILE header_tile
+TPANEL 0
+
+TEXT "删除"
+OPTIONS bold
+TLOC 1 1
+ENDTEXT
+
+TEXT "信息"
+OPTIONS bold
+TLOC 8 1
+ENDTEXT
+
+TEXT "规格名称"
+OPTIONS bold
+TLOC 15 1
+ENDTEXT
+
+ENDTILE
+#-----------
+
+TILE ipcspec_value_tile
+TPANEL 1
+
+FIELD spec_state
+FLOC 1 0
+CHECKLIST "  "
+ENDFIELD
+
+FIELD ele_spec_def
+FLOC 4 0
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+TEXT
+TLOC 14 0
+INFO ele_spec_name 25
+OPTIONS prettyprint
+ENDTEXT
+
+SPACER 
+FLOC 2 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+#-----------
+
+
+ENDFORM
+

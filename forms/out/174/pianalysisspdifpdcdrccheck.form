@@ -1,0 +1,360 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2014                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM
+    FIXED
+    PORT 180 40
+    HEADER "DC违规标记"
+
+    ACTIVEFIELD Mark
+    DEFAULT Mark
+
+    TILE
+    
+    GROUP "单位:" "UnitSetting"
+        GLOC 150 0
+        GSIZE 29 15
+    ENDGROUP
+    
+    TEXT "电压:"
+        FLOC 152 3
+    ENDFIELD
+    
+    POPUP <VoltageUnitPop>"V""V","mV""mV","uV""uV".
+    FIELD VoltageUnit
+        FLOC 160 3
+        ENUMSET 11
+        POP "VoltageUnitPop"
+    ENDFIELD
+    
+    TEXT "电流:"
+        FLOC 152 6
+    ENDFIELD
+    
+    POPUP <CurrentUnitPop>"A""A","mA""mA","uA""uA".
+    FIELD CurrentUnit
+        FLOC 160 6
+        ENUMSET 11
+        POP "CurrentUnitPop"
+    ENDFIELD
+    
+#    TEXT "Density:"
+#        FLOC 152 9
+#    ENDFIELD
+    
+#    POPUP <DensityUnitPop>"A/m2""A/m2","A/mm2""A/mm2".
+#    FIELD DensityUnit
+#        FLOC 160 9
+#        ENUMSET 11
+#        POP "DensityUnitPop"
+#    ENDFIELD
+    
+    
+    GROUP "PowerDC result file:" "DRCTypesGroup"
+        GLOC 2 0
+        GSIZE 147 15
+    ENDGROUP
+    
+    FIELD PDCResultFile
+        FLOC 4 3
+        STRFILLIN 100 512
+    ENDFIELD
+    
+    FIELD Browse
+        FLOC 106 3
+        MENUBUTTON "浏览..." 8 3
+    ENDFIELD
+    
+    FIELD SinkVoltage
+        FLOC 4 6
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "负载电压"
+        FLOC 7 6
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 16 6
+        INFO SinkVoltageInfo 11
+    ENDTEXT
+    
+    FIELD InterconnectCurrent
+        FLOC 39 6
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "分立器件当前"
+        FLOC 42 6
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 54 6
+        INFO InterconnectCurrentfo 11
+    ENDTEXT
+    
+    FIELD GlobalViaCurrent
+        FLOC 4 8
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "全局过孔当前"
+        FLOC 7 8
+        INFO GlobalViaCurrentTitle 16
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 20 8
+        INFO GlobalViaCurrentInfo 11
+    ENDTEXT
+    
+    FIELD GlobalViaCurrentDensity
+        FLOC 39 8
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "全局过孔当前密度"
+        FLOC 42 8
+        INFO GlobalViaCurrentDensityTitle 18
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 61 8
+        INFO GlobalViaCurrentDensityInfo 11
+    ENDTEXT
+    
+    FIELD SpecificViaCurrent
+        FLOC 74 8
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "Specific Via Current"
+        FLOC 77 8
+        INFO SpecificViaCurrentTitle 18
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 91 8
+        INFO SpecificViaCurrentInfo 11
+    ENDTEXT
+    
+    FIELD GlobalPlaneCurrentDensity
+        FLOC 4 10
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "全局平面当前密度"
+        FLOC 7 10
+        INFO GlobalPlaneCurrentDensityTitle 19
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 27 10
+        INFO GlobalPlaneCurrentDensityInfo 11
+    ENDTEXT
+    
+    FIELD SpecificPlaneCurrentDensity
+        FLOC 39 10
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "Specific Plane Current Density"
+        FLOC 42 10
+        INFO SpecificPlaneCurrentDensityTitle 20
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 63 10
+        INFO SpecificPlaneCurrentDensityInfo 11
+    ENDTEXT
+    
+    FIELD GlobalTraceCurrentDensity
+        FLOC 4 12
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "全局走线当前密度"
+        FLOC 7 12
+        INFO GlobalTraceCurrentDensityTitle 20
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 27 12
+        INFO GlobalTraceCurrentDensityInfo 11
+    ENDTEXT
+    
+    FIELD SpecificTraceCurrentDensity
+        FLOC 39 12
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "Specific Trace Current Density"
+        FLOC 42 12
+        INFO SpecificTraceCurrentDensityTitle 20
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 64 12
+        INFO SpecificTraceCurrentDensityInfo 11
+    ENDTEXT
+    
+    FIELD GlobalWirebondCurrentDensity
+        FLOC 74 12
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "全局引线键合当前密度"
+        FLOC 77 12
+        INFO GlobalWirebondCurrentDensityTitle 22
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 100 12
+        INFO GlobalWirebondCurrentDensityInfo 11
+    ENDTEXT
+    
+    FIELD SpecificWirebondCurrentDensity
+        FLOC 109 12
+        CHECKLIST "" "DRCType"
+    ENDFIELD
+    
+    TEXT "Specific Wirebond Current Density"
+        FLOC 112 12
+        INFO SpecificWirebondCurrentDensityTitle 23
+    ENDFIELD
+    
+    TEXT ""
+        TLOC 136 12
+        INFO SpecificWirebondCurrentDensityInfo 11
+    ENDTEXT
+    
+    POPUP <DRCInfoGridPopup>"""".
+    POPUP <DRCInfoGridHeadPopup>"""".
+    GRID DRCInfoGrid
+    FLOC 2 16
+    FSIZE 177 30
+    OPTIONS HLINES VLINES USERSIZE
+    POP "DRCInfoGridPopup"
+    
+    GHEAD TOP
+        HEADSIZE 2
+        OPTIONS 3D 
+        POP "DRCInfoGridHeadPopup"
+    ENDGHEAD
+    GHEAD SIDE
+        HEADSIZE 0
+    ENDGHEAD
+    ENDGRID
+    
+    GROUP "帮助信息" "HelpInfo"
+    GLOC 2 45
+        GSIZE 177 6
+    ENDGROUP
+    
+    TEXT "" "StaticHelpInfo"
+        FLOC 3 47
+        FSIZE 175 4
+    ENDFIELD 
+    
+    FIELD Mark
+        FLOC 2 52
+        MENUBUTTON "标记" 10 3
+    ENDFIELD
+    
+    FIELD Clear
+        FLOC 13 52
+        MENUBUTTON "清除" 10 3
+    ENDFIELD
+    
+    FIELD MarkALL
+        FLOC 24 52
+        MENUBUTTON "Mark All" 10 3
+    ENDFIELD
+   
+    FIELD ClearAll
+        FLOC 35 52
+        MENUBUTTON "清除全部" 10 3
+    ENDFIELD
+    
+    FIELD Help
+        FLOC 158 52
+        MENUBUTTON "帮助" 10 3
+    ENDFIELD
+    
+    FIELD Exit
+        FLOC 169 52
+        MENUBUTTON "退出" 10 3
+    ENDFIELD
+
+    FLEXMODE EdgeGravity
+    FLEX PDCResultFile                          0 0 1 0
+    FLEX DRCTypesGroup                          0 0 1 0
+    
+    FLEX SinkVoltage							0 0 1 0
+    FLEX BtnSinkVoltage                         0 0 1 0
+    
+    FLEX InterconnectCurrent					0 0 1 0
+    FLEX BtnInterconnectCurrent                 0 0 1 0
+    
+    FLEX GlobalViaCurrent						0 0 1 0
+    FLEX GlobalViaCurrentTitle                  0 0 1 0
+    FLEX GlobalViaCurrentInfo                   0 0 1 0 
+    
+    FLEX GlobalViaCurrentDensity				0 0 1 0
+    FLEX GlobalViaCurrentDensityTitle           0 0 1 0 
+    FLEX GlobalViaCurrentDensityInfo			0 0 1 0
+    
+    FLEX SpecificViaCurrent						0 0 1 0
+    FLEX SpecificViaCurrentTitle                0 0 1 0
+    FLEX SpecificViaCurrentInfo                 0 0 1 0 
+    
+    FLEX GlobalPlaneCurrentDensity				0 0 1 0
+    FLEX GlobalPlaneCurrentDensityInfo			0 0 1 0
+    FLEX GlobalPlaneCurrentDensityTitle         0 0 1 0 
+    
+    FLEX SpecificPlaneCurrentDensity			0 0 1 0
+    FLEX SpecificPlaneCurrentDensityInfo        0 0 1 0
+    FLEX SpecificPlaneCurrentDensityTitle       0 0 1 0
+    
+    FLEX GlobalTraceCurrentDensity              0 0 1 0
+    FLEX GlobalTraceCurrentDensityTitle         0 0 1 0
+    FLEX GlobalTraceCurrentDensityInfo          0 0 1 0
+    
+    FLEX SpecificTraceCurrentDensity            0 0 1 0
+    FLEX SpecificTraceCurrentDensityTitle       0 0 1 0
+    FLEX SpecificTraceCurrentDensityInfo        0 0 1 0
+    
+    FLEX GlobalWirebondCurrentDensity           0 0 1 0     
+    FLEX GlobalWirebondCurrentDensityTitle      0 0 1 0
+    FLEX GlobalWirebondCurrentDensityInfo       0 0 1 0 
+   
+    FLEX SpecificWirebondCurrentDensity         0 0 1 0
+    FLEX SpecificWirebondCurrentDensityTitle    0 0 1 0
+    FLEX SpecificWirebondCurrentDensityInfo     0 0 1 0
+    
+    FLEX DRCInfoGrid                            0 0 1 1
+    
+    FLEX HelpInfo                               0 1 1 0
+    FLEX StaticHelpInfo                         0 1 1 0
+
+    ENDTILE
+    
+ENDFORM
+
+
+

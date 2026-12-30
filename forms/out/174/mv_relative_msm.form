@@ -1,0 +1,50 @@
+# Ministatus form for drafting -> relative move / copy commands.
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "相对移动"
+
+POPUP <relativemodes>"水平线""0","垂直线""1","奇数线""2".
+POPUP <rotationangles>"0""0.000","45""45.000","90""90.000","135""135.000",\
+"180""180.000","225""225.000","270""270.000","315""315.000".
+POPUP <rotationtypes>"绝对""0","增量""1".
+
+TILE
+
+TPANEL 1
+TEXT "相对模式:"
+TLOC 1 1
+ENDTEXT
+
+FIELD relative_mode
+FLOC 20 1
+ENUMSET 12
+POP "relativemodes"
+ENDFIELD
+
+TEXT "旋转类型:"
+TLOC 1 5
+ENDTEXT
+
+FIELD rotation_type
+FLOC 20 5
+ENUMSET 12
+POP "rotationtypes"
+ENDFIELD
+
+TEXT "旋转角度:"
+TLOC 1 7
+ENDTEXT
+
+FIELD rotation_angle
+FLOC 20 7
+REALFILLIN 12 8
+POP "rotationangles"
+DECIMAL 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

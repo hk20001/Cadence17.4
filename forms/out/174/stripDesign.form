@@ -1,0 +1,267 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogrey
+FIXED
+PORT 56 45
+HEADER "IP Strip Design (for Cadence Testcases)"
+
+TILE
+
+TEXT "文件:"
+FLOC 2 1
+ENDFIELD
+
+TEXT "" 
+FLOC 7 1
+INFO file 32
+ENDTEXT
+
+TABSET "tabs"
+FLOC 2 4
+TSSIZE 54 50
+
+TAB "常规"
+
+GROUP "重命名"
+FLOC 1 1
+FSIZE 51 24
+ENDGROUP
+
+FIELD rename_all
+FLOC 3 3
+CHECKLIST "全部" 
+ENDFIELD
+
+FIELD net
+FLOC 3 5
+CHECKLIST "网络" 
+ENDFIELD
+
+FIELD package
+FLOC 3 7
+CHECKLIST "封装" 
+ENDFIELD
+
+FIELD device
+FLOC 3 9
+CHECKLIST "器件" 
+ENDFIELD
+
+FIELD comp_instance
+FLOC 3 11
+CHECKLIST "Component Instances" 
+ENDFIELD
+
+FIELD part_number
+FLOC 3 13
+CHECKLIST "元件编号"
+ENDFIELD
+
+FIELD pin_name
+FLOC 3 15
+CHECKLIST "引脚名称"
+ENDFIELD
+
+FIELD padstack_def
+FLOC 21 3
+CHECKLIST "焊盘栈定义"
+ENDFIELD
+
+FIELD bus
+FLOC 21 5
+CHECKLIST "总线"
+ENDFIELD
+
+FIELD xnet
+FLOC 21 7
+CHECKLIST "扩展网络" 
+ENDFIELD
+
+FIELD diffpair
+FLOC 21 9
+CHECKLIST "差分对"
+ENDFIELD
+
+FIELD match_group
+FLOC 21 11
+CHECKLIST "匹配组"
+ENDFIELD
+
+FIELD net_class
+FLOC 21 13
+CHECKLIST "网络类别" 
+ENDFIELD
+
+FIELD module
+FLOC 21 15
+CHECKLIST "模块"
+ENDFIELD
+
+FIELD add_typeinfo
+FLOC 3 19
+CHECKLIST "Add Type Information to the New Name" 
+ENDFIELD
+
+TEXT "Prefix to New Name:"
+TLOC 3 21 
+ENDFIELD
+
+FIELD string_prefix
+FLOC 21 21
+STRFILLIN 20 21
+ENDFIELD
+
+GROUP "删除"
+FLOC 1 26
+FSIZE 51 19
+ENDGROUP
+
+FIELD delete_all
+FLOC 3 28
+CHECKLIST "全部" 
+ENDFIELD
+
+FIELD symbol_text
+FLOC 3 30
+CHECKLIST "Symbol Text (Excluding refdes and pin number)" 
+ENDFIELD
+
+FIELD user_def_prop
+FLOC 3 32
+CHECKLIST "User Defined Properties (Including Definitions)" 
+ENDFIELD
+
+FIELD logical_and_physical_path
+FLOC 3 34
+CHECKLIST "LOGICAL_PATH and PHYSICAL_PATH property instances" 
+ENDFIELD
+
+FIELD library_path
+FLOC 3 36
+CHECKLIST "LIBRARY_PATH property instances" 
+ENDFIELD
+
+FIELD cm_view_attachment
+FLOC 3 38
+CHECKLIST "Constraint Manager based view attachments" 
+ENDFIELD
+
+FIELD design_partition_history
+FLOC 3 40
+CHECKLIST "设计划分历史" 
+ENDFIELD
+
+ENDTAB
+
+TAB "可选删除"
+
+TEXT "(These options, if deleted, may impede Cadence's ability to debug problem)"
+FLOC 1 2
+ENDFIELD
+
+FIELD opt_all
+FLOC 3 5 
+CHECKLIST "全部"
+ENDFIELD
+
+FIELD user_def_sc
+FLOC 3 8
+CHECKLIST "User Defined Subclasses (Including associated data)" 
+ENDFIELD
+
+FIELD design_root_text
+FLOC 3 10
+CHECKLIST "Text associated with Design Root" 
+ENDFIELD
+
+FIELD format_symbol
+FLOC 3 12
+CHECKLIST "格式符号" 
+ENDFIELD
+
+FIELD constraint_data_elec
+FLOC 3 14
+CHECKLIST "电气约束" 
+ENDFIELD
+
+FIELD constraint_data_other
+FLOC 3 16
+CHECKLIST "All other Constraint Data (Including DFA)" 
+ENDFIELD
+
+FIELD alternate_symbols_tdf
+FLOC 3 18
+CHECKLIST "Alternate Symbols and TDF" 
+ENDFIELD
+
+FIELD front_end_properties_paths
+FLOC 3 20
+CHECKLIST "Front End Properties and Paths"
+ENDFIELD
+
+FIELD attached_sig_model
+FLOC 3 22
+CHECKLIST "Attached Signal Models" 
+ENDFIELD
+
+FIELD xsec_param_default
+FLOC 3 24
+CHECKLIST "Reset cross-section parameters to default" 
+ENDFIELD
+
+FIELD cm_advanced_attachement
+FLOC 3 26
+CHECKLIST "CM advanced constraints attachment"
+ENDFIELD
+
+GROUP "组删除"
+GLOC 1 32
+GSIZE 51 10
+ENDGROUP 
+
+FIELD del_by_visibility
+FLOC 3 34
+CHECKLIST "Delete items currently not visible" "DEL_OPT_GRP"
+ENDFIELD
+
+FIELD del_by_net
+FLOC 3 36
+CHECKLIST "Select the Nets to keep the items" "DEL_OPT_GRP"
+ENDFIELD
+
+FIELD no_group_delete
+FLOC 3 38
+CHECKLIST "No Group Delete" "DEL_OPT_GRP"
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+FIELD detailed_log
+FLOC 2 57
+CHECKLIST "Include old and new name mapping for renamed elements in the log"
+ENDFIELD
+
+FIELD done
+FLOC 2 60
+MENUBUTTON "完成" 8 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 60
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+FIELD save_config
+FLOC 29 60
+MENUBUTTON "保存设置" 13 3
+ENDFIELD
+
+FIELD help
+FLOC 48 60
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+ENDTILE 
+
+ENDFORM

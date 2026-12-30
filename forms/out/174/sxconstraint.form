@@ -1,0 +1,1303 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 74 36
+HEADER "设置拓扑约束"
+
+POPUP <ruleTypePopup>"延时""delay","长度""length","%Manhattan""%manhattan".
+POPUP <imTolTypePopup>"Ohms""ohms","%Ohms""%ohms".
+POPUP <mdScopePopup>"局部""local","全局""global","总线""bus","类""class","网络组""net group".
+POPUP <mdTolTypePopup>"延时""delay","长度""length","百分比""percent".
+POPUP <mdDeltaTypePopup>"延时""delay","长度""length","无""none".
+POPUP <gl>"包含""INCLUDE","忽略""IGNORE","<clear>""<clear>".
+POPUP <pc>"""".
+POPUP <pty>"延时""delay","长度""length".
+POPUP <udTypePopup>"""".
+POPUP <udValueBooleanPopup>"真""TRUE","假""FALSE".
+POPUP <BNRF_popup>"上升""RISING","下降""FALLING","两者""BOTH","Neither""NEITHER","(Clear)""clear".
+POPUP <mappingModePopup>"引脚用途""PINUSE","位号""REFDES","Pinuse and Refdes""PINUSE_REFDES","(Clear)""clear".
+POPUP <netSchedPopup>"是""VERIFY","否""DO_NOT_VERIFY","(Clear)""clear".
+POPUP <schedulePopup>"Minimum Spanning Tree""MIN_TREE","Daisy-chain""MIN_DAISY_CHAIN","Source-load Daisy-chain""SOURCE_LOAD_DAISY_CHAIN","星形""STAR","Far-end Cluster""FAR_END_CLUSTER","模板""TEMPLATE","(Clear)""clear".
+
+ACTIVEFIELD "done"
+
+TILE
+
+TABSET "TABS"
+FLOC 1 1
+TSSIZE 72 36
+
+TAB "Switch-Settle"
+
+GROUP "现有规则"
+GLOC 1 0
+GSIZE 69 11
+ENDGROUP
+
+TEXT "Min Switch        Max Settle"
+TLOC 31 1
+TGROUP "Existing Rules"
+ENDTEXT
+
+TEXT "Driver       Receiver      Rise     Fall     Rise     Fall"
+TLOC 3 2
+TGROUP "Existing Rules"
+ENDTEXT
+
+FIELD ssRules
+FLOC 2 4
+FGROUP "Existing Rules"
+LIST "" 67 4
+ENDFIELD
+ 
+GROUP "引脚"
+GLOC 1 11
+GSIZE 29 19
+ENDGROUP
+ 
+TEXT "名称用量"
+TLOC 3 13
+TGROUP "Pins"
+ENDTEXT
+ 
+FIELD ssPins
+FLOC 2 15
+FGROUP "Pins"
+LIST "" 27 8
+ENDFIELD
+
+GROUP "编辑规则"
+GLOC 31 11
+GSIZE 39 19
+ENDGROUP
+
+TEXT "驱动器:"
+TLOC 32 13
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD driver
+FLOC 44 13
+FGROUP "Rule Editing"
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "接收器:"
+TLOC 32 15
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD receiver
+FLOC 44 15
+FGROUP "Rule Editing"
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "最早首次翻转时间延迟"
+TLOC 32 17
+TGROUP "Rule Editing"
+ENDTEXT
+
+TEXT "上升:"
+TLOC 32 19
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD minDelayRise
+FLOC 44 19
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT "下降:"
+TLOC 32 21
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD minDelayFall
+FLOC 44 21
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT "最迟最终稳定时间延迟:"
+TLOC 32 23
+TGROUP "Rule Editing"
+ENDTEXT
+
+TEXT "上升:"
+TLOC 32 25
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD maxDelayRise
+FLOC 44 25
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT "下降:"
+TLOC 32 27
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD maxDelayFall
+FLOC 44 27
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+FIELD ssAdd
+FLOC 59 18
+FGROUP "Rule Editing"
+MENUBUTTON "添加" 9 3
+ENDFIELD
+
+FIELD ssModify
+FLOC 59 20
+FGROUP "Rule Editing"
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD ssDelete
+FLOC 59 22
+FGROUP "Rule Editing"
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+ENDTAB
+
+TAB "传播延时"
+
+GROUP "现有规则"
+GLOC 1 0
+GSIZE 69 11
+ENDGROUP
+
+TEXT "From          To            Rule-Type    Min-Delay   Max-Delay"
+TLOC 3 2
+ENDTEXT
+
+FIELD delayRules
+FLOC 2 4
+LIST "" 67 4
+ENDFIELD
+ 
+GROUP "Pins/Tees"
+GLOC 1 11
+GSIZE 29 19
+ENDGROUP
+ 
+TEXT "名称用量"
+TLOC 3 13
+ENDTEXT
+ 
+FIELD drPins
+FLOC 2 15
+LIST "" 27 8
+ENDFIELD
+
+GROUP "编辑规则"
+GLOC 31 11
+GSIZE 39 19
+ENDGROUP
+
+TEXT "从:"
+TLOC 32 14
+ENDTEXT
+
+FIELD drPin1
+FLOC 44 14
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "到:"
+TLOC 32 16
+ENDTEXT
+
+FIELD drPin2
+FLOC 44 16
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "规则类型:"
+TLOC 32 20
+ENDTEXT
+
+FIELD drType
+FLOC 44 20
+ENUMSET 11
+POP "ruleTypePopup"
+ENDFIELD
+
+TEXT
+TLOC 32 24
+INFO drMinLabel 11
+ENDTEXT
+
+FIELD drMinDelay
+FLOC 44 24
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT
+TLOC 32 26
+INFO drMaxLabel 11
+ENDTEXT
+
+FIELD drMaxDelay
+FLOC 44 26
+STRFILLIN 12 32
+ENDFIELD
+
+FIELD drAdd
+FLOC 59 18
+MENUBUTTON "添加" 9 3
+ENDFIELD
+
+FIELD drModify
+FLOC 59 20
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD drDelete
+FLOC 59 22
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+ENDTAB
+
+TAB "阻抗"
+
+GROUP "现有规则"
+GLOC 1 0
+GSIZE 69 11
+ENDGROUP
+
+TEXT "From          To            Target           Type    Tolerance "
+TLOC 3 2
+TGROUP "Existing Rules"
+ENDTEXT
+
+FIELD imRules
+FLOC 2 4
+FGROUP "Existing Rules"
+LIST "" 67 4
+ENDFIELD
+ 
+GROUP "Pins/Tees"
+GLOC 1 11
+GSIZE 29 19
+ENDGROUP
+ 
+TEXT "名称用量"
+TLOC 3 13
+TGROUP "Pins"
+ENDTEXT
+ 
+FIELD imPins
+FLOC 2 15
+FGROUP "Pins"
+LIST "" 27 8
+ENDFIELD
+
+GROUP "编辑规则"
+GLOC 31 11
+GSIZE 39 19
+ENDGROUP
+
+TEXT "从:"
+TLOC 32 14
+ENDTEXT
+
+FIELD imPin1
+FLOC 44 14
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "到:"
+TLOC 32 16
+ENDTEXT
+
+FIELD imPin2
+FLOC 44 16
+STRFILLIN 12 1028
+ENDFIELD
+       
+TEXT "目标值:"
+TLOC 32 20
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD value
+FLOC 44 20
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT "类型:"
+TLOC 32 24
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD imdeltatype
+FLOC 44 24
+ENUMSET 11
+POP "imTolTypePopup"
+FGROUP "Rule Editing"
+ENDFIELD
+
+TEXT "容差:"
+TLOC 32 26
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD delta
+FLOC 44 26
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+FIELD imAdd
+FLOC 59 18
+FGROUP "Rule Editing"
+MENUBUTTON "添加" 9 3
+ENDFIELD
+
+FIELD imModify
+FLOC 59 20
+FGROUP "Rule Editing"
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD imDelete
+FLOC 59 22
+FGROUP "Rule Editing"
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+ENDTAB
+
+TAB "Rel Prop Delay"
+
+GROUP "现有规则"
+GLOC 1 0
+GSIZE 69 11
+ENDGROUP
+
+TEXT "Name         From       To         Scope     Delta     Tolerance"
+TLOC 3 2
+TGROUP "Existing Rules"
+ENDTEXT
+
+FIELD mdRules
+FLOC 2 4
+FGROUP "Existing Rules"
+LIST "" 67 4
+ENDFIELD
+
+GROUP "Pins/Tees"
+GLOC 1 11
+GSIZE 29 19
+ENDGROUP
+
+TEXT "名称用量"
+TLOC 3 13
+TGROUP "Pins"
+ENDTEXT
+
+FIELD mdPins
+FLOC 2 15
+FGROUP "Pins"
+LIST "" 27 8
+ENDFIELD
+
+GROUP "编辑规则"
+GLOC 31 11
+GSIZE 39 19
+ENDGROUP
+
+TEXT "规则名称:"
+TLOC 32 13
+ENDTEXT
+
+FIELD mdName
+FLOC 44 13
+STRFILLIN 16 32
+ENDFIELD
+
+FIELD mdNewName
+FLOC 63 13
+MENUBUTTON "新建" 5 3
+ENDFIELD
+
+TEXT "从:"
+TLOC 32 15
+ENDTEXT
+
+FIELD mdPin1
+FLOC 44 15
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "到:"
+TLOC 32 17
+ENDTEXT
+
+FIELD mdPin2
+FLOC 44 17
+STRFILLIN 12 1028
+ENDFIELD
+
+TEXT "作用范围:"
+TLOC 32 19
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD mdScope
+FLOC 44 19
+ENUMSET 11
+FGROUP "Rule Editing"
+POP "mdScopePopup"
+ENDFIELD
+
+TEXT "增量类型:"
+TLOC 32 21
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD mdDeltaType
+FLOC 44 21
+ENUMSET 11
+POP "mdDeltaTypePopup"
+FGROUP "Rule Editing"
+ENDFIELD
+
+TEXT "增量:"
+TLOC 32 23
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD mdDelta
+FLOC 44 23
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT "Tol Type:
+TLOC 32 25
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD mdType
+FLOC 44 25
+ENUMSET 11
+POP "mdTolTypePopup"
+FGROUP "Rule Editing"
+ENDFIELD
+
+TEXT "容差:"
+TLOC 32 27
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD mdTolerance
+FLOC 44 27
+FGROUP "Rule Editing"
+STRFILLIN 12 32
+ENDFIELD
+
+FIELD mdAdd
+FLOC 59 18
+FGROUP "Rule Editing"
+MENUBUTTON "添加" 9 3
+ENDFIELD
+
+FIELD mdModify
+FLOC 59 20
+FGROUP "Rule Editing"
+MENUBUTTON "修改" 9 3
+ENDFIELD
+
+FIELD mdDelete
+FLOC 59 22
+FGROUP "Rule Editing"
+MENUBUTTON "删除" 9 3
+ENDFIELD
+
+ENDTAB
+
+#----------------------------------------------------------
+#----------------------------------------------------------
+TAB "差分对"
+
+#----------------------------------------------------------
+
+GROUP "差分数值"
+GLOC 1 0
+GSIZE 69 28
+ENDGROUP
+
+TEXT "主布线段线间距:"
+FLOC 4 3
+ENDTEXT
+
+FIELD DP_PRIMARY_GAP
+FLOC 27 3
+STRFILLIN 35 1023
+ENDFIELD
+
+TEXT "线宽:"
+FLOC 4 5
+ENDTEXT
+
+FIELD DP_LINE_WIDTH
+FLOC 27 5
+STRFILLIN 35 1023
+ENDFIELD
+
+TEXT "缩颈间距:"
+FLOC 4 7
+ENDTEXT
+
+FIELD DP_NECK_GAP
+FLOC 27 7
+STRFILLIN 35 1023
+ENDFIELD
+
+TEXT "缩颈线宽:"
+FLOC 4 9
+ENDTEXT
+
+FIELD DP_NECK_WIDTH
+FLOC 27 9
+STRFILLIN 35 1023
+ENDFIELD
+
+TEXT "Coupled Tolerance (+):"
+FLOC 4 11
+ENDTEXT
+
+FIELD DP_POSITIVE_COUPLED_TOLERANCE
+FLOC 27 11
+STRFILLIN 35 1023
+ENDFIELD
+
+TEXT "Coupled Tolerance (-):"
+FLOC 4 13
+ENDTEXT
+
+FIELD DP_NEGATIVE_COUPLED_TOLERANCE
+FLOC 27 13
+STRFILLIN 35 1023
+ENDFIELD
+
+TEXT "最小线间距:"
+FLOC 4 15
+ENDTEXT
+
+FIELD DP_MIN_LINE_SPACING
+FLOC 27 15
+STRFILLIN 35 1023
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "差分对汇合段控制:"
+FLOC 4 17
+ENDTEXT
+
+FIELD DP_GATHER_CONTROL
+FLOC 27 17
+ENUMSET 10
+POP "gl"
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "Max Uncoupled Length:"
+FLOC 4 19
+ENDTEXT
+
+FIELD DP_MAX_UNCOUPLED_LENGTH
+FLOC 27 19
+STRFILLIN 35 1023
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "静态相位匹配公差:"
+FLOC 4 21
+ENDTEXT
+
+FIELD DP_PHASE_TOLERANCE
+FLOC 27 21
+STRFILLIN 18 1023
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "类型:"
+FLOC 48 21
+ENDTEXT
+
+FIELD DP_PHASE_TOLERANCE_TYPE
+FLOC 54 21
+ENUMSET 7 
+POP "pty"
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "动态相位匹配公差:"
+FLOC 4 23
+ENDTEXT
+
+FIELD DP_PHASE_TOLERANCE_DYNAMIC
+FLOC 27 23
+STRFILLIN 18 1023
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "类型:"
+FLOC 48 23
+ENDTEXT
+
+FIELD DP_PHASE_TOLERANCE_TYPE_DYNAMIC
+FLOC 54 23
+ENUMSET 7 
+POP "pty"
+ENDFIELD
+
+#----------------------------------------------------------
+TEXT "相位最大长度:"
+FLOC 4 25
+ENDTEXT
+
+FIELD DP_PHASE_MAX_LENGTH
+FLOC 27 25
+STRFILLIN 35 1023
+ENDFIELD
+
+ENDTAB
+
+#----------------------------------------------------------
+#----------------------------------------------------------
+TAB "最大并行长度"
+
+TEXT "耦合"
+TLOC 3 3
+TGROUP "Existing Rules"
+ENDTEXT
+
+TEXT "长度间隙"
+TLOC 3 4
+TGROUP "Existing Rules"
+ENDTEXT
+
+FIELD mpRules
+FLOC 3 6
+FGROUP "Existing Rules"
+LIST "" 29 4
+ENDFIELD
+
+TEXT "长度:"
+TLOC 38 4
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD length
+FLOC 48 4
+FGROUP "Rule Editing"
+STRFILLIN 16 32
+ENDFIELD
+
+TEXT "间隙:"
+TLOC 38 6
+TGROUP "Rule Editing"
+ENDTEXT
+
+FIELD distance
+FLOC 48 6
+FGROUP "Rule Editing"
+STRFILLIN 16 32
+ENDFIELD
+
+FIELD mpAdd
+FLOC 37 10
+FGROUP "Rule Editing"
+MENUBUTTON "添加" 10 3
+ENDFIELD
+
+FIELD mpModify
+FLOC 47 10
+FGROUP "Rule Editing"
+MENUBUTTON "修改" 10 3
+ENDFIELD
+
+FIELD mpDelete
+FLOC 57 10
+FGROUP "Rule Editing"
+MENUBUTTON "删除" 10 3
+ENDFIELD
+
+GROUP "现有规则"
+GLOC 1 1
+GSIZE 32 13
+ENDGROUP
+
+GROUP "编辑规则"
+GLOC 35 1
+GSIZE 34 13
+ENDGROUP
+
+ENDTAB
+
+TAB "布线"
+
+GROUP "拓扑"
+GLOC 1 0
+GSIZE 69 10
+ENDGROUP
+
+TEXT "映射方式:"
+TLOC 2 3
+TGROUP "Topology"
+ENDTEXT
+
+FIELD TEMPLATE_MAPPING_MODE
+FLOC 19 3
+ENUMSET 22
+POP "mappingModePopup"
+ENDFIELD
+
+TEXT "连接顺序:"
+TLOC 2 5
+TGROUP "Topology"
+ENDTEXT
+
+FIELD RATSNEST_SCHEDULE
+FLOC 19 5
+ENUMSET 22
+POP "schedulePopup"
+ENDFIELD
+
+TEXT "校验网络连接顺序:"
+TLOC 2 7
+TGROUP "Topology"
+ENDTEXT
+
+FIELD NET_SCHEDULE
+FLOC 19 7
+ENUMSET 22
+POP "netSchedPopup"
+ENDFIELD
+
+GROUP "物理"
+GLOC 1 10
+GSIZE 69 14
+ENDGROUP
+
+TEXT "支线长度:"
+TLOC 2 13
+TGROUP "Physical"
+ENDTEXT
+
+FIELD STUB_LENGTH
+FLOC 30 13
+STRFILLIN 12 32
+FGROUP "Physical"
+ENDFIELD
+
+TEXT "最大过孔数:"
+TLOC 2 15
+TGROUP "Physical"
+ENDTEXT
+
+FIELD MAX_VIA_COUNT
+FLOC 30 15
+STRFILLIN 12 32
+FGROUP "Physical"
+ENDFIELD
+
+TEXT "走线总长度:"
+TLOC 2 17
+TGROUP "Physical"
+ENDTEXT
+
+TEXT "最小:"
+TLOC 25 17
+TGROUP "Physical"
+ENDTEXT
+
+FIELD TOTAL_ETCH_LENGTH_MIN
+FLOC 30 17
+STRFILLIN 12 32
+FGROUP "Physical"
+ENDFIELD
+
+TEXT "最大:"
+TLOC 25 19
+TGROUP "Physical"
+ENDTEXT
+
+FIELD TOTAL_ETCH_LENGTH_MAX
+FLOC 30 19
+STRFILLIN 12 32
+FGROUP "Physical"
+ENDFIELD
+
+TEXT "层集合:"
+TLOC 2 21
+TGROUP "Physical"
+ENDFIELD
+
+FIELD LAYER_SETS
+FLOC 30 21
+STRFILLIN 12 1024
+FGROUP "Physical"
+ENDFIELD
+
+GROUP "EMI"
+GLOC 1 24
+GSIZE 69 7
+ENDGROUP
+
+TEXT "最大暴露走线长度:"
+TLOC 2 27
+TGROUP "EMI"
+ENDTEXT
+
+FIELD MAX_EXPOSED_LENGTH
+FLOC 30 27
+FGROUP "EMI"
+STRFILLIN 12 32
+ENDFIELD
+
+TEXT "当前暴露走线长度:"
+TLOC 2 29
+TGROUP "EMI"
+ENDTEXT
+
+TEXT
+TLOC 31 29
+INFO emiCurrentExposedLength 35
+TGROUP "EMI"
+ENDTEXT
+
+ENDTAB
+
+TAB "用户定义"
+
+GROUP "现有规则"
+GLOC 1 0
+GSIZE 68 15
+ENDGROUP
+
+TEXT "名称类型值"
+TLOC 3 2
+ENDTEXT
+
+FIELD udRules
+FLOC 2 4
+LIST "" 66 6
+ENDFIELD
+ 
+GROUP "编辑规则"
+GLOC 1 15
+GSIZE 68 14
+ENDGROUP
+
+TEXT "名称:"
+TLOC 3 18
+ENDTEXT
+
+FIELD udName
+FLOC 10 18
+STRFILLIN 30 30
+ENDFIELD
+
+TEXT "类型:"
+TLOC 3 20
+ENDTEXT
+
+FIELD udType
+FLOC 10 20 
+ENUMSET 29
+POP "udTypePopup"
+ENDFIELD
+
+TEXT
+TLOC 3 22
+INFO udRangeText 6
+ENDTEXT
+
+FIELD udMin
+FLOC 10 22
+STRFILLIN 11 11
+ENDFIELD
+
+TEXT
+TLOC 25 22
+INFO udRangeTextHyphen 1
+ENDTEXT
+
+FIELD udMax
+FLOC 29 22
+STRFILLIN 11 11
+ENDFIELD
+
+TEXT
+TLOC 3 24
+INFO udUnitsText 6
+ENDTEXT
+
+TEXT
+TLOC 10 24
+INFO udUnits 16
+ENDTEXT
+
+TEXT "Value (optional):"
+TLOC 3 26
+ENDTEXT
+
+FIELD udValue
+FLOC 21 26
+STRFILLIN 19 31
+ENDFIELD
+
+FIELD udValueBoolean
+FLOC 21 26 
+ENUMSET 18
+POP "udValueBooleanPopup"
+ENDFIELD
+
+FIELD udAdd
+FLOC 49 20
+MENUBUTTON "添加" 12 3
+ENDFIELD
+
+FIELD udModify
+FLOC 49 22
+MENUBUTTON "修改" 12 3
+ENDFIELD
+
+FIELD udDelete
+FLOC 49 24
+MENUBUTTON "删除" 12 3
+ENDFIELD
+
+ENDTAB
+
+TAB "信号完整性"
+
+GROUP "反射"
+GLOC 1 0
+GSIZE 69 8
+ENDGROUP
+
+TEXT "过冲:"
+TLOC 2 3
+TGROUP "Reflection"
+ENDTEXT
+
+TEXT "高电平:"
+TLOC 22 3
+TGROUP "Reflection"
+ENDTEXT
+
+FIELD MAX_OVERSHOOT_RISE
+FLOC 34 3
+STRFILLIN 8 32
+FGROUP "Reflection"
+ENDFIELD
+
+TEXT "低电平:"
+TLOC 48 3
+TGROUP "Reflection"
+ENDTEXT
+
+FIELD MAX_OVERSHOOT_FALL
+FLOC 59 3
+STRFILLIN 8 32
+FGROUP "Reflection"
+ENDFIELD
+
+TEXT "最小噪声裕量:"
+TLOC 2 5
+TGROUP "Reflection"
+ENDTEXT
+
+TEXT "高电平:"
+TLOC 22 5
+TGROUP "Reflection"
+ENDTEXT
+
+FIELD MIN_NOISE_MARGIN_RISE
+FLOC 34 5
+STRFILLIN 8 32
+FGROUP "Reflection"
+ENDFIELD
+
+TEXT "低电平:"
+TLOC 48 5
+TGROUP "Reflection"
+ENDTEXT
+
+FIELD MIN_NOISE_MARGIN_FALL
+FLOC 59 5
+STRFILLIN 8 32
+FGROUP "Reflection"
+ENDFIELD
+
+GROUP "边沿失真"
+GLOC 1 8
+GSIZE 69 8
+ENDGROUP
+
+TEXT "边沿敏感性:"
+TLOC 2 11
+TGROUP "Edge Distortions"
+ENDTEXT
+
+FIELD EDGE_SENS
+FLOC 25 11
+ENUMSET 11
+FGROUP "Edge Distortions"
+POP "BNRF_popup"
+ENDFIELD
+
+TEXT "首次入射翻转:"
+TLOC 2 13
+TGROUP "Edge Distortions"
+ENDTEXT
+
+FIELD FIRST_INCIDENT
+FLOC 25 13
+ENUMSET 11
+POP "BNRF_popup"
+ENDFIELD
+
+GROUP "串扰/SSN"
+GLOC 1 16
+GSIZE 69 15
+ENDGROUP
+
+TEXT "最大串扰:"
+TLOC 2 19
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+TEXT "高电平:"
+TLOC 22 19
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD MAX_XTALK_HI
+FLOC 34 19
+FGROUP "Xtalk/SSN"
+STRFILLIN 8 32
+ENDFIELD
+
+TEXT "低电平:"
+TLOC 48 19
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD MAX_XTALK_LO
+FLOC 59 19
+FGROUP "Xtalk/SSN"
+STRFILLIN 8 32
+ENDFIELD
+
+TEXT "最大峰值串扰:"
+TLOC 2 21
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+TEXT "高电平:"
+TLOC 22 21
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD MAX_PEAK_XTALK_HI
+FLOC 34 21
+FGROUP "Xtalk/SSN"
+STRFILLIN 8 32
+ENDFIELD
+
+TEXT "低电平:"
+TLOC 48 21
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD MAX_PEAK_XTALK_LO
+FLOC 59 21
+FGROUP "Xtalk/SSN"
+STRFILLIN 8 32
+ENDFIELD
+
+TEXT "最大SSN:"
+TLOC 2 23
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+TEXT "高电平:"
+TLOC 22 23
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD MAX_SSN_HI
+FLOC 34 23
+STRFILLIN 8 32
+FGROUP "Xtalk/SSN"
+ENDFIELD
+
+TEXT "低电平:"
+TLOC 48 23
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD MAX_SSN_LO
+FLOC 59 23
+STRFILLIN 8 32
+FGROUP "Xtalk/SSN"
+ENDFIELD
+
+TEXT "串扰活动时间窗:"
+TLOC 2 26
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD XTALK_ACTIVE_TIME
+FLOC 26 26
+FGROUP "Xtalk/SSN"
+STRFILLIN 41 64
+ENDFIELD
+
+TEXT "串扰敏感时间窗:"
+TLOC 2 28
+TGROUP "Xtalk/SSN"
+ENDTEXT
+
+FIELD XTALK_SENSITIVE_TIME
+FLOC 26 28
+FGROUP "Xtalk/SSN"
+STRFILLIN 41 64
+ENDFIELD
+
+
+ENDTAB
+
+TAB "用途"
+
+GROUP "约束用量"
+GLOC 1 0
+GSIZE 69 29
+ENDGROUP
+
+TEXT "DRC电气DRC电气"
+TLOC 3 3
+ENDTEXT
+
+FIELD usageConstraints
+FLOC 2 5
+LIST "" 67 7
+ENDFIELD
+
+# move these constraints to sxconstraint.ils, let code control these text #
+#TEXT "==================  ======================  ====================="
+#TLOC 3 4
+#ENDTEXT
+
+#TEXT "Min Prop Delay      Active Xtalk Window     Edge Sensitivity"
+#TLOC 3 5
+#ENDTEXT
+
+#TEXT "Max Prop Delay      Impedance               First Incident Switch"
+#TLOC 3 6
+#ENDTEXT
+
+#TEXT "Max Exposed Length  Max Peak Xtalk          Min First Switch"
+#TLOC 3 7
+#ENDTEXT
+
+#TEXT "Max Parallel        Max Xtalk               Max Final Settle"
+#TLOC 3 8
+#ENDTEXT
+
+#TEXT "Max Via Count       Sensitive Xtalk Window  Max SSN"
+#TLOC 3 9
+#ENDTEXT
+
+#TEXT "Rel Prop Delay                              Min Noise Margin"
+#TLOC 3 10
+#ENDTEXT
+
+#TEXT "Schedule                                    Overshoot"
+#TLOC 3 11
+#ENDTEXT
+
+#TEXT "Stub Length"
+#TLOC 3 12
+#ENDTEXT
+
+#TEXT "Verify Schedule"
+#TLOC 3 13
+#ENDTEXT
+
+TEXT "DRC            User configurable DRC settings, results indication"
+TLOC 3 18
+ENDTEXT
+
+TEXT "               through DRC markers in design, DRC reports, and/or"
+TLOC 3 19
+ENDTEXT
+
+TEXT "               CM worksheets."
+TLOC 3 20
+ENDTEXT
+
+TEXT "Electrical DRC Same as DRC but requires simulation capability,"
+TLOC 3 22
+ENDTEXT
+
+TEXT "               results also indicated in simulation reports."
+TLOC 3 23
+ENDTEXT
+
+TEXT "Electrical     No use of DRC mechanisms, requires simulation"
+TLOC 3 25
+ENDTEXT
+
+TEXT "               capability, results indicated in simulation"
+TLOC 3 26
+ENDTEXT
+
+TEXT "               reports and/or CM worksheet."
+TLOC 3 27
+ENDTEXT
+
+ENDTAB
+
+
+ENDTABSET
+
+FIELD done
+FLOC 5 38
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD apply
+FLOC 23 38
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 41 38
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 58 38
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+ 
+ENDTILE
+
+ENDFORM

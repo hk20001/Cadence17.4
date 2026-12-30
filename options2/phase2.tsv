@@ -1,0 +1,6 @@
+dptune_mini	Bump Height (H)	绕线高度 (H)
+dptune_mini	Bump Length (L)	绕线长度 (L)
+dptune_mini	Bump Size (S)	绕线尺寸 (S)
+dptune_mini	Lead Length (L)	引出长度 (L)
+dptune_mini	Length added per bump: %s	单次增加长度: %s
+dynshape_msm	% of Short Edge	短边占比 %

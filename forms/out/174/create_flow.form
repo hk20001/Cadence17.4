@@ -1,0 +1,130 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/acon_mini.form /main/33 25-Jan-13.17:40:03 etatara $
+#
+# acon_mini.form - This is the ministatus form for the "add connect"
+#                  family of commands.  It replaces the add connect
+#                  form tiles found in the standard ministatus form
+#                  file mini.form.
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext {fixed_font}
+FIXED
+PORT 29 36
+
+HEADER "创建流程选项"
+
+TILE CREATE_FLOW
+
+TEXT "线束名称:"
+TLOC 1 1
+ENDTEXT
+
+FIELD cf_bundle_name_value
+FLOC 15 1
+STRFILLIN 15 255
+OPTIONS prettyprint
+ENDFIELD
+
+GRID cf_layer_usage_grid
+FLOC 1 3
+
+FSIZE 30 15
+OPTIONS HLINES VLINES USERSIZE
+#OPTIONS HLINES VLINES
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+
+ENDGRID
+
+FIELD cf_one_layer_only
+FLOC 1 20
+CHECKLIST ""
+ENDFIELD
+
+TEXT "仅限单层"
+TLOC 4 20
+ENDTEXT
+
+FIELD cf_ripup_existing
+FLOC 1 22
+CHECKLIST ""
+ENDFIELD
+
+TEXT "拆除已有走线布线"
+TLOC 4 22
+ENDTEXT
+
+FIELD cf_blank_rats
+FLOC 1 24
+CHECKLIST ""
+ENDFIELD
+
+TEXT "自动留空其他飞线"
+TLOC 4 24
+INFO cf_blrats_label
+ENDTEXT
+
+#ifndef NO_ACON_MINI
+GROUP "布线操作:"
+FLOC 1 26
+FSIZE 30 16
+ENDGROUP
+
+FIELD cf_rtcmd_route
+FLOC 5 29
+CHECKLIST "Auto Connect (Prototype)" "route_command"
+ENDFIELD
+
+FIELD cf_rtcmd_breakout
+FLOC 5 33
+CHECKLIST "引出两端" "route_command"
+ENDFIELD
+
+FIELD cf_rtcmd_breakout_fe
+FLOC 5 35
+CHECKLIST "BreakOut Closest End" "route_command"
+ENDFIELD
+
+FIELD cf_rtcmd_none
+FLOC 5 37
+CHECKLIST "无" "route_command"
+ENDFIELD
+
+FIELD cf_compress
+FLOC 8 31
+CHECKLIST ""
+ENDFIELD
+
+TEXT "压缩"
+TLOC 11 31
+INFO cf_compress_label
+ENDTEXT
+
+#else
+GROUP "布线操作:"
+FLOC 1 26
+FSIZE 30 12
+ENDGROUP
+
+FIELD cf_rtcmd_breakout
+FLOC 5 29
+CHECKLIST "引出两端" "route_command"
+ENDFIELD
+
+FIELD cf_rtcmd_breakout_fe
+FLOC 5 31
+CHECKLIST "引出首个结束" "route_command"
+ENDFIELD
+
+FIELD cf_rtcmd_none
+FLOC 5 33
+CHECKLIST "无" "route_command"
+ENDFIELD
+#endif
+
+ENDTILE
+
+ENDFORM
+

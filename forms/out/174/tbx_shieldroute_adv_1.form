@@ -1,0 +1,277 @@
+# PTB 4  GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 80 48
+HEADER "屏蔽布线高级设置"
+POPUP <side_style>   "动态铜皮" "Dynamic Shape","静态铜皮" "Static Shape","布线禁止区" "Route Keepout", "走线" "Cline".
+POPUP <adv_side_gap_popup>     "NA" "NA".
+POPUP <tandem_style> "动态铜皮" "Dynamic Shape","静态铜皮" "Static Shape","布线禁止区" "Route Keepout".
+POPUP <adv_tandem_gap_popup>   "NA" "NA".
+POPUP <adv_via_align_popup>   "轮廓跟随" "contour", "向内" "inwards", "向外" "outwards", "向内交错" "stagger_in", "向外交错" "stagger_out", "双向交错" "stagger_both".
+POPUP <settings_popup> "保存" "save", "加载" "load".
+TILE
+
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 75 35
+TAB "屏蔽"
+
+TEXT "侧面屏蔽"
+TLOC 2 1
+OPTIONS bold
+ENDTEXT
+FIELD adv_enable_side_shield
+FLOC 3 4
+CHECKLIST "创建侧面屏蔽"
+ENDFIELD
+FIELD adv_side_style
+FLOC 14 4
+ENUMSET 10
+POP "side_style"
+ENDFIELD
+TEXT "宽度"
+TLOC 28 4
+ENDTEXT
+FIELD adv_side_width
+FLOC  32  4
+REALFILLIN 7 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "间隙"
+TLOC 42 4
+ENDTEXT
+FIELD adv_side_gap
+FLOC  46 4 
+STRFILLIN 12 20
+POP adv_side_gap_popup
+ENDFIELD
+
+TEXT "串联屏蔽"
+TLOC 2 10
+OPTIONS bold
+ENDTEXT
+GRID grid
+FLOC 3 13
+FSIZE 50 16
+OPTIONS HLINES VLINES USERSIZE
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+GHEAD SIDE
+HEADSIZE 5
+OPTIONS 3D NUMBER
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+SPACER 
+FLOC 74 13
+FSIZE 0 1 
+ENDSPACER
+
+ENDTAB
+
+TAB "过孔图案"
+TEXT "名称"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+FIELD adv_ring_list
+FLOC 1 3 
+LIST "" 10 5
+ENDFIELD
+TEXT "|"
+TLOC 15 3
+ENDTEXT
+
+TEXT "焊盘栈"
+TLOC 17 1
+OPTIONS bold
+ENDTEXT
+FIELD adv_via_list
+FLOC 17 3 
+LIST "" 16 10
+ENDFIELD
+TEXT "|"
+TLOC 35 3
+ENDTEXT
+
+FIELD adv_add_ring 
+FLOC 3 20
+MENUBUTTON "添加" 2 2
+ENDFIELD
+FIELD adv_delete_ring
+FLOC 10 20
+MENUBUTTON "删除" 2 2
+ENDFIELD
+FIELD adv_add_via_to_list
+FLOC 19 20 
+MENUBUTTON "添加" 2 2
+ENDFIELD
+FIELD adv_delete_via_from_list
+FLOC 26 20 
+MENUBUTTON "删除" 2 2
+ENDFIELD
+
+# FIELD adv_via_move_up 
+# FLOC 39 33 
+# MENUBUTTON "Up" 3 2
+# ENDFIELD
+# FIELD adv_via_move_down
+# FLOC 39 36
+# MENUBUTTON "Down" 3 2
+# ENDFIELD
+TEXT "参数"
+TLOC 43 1
+OPTIONS bold
+ENDTEXT
+TEXT "环偏移"
+TLOC 43 3
+ENDTEXT
+FIELD adv_ring_offset
+FLOC  55 3
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "过孔间距"
+TLOC 43 6
+ENDTEXT
+FIELD adv_via_gap
+FLOC  55 6
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+TEXT "初始偏移"
+TLOC 43 8
+ENDTEXT
+FIELD adv_via_initial_offset
+FLOC  55 8
+REALFILLIN 12 20
+ENDFIELD
+FIELD adv_via_initial_offset_mini_help
+FLOC 70 8
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "过孔堆叠偏移"
+TLOC 43 10
+ENDTEXT
+FIELD adv_via_stack_offset
+FLOC  55 10
+STRFILLIN 12 50
+ENDFIELD
+FIELD adv_via_stack_offset_mini_help
+FLOC 70 10
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "对齐"
+TLOC 43 12
+ENDTEXT
+FIELD adv_via_align
+FLOC  55 12 
+ENUMSET 11
+POP "adv_via_align_popup"
+ENDFIELD
+FIELD adv_via_align_mini_help
+FLOC 70 12
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "角度"
+TLOC 43 14
+ENDTEXT
+FIELD adv_via_align_angle
+FLOC  55 14
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+MAX 180.0
+ENDFIELD
+FIELD adv_via_align_angle_mini_help
+FLOC 70 14
+MENUBUTTON "?" 3  2
+ENDFIELD
+TEXT "共享窗口"
+TLOC 43 16
+ENDTEXT
+FIELD adv_via_share_window
+FLOC  55 16
+REALFILLIN 12 20
+DECIMAL 3
+MIN 0.0
+ENDFIELD
+FIELD adv_via_share_mini_help
+FLOC 70 16
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+SPACER
+FLOC 1 22
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+ENDTABSET
+
+TEXT "全局"
+TLOC  2 45
+OPTIONS bold
+ENDTEXT
+TEXT "网络名"
+TLOC  2 48
+ENDTEXT
+FIELD adv_shape_net
+FLOC 10 48
+STRFILLIN 17 255
+ENDFIELD
+FIELD adv_browse_net
+FLOC 30 48
+MENUBUTTON "..." 3 2
+ENDFIELD
+FIELD adv_via_enable_drc
+FLOC 36 48
+CHECKLIST "启用 DRC"
+ENDFIELD
+FIELD adv_via_drc_same_net
+FLOC 45 48
+CHECKLIST "包含同网络"
+ENDFIELD
+FIELD adv_via_enable_drc_mini_help
+FLOC 61 48
+MENUBUTTON "?" 3 2
+ENDFIELD
+
+TEXT ""
+TLOC 1 50
+ENDTEXT
+
+FIELD adv_done
+FLOC 3 52
+MENUBUTTON "确定" 11  2
+ENDFIELD
+FIELD adv_cancel
+FLOC 17 52
+MENUBUTTON "取消" 11  2
+ENDFIELD
+
+FIELD adv_settings
+FLOC 31 52
+MENUBUTTON "设置" 12 2
+POP "settings_popup"
+ENDFIELD
+
+FIELD ptb_help
+FLOC 46 52
+MENUBUTTON "帮助" 11  2
+ENDFIELD
+
+# FLEXMODE FIXEDSIZE
+# FLEXMODE EdgeGravity
+# FLEX adv_ring_list 0   0 0.5 1
+# FLEX adv_via_list  0.5 0 0.5 1
+ENDTILE
+ENDFORM
+

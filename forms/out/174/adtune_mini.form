@@ -1,0 +1,219 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 19 13
+HEADER "自动延迟调节选项"
+
+# ADT command related popups
+# Note that pop-ups are shared if pop-up names are shared
+
+POPUP <boolean>"是""1","否""0".
+POPUP <adt_pattern>"手风琴形绕线""2","长号形绕线""1".
+POPUP <elong_corner_45_only>"45""1".
+POPUP <elong_corner_45_and_arc>"45""1","完整圆弧""3".
+POPUP <adt_ac_elong_gap_vals>"三倍线宽""0".
+POPUP <adt_ac_elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <adt_ac_elong_max_amplitude_vals>"三倍线宽""0".
+POPUP <adt_ac_elong_corner_size_vals>"一倍线宽""0".
+POPUP <adt_tr_elong_gap_vals>"三倍线宽""0".
+POPUP <adt_tr_elong_min_amplitude_vals>"三倍线宽""0".
+POPUP <adt_tr_elong_corner_size_vals>"一倍线宽""0".
+
+
+MESSAGE mustarc 3 "Lock fields must be set to Arc and not be Off."
+MESSAGE must45 3 "Lock fields must be set to Line and 45."
+
+# parameters for Auto Delay Tune
+
+TILE ADTUNE_MINI
+
+TEXT "布线子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD subcolor
+FLOC 2 3
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 3
+ENUMSET 21
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "覆盖线束参数:" adt_override_bundle_params
+TLOC 3 6
+ENDTEXT
+
+FIELD adt_elong_bundle_prop_ok
+FLOC 21 6
+ENUMSET 5
+POP boolean
+ENDFIELD
+
+TEXT "允许在约束区内:" adt_elong_cns_area_label
+TLOC 3 8
+ENDTEXT
+
+FIELD adt_elong_cns_area_ok
+FLOC 21 8
+ENUMSET 5
+POP boolean
+ENDFIELD
+
+TEXT "排除智能关键网络:" adt_skip_smart_criticals_label
+TLOC 3 10
+ENDTEXT
+
+FIELD adt_skip_smart_criticals
+FLOC 21 10
+ENUMSET 5
+POP boolean
+ENDFIELD
+
+TEXT "调长图案:" adt_elong_pattern_label
+TLOC 3 12
+ENDTEXT
+
+FIELD adt_elong_tuning_pattern
+FLOC 18 12
+ENUMSET 8
+POP adt_pattern
+ENDFIELD
+
+FIELD adt_elong_pattern_thumb
+THUMBNAIL dtun_acc.bmp
+FLOC 14 12
+FSIZE 4 2
+ENDFIELD
+
+GROUP "手风琴形绕线" adt_accordion_group
+GLOC 1 14
+GSIZE 28 13
+ENDFIELD
+
+#FIELD adt_elong_accordion_thumb
+#THUMBNAIL dtun_acc.bmp
+#FLOC 36 14
+#FSIZE 4 2
+#ENDFIELD
+
+TEXT "间隙:" adt_ac_gap_label
+TLOC 3 16
+ENDTEXT
+
+FIELD adt_ac_elong_gap
+FLOC 15 16
+STRFILLIN 11 20
+POP adt_ac_elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅:" adt_ac_min_amp_label
+TLOC 3 18
+ENDTEXT
+
+FIELD adt_ac_elong_min_amplitude
+FLOC 15 18
+STRFILLIN 11 20
+POP adt_ac_elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "最大振幅:" adt_ac_max_amp_label
+TLOC 3 20
+ENDTEXT
+
+FIELD adt_ac_elong_max_amplitude
+FLOC 15 20
+STRFILLIN 11 20
+POP adt_ac_elong_max_amplitude_vals
+ENDFIELD
+
+TEXT "拐角类型:" adt_ac_corner_type_label
+TLOC 3 22
+ENDTEXT
+
+FIELD adt_ac_elong_corner_type
+FLOC 15 22
+ENUMSET 11
+POP "elong_corner_45_and_arc"
+ENDFIELD
+
+TEXT "倒角尺寸:" adt_ac_corner_size_label
+TLOC 3 24
+ENDTEXT
+
+FIELD adt_ac_elong_corner_size
+FLOC 15 24
+STRFILLIN 11 20
+POP adt_ac_elong_corner_size_vals
+ENDFIELD
+
+GROUP "长号形绕线" adt_trombone_group
+GLOC 1 27
+GSIZE 28 13
+ENDFIELD
+
+#FIELD adt_elong_trombone_thumb
+#THUMBNAIL dtun_trom.bmp
+#FLOC 36 29
+#FSIZE 4 2
+#ENDFIELD
+
+TEXT "最大层级数:" adt_tr_max_levels_label
+TLOC 3 29
+ENDTEXT
+
+FIELD adt_tr_max_levels
+FLOC 15 29
+INTSLIDEBAR 11 3
+MIN 1
+MAX 9999
+ENDFIELD
+
+TEXT "间隙:" adt_tr_gap_label
+TLOC 3 31
+ENDTEXT
+
+FIELD adt_tr_elong_gap
+FLOC 15 31
+STRFILLIN 11 20
+POP adt_tr_elong_gap_vals
+ENDFIELD
+
+TEXT "最小振幅:" adt_tr_min_amp_label
+TLOC 3 33
+ENDTEXT
+
+FIELD adt_tr_elong_min_amplitude
+FLOC 15 33
+STRFILLIN 11 20
+POP adt_tr_elong_min_amplitude_vals
+ENDFIELD
+
+TEXT "拐角类型:" adt_tr_corner_type_label
+TLOC 3 35
+ENDTEXT
+
+FIELD adt_tr_elong_corner_type
+FLOC 15 35
+ENUMSET 11
+POP "elong_corner_45_only"
+ENDFIELD
+
+TEXT "倒角尺寸:" adt_tr_corner_size_label
+TLOC 3 37
+ENDTEXT
+
+FIELD adt_tr_elong_corner_size
+FLOC 15 37
+STRFILLIN 11 20
+POP adt_tr_elong_corner_size_vals
+ENDFIELD
+
+ENDTILE
+# end parameters for Auto Delay Tune
+
+ENDFORM

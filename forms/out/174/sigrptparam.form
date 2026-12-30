@@ -1,0 +1,140 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 55 13
+HEADER "信号报告单位"
+
+POPUP <voltpop>"mV""mV","V""V".
+
+POPUP <resipop>"mOhm""mOhm","Ohm""Ohm".
+
+POPUP <capapop>"pF""pF","nF""nF","uF""uF".
+
+POPUP <indupop>"pH""pH","nH""nH","uH""uH".
+
+POPUP <timepop>"ns""ns","us""us","ms""ms","s""s".
+
+POPUP <distpop>"um""um","mm""mm","m""m".
+
+
+ACTIVEFIELD "Cancel"
+
+TILE
+TEXT "设计电压单位"
+TLOC 2 1
+ENDTEXT
+
+TEXT "噪声电压单位"
+TLOC 2 3
+ENDTEXT
+
+TEXT "设计电阻单位"
+TLOC 2 5
+ENDTEXT
+
+TEXT "寄生参数电阻单位"
+TLOC 2 7
+ENDTEXT
+
+TEXT "设计电容单位"
+TLOC 2 9
+ENDTEXT
+
+TEXT "寄生参数电容单位"
+TLOC 2 11
+ENDTEXT
+
+TEXT "寄生参数电感单位"
+TLOC 2 13
+ENDTEXT
+
+TEXT "延迟时间单位"
+TLOC 2 15
+ENDTEXT
+
+TEXT "长度单位"
+TLOC 2 17
+ENDTEXT
+
+TEXT "间距单位"
+TLOC 2 19
+ENDTEXT
+
+FIELD DesignVoltageUnits
+FLOC 30 1
+ENUMSET 22
+POP "voltpop"
+ENDFIELD
+
+FIELD NoiseVoltageUnits
+FLOC 30 3
+ENUMSET 22
+POP "voltpop"
+ENDFIELD
+
+FIELD DesignResistanceUnits
+FLOC 30 5
+ENUMSET 22
+POP "resipop"
+ENDFIELD
+
+FIELD ParasiticResistanceUnits
+FLOC 30 7
+ENUMSET 22
+POP "resipop"
+ENDFIELD
+
+FIELD DesignCapacitanceUnits
+FLOC 30 9
+ENUMSET 22
+POP "capapop"
+ENDFIELD
+
+FIELD ParasiticCapacitanceUnits
+FLOC 30 11
+ENUMSET 22
+POP "capapop"
+ENDFIELD
+
+FIELD ParasiticInductanceUnits
+FLOC 30 13
+ENUMSET 22
+POP "indupop"
+ENDFIELD
+
+FIELD DelayTimeUnits
+FLOC 30 15
+ENUMSET 22
+POP "timepop"
+ENDFIELD
+
+FIELD LengthUnits
+FLOC 30 17
+ENUMSET 23
+POP "distpop"
+ENDFIELD
+
+FIELD SpacingUnits
+FLOC 30 19
+ENUMSET 23
+POP "distpop"
+ENDFIELD
+
+FIELD OK
+FLOC 2 23
+MENUBUTTON "确定" 9 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 12 23
+MENUBUTTON "取消" 9 3
+ENDFIELD
+
+FIELD help
+FLOC 46 23
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

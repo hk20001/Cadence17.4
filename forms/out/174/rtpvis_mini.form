@@ -1,0 +1,60 @@
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 13
+HEADER "回流路径视图"
+
+TILE
+
+GROUP "显示控制"
+GLOC 1 0
+GSIZE 28 12
+ENDFIELD
+
+TEXT "颜色:"
+TLOC 2 2
+ENDTEXT
+
+TEXT "满足回流路径约束"
+TLOC 7 4
+ENDTEXT
+
+FIELD good_color_chooser
+FLOC 3 4
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "违反回流路径约束"
+TLOC 7 7
+ENDTEXT
+
+FIELD bad_color_chooser
+FLOC 3 7
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+TEXT "调暗未选网络"
+TLOC 7 10
+ENDTEXT
+
+FIELD dim_unsel_nets
+FLOC 3 10
+CHECKLIST
+ENDFIELD
+
+FIELD add_selection
+FLOC 2 13
+MENUBUTTON "修改选择" 25 3
+ENDFIELD
+
+FIELD clear_selection
+FLOC 2 16
+MENUBUTTON "清除选择" 25 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

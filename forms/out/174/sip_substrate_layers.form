@@ -1,0 +1,52 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 52 24
+HEADER "Substrate Layer Config"
+
+POPUP <TOP_LAYER_POP> """".
+POPUP <BOT_LAYER_POP> """".
+
+TILE
+
+TEXT "顶部基板层: "
+TLOC 1 1
+ENDTEXT
+FIELD top_substrate
+FLOC 20 1
+ENUMSET 25
+POP "TOP_LAYER_POP"
+ENDFIELD
+
+TEXT "底部基板层: "
+TLOC 1 3
+ENDTEXT
+FIELD bot_substrate
+FLOC 20 3
+ENUMSET 25
+POP "BOT_LAYER_POP"
+ENDFIELD
+
+TEXT "The top and bottom substrate layers are the bounding physical layers of your substrate. These layers are used by commands like the SiP die stack editor tool to determine whether a die component lies within a substrate cavity or sits on the substrate surface."
+TLOC 1 6
+FSIZE 50 14
+ENDTEXT
+
+FIELD done
+FLOC 1 22
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD cancel
+FLOC 12 22
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 41 22
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

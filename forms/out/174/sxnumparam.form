@@ -1,0 +1,184 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 47 30
+HEADER "设置参数"
+
+ACTIVEFIELD "simplevalue"
+
+TILE
+TEXT "值"
+TLOC 18 2
+TGROUP "Single Value"
+ENDTEXT
+
+TEXT "起始值"
+TLOC 18 7
+TGROUP "Linear Range"
+ENDTEXT
+
+TEXT "停止值"
+TLOC 18 10
+TGROUP "Linear Range"
+ENDTEXT
+
+TEXT "数量"
+TLOC 18 13
+TGROUP "Linear Range"
+ENDTEXT
+
+TEXT "Step Size"
+TLOC 18 16
+TGROUP "Linear Range"
+ENDTEXT
+
+FIELD simplemode
+FLOC 2 2
+FGROUP "Single Value"
+CHECKLIST "单值" "mode"
+ENDFIELD
+
+FIELD simplevalue
+FLOC 34 2
+FGROUP "Single Value"
+STRFILLIN 10 40
+ENDFIELD
+
+FIELD rangemode
+FLOC 2 7
+FGROUP "Linear Range"
+CHECKLIST "线性范围" "mode"
+ENDFIELD
+
+FIELD rangestart
+FLOC 34 7
+FGROUP "Linear Range"
+STRFILLIN 10 40
+ENDFIELD
+
+FIELD rangestop
+FLOC 34 10
+FGROUP "Linear Range"
+STRFILLIN 10 40
+ENDFIELD
+
+FIELD rangecount
+FLOC 34 13
+FGROUP "Linear Range"
+STRFILLIN 10 40
+ENDFIELD
+
+FIELD rangestepsize
+FLOC 34 16
+FGROUP "Linear Range"
+STRFILLIN 10 40
+ENDFIELD
+
+FIELD listmode
+FLOC 2 21
+FGROUP "Multiple Values"
+CHECKLIST "多个数值" "mode"
+ENDFIELD
+
+FIELD liststring
+FLOC 18 21
+FGROUP "Multiple Values"
+STRFILLIN 12 40
+ENDFIELD
+
+FIELD listinsert
+FLOC 18 24
+FGROUP "Multiple Values"
+MENUBUTTON "插入值" 14 3
+ENDFIELD
+
+FIELD listdelete
+FLOC 18 27
+FGROUP "Multiple Values"
+MENUBUTTON "删除值" 14 3
+ENDFIELD
+
+FIELD listtextedit
+FLOC 18 30
+FGROUP "Multiple Values"
+MENUBUTTON "文字编辑..." 14 3
+ENDFIELD
+
+FIELD listvalues
+FLOC 34 21
+FGROUP "Multiple Values"
+LIST "" 12 7
+ENDFIELD
+
+FIELD expressionmode
+FLOC 2 37
+FGROUP "Expression"
+CHECKLIST "表达式" "mode"
+ENDFIELD
+
+FIELD expressiontext
+FLOC 14 37
+FGROUP "Expression"
+STRFILLIN 30 1024
+ENDFIELD
+
+TEXT "变量:"
+TLOC 5 40
+ENDTEXT
+
+FIELD expressionparams
+FLOC 14 40
+FGROUP "Expression"
+LIST "" 31 5
+ENDFIELD
+
+FIELD expressionappend
+FLOC 2 43
+FGROUP "Expression"
+MENUBUTTON "Append Var" 11 3
+ENDFIELD
+
+FIELD expressiontextedit
+FLOC 2 46
+FGROUP "Expression"
+MENUBUTTON "文字编辑..." 11 3
+ENDFIELD
+
+FIELD done
+FLOC 2 50
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 13 50
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 37 50
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+GROUP "单值"
+GLOC 1 0
+GSIZE 46 5
+ENDGROUP
+
+GROUP "线性范围"
+GLOC 1 5
+GSIZE 46 14
+ENDGROUP
+
+GROUP "多个数值"
+GLOC 1 19
+GSIZE 46 16
+ENDGROUP
+
+GROUP "表达式"
+GLOC 1 35
+GSIZE 46 14
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

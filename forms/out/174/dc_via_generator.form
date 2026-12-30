@@ -1,0 +1,87 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+FLEXMODE STANDBUTTONS
+PORT 90 50
+
+HEADER "电源地过孔生成器"
+POPUP <startPoint> "左上" "TL", "顶部右侧" "TR", "居中" "C", "底部左侧" "BL", "底部右侧" "BR".
+POPUP <viaList> "<创建>" "<Create>".
+
+TILE
+
+FIELD add_vias
+FLOC 1 1
+MENUBUTTON "放置过孔" 22 2
+HELPTIP <body>Place vias in the target region and layers configured.</body>
+ENDFIELD
+
+FIELD delete_vias
+FLOC 23 1
+MENUBUTTON "移除过孔" 22 2
+HELPTIP <body>Remove all existing rail vias from the active region and layers which are not fixed.</body>
+ENDFIELD
+
+FIELD select_outline
+FLOC 1 3
+MENUBUTTON "选择区域" 22 2
+HELPTIP <body>Select a shape in the design to serve as the region in which to generate rail vias.</body>
+ENDFIELD
+
+TEXT ""
+TLOC 23 3
+INFO boundary_extents
+HELPTIP <body>Active region for via placement.</body>
+ENDTEXT
+
+FIELD single_vias
+FLOC 1 7
+CHECKLIST "每孔创建独立过孔"
+HELPTIP <body>Enable to create single hole vias.<br><br>With one hole per via, many more via instances will be 
+HELPTIP created. This increases database size and may slow certain operations, such as DRC update. It provides 
+HELPTIP additional flexibility through the ability to move individual holes in an area, which cannot be done 
+HELPTIP when using custom drill arrays with a single parent via.<br>
+HELPTIP This option is not applicable to the layer using pre-defined padstack.</body>
+ENDFIELD
+
+GRID layer_grid
+FLOC 1 9
+FSIZE 0 0
+OPTIONS VLINES HLINES USERSIZE STRETCHLAST
+GHEAD TOP 
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD highlight_areas
+FLOC 1 37
+MENUBUTTON "显示空白区域" 22 2
+HELPTIP <body>Show all areas in the active region and layers where more vias may still fit.</body>
+ENDFIELD
+
+FIELD report_summary
+FLOC 23 37
+MENUBUTTON "生成摘要报告" 22 2
+HELPTIP <body>Generate summary report of vias placed, broken out by net and layer.</body>
+ENDFIELD
+
+FIELD done
+FLOC 1 40
+MENUBUTTON "确定" 20 2
+ENDFIELD
+
+FIELD cancel
+FLOC 21 40
+MENUBUTTON "取消" 20 2
+ENDFIELD
+
+FIELD help
+FLOC 61 40
+MENUBUTTON "帮助" 20 2
+ENDFIELD
+
+ENDTILE
+ENDFORM
+

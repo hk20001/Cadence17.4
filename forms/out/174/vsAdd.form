@@ -1,0 +1,152 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+FLEXMODE STANDBUTTONS
+PORT 104 14
+HEADER "放置结构"
+
+POPUP <ANGLE>"0""0","90""90","180""180","270""270".
+POPUP <default_net_vals>"""".
+
+TILE
+ 
+GROUP " 选择结构"
+GLOC 2 1
+GSIZE 80 30
+ENDGROUP
+
+FIELD select_by_pick
+FLOC 4 4
+CHECKLIST "Pick from design" "select"
+HELPTIP "Enable this option to select structure to place by picking structure from canvas."
+ENDFIELD
+
+FIELD select_by_name
+FLOC 4 6
+CHECKLIST "Pick from list:" "select"
+HELPTIP "Enable this option to select structure to place by picking from list."
+ENDFIELD
+
+FIELD by_database
+FLOC 6 8
+CHECKLIST "数据库" 
+HELPTIP "Enable this option to display in list the structures existing in database."
+ENDFIELD
+
+FIELD by_library
+FLOC 15 8
+CHECKLIST "元件库" 
+HELPTIP "Enable this option to display in list the structures in the padstack library (xml or exml)."
+ENDFIELD
+
+TEXT "Filter by name:"
+TLOC 4 10
+ENDTEXT
+
+FIELD vs_filter_name
+FLOC 15 10
+STRFILLIN 30 128
+HELPTIP "Filter list by name."
+ENDFIELD
+
+FIELD export
+FLOC 47 10
+MENUBUTTON "导出已选结构" 10 2
+HELPTIP "Click this button to export XML/eXML file of selected structure in list."
+ENDFIELD
+
+TEXT "名称:"
+TLOC 4 13
+ENDTEXT
+
+FIELD vs_list
+FLOC 4 15
+LIST "" 0 0
+OPTIONS sort
+ENDFIELD
+
+TEXT "Layer stackup for selected structure:"
+FLOC 47 13
+ENDTEXT
+
+FIELD layer_list
+FLOC 47 15
+LIST "" 0 0
+ENDFIELD
+
+TEXT "回流网络:"
+TLOC 4 32
+ENDTEXT
+
+FIELD vsrpv_net_sel
+FLOC 15 32
+HELPTIP "If selected structure is a high speed via structure with return path connections defined, Assign return path net is enabled and user is required to select net to place structure successfully."
+STRFILLIN 30 255
+POP "default_net_vals"
+#ENUMSET 32
+ENDFIELD
+
+FIELD vsrpv_load_net
+FLOC 47 32
+MENUBUTTON "..." 7 2
+ENDFIELD
+
+GROUP " 选项 "
+GLOC 2 34
+GSIZE 43 7
+ENDGROUP
+
+FIELD include_unassigned
+FLOC 4 36
+CHECKLIST "包含未分配引脚"
+HELPTIP "Enable this option to place structures on pins with no net."
+ENDFIELD
+
+FIELD free_placement
+FLOC 4 38
+CHECKLIST "自由放置结构"
+HELPTIP "Enable this option to place structures anywhere in canvas. If this option is disabled, structures are auto-snapped to selected center of pins/vias or cline ends (must enable in find filter)."
+ENDFIELD
+
+GROUP " 旋转 "
+GLOC 47 34
+GSIZE 35 7
+ENDGROUP
+
+FIELD specify_angle
+FLOC 49 36
+CHECKLIST "指定角度:" "angle"
+HELPTIP "Select this option to specify desired rotation angle for structure or use RMB (Right Mouse Button) Rotate option to dynamically rotate in cursor before placement."
+ENDFIELD
+
+FIELD specify_angle_value
+FLOC 60 36
+REALFILLIN 8 6
+DECIMAL 2
+POP "ANGLE"
+ENDFIELD
+
+FIELD any_angle
+FLOC 49 38
+CHECKLIST "已对齐" "angle"
+HELPTIP "Select this option to automatically align angle of structure to destination object (pad/cline) it is snapped to."
+ENDFIELD
+
+FIELD done
+FLOC 1 44
+MENUBUTTON "完成" 10 2
+ENDFIELD
+ 
+FIELD cancel
+FLOC 12 44
+MENUBUTTON "取消" 10 2
+ENDFIELD
+ 
+FIELD help
+FLOC 72 44
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+ENDTILE
+
+ENDFORM

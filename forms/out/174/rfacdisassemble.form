@@ -1,0 +1,37 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 28 12
+HEADER "≤∑÷º‰æ‡"
+
+TILE
+
+GROUP "º‰æ‡"
+GLOC 0 0
+GSIZE 34 10
+ENDGROUP
+
+FIELD update
+FLOC 1 2
+CHECKLIST "Re-initialize Clearance Shapes" "rg"
+ENDFIELD
+
+FIELD group
+FLOC 4 4
+CHECKLIST "Group Asymmetrical Clearances"
+ENDFIELD
+
+FIELD retain
+FLOC 1 6
+CHECKLIST "±£¡Ù±‹»√Õ≠∆§" "rg"
+ENDFIELD
+
+TEXT
+TLOC 1 12
+ENDTEXT
+
+ENDTILE
+
+ENDFORM
+
+

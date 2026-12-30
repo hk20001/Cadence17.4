@@ -1,0 +1,42 @@
+# $Header: /vobs/psd_backend_data/data/cuiforms/cut_line_msm.form /main/10 19-Jun-12.11:26:14 akryukov $
+#
+# Ministatus form for cut rect 
+#
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 29 14
+HEADER "沿线删除"
+
+POPUP <linelockangle>"0""0.000","45""45.000","90""90.000","135""135.000".
+
+TILE
+
+TPANEL 1
+
+FIELD fixed_mode
+FLOC 1 1
+CHECKLIST "忽略固定属性"
+ENDTEXT
+
+FIELD line_lock
+FLOC 1 3
+CHECKLIST "方向锁定"
+ENDFIELD
+
+TEXT "角度:"
+TLOC 1 5
+ENDTEXT
+
+FIELD line_lock_angle
+FLOC 10 5
+INTFILLIN 8 8
+MIN 0
+MAX 180
+POP "linelockangle"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

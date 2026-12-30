@@ -1,0 +1,113 @@
+# %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+# Form File: fpDefineMaterials.form
+#
+# This form is used by the Define Materials command.
+#
+# %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+FLEXMODE EdgeGravity
+PORT 136 40
+HEADER "材料编辑器"
+
+TILE
+
+# -------------------------------
+# --  Standard Dialog Buttons  --
+# -------------------------------
+
+FIELD Done
+FLOC 2 39
+MENUBUTTON "完成" 10 3
+ENDFIELD
+
+FIELD Apply
+FLOC 16 39
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD Cancel
+FLOC 30 39
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD help
+FLOC 125 39
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+# ************************************************************
+# ***           M A T E R I A L S   E D I T O R            ***
+# ************************************************************
+POPUP <GridPopup> """".
+POPUP <SortByPopup> """".
+POPUP <FreqDepFilesPopup> """".
+
+# -------------------------------------------------------
+# --  Group the materials file name and Reload button  --
+# -------------------------------------------------------
+GROUP "材料文件" FilePathGroup
+GLOC 1 0
+GSIZE 134 5
+ENDGROUP
+
+# -------------------------------------
+# --  Field for Materials File Name  --
+# -------------------------------------
+TEXT "* No file loaded yet *" MaterialsFilePath
+TLOC 2 2
+FSIZE 117 2
+OPTIONS BOLD
+TGROUP FilePathGroup
+ENDTEXT
+
+# -------------------------------
+# --  Reload Materials Button  --
+# -------------------------------
+FIELD ReloadMaterals
+FLOC 112 2
+MENUBUTTON "Reload Materials" 25 3
+TGROUP gSOURCE
+ENDFIELD
+
+# -----------------------------
+# --  Materials Editor Grid  --
+# -----------------------------
+GRID MaterialsGrid
+FLOC 1  6
+FSIZE 0 0
+OPTIONS HLINES VLINES CONTENTSIZE
+POP "GridPopup"
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+POP "SortByPopup"
+ENDGHEAD
+ENDGRID
+
+# -----------------------------------------
+# --  Group the controls under the grid  --
+# -----------------------------------------
+GROUP "" MaterialsCountGroup
+GLOC 1 33
+GSIZE 134 5
+ENDGROUP
+
+# -------------------------------------
+# --  Field for Materials counter    --
+# -------------------------------------
+TEXT "No Materials Present" MaterialsCount
+TLOC 1 35
+FSIZE 132 2
+OPTIONS BORDER CENTER BOLD
+TGROUP MaterialsCountGroup
+ENDTEXT
+
+# ***************************************************************
+# ***     E N D   O F    M A T E R I A L S    E D I T O R     ***
+# ***************************************************************
+
+ENDTILE
+ENDFORM

@@ -1,0 +1,64 @@
+# Options for zone command
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 8
+HEADER "区域"
+
+POPUP <stack_pop>" "" ".
+POPUP <pstk_pop>" "" ".
+POPUP <cns_pop>" "" ".
+POPUP <room_pop>" "" ".
+
+MESSAGE zone_msg 0 "Zone message."
+
+TILE
+
+GROUP "区域数据"
+GLOC 1 0
+GSIZE 32 19
+ENDGROUP
+
+GRID zone_grid
+FLOC 2 3
+
+#ifdef _allegro_option_miniaturization && ALLEGRO_TDP_ENABLED
+FSIZE 30 9
+#else
+FSIZE 30 8
+#endif
+
+OPTIONS HLINES VLINES 
+ENDGRID
+
+FIELD zone_view_all
+FLOC 2 15
+MENUBUTTON "区域管理器..." 10 3
+ENDFIELD
+
+GROUP "Zone Creation Controls"
+GLOC 1 19
+GSIZE 32 7
+ENDGROUP
+
+TEXT
+TLOC 2 22
+INFO line_lock_text 12
+ENDTEXT
+
+FIELD lock_mode
+FLOC 17 22
+ENUMSET 4
+POP "lockmode"
+ENDFIELD
+
+FIELD lock_direction
+FLOC 25 22
+ENUMSET 4
+POP "linelock"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

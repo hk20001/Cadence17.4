@@ -1,0 +1,56 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 41 94
+HEADER "Advanced Selection Filtering"
+
+TILE
+
+TEXT "Select the nets/items you wish acted upon from the original graphical selection. Unchecked items will be removed from the selection set."
+TLOC 1 1
+FSIZE 40 8
+ENDTEXT
+
+TEXT "The filter field only affects which nets are displayed in the tree view of this dialog. It does not modify the selected state of objects which are currently hidden in the tree view."
+TLOC 1 10
+FSIZE 40 10
+ENDTEXT
+
+TEXT "已选项目:"
+TLOC 1 22
+ENDTEXT
+TEXT "0"
+TLOC 13 22
+INFO selected_count 20
+OPTIONS bold
+ENDTEXT
+
+TEXT "筛选:"
+TLOC 1 24
+ENDTEXT
+FIELD keep_filter
+FLOC 13 24
+STRFILLIN 26 10
+ENDFIELD
+FIELD keep_tree
+FLOC 1 26
+TREEVIEW 0 0
+ENDFIELD
+
+FIELD done
+FLOC 1 90
+MENUBUTTON "确定" 10 2
+ENDFIELD
+
+FIELD cancel
+FLOC 12 90
+MENUBUTTON "取消" 10 2
+ENDFIELD
+
+FIELD help
+FLOC 30 90
+MENUBUTTON "帮助" 10 2
+ENDFIELD
+
+ENDTILE
+ENDFORM

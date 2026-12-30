@@ -1,0 +1,738 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 60 29
+HEADER "SI Design Setup Wizard"
+
+POPUP <TreeExpandControlChoices> "展开全部""Expand All","折叠全部""Collapse All".
+TILE
+
+TABSET "SI Design Setup"
+FLOC 0 0
+TSSIZE 60 41
+
+TAB SetupSelection
+
+TEXT "Select the setup categories that you want to run."
+TLOC 1 1
+ENDTEXT
+
+FIELD SetupLibraries
+FLOC 4 5
+CHECKLIST "SI元件库"
+ENDFIELD
+
+FIELD SetupPowerGround
+FLOC 4 7
+CHECKLIST "电源和地网络"
+ENDFIELD
+
+FIELD SetupStackup
+FLOC 4 9
+CHECKLIST "叠层设置"
+ENDFIELD
+
+FIELD SetupComponents
+FLOC 4 11
+CHECKLIST "元件"
+ENDFIELD
+
+FIELD SetupXnets
+FLOC 4 13
+CHECKLIST "扩展网络"
+ENDFIELD
+
+FIELD SetupDiffPairs
+FLOC 4 15
+CHECKLIST "差分对"
+ENDFIELD
+
+FIELD SetupSISimulations
+FLOC 4 17
+CHECKLIST "SI Simulations"
+ENDFIELD
+
+FIELD AllSetupOn
+FLOC 4 20
+MENUBUTTON "Turn On All Setup Categories" 26 2
+ENDFIELD
+
+FIELD AllSetupOff
+FLOC 4 23
+MENUBUTTON "Turn Off All Setup Categories" 26 2
+ENDFIELD
+
+FIELD AuditEachCategory
+FLOC 4 26
+CHECKLIST "Run Audit upon completion of each setup category"
+ENDFIELD
+
+SPACER 
+FLOC 4 28
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB XnetsSelection
+
+GROUP "Select Xnets and nets that are to be setup"
+GLOC 1 1
+GSIZE 50 34
+ENDGROUP
+
+FIELD ShowBuses
+FLOC 3 4
+CHECKLIST "显示总线"
+ENDFIELD
+
+FIELD ShowDiffPairs
+FLOC 30 4
+CHECKLIST "显示差分对"
+ENDFIELD
+
+TEXT "XNet 过滤:"
+TLOC 3 6
+ENDTEXT
+
+FIELD XnetsFilter
+FLOC 12 6
+STRFILLIN 35 100
+ENDFIELD
+
+FIELD SelectedXnets
+FLOC 3 8
+TREEVIEW 0 0
+POP TreeExpandControlChoices
+ENDFIELD
+
+FIELD ImportSelectedXnets
+FLOC 3 29
+MENUBUTTON "导入待选扩展网络/网络" 46 2
+ENDFIELD
+
+FIELD ExportSelectedXnets
+FLOC 3 32
+MENUBUTTON "导出已选扩展网络/网络" 46 2
+ENDFIELD
+
+FIELD IncludeCoupledXnets
+FLOC 3 36
+CHECKLIST "包含耦合扩展网络"
+ENDFIELD
+
+FIELD ListCoupledXnets
+FLOC 30 36
+MENUBUTTON "列出耦合的扩展网络" 19 2
+ENDFIELD
+
+ENDTAB
+
+TAB LibrariesSetup1
+
+TEXT "Verify that the following list includes all of the directories that contain the dml, iml, Ibis, Spice, HSpice and Spectre files that you expect to use. The order of the directories defines the sequence in which they will be searched for a model."
+TLOC 1 1
+FSIZE 58 6
+ENDTEXT
+
+GROUP "模型文件搜索目录"
+GLOC 1 8
+GSIZE 62 25
+ENDGROUP
+
+FIELD SearchDirectories
+FLOC 2 10
+LIST "" 0 0
+ENDFIELD
+
+FIELD AddDirectory
+FLOC 42 10
+MENUBUTTON "添加目录..." 19 2
+ENDFIELD
+
+FIELD MoveDirectoryToTop
+FLOC 42 12
+MENUBUTTON "移至顶部" 19 2
+ENDFIELD
+
+FIELD MoveDirectoryUp
+FLOC 42 14
+MENUBUTTON "上移" 19 2
+ENDFIELD
+
+FIELD MoveDirectoryDown
+FLOC 42 16
+MENUBUTTON "下移" 19 2
+ENDFIELD
+
+FIELD MoveDirectoryToBottom
+FLOC 42 18
+MENUBUTTON "移至底部" 19 2
+ENDFIELD
+
+FIELD RemoveDirectory
+FLOC 42 20
+MENUBUTTON "移除目录" 19 2
+ENDFIELD
+
+FIELD ResetDirectories
+FLOC 42 22
+MENUBUTTON "恢复默认" 19 2
+ENDFIELD
+
+ENDTAB
+
+TAB LibrariesSetup2
+
+TEXT "The following fields show the file extensions that will be used to find each type of model file. Update any of these that are not correct or are incomplete. Multiplefile extensions can be defined for any type of file. They must be separated by commas in the list."
+TLOC 1 1
+FSIZE 58 8
+ENDTEXT
+
+GROUP "模型文件扩展名"
+GLOC 1 11
+GSIZE 58 24
+ENDGROUP
+
+TEXT "通用 IBIS:"
+TLOC 2 13
+ENDTEXT
+
+FIELD IbisFileExtensionsString
+FLOC 13 13
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "IBIS EBD:"
+TLOC 2 15
+ENDTEXT
+
+FIELD EbdFileExtensionsString
+FLOC 13 15
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "IBIS ICM:"
+TLOC 2 17
+ENDTEXT
+
+FIELD IcmFileExtensionsString
+FLOC 13 17
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "IBIS 封装:"
+TLOC 2 19
+ENDTEXT
+
+FIELD PkgFileExtensionsString
+FLOC 13 19
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "通用SPICE:"
+TLOC 2 21
+ENDTEXT
+
+FIELD SpiceFileExtensionsString
+FLOC 13 21
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "HSPICE输入:"
+TLOC 2 23
+ENDTEXT
+
+FIELD HSpiceFileExtensionsString
+FLOC 13 23
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "Spectre:"
+TLOC 2 25
+ENDTEXT
+
+FIELD SpectreFileExtensionsString
+FLOC 13 25
+STRFILLIN 43 120
+ENDFIELD
+
+TEXT "Touchstone:"
+TLOC 2 27
+ENDTEXT
+
+FIELD TouchstoneFileExtensionsString
+FLOC 13 27
+STRFILLIN 43 120
+ENDFIELD
+
+FIELD ResetExtensions
+FLOC 18 31
+MENUBUTTON "Reset All Extensions To Default" 17 2
+ENDFIELD
+
+SPACER
+FLOC 18 36
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB LibrariesSetup3
+
+TEXT "The following lists show the dml and iml libraries that were found in the model library search directories. One dml library and one iml library must be designated as the working libraries. These are the libraries in which all new models will be saved. You may also indicate if any of the libraries are to be ignored."
+TLOC 1 1
+FSIZE 58 13
+ENDTEXT
+
+GRID DmlLibs
+FLOC 2 15
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+GHEAD TOP
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+GRID ImlLibs
+FLOC 2 30
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+GHEAD TOP
+HEADSIZE 3
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+ENDTAB
+
+TAB PowerGroundSetup
+
+TEXT "电源和地网络"
+TLOC 1 1
+OPTIONS BOLD
+ENDTEXT
+
+GRID VoltageNets
+FLOC 1 3
+FSIZE 0 0
+OPTIONS HLINES VLINES
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD EditVoltageNet
+FLOC 1 35
+MENUBUTTON "编辑已选电压网络" 35 2
+ENDFIELD
+
+FIELD DeleteVoltageNet
+FLOC 1 37
+MENUBUTTON "删除已选电压网络" 35 2
+ENDFIELD
+
+TEXT "Possible Power and Ground Nets"
+TLOC 52 1
+OPTIONS BOLD
+ENDTEXT
+
+GRID LikelyVoltageNets
+FLOC 52 3
+FSIZE 0 0
+OPTIONS HLINES VLINES
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD IdentifyVoltageNet
+FLOC 52 35
+MENUBUTTON "Assign Voltage To Selected Net" 35 2
+ENDFIELD
+
+FIELD ShowWhyVoltageNet
+FLOC 52 37
+MENUBUTTON "Show Why Possible Voltage Net" 35 2
+ENDFIELD
+
+FIELD EditVoltageOnAnyNet
+FLOC 25 40
+MENUBUTTON "Edit Voltage On Any Net In Design" 10 2
+ENDFIELD
+
+FIELD DefinePossibleVoltageFormats
+FLOC 25 42
+MENUBUTTON "Define Possible Voltage Net Rules" 10 2
+ENDFIELD
+
+ENDTAB
+
+TAB StackupSetup
+
+TEXT "You can update the cross-section of this design in any of the following ways:"
+TLOC 1 1
+ENDTEXT
+
+FIELD ManualStackupEdit
+FLOC 6 5
+MENUBUTTON "Manually Edit Existing Cross-Section..." 34 2
+ENDFIELD
+
+FIELD LoadStackupFromBrd
+FLOC 6 8
+MENUBUTTON "Load Cross-Section From Another Design..." 34 2
+ENDFIELD
+
+FIELD LoadStackupFromTechFile
+FLOC 6 11
+MENUBUTTON "Load Cross-Section From A Tech File..." 34 2
+ENDFIELD
+
+SPACER 
+FLOC 6 13
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB ComponentSetup1
+
+TEXT "All component devices must be classified as one of the following types"
+TLOC 1 1
+ENDTEXT
+
+TEXT "IC: an active device"
+TLOC 3 3
+ENDTEXT
+
+TEXT "Discrete: a passive device"
+TLOC 22 3
+ENDTEXT
+
+TEXT "IO: a connector"
+TLOC 45 3
+ENDTEXT
+
+TEXT "Update the class of any component device in the following list"
+TLOC 1 5
+ENDTEXT
+
+GROUP "元件器件类别"
+GLOC 1 7
+GSIZE 58 24
+ENDGROUP
+
+TEXT "器件过滤:"
+TLOC 2 9
+ENDTEXT
+
+FIELD ClassDeviceFilter
+FLOC 12 9 
+STRFILLIN 15 30
+ENDFIELD
+
+TEXT "位号过滤:"
+TLOC 31 9
+ENDTEXT
+
+FIELD ClassRefdesFilter
+FLOC 41 9
+STRFILLIN 15 30
+ENDFIELD
+
+FIELD ComponentClasses
+FLOC 2 11
+TREEVIEW 0 0
+ENDFIELD
+
+GROUP "Change Selected Component Devices To"
+GLOC 1 32
+GSIZE 58 6
+ENDGROUP
+
+FIELD ChangeToIC
+FLOC 3 35
+MENUBUTTON "IC" 15 2
+ENDFIELD
+
+FIELD ChangeToDiscrete
+FLOC 23 35
+MENUBUTTON "分立器件" 15 2
+ENDFIELD
+
+FIELD ChangeToIO
+FLOC 43 35
+MENUBUTTON "IO" 15 2
+ENDFIELD
+
+ENDTAB
+
+TAB ComponentSetup2
+
+TEXT "The following discrete components have no assigned value. You may fix this by selecting a group of components and then specifying the value that is to be assigned to them."
+TLOC 1 1
+FSIZE 58 6
+ENDTEXT
+
+TEXT "位号过滤:"
+TLOC 2 8
+ENDTEXT
+
+FIELD NoValueRefdesFilter
+FLOC 12 8
+STRFILLIN 15 30
+ENDFIELD
+
+TEXT "器件过滤:"
+TLOC 31 8
+ENDTEXT
+
+FIELD NoValueDeviceFilter
+FLOC 41 8
+STRFILLIN 15 30
+ENDTEXT
+
+GRID NoValueComponents
+FLOC 2 11
+FSIZE 0 0
+OPTIONS HLINES VLINES MULTISELROW
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD AssignComponentValues
+FLOC 11 37
+MENUBUTTON "Assign Value to Selected Components" 35 2
+ENDFIELD
+
+ENDTAB
+
+TAB ComponentSetup3
+
+TEXT "The following components are unplaced. Select a component to place it."
+TLOC 1 1
+ENDTEXT
+
+FIELD UnplacedComponents
+FLOC 3 6
+LIST "" 0 0
+ENDFIELD
+
+ENDTAB
+
+TAB ComponentSetup4
+
+TEXT "The following components have no assigned signal models. Select devices and components then assign model."
+TLOC 1 1
+ENDTEXT
+
+FIELD DeviceRefdesFilter
+FLOC 3 6
+STRFILLIN 32 32
+ENDFIELD
+
+FIELD NoModelComponents
+FLOC 3 8 
+TREEVIEW 0 0
+ENDFIELD
+
+FIELD CreateDiscreteModels
+FLOC 3 40
+MENUBUTTON "Create Default Models For All Discretes" 35 2
+ENDFIELD
+
+FIELD CreateDefaultModel
+FLOC 3 42
+MENUBUTTON "创建默认模型" 35 2
+ENDFIELD
+
+FIELD AssignExistingModel
+FLOC 3 44
+MENUBUTTON "分配已有模型" 35 2
+ENDFIELD
+
+FIELD CreateNewModel
+FLOC 3 46
+MENUBUTTON "创建新模型" 35 2
+ENDFIELD
+
+FIELD LoadModelAssignmentFile
+FLOC 3 48
+MENUBUTTON "Load Assignments From a File" 35 2
+ENDFIELD
+
+ENDTAB
+
+TAB XnetSetup
+
+TEXT "The following Xnets contain no driver pins. Select an Xnet to modify the"
+TLOC 1 1
+ENDTEXT
+
+TEXT "pin use of a pin in the Xnet"
+TLOC 1 3
+ENDTEXT
+
+FIELD XnetsWithoutDrivers
+FLOC 3 5
+LIST "" 0 0
+ENDFIELD
+
+ENDTAB
+
+TAB DiffPairSetup
+
+TEXT "Diff Pairs in Selected Nets/Xnets"
+TLOC 9 1
+OPTIONS BOLD
+ENDTEXT
+
+FIELD ShowUserDefinedDiffPairs
+FLOC 4 3
+CHECKLIST "显示用户定义差分对" DiffPairType
+ENDFIELD
+
+FIELD ShowModelDefinedDiffPairs
+FLOC 29 3
+CHECKLIST "显示模型定义差分对" DiffPairType
+ENDFIELD
+
+GRID SelectedDiffPairs
+FLOC 2 6
+FSIZE 0 0
+OPTIONS HLINES VLINES USERSIZE
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D MULTI
+ENDGHEAD
+ENDGRID
+
+FIELD CreateDefaultDiffPairs
+FLOC 2 29
+MENUBUTTON "Create Default Diff Pairs From Selected Nets/Xnets" 57 2
+ENDFIELD
+
+FIELD CreateDiffPairsFromUserRules
+FLOC 2 31
+MENUBUTTON "Create Diff Pairs From User Defined Rules" 57 2
+ENDFIELD
+
+FIELD DeleteDiffPair
+FLOC 2 33
+MENUBUTTON "删除已选差分对" 57 2
+ENDFIELD
+
+FIELD CreateNewDiffPair
+FLOC 2 35
+MENUBUTTON "创建新增差分对" 57 2
+ENDFIELD
+
+FIELD ChangeToModelDefinedDiffPair
+FLOC 2 37
+MENUBUTTON "Change Selected Diff Pair to Model Defined" 57 2
+ENDFIELD
+
+FIELD EditModelDefinedDiffPair
+FLOC 2 37
+MENUBUTTON "编辑模型中定义的差分对" 57 2
+ENDFIELD
+
+ENDTAB
+
+TAB SISimulationSetup
+
+TEXT "Select the types of simulation that are to be performed.
+TLOC 1 1
+ENDTEXT
+
+FIELD ReflectionSimulation
+FLOC 4 4
+CHECKLIST "反射"
+ENDFIELD
+
+FIELD ComprehensiveSimulation
+FLOC 4 6
+CHECKLIST "综合"
+ENDFIELD
+
+FIELD SimulatedCrosstalkSimulation
+FLOC 4 8
+CHECKLIST "Simulated Crosstalk"
+ENDFIELD
+
+FIELD EstimatedCrosstalkSimulation
+FLOC 4 10
+CHECKLIST "Estimated Crosstalk"
+ENDFIELD
+
+FIELD SSNSimulation
+FLOC 4 12
+CHECKLIST "SSN"
+ENDFIELD
+
+FIELD EMISimulation
+FLOC 4 14
+CHECKLIST "EMI"
+ENDFIELD
+
+FIELD BusSimulation
+FLOC 4 16
+CHECKLIST "总线分析"
+ENDFIELD
+
+FIELD SignalScreeningSimulation
+FLOC 4 18
+CHECKLIST "Signal Quality Screening"
+ENDFIELD
+
+TEXT "Select the simulator to be used."
+TLOC 1 22
+ENDTEXT
+
+FIELD Simulator_tlsim
+FLOC 4 25
+CHECKLIST "tlsim" simulator
+ENDFIELD
+
+FIELD Simulator_HSpice
+FLOC 4 27
+CHECKLIST "HSpice" simulator
+ENDFIELD
+
+FIELD Simulator_Spectre
+FLOC 4 29
+CHECKLIST "Spectre" simulator
+ENDFIELD
+
+SPACER 
+FLOC 4 31
+FSIZE 1 0
+ENDSPACER
+
+ENDTAB
+
+TAB WizardComplete
+
+TEXT "SI Design Setup is complete. Running SI Design Audit before terminating this command is recommended."
+TLOC 1 3
+FSIZE 58 4
+ENDTEXT
+
+FIELD RunSIAudit
+FLOC 20 9
+MENUBUTTON "运行SI设计审核" 16 3
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+ENDTILE
+
+ENDFORM

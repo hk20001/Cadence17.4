@@ -1,0 +1,38 @@
+{
+  "Capture.exe": {
+    "signed": false,
+    "pages": {}
+  },
+  "orCapArchive.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "orddlinkx.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "ornetlist.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "orpicflow.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "orpicis.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "orpiPIC.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "orpiPspice.dll": {
+    "signed": false,
+    "pages": {}
+  },
+  "orSplitPart.dll": {
+    "signed": false,
+    "pages": {}
+  }
+}

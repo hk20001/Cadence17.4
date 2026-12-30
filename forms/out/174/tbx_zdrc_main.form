@@ -1,0 +1,261 @@
+# PTB  3  GW
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+TOOLTIPHELP
+PORT 92 56
+HEADER "Z 向设计规则检查"
+POPUP <zdrc_layer_pair_popup> "1" "1".
+POPUP <zdrc_type_popup> "1" "1".
+POPUP <filter_popup> "1" "1".
+POPUP <subclass_popup> "1" "1","2" "2".
+TILE
+TABSET "tab"
+OPTIONS tabsetDispatch
+FLOC 1 1
+FSIZE 90 50
+
+TAB "主"
+GROUP "常规"
+GLOC 1 1
+GSIZE 19 47
+ENDGROUP
+TEXT "间距值"
+TLOC 3 3
+ENDTEXT
+FIELD system_defined
+FLOC 4 5
+CHECKLIST "DRC系统" "cns"
+ENDFIELD
+FIELD user_defined
+FLOC 4 7
+CHECKLIST "固定" "cns"
+ENDFIELD
+FIELD user_defined_value
+FLOC 11 7
+REALFILLIN 7 10
+DECIMAL 3
+ENDFIELD
+
+TEXT "Layer distance calculation"
+TLOC 3 10
+ENDTEXT
+FIELD inc_cu_all
+HELPTIP  <body>The thicknesses of all dielectric layers and all copper layers from current layer span are summed up.<br>
+HELPTIP  For example when checking between <b>L1</b> and <b>L3</b>, the layer distance will be calculated as <br><b>dist = D1 + D2 + L1 + L2 + L3</b></body>
+FLOC 4 12
+CHECKLIST "Include all Cu layers" "cu"
+ENDFIELD
+FIELD exc_cu_start_end
+HELPTIP  <body>The thicknesses of all dielectric layers and internal copper layers from current layer span are summed up.<br>
+HELPTIP  For example when checking between <b>L1</b> and <b>L3</b>, the layer distance will be calculated as <br><b>dist = D1 + D2 + L2</b></body>
+FLOC 4 14
+CHECKLIST "Exclude external Cu" "cu"
+ENDFIELD
+FIELD exc_cu_all
+HELPTIP  <body>Only the thicknesses of the dielectric layers from current layer span are summed up.<br>
+HELPTIP  For example when checking between <b>L1</b> and <b>L3</b>, the layer distance will be calculated as <br><b>dist = D1 + D2</b></body>
+FLOC 4 16
+CHECKLIST "Exclude all Cu" "cu"
+ENDFIELD
+
+TEXT "选项"
+TLOC 3 19
+ENDTEXT
+FIELD exact_cline_poly
+HELPTIP  <body>Enabling this checkox will enhance accuracy during polygon calculation by rounding the endcaps of the inner segment vertices of a cline.<br>
+HELPTIP  This may impact performance.</body>
+FLOC 4 21
+CHECKLIST "Exact clines"
+ENDFIELD
+FIELD retain_drc
+HELPTIP  <body>By default all DRC markers will be deleted when starting the check.<br>
+HELPTIP  Enabling this checkbox will retain existing markers.</body>
+FLOC 4 23
+CHECKLIST "Retain existing DRC"
+ENDFIELD
+
+GROUP "Group A [Class/Nets]"
+GLOC 21 1
+GSIZE 34 47 
+ENDGROUP
+FIELD class_popup1
+FLOC 22 4
+ENUMSET 17
+POP "filter_popup"
+ENDFIELD
+FIELD net_class_list1
+FLOC 22 6
+LIST "" 0 0
+OPTIONS multiselect
+ENDFIELD
+ENDTEXT
+
+TEXT "Limit selection to:"
+TLOC 22 40
+OPTIONS bold
+ENDTEXT
+TEXT "开始"
+TLOC 23 42
+ENDTEXT
+FIELD from_start_layer
+FLOC 30 42
+ENUMSET 16
+POP "subclass_popup"
+ENDFIELD
+TEXT "结束"
+TLOC 23 44
+ENDTEXT
+FIELD from_end_layer
+FLOC 30 44
+ENUMSET 16
+POP "subclass_popup"
+ENDFIELD
+
+GROUP "Group B [Class/Nets]"
+GLOC 56 1
+GSIZE 34 47 
+ENDGROUP
+FIELD class_popup2
+FLOC 57 4
+ENUMSET 17
+POP "filter_popup"
+ENDFIELD
+FIELD net_class_list2
+FLOC 57 6
+LIST "" 0 0
+OPTIONS multiselect
+ENDFIELD
+TEXT ""
+TLOC 53 28
+ENDTEXT
+TEXT "Limit selection to:"
+TLOC 57 40
+OPTIONS bold
+ENDTEXT
+TEXT "开始"
+TLOC 58 42
+ENDTEXT
+FIELD to_start_layer
+FLOC 65 42
+ENUMSET 16
+POP "subclass_popup"
+ENDFIELD
+TEXT "结束"
+TLOC 58 44
+ENDTEXT
+FIELD to_end_layer
+FLOC 65 44
+ENUMSET 16
+POP "subclass_popup"
+ENDFIELD
+ENDTAB
+
+TAB "输出"
+TEXT " DRC列表"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+FIELD spacing_drc_list
+FLOC 1 4
+LIST "" 0 0
+ENDFIELD
+GROUP " DRC筛选"
+GLOC 1 28
+GSIZE 24 9
+ENDGROUP
+TEXT "层:"
+TLOC 2 30
+ENDTEXT
+FIELD zdrc_layer_pair
+FLOC 7 30
+ENUMSET 14
+POP "zdrc_layer_pair_popup"
+ENDFIELD
+TEXT "类型:"
+TLOC 2 32
+ENDTEXT
+FIELD zdrc_type
+FLOC 7 32
+ENUMSET 14
+POP "zdrc_type_popup"
+ENDFIELD
+TEXT "网络:"
+TLOC 2 34
+ENDTEXT
+FIELD zdrc_net
+FLOC 7 34
+STRFILLIN 13 255
+ENDFIELD
+GROUP "DRC定位"
+GLOC 26 28
+GSIZE 20 9
+ENDGROUP
+FIELD drc_zoom
+FLOC 28 30
+CHECKLIST "缩放"
+ENDFIELD
+FIELD drc_zoom_size
+FLOC 35 30
+INTSLIDEBAR 2 25
+MIN 1
+MAX 100
+ENDFIELD
+TEXT "%"
+TLOC 41 30
+ENDTEXT
+FIELD limit_layers
+FLOC 28 32
+CHECKLIST "限制图层"
+ENDFIELD
+FIELD show_overlap
+FLOC 28 34
+CHECKLIST "显示重叠"
+ENDFIELD
+
+GROUP "报告"
+GLOC 47 28
+GSIZE 22 9
+ENDGROUP
+FIELD drc_report
+FLOC 50 30
+MENUBUTTON "DRC错误" 16  2
+ENDFIELD
+FIELD thickness_report
+FLOC 50 32
+MENUBUTTON "Layer distances" 16  2
+ENDFIELD
+FIELD rules_report
+FLOC 50 34
+MENUBUTTON "规则" 16  2
+ENDFIELD
+TEXT ""
+TLOC 2 36
+ENDTEXT
+ENDTAB
+
+ENDTABSET
+
+FIELD close 
+FLOC 1 54
+MENUBUTTON "确定" 12  2
+ENDFIELD
+FIELD zdrc_run
+FLOC 18 54
+MENUBUTTON "更新" 15  2
+ENDFIELD
+FIELD clear_all
+FLOC 37 54
+MENUBUTTON "清除全部" 15  2
+ENDFIELD
+FIELD ptb_help
+FLOC 58 54
+MENUBUTTON "帮助" 12  2
+ENDFIELD
+FIELD cancel
+FLOC 72 54
+MENUBUTTON "取消" 12  2
+ENDFIELD
+
+ENDTILE
+ENDFORM

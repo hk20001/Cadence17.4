@@ -1,0 +1,419 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM fixed_font
+FIXED
+PORT 84 15
+HEADER "IO单元参数编辑"
+
+POPUP <initPop>"0""0","1""1".
+POPUP <edgeSwitchPop>"上升""rise","下降""fall","两者""both".
+POPUP <skewUnitsPop>"pS""ps","nS""ns".
+POPUP <terminalNamePop>"""".
+POPUP <stimulusTypePop>"""".
+POPUP <stimulusNamePop>"""".
+TILE
+
+GROUP "激励状态"
+GLOC 1 0
+GSIZE 25 13
+ENDGROUP
+
+FIELD pulse
+FLOC 2 3
+CHECKLIST "脉冲" "mode_select"
+ENDFIELD
+
+FIELD riseState
+FLOC 2 5
+CHECKLIST "上升" "mode_select"
+ENDFIELD
+
+FIELD fallState
+FLOC 2 7
+CHECKLIST "下降" "mode_select"
+ENDFIELD
+
+FIELD custom
+FLOC 2 9
+CHECKLIST "自定义" "mode_select"
+ENDFIELD
+
+FIELD quietHi
+FLOC 12 3 
+CHECKLIST "Quiet Hi" "mode_select"
+ENDFIELD 
+ 
+FIELD quietLo
+FLOC 12 5   
+CHECKLIST "Quiet Lo" "mode_select"
+ENDFIELD 
+ 
+FIELD tristate
+FLOC 12 7
+CHECKLIST "三态" "mode_select"
+ENDFIELD
+
+{
+FIELD invPulse
+FLOC 12 3
+CHECKLIST "已反转" "mode_select"
+ENDFIELD 
+
+FIELD quietHi
+FLOC 12 5 
+CHECKLIST "Quiet Hi" "mode_select"
+ENDFIELD 
+ 
+FIELD quietLo
+FLOC 12 7   
+CHECKLIST "Quiet Lo" "mode_select"
+ENDFIELD 
+ 
+FIELD tristate
+FLOC 12 9
+CHECKLIST "三态" "mode_select"
+ENDFIELD
+}
+ 
+{
+FIELD spice
+FLOC 12 9   
+CHECKLIST "Spice" "mode_select"
+ENDFIELD 
+}
+
+GROUP "端子信息"
+GLOC 27 0
+GSIZE 31 13
+ENDGROUP
+ 
+TEXT "端子名称:"
+TLOC 28 3
+ENDTEXT
+
+FIELD terminalName
+FLOC 43 3
+ENUMSET 11
+POP "terminalNamePop"
+ENDFIELD
+
+TEXT "激励类型:"
+TLOC 28 5
+ENDTEXT
+
+FIELD stimulusType
+FLOC 43 5
+ENUMSET 11
+POP "stimulusTypePop"
+ENDFIELD
+
+TEXT "激励名称:"
+TLOC 28 7
+ENDTEXT
+
+FIELD stimulusName
+FLOC 43 7
+STRFILLIN 9 32
+POP "stimulusNamePop"
+ENDFIELD
+
+FIELD deleteStimulus
+FLOC 40 10
+MENUBUTTON "删除激励" 16 3
+ENDFIELD
+
+{
+  *** stimulus editing fields ***
+}
+ 
+GROUP "激励编辑"
+GLOC 1 13
+GSIZE 82 7
+ENDGROUP
+
+TEXT 
+TLOC 57 15
+INFO riseLabel 10
+ENDTEXT
+
+TEXT
+TLOC 57 17
+INFO rise 10
+ENDFIELD
+
+TEXT 
+TLOC 70 15
+INFO fallLabel 10
+ENDTEXT
+
+TEXT
+TLOC 70 17
+INFO fall 10
+ENDFIELD
+
+TEXT
+TLOC 3 15
+INFO clockFreqLabel 9
+ENDTEXT
+
+FIELD clockFreq
+FLOC 3 17
+STRFILLIN 8 15
+ENDFIELD
+
+TEXT
+TLOC 14 15
+INFO clockInitStateLabel 15
+ENDTEXT
+ 
+FIELD clockInitState
+FLOC 14 17
+ENUMSET 3
+POP "initPop"
+ENDFIELD
+ 
+TEXT
+TLOC 21 15
+INFO clockRiseLabel 4
+ENDTEXT
+ 
+FIELD clockRise
+FLOC 21 17
+STRFILLIN 8 15
+ENDFIELD
+ 
+TEXT
+TLOC 32 15
+INFO clockFallLabel 4
+ENDTEXT
+ 
+FIELD clockFall
+FLOC 32 17
+STRFILLIN 8 15
+ENDFIELD
+ 
+TEXT
+TLOC 43 15
+INFO clockDutyCycleLabel 5
+ENDTEXT
+ 
+FIELD clockDutyCycle
+FLOC 43 17
+STRFILLIN 5 15
+ENDFIELD
+ 
+TEXT
+TLOC 51 15
+INFO clockJitterLabel 8
+ENDTEXT
+ 
+FIELD clockJitter
+FLOC 51 17
+STRFILLIN 8 15
+ENDFIELD
+
+TEXT 
+TLOC 3 15
+INFO periodicFreqLabel 9
+ENDTEXT
+
+FIELD periodicFreq
+FLOC 3 17
+STRFILLIN 8 15
+ENDFIELD
+
+TEXT 
+TLOC 14 15
+INFO periodicPatternLabel 7
+ENDTEXT
+
+FIELD periodicPattern
+FLOC 14 17
+STRFILLIN 29 1024 
+ENDFIELD
+
+TEXT 
+TLOC 46 15
+INFO periodicJitterLabel 8
+ENDTEXT
+
+FIELD periodicJitter
+FLOC 46 17
+STRFILLIN 8 15
+ENDFIELD
+ 
+TEXT 
+TLOC 3 15
+INFO asyncInitStateLabel 15
+ENDTEXT
+
+FIELD asyncInitState
+FLOC 3 17
+ENUMSET 4
+POP "initPop"
+ENDFIELD
+
+TEXT 
+TLOC 11 15
+INFO asyncTimePointsLabel 16
+ENDTEXT
+
+FIELD asyncTimePoints
+FLOC 11 17
+STRFILLIN 43 256
+ENDFIELD
+ 
+TEXT 
+TLOC 3 15
+INFO syncFreqLabel 10
+ENDTEXT
+
+FIELD syncFreq
+FLOC 3 17
+STRFILLIN 8 32
+ENDFIELD
+ 
+TEXT 
+TLOC 14 15
+INFO syncInitStateLabel 15
+ENDTEXT
+
+FIELD syncInitState
+FLOC 14 17
+ENUMSET 3
+POP "initPop"
+ENDFIELD
+
+TEXT 
+TLOC 21 15
+INFO syncEdgeSwitchLabel 10
+ENDTEXT
+
+FIELD syncEdgeSwitch
+FLOC 21 17
+ENUMSET 8
+POP "edgeSwitchPop"
+ENDFIELD
+
+TEXT 
+TLOC 33 15
+INFO syncPatternLabel 12
+ENDTEXT
+
+FIELD randomPattern
+FLOC 42 15
+MENUBUTTON "随机" 12 3
+ENDFIELD
+
+FIELD syncPattern
+FLOC 33 17
+STRFILLIN 20 1280 
+ENDFIELD
+ 
+TEXT 
+TLOC 3 17
+INFO spiceFileLabel 13
+ENDTEXT
+
+FIELD spiceFile
+FLOC 15 17
+STRFILLIN 39 128
+ENDFIELD
+
+FIELD spiceBrowse
+FLOC 56 17
+MENUBUTTON "浏览" 10 3
+ENDFIELD
+ 
+GROUP "端子"
+GLOC 59 9
+GSIZE 24 4
+ENDGROUP
+
+TEXT     
+TLOC 60 11
+INFO skewLabel 8
+ENDTEXT
+
+FIELD skew
+FLOC 70 11
+STRFILLIN 10 15
+ENDFIELD
+
+GROUP ""
+GLOC 1 20
+GSIZE 82 16
+ENDGROUP
+
+FIELD waveform
+THUMBNAIL
+FLOC 3 22
+FSIZE 78 13
+ENDFIELD
+
+FIELD spiceText
+FLOC 3 22
+LIST "" 78 7
+ENDFIELD
+
+GROUP "测量信息"
+GLOC 59 0
+GSIZE 24 9
+ENDGROUP
+ 
+TEXT "Cycle(s):"
+TLOC 60 3
+ENDTEXT 
+
+FIELD cycle
+FLOC 70 3
+STRFILLIN 10 64
+ENDFIELD
+ 
+TEXT
+TLOC 60 5
+INFO setupLabel 6
+ENDTEXT 
+ 
+FIELD setup
+FLOC 70 5
+STRFILLIN 10 15
+ENDFIELD
+ 
+TEXT
+TLOC 60 7
+INFO holdLabel 5
+ENDTEXT 
+ 
+FIELD hold
+FLOC 70 7
+STRFILLIN 10 15
+ENDFIELD
+
+FIELD ok
+FLOC 2 38
+MENUBUTTON "确定" 10 3
+ENDFIELD
+
+FIELD apply
+FLOC 15 38
+MENUBUTTON "应用" 10 3
+ENDFIELD
+
+FIELD cancel
+FLOC 28 38
+MENUBUTTON "取消" 10 3
+ENDFIELD
+
+FIELD saveSpice
+FLOC 48 38
+MENUBUTTON "保存SPICE" 12 3
+ENDFIELD
+
+FIELD help
+FLOC 72 38
+MENUBUTTON "帮助" 10 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

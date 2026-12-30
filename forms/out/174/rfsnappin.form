@@ -1,0 +1,136 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 30 38
+HEADER "RF引脚吸附"
+
+POPUP <pinoptions> """".
+
+TILE
+
+GROUP "源元件:"
+GLOC 1 0
+GSIZE 29 7
+ENDGROUP
+
+TEXT "引脚:"
+TLOC 2 2
+TGROUP "Source component:"
+ENDTEXT
+
+TEXT
+TLOC 6 2
+TGROUP "Source component:"
+INFO srcpin 22
+ENDTEXT
+
+TEXT "网络:"
+TLOC 2 4
+TGROUP "Source component:"
+ENDTEXT
+
+TEXT
+TLOC 6 4
+TGROUP "Source component:"
+INFO srcnet 22
+ENDTEXT
+
+GROUP "目标元件:"
+GLOC 1 7
+GSIZE 29 7
+ENDGROUP
+
+TEXT "引脚:"
+TLOC 2 9
+TGROUP "Destination component:"
+ENDTEXT
+
+TEXT
+TLOC 6 9
+TGROUP "Destination component:"
+INFO dstpin 22
+ENDFIELD
+
+FIELD pinoptionlist
+FLOC 6 9
+STRFILLIN 18 36
+POP "pinoptions"
+ENDFIELD
+
+TEXT "网络:"
+TLOC 2 11
+TGROUP "Destination component:"
+ENDTEXT
+
+TEXT
+TLOC 6 11
+TGROUP "Destination component:"
+INFO dstnet 22
+ENDTEXT
+
+TEXT "附加旋转:"
+TLOC 1 16
+ENDTEXT
+
+FIELD angle
+FLOC 16 16
+REALFILLIN 8 8
+DECIMAL 3
+ENDFIELD
+
+TEXT "方向:"
+TLOC 1 18
+ENDTEXT
+
+FIELD fixsource
+FLOC 3 20
+CHECKLIST	"固定源元件" "direction"
+ENDFIELD
+
+FIELD fixdestination
+FLOC 3 22
+CHECKLIST "固定目标元件" "direction"
+ENDFIELD
+
+FIELD snaptopadedge
+FLOC 1 25
+CHECKLIST "吸附焊盘边缘"
+ENDFIELD
+
+FIELD autoshove
+FLOC 1 27
+CHECKLIST "自动推挤"
+ENDFIELD
+
+FIELD zoomtopin
+FLOC 1 29
+CHECKLIST "Zoom to selected pin"
+ENDFIELD
+
+FIELD ignorefixed
+FLOC 1 31
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+FIELD includeAssembly
+FLOC 1 33
+CHECKLIST "包含间隙装配"
+ENDFIELD
+
+TEXT "锁定旋转:"
+TLOC 1 36
+ENDTEXT
+
+FIELD rotationlock
+FLOC 16 36
+INTFILLIN 8 8
+ENDFIELD
+
+TEXT
+TLOC 1 38
+ENDTEXT
+
+ENDTILE
+
+ENDFORM
+

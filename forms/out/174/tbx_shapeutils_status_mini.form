@@ -1,0 +1,51 @@
+# PTB  7  M
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 31 13
+HEADER "¼ì²éÍ­Æ¤×´Ì¬"
+TILE
+
+TEXT "²ã"
+TLOC 1 1
+OPTIONS bold
+ENDTEXT
+FIELD subcolor
+FLOC 3 5
+COLOR 2 1
+ENDFIELD
+FIELD subclass
+FLOC 6 5
+ENUMSET 16
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+TEXT "Ä£Ê½"
+TLOC 1 9
+OPTIONS bold
+ENDTEXT
+FIELD check_island_shapes
+FLOC 3 11
+CHECKLIST "¹ÂµºÍ­Æ¤"  "schk"  
+ENDFIELD
+FIELD check_dangling_shapes
+FLOC 3 13
+CHECKLIST "Ðü¿ÕÍ­Æ¤" "schk" 
+ENDFIELD
+FIELD check_shapes
+FLOC 6 16
+MENUBUTTON "¼ì²éÍ­Æ¤" 13 2
+ENDFIELD
+
+TEXT "ÏÔÊ¾"
+TLOC 1 20
+OPTIONS bold
+ENDTEXT
+FIELD limit_view
+FLOC 3 22
+CHECKLIST "ÏÞÖÆÊÓÍ¼" 
+ENDFIELD
+
+ENDTILE
+ENDFORM

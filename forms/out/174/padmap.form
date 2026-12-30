@@ -1,0 +1,91 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+VARIABLE
+PORT 88 70
+HEADER "焊盘栈映射"
+
+MESSAGE NO_PADS 1 "No matching pads or vias found."
+MESSAGE FIELD_NOEDIT 1 "This field is not editable."
+MESSAGE PAD_EXISTS 1 "A padstack with this name already exists in the design."
+MESSAGE PAD_NOCHANGE 1 "Change the values in the Options pane to proceed."
+MESSAGE PAD_NONAME 1 "Specify a new padstack name."
+
+ACTIVEFIELD "pad_to"
+
+TILE StdTile
+TPANEL 2
+FIELD done
+FLOC 1 2
+MENUBUTTON "完成" 9 2
+ENDFIELD
+
+FIELD cancel
+FLOC 11 2
+MENUBUTTON "取消" 9 2
+ENDFIELD
+
+FIELD reset
+FLOC 22 2
+MENUBUTTON "重置" 9 2
+ENDFIELD
+
+FIELD autoname
+FLOC 33 2
+MENUBUTTON "自动命名" 9 2
+ENDFIELD
+
+FIELD help
+FLOC 48 2
+MENUBUTTON "帮助" 9 2
+ENDFIELD
+
+ENDTILE
+
+TILE PAD_TILE
+TPANEL 1
+
+TEXT
+TLOC 2 0
+INFO pad_from 20
+ENDTEXT
+
+FIELD pad_to
+FLOC 22 0
+STRFILLIN 20 255
+ENDFIELD
+
+TEXT 
+TLOC 45 0
+INFO pad_number 5
+ENDTEXT
+
+SPACER
+FLOC 1 2
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+TILE HEADING
+TPANEL 0
+
+TEXT "原焊盘栈"
+TLOC 2 0
+ENDTEXT
+
+TEXT "修改后焊盘栈"
+TLOC 26 0
+ENDTEXT
+
+TEXT "焊盘数"
+TLOC 50 0
+ENDTEXT
+
+SPACER
+FLOC 1 1
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+ENDFORM

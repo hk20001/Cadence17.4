@@ -1,0 +1,66 @@
+# PTB 5 GN
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 20  50 
+HEADER "可见性" 
+POPUP <show_top_popup>       "全部" "show_top_all",    "导体层" "show_top_cond",    "元件详情"  "show_top_comp",    "测试点"  "show_top_tp" ,     "禁止区"  "show_top_kpo".
+POPUP <hide_top_popup>       "全部" "hide_top_all",    "导体层" "hide_top_cond",    "元件详情"  "hide_top_comp",    "测试点"  "hide_top_tp" ,     "禁止区"  "hide_top_kpo".
+POPUP <show_bottom_popup>    "全部" "show_bottom_all", "导体层" "show_bottom_cond", "元件详情"  "show_bottom_comp", "测试点"  "show_bottom_tp" ,  "禁止区"  "show_bottom_kpo".
+POPUP <hide_bottom_popup>    "全部" "hide_bottom_all", "导体层" "hide_bottom_cond", "元件详情"  "hide_bottom_comp", "测试点"  "hide_bottom_tp" ,  "禁止区"  "hide_bottom_kpo".
+TILE
+
+GROUP General
+GLOC 1 1 
+GSIZE 19  12
+ENDGROUP
+FIELD global_off
+FLOC 8 3
+MENUBUTTON "全不选" 12 2
+ENDFIELD
+FIELD global_limit
+FLOC 8  6
+MENUBUTTON "限制" 12 2
+ENDFIELD
+FIELD global_toggle_drc
+FLOC 8  9
+MENUBUTTON "DRC" 12 2
+ENDFIELD
+
+GROUP "顶面"
+GLOC 1 14
+GSIZE 19 10 
+ENDGROUP
+FIELD  show_top
+FLOC 8 16
+MENUBUTTON "显示" 12 2
+POP "show_top_popup"
+ENDFIELD
+FIELD  hide_top
+FLOC 8 19
+MENUBUTTON "隐藏" 12 2
+POP "hide_top_popup"
+ENDFIELD
+
+GROUP "底面"
+GLOC 1 25 
+GSIZE 19 9 
+ENDGROUP
+FIELD  show_bottom
+FLOC 8 27
+MENUBUTTON "显示" 12 2
+POP "show_bottom_popup"
+ENDFIELD
+FIELD  hide_bottom
+FLOC 8 30
+MENUBUTTON "隐藏" 12 2
+POP "hide_bottom_popup"
+ENDFIELD
+
+FIELD done
+FLOC 8 36 
+MENUBUTTON "关闭" 9 2
+ENDFIELD
+ENDTILE
+ENDFORM
+

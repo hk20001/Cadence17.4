@@ -1,0 +1,280 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+
+FORM
+
+FIXED
+
+PORT 69 5
+
+HEADER "数控钻孔"
+
+
+
+POPUP <tape_units_pop>"英尺""1","米""2".
+
+
+
+MESSAGE negscale 2 "Negative scale factors are not allowed."
+
+MESSAGE nerror 3 "A problem occurred, see the logfile (using Viewlog)."
+
+MESSAGE ndone 0 "NC Drill complete."
+
+MESSAGE ndemo 2 "Cannot Run in Demo Mode."
+
+
+
+TILE
+
+
+
+TEXT "根文件名:"
+
+TLOC 2 2
+
+ENDTEXT
+
+
+
+FIELD tape_name
+
+FLOC 18 2
+
+STRFILLIN 20 1024
+
+ENDFIELD
+
+
+
+FIELD browse
+
+FLOC 40 2
+
+MENUBUTTON "..." 3 3
+
+ENDFIELD
+
+
+
+TEXT "比例系数:"
+
+TLOC 2 4
+
+ENDTEXT
+
+
+
+FIELD scale
+
+FLOC 18 4
+
+REALFILLIN 20 8
+
+DECIMAL 4
+
+ENDFIELD
+
+
+
+TEXT "刀具顺序:"
+
+TLOC 2 6 
+
+ENDTEXT
+
+
+
+FIELD increasing_order
+
+FLOC 18 6 
+
+CHECKLIST "递增" "order_group"
+
+ENDFIELD
+
+
+
+FIELD decreasing_order
+
+FLOC 29 6 
+
+CHECKLIST "递减" "order_group"
+
+ENDFIELD
+
+
+
+FIELD auto_tool_select
+
+FLOC 2 8 
+
+CHECKLIST "自动选刀"
+
+ENDFIELD
+
+
+
+FIELD separate_tapes
+
+FLOC 2 10
+
+CHECKLIST "金属化和非金属化孔分文件输出"
+
+ENDFIELD
+
+
+
+FIELD repeat_codes
+
+FLOC 2 12
+
+CHECKLIST "重复代码"
+
+ENDFIELD
+
+
+
+FIELD optimize
+
+FLOC 2 14
+
+CHECKLIST "优化钻头行程"
+
+ENDFIELD
+
+
+
+GROUP "钻孔:"
+
+GLOC 1 17
+
+GSIZE 43 6 
+
+ENDGROUP
+
+
+
+FIELD layer_pair_drilling
+
+FLOC 2 19
+
+CHECKLIST "层对" "drilling_group"
+
+ENDFIELD
+
+
+
+FIELD by_layer_drilling
+
+FLOC 18 19
+
+CHECKLIST "按层"   "drilling_group"
+
+ENDFIELD
+
+
+
+#ifdef _backdrill_ok
+
+FIELD backdrill_drilling
+
+FLOC 2 21 
+
+CHECKLIST "包含背钻"
+
+ENDFIELD
+
+#endif
+
+
+
+
+
+FIELD counter_drilling
+
+FLOC 18 21 
+
+CHECKLIST "包含沉孔"
+
+ENDFIELD
+
+
+
+
+
+#FIELD dielectric_drilling
+
+#FLOC 2 26
+
+#CHECKLIST "Dielectric" "drilling_group"
+
+#ENDFIELD
+
+
+
+FIELD execute    
+
+FLOC 50 2
+
+MENUBUTTON "钻孔" 16 3
+
+ENDFIELD
+
+
+
+FIELD parameters
+
+FLOC 50 5
+
+MENUBUTTON "参数..." 16 3
+
+ENDFIELD
+
+
+
+FIELD close   
+
+FLOC 50 8
+
+MENUBUTTON "关闭" 16 3
+
+ENDFIELD
+
+
+
+FIELD cancel   
+
+FLOC 50 11
+
+MENUBUTTON "取消" 16 3
+
+ENDFIELD
+
+
+
+FIELD viewlog
+
+FLOC 50 14
+
+MENUBUTTON "查看日志..." 16 3
+
+ENDFIELD
+
+
+
+FIELD help
+
+FLOC 50 21
+
+MENUBUTTON "帮助" 16 3
+
+ENDFIELD
+
+
+
+ENDTILE
+
+
+
+ENDFORM
+

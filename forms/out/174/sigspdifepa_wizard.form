@@ -1,0 +1,400 @@
+####################################################################################
+#       Cadence Design Systems                                                     #
+#                                                                                  #
+# (C) COPYRIGHT, Cadence Design Systems, Inc. 2015                                 #
+# All Rights Reserved                                                              #
+# Licensed Materials - Property of Cadence Design Systems                          #
+#                                                                                  #
+# No part of this file may be reproduced, stored in a retrieval system,            #
+# or transmitted in any form or by any means --- electronic, mechanical,           #
+# photocopying, recording, or otherwise --- without prior written permission       #
+# of Cadence Design Systems, Inc.                                                  #
+#                                                                                  #
+# WARRANTY:                                                                        #
+# Use all material in this file at your own risk.  Cadence Design Systems          #
+# makes no claims about any material contained in this file.                       #
+####################################################################################
+FILE_TYPE=FORM_DEFN VERSION=2
+
+    FORM AUTOGREYTEXT
+    FIXED
+    PORT 120 80
+    HEADER "XtractIM Electrical Performance Assessment"
+
+    ACTIVEFIELD AvailNameList
+    DEFAULT wiz_next
+
+    TILE
+
+    GROUP "EPA Launch Options" "XIMMode"
+        GLOC 2 52
+        GSIZE 40 6
+    ENDGROUP
+
+    FIELD StandaloneMode
+        FLOC 3 54
+        CHECKLIST "GUI" "XIMLaunchMode"
+    ENDFIELD
+
+    FIELD BatchMode
+        FLOC 3 56
+        CHECKLIST "批处理" "XIMLaunchMode"
+    ENDFIELD
+
+    FIELD CheckShowEpaResults
+        FLOC 12 56
+        CHECKLIST "Show results after batch run"
+    ENDFIELD
+    
+	FIELD CheckCreateHTML
+        FLOC 35 56
+        CHECKLIST "HTML Format"
+    ENDFIELD
+	
+    FIELD Apply
+        FLOC 2 59
+        MENUBUTTON "应用" 10 3
+    ENDFIELD
+
+    FIELD BumpBallProfile
+        FLOC 97 59
+        MENUBUTTON "参数" 10 3
+    ENDFIELD
+
+    FIELD Preferences
+        FLOC 108 59
+        MENUBUTTON "首选项" 10 3
+    ENDFIELD
+        
+    TABSET "ElectricalPerformanceAssessment"
+    FLOC 1 0
+    TSSIZE 120 52
+
+    TAB "网络选择" NetSelectionPage
+    
+        GROUP "Xnets to Analyze" "NetsGroup"
+            GLOC 1 0
+            GSIZE 40 5
+        ENDGROUP
+    
+        FIELD EntireXnetScope
+            FLOC 2 2
+            CHECKLIST "整个设计" "XnetScope"
+        ENDFIELD
+    
+        FIELD SelectXnetScope
+            FLOC 25 2
+            CHECKLIST "全部选中" "XnetScope"
+        ENDFIELD
+    
+        GROUP "工作区文件" "Workspace"
+            GLOC 45 0
+            GSIZE 73 5
+        ENDGROUP
+
+        TEXT "" WorkspaceFile
+            FLOC 46 2
+            FSIZE 62 5
+        ENDTEXT
+
+        FIELD SelectWksp
+            FLOC 112 2
+            MENUBUTTON "..." 5 3
+        ENDFIELD
+
+        GROUP "可选扩展网络" "AvailGroup"
+           GLOC 1 5
+            GSIZE 54 47
+        ENDGROUP
+    
+        TEXT "名称过滤:" "AvailNameFilterTitle"
+            TLOC 2 7
+        ENDTEXT
+    
+        FIELD AvailNameFilter
+            FLOC 11 7
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD AvailNameList
+            FLOC 2 10
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        GROUP "已选扩展网络" "SelectGroup"
+            GLOC 64 5
+            GSIZE 54 47
+        ENDGROUP
+    
+        TEXT "名称过滤:" "SelectNameFilterTitle"
+            TLOC 65 7
+        ENDTEXT
+    
+        FIELD SelectNameFilter
+            FLOC 74 7
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD SelectNameList
+            FLOC 65 10
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        FIELD SelectAll
+            FLOC 56 23
+            MENUBUTTON "全部 →" 7 3
+        ENDFIELD
+    
+        FIELD Select
+            FLOC 56 26
+            MENUBUTTON "  ->  " 7 3
+        ENDFIELD
+    
+        FIELD Unselect
+            FLOC 56 29
+            MENUBUTTON "  <-  " 7 3
+        ENDFIELD
+    
+        FIELD UnselectAll
+            FLOC 56 32
+            MENUBUTTON "All <-" 7 3
+        ENDFIELD
+
+
+    ENDTAB
+
+    TAB "Net Classification" NetClassificationPage
+
+        GROUP "电源网络" "PowerNetsGroup"
+           GLOC 1 0
+            GSIZE 54 27
+        ENDGROUP
+    
+        TEXT "名称过滤:" "PowerNetsFilterTitle"
+            TLOC 2 2
+        ENDTEXT
+    
+        FIELD PowerNetsFilter
+            FLOC 11 2
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD PowerNetsList
+            FLOC 2 5
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        GROUP "地网络" "GroundNetsGroup"
+           GLOC 1 28
+            GSIZE 54 26
+        ENDGROUP
+    
+        TEXT "名称过滤:" "GroundNetsFilterTitle"
+            TLOC 2 29
+        ENDTEXT
+    
+        FIELD GroundNetsFilter
+            FLOC 11 29
+            STRFILLIN 41 32
+        ENDFIELD
+    
+        FIELD GroundNetsList
+            FLOC 2 32
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+        
+        GROUP "信号网络" "SignalNetsGroup"
+            GLOC 64 0
+            GSIZE 54 54
+        ENDGROUP
+    
+        TEXT "名称过滤:" "SignalNetsFilterTitle"
+            TLOC 65 2
+        ENDTEXT
+    
+        FIELD SignalNetsFilter
+            FLOC 74 2
+            STRFILLIN 41 32
+        ENDFIELD
+
+        FIELD SignalNetsList
+            FLOC 65 5
+            LIST "" 0 0
+            OPTIONS multiselect
+        ENDFIELD
+    
+        FIELD MovePowerToSignal
+            FLOC 56 17
+            MENUBUTTON "  ->  " 7 3
+        ENDFIELD
+    
+        FIELD MoveSignalToPower
+            FLOC 56 20
+            MENUBUTTON "  <-  " 7 3
+        ENDFIELD
+
+        FIELD MoveGroundToSignal
+            FLOC 56 37
+            MENUBUTTON "  ->  " 7 3
+        ENDFIELD
+    
+        FIELD MoveSignalToGround
+            FLOC 56 40
+            MENUBUTTON "  <-  " 7 3
+        ENDFIELD
+
+    ENDTAB
+
+    TAB "仿真设置" SimulationSetupPage
+
+        GROUP "信号分析" "SignalGroup"
+            GLOC 1 30
+            GSIZE 70 13
+        ENDGROUP
+
+        TEXT "Trace Layout Checking" "TraceCheckingTitle"
+            TLOC 3 31
+            OPTIONS bold
+        ENDTEXT
+
+        FIELD CheckTraceImpedance
+            FLOC 5 33
+            CHECKLIST "Impedance, continuity, and net-length"
+        ENDFIELD
+
+        FIELD CheckTraceCoupling
+            FLOC 5 35
+            CHECKLIST "Coupling coefficient"
+        ENDFIELD
+
+        TEXT "Net Coupling (single die-single BGA without decoupling capacitors)" "NetCouplingTitle"
+            TLOC 3 37
+            OPTIONS bold
+        ENDTEXT
+
+        FIELD CheckMutualInductance
+            FLOC 5 39
+            CHECKLIST "Mutual inductance and capacitance, total near end crosstalk"
+        ENDFIELD
+
+        GROUP "Power-Ground Analysis"
+            GLOC 1 0
+            GSIZE 100 30
+        ENDGROUP
+
+        TEXT "网络对属性" "NetPairPropertiesTitle"
+            TLOC 3 2
+            OPTIONS bold
+        ENDTEXT
+
+        FIELD CheckPGInductance
+            FLOC 5 4
+            CHECKLIST "Inductance and capacitance"
+        ENDFIELD
+
+        TEXT "Per Pin Properties" "PinPropertiesTitle"
+            TLOC 3 8
+            OPTIONS bold
+        ENDTEXT
+
+        FIELD RadioPerPin
+            FLOC 34 11
+            CHECKLIST "Per pin properties" "PerPinOrGroupedPin"
+        ENDFIELD
+        
+        FIELD RadioGroupedPin
+            FLOC 50 11
+            CHECKLIST "Grouped pin properties" "PerPinOrGroupedPin"
+        ENDFIELD
+
+        FIELD CheckDieToBGA
+            FLOC 5 10
+            CHECKLIST "Die pad to BGA DC resistance"
+        ENDFIELD
+
+        FIELD CheckSelfInductance
+            FLOC 5 12
+            CHECKLIST "Self and total loop inductance"
+        ENDFIELD
+
+        FIELD RadioDieSide
+            FLOC 7 15
+            CHECKLIST "From die side" "DieBoardBoth"
+        ENDFIELD
+
+        FIELD RadioBoardSide
+            FLOC 22 15
+            CHECKLIST "From board side" "DieBoardBoth"
+        ENDFIELD
+
+        FIELD RadioBoth
+            FLOC 37 15
+            CHECKLIST "两者" "DieBoardBoth"
+        ENDFIELD
+
+        TEXT "引脚组:" "PinGroupsTitle"
+            TLOC 57 15
+        ENDTEXT
+
+        FIELD EditPinGroupsX
+            FLOC 67 15
+            STRFILLIN 5 3
+        ENDFIELD
+
+        TEXT "作者" "ByTitle"
+            TLOC 75 15
+        ENDTEXT
+
+        FIELD EditPinGroupsY
+            FLOC 78 15
+            STRFILLIN 5 3
+        ENDFIELD
+
+        TEXT "Nets to Assess:" "NetsToAssessTitle"
+            TLOC 7 17
+        ENDTEXT
+
+        FIELD TreePGNets
+            FLOC 7 19
+            TREEVIEW 45 9
+        ENDFIELD
+
+        TEXT "Inductance of a pin is obtained from the loop of the pin and the pins of all the other enabled power and ground nets as the current return path."  "PerPinInductanceExplanation"
+            TLOC 54 19
+            FSIZE 40 6
+        ENDTEXT
+
+        TEXT "Resistance of a pin is the DC resistance from the pin at the die/board side to the lump of all pins of the same net at the board/die side." "PerPinResistanceExplanation"
+            TLOC 54 25
+            FSIZE 40 6
+        ENDTEXT
+
+        TEXT "Inductance of each grouped pin is obtained from the loop of the group and the pins of all the other enabled power and ground nets as the current return path."  "GroupedPinInductanceExplanation"
+            TLOC 54 19
+            FSIZE 40 6
+        ENDTEXT
+
+        TEXT "Resistance of each grouped pin is the DC resistance from the group at the die/board side to the lump of all pins of the same net at the board/die side." "GroupedPinResistanceExplanation"
+            TLOC 54 25
+            FSIZE 40 6
+        ENDTEXT
+
+#        TEXT "Power and ground nets are the nets from Selected XNets in the prior page with voltage values.  You can find the voltage values in the 'Logic > Identify DC Nets...' menu.  Power nets have non-zero voltage values such as 1.0 V, 1.5 V, 0.8 V and ground nets have voltage values of 0 V." "VoltageExplanation"
+#            TLOC 54 31
+#            FSIZE 40 7
+#        ENDTEXT
+
+    ENDTAB
+
+    ENDTABSET
+
+		FLEXMODE EdgeGravity
+
+    ENDTILE
+
+ENDFORM
+

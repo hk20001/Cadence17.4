@@ -1,0 +1,310 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 44 52
+HEADER "叠层图与表"
+
+MESSAGE ILLEGAL_DB_VALUE 1 "Illegal value"
+MESSAGE VALUE_MUST_BE_GT_ZERO 1 "Value cannot be zero or negative"
+
+POPUP <unitList>"Mils""Mils","英寸""Inch","微米""Microns","毫米""Millimeter","厘米""Centimeter".
+POPUP <text_block_names>"""".
+
+TILE
+
+TABSET "tab_selector"
+FLOC 1 1
+TSSIZE 43 48
+
+#-----------------------
+TAB "图表"
+
+TEXT "图表单位:"
+TLOC 2 1
+ENDTEXT
+
+FIELD chart_unit
+FLOC 22 1
+STRFILLIN 8 10
+POP "unitList"
+ENDFIELD
+
+TEXT "图表最大高度:"
+TLOC 2 3
+ENDTEXT
+
+FIELD chart_height
+FLOC 22 3
+STRFILLIN 14 100
+ENDFIELD
+
+TEXT "介质层高度比例:"
+TLOC 2 5
+ENDTEXT
+
+FIELD dielectric_scale_factor
+FLOC 22 5
+STRFILLIN 14 100
+ENDFIELD
+
+
+TEXT "X 向比例:"
+TLOC 2 7
+ENDTEXT
+
+FIELD x_scale_factor
+FLOC 22 7
+STRFILLIN 14 100
+ENDFIELD
+
+TEXT "文字块:"
+TLOC 2 9
+ENDTEXT
+
+FIELD text_block
+FLOC 22 9
+INTSLIDEBAR 12 12
+MIN 1
+MAX 64
+ENDFIELD
+
+TEXT "文字块名称:"
+TLOC 2 11
+ENDTEXT
+
+FIELD text_block_name
+FLOC 22 11
+STRFILLIN 11 14
+POP text_block_names
+ENDFIELD
+
+
+GROUP "截面图选项" "grp_chart_options"
+GLOC 1 14
+GSIZE 40 8
+ENDGROUP
+
+FIELD drill_span
+FLOC 3 17
+CHECKLIST "钻孔跨层范围"
+ENDFIELD
+
+FIELD stacked_drill
+FLOC 14 17
+CHECKLIST "叠孔"
+ENDFIELD
+
+FIELD backdrill_span
+FLOC 27 17
+CHECKLIST "背钻跨度"
+ENDFIELD
+
+
+FIELD embedded_comp
+FLOC 3 19
+CHECKLIST "嵌入元件图例"
+ENDFIELD
+
+
+GROUP "显示选项" "grp_data_options"
+GLOC 1 22
+GSIZE 40 20
+ENDGROUP
+
+FIELD drill_label
+FLOC 3 25
+CHECKLIST "钻孔标签"
+ENDFIELD
+
+
+FIELD layer_name
+FLOC 3 27
+CHECKLIST "层名"
+ENDFIELD
+
+FIELD layer_type
+FLOC 3 29
+CHECKLIST "层类型"
+ENDFIELD
+
+FIELD material_name
+FLOC 3 31
+CHECKLIST "层材料名称"
+ENDFIELD
+
+FIELD layer_thickness
+FLOC 3 33
+CHECKLIST "各层厚度"
+ENDFIELD
+
+FIELD layer_thickness_tol
+FLOC 3 35
+CHECKLIST "厚度公差"
+ENDFIELD
+
+
+FIELD emb_status
+FLOC 3 37
+CHECKLIST "嵌入状态"
+ENDFIELD
+
+FIELD attach_method
+FLOC 3 39
+CHECKLIST "嵌入连接方式"
+ENDFIELD
+
+FIELD xsectionChart_ok
+FLOC 2 43
+MENUBUTTON "完成" 8 3
+ENDFIELD
+
+FIELD xsectionChart_cancel
+FLOC 16 43
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+FIELD help
+FLOC 32 43
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+ENDTAB
+
+#-----------------------
+TAB "表格"
+
+TEXT "表格单位:"
+TLOC 2 1
+ENDTEXT
+
+FIELD table_unit
+FLOC 15 1
+STRFILLIN 8 10
+POP "unitList"
+ENDFIELD
+
+TEXT "表格标题:"
+TLOC 2 3
+ENDTEXT
+
+FIELD table_title
+FLOC 15 3
+STRFILLIN 25 100
+ENDFIELD
+
+TEXT "文字块名称:"
+TLOC 2 5
+ENDTEXT
+
+FIELD table_text_block_name
+FLOC 15 5
+STRFILLIN 8 11 
+POP text_block_names
+ENDFIELD
+
+
+TEXT "文字块:"
+TLOC 2 7
+ENDTEXT
+
+FIELD table_text_block
+FLOC 15 7
+INTSLIDEBAR 9 11 
+MIN 1
+MAX 64
+ENDFIELD
+
+
+TEXT "高度扩展:"
+TLOC 2 9
+ENDTEXT
+
+FIELD table_height_expansion
+FLOC 15 9
+STRFILLIN 12 12 
+ENDFIELD
+
+TEXT "%"
+FLOC 29 9
+ENDTEXT
+
+
+TEXT "表格注释:"
+TLOC 2 11
+ENDTEXT
+
+FIELD table_notes
+FLOC 2 13
+STRFILLIN 16 1024
+FSIZE 39 9
+ENDFIELD
+
+
+GROUP "表格列选项" "table_grp_data_options"
+GLOC 1 23
+GSIZE 40 19
+ENDGROUP
+
+FIELD table_drill_label
+FLOC 3 26
+CHECKLIST "层编号"
+ENDFIELD
+
+FIELD table_layer_name
+FLOC 3 28
+CHECKLIST "层名"
+ENDFIELD
+
+FIELD table_layer_type
+FLOC 3 30
+CHECKLIST "层类型"
+ENDFIELD
+
+FIELD table_material_name
+FLOC 3 32
+CHECKLIST "层材料名称"
+ENDFIELD
+
+FIELD table_layer_thickness_tol
+FLOC 3 34
+CHECKLIST "厚度公差"
+ENDFIELD
+
+FIELD table_zone_name
+FLOC 3 36
+CHECKLIST "区域名"
+ENDFIELD
+
+#FIELD table_emb_status
+#FLOC 3 38
+#CHECKLIST "Embedded status"
+#ENDFIELD
+
+#FIELD table_attach_method
+#FLOC 3 40
+#CHECKLIST "Embedded attach method"
+#ENDFIELD
+
+FIELD table_ok
+FLOC 2 43
+MENUBUTTON "完成" 8 3
+ENDFIELD
+
+FIELD table_cancel
+FLOC 16 43
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+FIELD help
+FLOC 32 43
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+ENDTAB
+
+ENDTABSET
+
+
+ENDTILE
+
+ENDFORM

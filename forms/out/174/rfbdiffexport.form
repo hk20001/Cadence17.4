@@ -1,0 +1,84 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 50 12
+HEADER "RFIFF 格式导出"
+
+MESSAGE warning 2 "%s"
+POPUP <exportformat>"ADS Format""0","MWO Format""1".
+
+ACTIVEFIELD "iffpath"
+TILE
+
+TEXT "IFF 格式目录:"
+TLOC 1 1
+ENDTEXT
+
+FIELD iffpath
+FLOC 16 1
+STRFILLIN 26 512
+ENDFIELD 
+
+FIELD iffbrowse_button
+FLOC 47 1
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+FIELD exportstackup
+FLOC 1 4
+CHECKLIST "导出叠层"
+ENDFIELD
+
+FIELD sub_filename
+FLOC 16 4
+STRFILLIN 26 512
+ENDFIELD 
+
+FIELD subbrowse_button
+FLOC 47 4
+MENUBUTTON "..." 3 3
+ENDFIELD
+
+TEXT "导出格式:"
+TLOC 1 7
+ENDTEXT
+
+FIELD exportformat
+FLOC 12 7
+ENUMSET 12
+POP "exportformat"
+ENDFIELD
+
+FIELD namemap
+FLOC 1 10
+CHECKLIST "Discrete component name mapping"
+ENDFIELD
+
+FIELD done
+FLOC 1 13
+MENUBUTTON "完成" 7 3
+ENDFIELD 
+ 
+FIELD cancel
+FLOC 9 13
+MENUBUTTON "取消" 7 3
+ENDFIELD 
+
+FIELD edit_lmap
+FLOC 17 13
+MENUBUTTON "层映射..." 12 3
+ENDFIELD  
+
+FIELD moreoptions
+FLOC 30 13
+MENUBUTTON "更多选项" 12 3
+ENDFIELD  
+
+FIELD help
+FLOC 43 13
+MENUBUTTON "帮助" 7 3
+ENDFIELD 
+
+ENDTILE
+ENDFORM
+

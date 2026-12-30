@@ -1,0 +1,116 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 35
+HEADER "凸点设置"
+
+POPUP <materialPopup>"""".
+POPUP <pillarLayerPopup>"""".
+
+TILE
+
+TEXT "最大直径:"
+TLOC 1 1
+INFO bumpDiamMax_label 10
+ENDTEXT
+FIELD bumpDiamMax
+FLOC 12 1
+STRFILLIN 18 40
+ENDFIELD
+
+TEXT "D1 (at substrate):"
+TLOC 1 3
+INFO bumpDiamAtPkg_label 10
+ENDTEXT
+FIELD bumpDiamAtPkg
+FLOC 12 3
+STRFILLIN 18 40
+ENDFIELD
+
+TEXT "D2 (at die):"
+TLOC 1 5
+INFO bumpDiamAtDie_label 10
+ENDTEXT
+FIELD bumpDiamAtDie
+FLOC 12 5
+STRFILLIN 18 40
+ENDFIELD
+
+TEXT "高度:"
+TLOC 1 7
+INFO bumpHeight_label 10
+ENDTEXT
+FIELD bumpHeight
+FLOC 12 7
+STRFILLIN 18 40
+ENDFIELD
+
+TEXT "材料:"
+TLOC 1 9
+INFO bumpMaterial_label 10
+ENDTEXT
+FIELD bumpMaterial
+FLOC 12 9
+ENUMSET 18
+POP "materialPopup"
+ENDFIELD
+
+FIELD done
+FLOC 1 11
+MENUBUTTON "关闭" 30 2
+ENDFIELD
+
+FIELD bumpDwg
+THUMBNAIL paksisolderbump.bmp
+FLOC 1 13
+FSIZE 30 20
+OPTIONS STRETCH
+ENDFIELD
+
+TEXT "层:"
+TLOC 1 1
+INFO pillarLayer_label 10
+ENDTEXT
+FIELD pillarLayer
+FLOC 12 1
+ENUMSET 18
+POP "pillarLayerPopup"
+ENDFIELD
+TEXT ""
+TLOC 12 3
+INFO pillarLayer_data 18
+ENDTEXT
+
+TEXT "高度:"
+TLOC 1 5
+INFO pillarHeight_label 10
+ENDTEXT
+FIELD pillarHeight
+FLOC 12 5
+STRFILLIN 18 40
+ENDFIELD
+
+TEXT "材料:"
+TLOC 1 7
+INFO pillarMaterial_label 10
+ENDTEXT
+FIELD pillarMaterial
+FLOC 12 7
+ENUMSET 18
+POP "materialPopup"
+ENDFIELD
+
+FIELD pillarDone
+FLOC 1 9
+MENUBUTTON "关闭" 30 2
+ENDFIELD
+
+FIELD pillarDwg
+THUMBNAIL tbx_aoi_3d.bmp
+FLOC 1 11
+FSIZE 30 20
+OPTIONS STRETCH
+ENDFIELD
+
+ENDTILE
+ENDFORM

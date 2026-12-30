@@ -1,0 +1,47 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM autogreytext
+FIXED
+PORT 32 16
+HEADER "Edit Property By Layer"
+
+POPUP <enum> """".
+
+MESSAGE dbrep 3 "Must be a number 0 or greater."
+MESSAGE conn 3 "Must be a number betweem 1 and 8."
+
+TILE 
+
+GRID layers
+FLOC 1 1
+FSIZE 31 28
+OPTIONS HLINES VLINES CONTENTSIZE STRETCHLAST
+
+GHEAD TOP
+HEADSIZE 2
+OPTIONS 3D 
+ENDGHEAD
+
+ENDGRID
+
+FIELD done
+FLOC 2 32
+MENUBUTTON "确定" 8 3
+ENDFIELD
+
+FIELD cancel
+FLOC 11 32
+MENUBUTTON "取消" 8 3
+ENDFIELD
+
+FIELD help
+FLOC 20 32
+MENUBUTTON "帮助" 8 3
+ENDFIELD
+
+ENDTILE
+
+FLEXMODE StandButtons
+FLEX layers 0 0 1 1
+FLEX help 0 1 0 0
+
+ENDFORM

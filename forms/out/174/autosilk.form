@@ -1,0 +1,267 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 70 19
+HEADER "自动丝印"
+
+POPUP <ATS_POP>"任意""2","丝印""1","无""0".
+
+
+TILE
+    #ifdef APD || ALLEGRO_MCM || SIP
+TEXT "Substrate geometry:"
+    #else
+TEXT "板级几何图形:"
+    #endif
+TLOC 2 11
+ENDTEXT
+
+TEXT "旋转:"
+TLOC 37 11
+ENDTEXT
+
+TEXT "元件值:"
+TLOC 2 13
+ENDTEXT
+
+TEXT "器件类型:"
+TLOC 2 15
+ENDTEXT
+
+    #ifdef APD || ALLEGRO_MCM || SIP
+TEXT "元件几何形状:"
+    #else
+TEXT "封装几何图形:"
+    #endif
+TLOC 2 17
+ENDTEXT
+
+TEXT "位号:"
+TLOC 2 19
+ENDTEXT
+
+TEXT "容差:"
+TLOC 2 21
+ENDTEXT
+
+TEXT "Maximum displacement:"
+TLOC 34 21
+ENDTEXT
+
+TEXT "Displacement increment:"
+TLOC 34 23
+ENDTEXT
+
+TEXT "用户料号:"
+TLOC 2 23
+ENDTEXT
+
+TEXT "最小线长:"
+TLOC 2 27
+ENDTEXT
+
+TEXT "Element to pad clearance:"
+TLOC 2 29
+ENDTEXT
+
+    #ifdef APD || ALLEGRO_MCM || SIP
+FIELD top_layer
+FLOC 2 4
+CHECKLIST "表面" "ATS_LYRGRP"
+ENDFIELD
+
+FIELD bottom_layer
+FLOC 14 4
+CHECKLIST "基准" "ATS_LYRGRP"
+ENDFIELD
+
+FIELD both_layers
+FLOC 23 4
+CHECKLIST "两者" "ATS_LYRGRP"
+ENDFIELD
+    #else
+FIELD top_layer
+FLOC 2 4
+CHECKLIST "顶部" "ATS_LYRGRP"
+ENDFIELD
+
+FIELD bottom_layer
+FLOC 10 4
+CHECKLIST "底部" "ATS_LYRGRP"
+ENDFIELD
+
+FIELD both_layers
+FLOC 21 4
+CHECKLIST "两者" "ATS_LYRGRP"
+ENDFIELD
+    #endif
+
+FIELD line_elements
+FLOC 34 4
+CHECKLIST "图形线" "ATS_ELEMGRP"
+ENDFIELD
+
+FIELD text_elements
+FLOC 44 4
+CHECKLIST "文字" "ATS_ELEMGRP"
+ENDFIELD
+
+FIELD both_elements
+FLOC 54 4
+CHECKLIST "两者" "ATS_ELEMGRP"
+ENDFIELD
+
+FIELD geometry
+FLOC 24 11
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD text_0
+FLOC 47 11
+CHECKLIST "0"
+ENDFIELD
+
+FIELD text_180
+FLOC 54 11
+CHECKLIST "180"
+ENDFIELD
+
+FIELD component_value
+FLOC 24 13
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD text_90
+FLOC 47 13
+CHECKLIST "90"
+ENDFIELD
+
+FIELD text_270
+FLOC 54 13
+CHECKLIST "270"
+ENDFIELD
+
+FIELD device_type
+FLOC 24 15
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD text_under_comp
+FLOC 34 15
+CHECKLIST "允许在器件下方"
+ENDFIELD
+
+FIELD lock_autosilk_text
+FLOC 34 17
+CHECKLIST "Lock autosilk text for incremental updates"
+ENDFIELD
+
+FIELD text_vector_checking
+FLOC 34 19
+CHECKLIST "Detailed text checking"
+ENDFIELD
+
+FIELD package_geometry
+FLOC 24 17
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD refdes
+FLOC 24 19
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD tolerance
+FLOC 24 21
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD max_text_disp
+FLOC 53 21
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD text_disp_incr
+FLOC 53 23
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD user_part
+FLOC 24 23
+ENUMSET 5
+POP "ATS_POP"
+ENDFIELD
+
+FIELD min_linelength
+FLOC 24 27
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD clearance
+FLOC 24 29
+STRFILLIN 10 10
+ENDFIELD
+
+FIELD clear_solder_pad
+FLOC 40 29
+CHECKLIST "清除阻焊焊盘"
+ENDFIELD
+
+#ifdef central_param_form
+FIELD param_done
+FLOC 1 32
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+#else
+FIELD done
+FLOC 1 32
+MENUBUTTON "丝印" 9 3
+ENDFIELD
+
+FIELD close
+FLOC 14 32
+MENUBUTTON "关闭" 9 3
+ENDFIELD
+
+FIELD audit
+FLOC 24 32
+MENUBUTTON "审核" 9 3
+ENDFIELD
+
+#endif
+
+FIELD help
+FLOC 55 32
+MENUBUTTON "帮助" 9 3
+ENDFIELD
+
+GROUP "层:"
+GLOC 1 1
+GSIZE 31 6
+ENDGROUP
+
+GROUP "元素:"
+GLOC 33 1
+GSIZE 36 6
+ENDGROUP
+
+GROUP "Classes and subclasses:"
+GLOC 1 8
+GSIZE 31 18
+ENDGROUP
+
+GROUP "文字:"
+GLOC 33 8
+GSIZE 36 18
+ENDGROUP
+
+ENDTILE
+
+ENDFORM

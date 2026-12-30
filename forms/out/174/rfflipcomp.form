@@ -1,0 +1,67 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 37 20
+HEADER "翻转操作"
+
+POPUP <flipaxismodes>"水平线""0","垂直线""1","对角线""2","奇数线""3","Left Edge of Object BBox""4","Right Edge of Object BBox""5","Top Edge of Object BBox""6","Bottom Edge of BBox""7".
+POPUP <rotate>"0""0.000","45""45.000","90""90.000".
+POPUP <rotatemodes>"绝对""0","增量""1".
+
+TILE
+
+FIELD enabledrccheck
+FLOC 1 1
+CHECKLIST "启用 DRC 检查"
+ENDFIELD
+
+FIELD ignorefixed
+FLOC 1 3
+CHECKLIST "忽略固定属性"
+ENDFIELD
+
+TEXT "Flip axis mode:"
+TLOC 1 6
+ENDTEXT
+
+FIELD flipaxismode
+FLOC 3 8
+ENUMSET 25
+POP "flipaxismodes"
+ENDFIELD
+
+FIELD picksegment
+FLOC 1 10
+CHECKLIST "Pick segment for axis"
+ENDFIELD
+
+TEXT "旋转类型:"
+TLOC 1 13
+ENDTEXT
+
+FIELD rotatemode
+FLOC 15 13
+ENUMSET 10
+POP "rotatemodes"
+ENDFIELD
+
+TEXT "旋转角度:"
+TLOC 1 15
+ENDTEXT
+
+FIELD angle
+FLOC 15 15
+REALFILLIN 10 7
+POP "rotate"
+DECIMAL 3
+ENDFIELD
+
+FIELD includeAssembly
+FLOC 1 17
+CHECKLIST "包含间隙装配"
+ENDFIELD
+
+ENDTILE
+
+ENDFORM
+

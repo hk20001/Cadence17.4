@@ -1,0 +1,94 @@
+# Options for partition command
+#
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 39 8
+HEADER "分区"
+
+POPUP <layer_pop>" "" ".
+
+POPUP <prtn_lock_stat>"未激活""0","已导出""1","当前""2","主项""3","已导入""4","已收回""5".
+
+POPUP <prtn_prog_stat>"新建""0","In Progress""1","完整""2".
+
+MESSAGE layer_selection_warning 0 "Warning: Stop layer should be greater than start layer."
+
+TILE
+
+GROUP "分区数据"
+GLOC 1 0
+GSIZE 27 28
+ENDGROUP
+
+GRID partition_grid
+FLOC 2 2
+FSIZE 25 20
+OPTIONS HLINES VLINES USERSIZE
+ENDGRID
+
+FIELD prtn_notes
+FLOC 2 22
+MENUBUTTON "备注..." 10 2
+ENDFIELD
+
+FIELD prtn_view_next
+FLOC 13 22
+MENUBUTTON "视图下步" 10 2
+ENDFIELD
+
+FIELD prtn_apply
+FLOC 2 25
+MENUBUTTON "应用" 10 2
+ENDFIELD
+
+FIELD prtn_reset
+FLOC 13 25
+MENUBUTTON "重置" 10 3
+ENDFIELD
+
+GROUP "分区命令"
+GLOC 1 28
+GSIZE 27 15
+ENDGROUP
+
+FIELD prtn_preview
+FLOC 2 31 
+MENUBUTTON "预览" 10 2
+ENDFIELD
+
+FIELD prtn_refresh
+FLOC 13 31
+MENUBUTTON "刷新" 10 2
+ENDFIELD
+
+FIELD prtn_view_all
+FLOC 2 34
+MENUBUTTON "工作流管理器..." 10 2
+ENDFIELD
+
+TEXT
+TLOC 2 37
+INFO line_lock_text 12
+ENDTEXT
+
+FIELD lock_mode
+FLOC 11 37
+ENUMSET 4
+POP "lockmode"
+ENDFIELD
+
+FIELD lock_direction
+FLOC 19 37
+ENUMSET 3
+POP "linelock"
+ENDFIELD
+
+SPACER 
+FLOC 1 44
+FSIZE 1 0
+ENDSPACER
+
+ENDTILE
+
+ENDFORM

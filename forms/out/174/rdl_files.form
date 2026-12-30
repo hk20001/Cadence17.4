@@ -1,0 +1,177 @@
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM 
+FIXED
+PORT 40 6
+HEADER "设置编辑器"
+
+MESSAGE NOTHING_SELECTED 0 "Please make a selection first"
+
+TILE
+
+GROUP "图层"
+GLOC 1 1
+GSIZE 40 19
+ENDGROUP
+
+TEXT "RDL图层"
+TLOC 2 3
+ENDTEXT
+
+FIELD tree
+FLOC 18 3
+TREEVIEW  20 6
+ENDFIELD
+
+TEXT "顶部基板导体层"
+TLOC 2 15
+ENDTEXT
+
+FIELD top_cond_layer
+FLOC 28 15
+STRFILLIN 10 64
+ENDFIELD
+
+TEXT "底部基板导体层"
+TLOC 2 17
+ENDTEXT
+
+FIELD bottom_cond_layer
+FLOC 28 17
+STRFILLIN 10 64
+ENDFIELD
+
+
+GROUP "文件"
+GLOC 1 20
+GSIZE 40 15
+ENDGROUP
+
+TEXT "CML文件"
+TLOC 2 22
+ENDTEXT
+
+FIELD cml_name
+FLOC 2 24
+STRFILLIN 24 1024
+ENDFIELD
+
+FIELD cml_browse
+FLOC 30 24
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+TEXT "Macro Pin List File (optional)"
+TLOC 2 26
+ENDTEXT
+
+FIELD macro_pin_name
+FLOC 2 28
+STRFILLIN 24 1024
+HELPTIP "Optionnally used to promote IO ports as connect points in CML file by specifying macro-port names pairs. This file is relevant only when the generating the Cml file from Macro Pin List."
+ENDFIELD
+
+FIELD macro_pin_browse
+FLOC 30 28
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+TEXT "Nets Mapping File (optional)"
+TLOC 2 30
+ENDTEXT
+
+FIELD nets_name
+FLOC 2 32
+STRFILLIN 24 1024
+HELPTIP "Optionnally used to automatically import the package connectivity. This file is relevant only when the Import Package Connectivity check-button is enabled on the RDL Import tab."
+ENDFIELD
+
+FIELD nets_browse
+FLOC 30 32
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+GROUP "Connectivity checks (optional)"
+GLOC 1 35
+GSIZE 40 15
+ENDGROUP
+
+TEXT "Match by names as power nets"
+TLOC 2 37
+ENDTEXT
+
+FIELD match_as_power_nets
+FLOC 2 39
+STRFILLIN 36 1024
+HELPTIP "Optionnally used when importing the package connectivity. This field is relevant only when the Import Package Connectivity check-button is enabled on the RDL Import tab."
+ENDFIELD
+
+TEXT "Match by names as ground nets"
+TLOC 2 41
+ENDTEXT
+
+FIELD match_as_ground_nets
+FLOC 2 43
+STRFILLIN 36 1024
+HELPTIP "Optionnally used when importing the package connectivity. This field is relevant only when the Import Package Connectivity check-button is enabled on the RDL Import tab."
+ENDFIELD
+
+TEXT "Ignore by names as pg nets"
+TLOC 2 45
+ENDTEXT
+
+FIELD ignore_as_pg_nets
+FLOC 2 47
+STRFILLIN 36 1024
+HELPTIP "Optionnally used when importing the package connectivity. This field is relevant only when the Import Package Connectivity check-button is enabled on the RDL Import tab."
+ENDFIELD
+
+GROUP "信息关于字段"
+FLOC 1 50
+FSIZE 40 9
+ENDGROUP
+
+TEXT 
+FLOC 3 52
+INFO helptip 1
+FSIZE 36 7
+ENDFIELD
+
+GROUP "Initialization file (optional)"
+FLOC 1 59
+FSIZE 40 8
+ENDGROUP
+
+FIELD ctrl_name
+FLOC 2 61
+STRFILLIN 24 1024
+HELPTIP "Optionnally used to automatically import the package connectivity. This file is relevant only when the Import Package Connectivity check-button is enabled on the RDL Import tab."
+ENDFIELD
+
+FIELD ctrl_browse
+FLOC 30 61
+MENUBUTTON "浏览..." 10 3
+ENDFIELD
+
+FIELD load
+FLOC 5 64
+MENUBUTTON "加载" 12 3
+ENDFIELD
+
+FIELD save
+FLOC 24 64
+MENUBUTTON "保存" 12 3
+ENDFIELD
+
+FIELD done
+FLOC 5 68
+MENUBUTTON "更新" 12 3
+ENDFIELD
+
+FIELD close
+FLOC 24 68
+MENUBUTTON "关闭" 12 3
+ENDFIELD
+
+ENDTILE
+
+ENDFORM

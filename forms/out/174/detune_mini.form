@@ -1,0 +1,42 @@
+# $Header: /vobs/psd_backend_data/data/forms-core/adtune_mini.form /main/2 12-Sep-11.16:23:48 abhay $ 
+FILE_TYPE=FORM_DEFN VERSION=2
+FORM
+FIXED
+PORT 19 13
+HEADER "取消调长选项"
+
+# parameters for DeTune
+
+TILE DETUNE_MINI
+
+TEXT "布线子类:"
+TLOC 1 1
+ENDTEXT
+
+FIELD subcolor
+FLOC 2 3
+COLOR 2 1
+OPTIONS colorchooser
+ENDFIELD
+
+FIELD subclass
+FLOC 5 3
+ENUMSET 21
+OPTIONS prettyprint ownerdrawn
+POP "subclass"
+ENDFIELD
+
+FIELD adt_detune_do_timing
+FLOC 2 8
+CHECKLIST "移除时序凸点"
+ENDFIELD
+
+FIELD adt_detune_do_phase
+FLOC 2 10
+CHECKLIST "移除相位凸点"
+ENDFIELD
+
+ENDTILE
+# end parameters for DeTune
+
+ENDFORM
